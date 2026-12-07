@@ -7,7 +7,7 @@ from fastapi import FastAPI, HTTPException, Request
 from src.models import IncidentCreate, IncidentResponse, IncidentUpdate
 from src import database
 from src.investigation import investigate_incident
-from src.retrieval import IncidentRetriever
+from src.advanced_retrieval import AdvancedRetriever
 from fastapi import Depends, HTTPException
 from src.auth import require_reviewer
 from src.models import ApprovalDecision
@@ -62,8 +62,8 @@ async def lifespan(app: FastAPI):
     database.init_db()
     logger.info("Database initialized")
 
-    app.state.retriever = IncidentRetriever()
-    logger.info("Incident retriever initialized")
+    app.state.retriever = AdvancedRetriever()
+    logger.info("Advanced incident retriever initialized")
 
     checkpoint_db = os.getenv(
         "APPROVAL_CHECKPOINT_DB",

@@ -5,7 +5,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from src.investigation import investigate_incident
-from src.retrieval import IncidentRetriever
+from src.advanced_retrieval import AdvancedRetriever
 from evaluation.faithfulness import evaluate_faithfulness
 
 
@@ -152,7 +152,7 @@ def main():
                 f"No eligible golden case found: {args.case_id}"
             )
 
-    retriever = IncidentRetriever()
+    retriever = AdvancedRetriever()
 
     results = []
 

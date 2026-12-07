@@ -1,0 +1,90 @@
+
+[
+  {
+    "id": "RET-001",
+    "query": "The service cannot acquire a database connection from its connection pool",
+    "expected_documents": ["database_incidents.md"]
+  },
+  {
+    "id": "RET-002",
+    "query": "Users report unusually high response latency when accessing the web application",
+    "expected_documents": ["application_incidents.md"]
+  },
+  {
+    "id": "RET-003",
+    "query": "Internal servers are unreachable and packet loss has increased",
+    "expected_documents": ["network_incidents.md"]
+  },
+  {
+    "id": "RET-004",
+    "query": "Users cannot sign in after their session credentials become invalid",
+    "expected_documents": ["authentication_incidents.md"]
+  },
+  {
+    "id": "RET-005",
+    "query": "Available system memory is rapidly decreasing and processor utilization remains high",
+    "expected_documents": ["resource_incidents.md"]
+  },
+  {
+    "id": "RET-006",
+    "query": "Monitoring detects suspicious access attempts against employee credentials",
+    "expected_documents": ["security_incidents.md"]
+  },
+  {
+    "id": "RET-007",
+    "query": "Database queries fail while network connectivity between servers is intermittent",
+    "expected_documents": [
+      "database_incidents.md",
+      "network_incidents.md"
+    ]
+  },
+  {
+    "id": "RET-008",
+    "query": "Application response times increase as available server memory becomes exhausted",
+    "expected_documents": [
+      "application_incidents.md",
+      "resource_incidents.md"
+    ]
+  },
+  {
+    "id": "RET-009",
+    "query": "Users experience session validation failures alongside suspicious account access attempts",
+    "expected_documents": [
+      "authentication_incidents.md",
+      "security_incidents.md"
+    ]
+  },
+  {
+    "id": "RET-010",
+    "query": "Database connections fail while the database server experiences excessive CPU utilization",
+    "expected_documents": [
+      "database_incidents.md",
+      "resource_incidents.md"
+    ]
+  },
+  {
+    "id": "RET-011",
+    "query": "How do I prepare vegetable biryani?",
+    "expected_documents": []
+  },
+  {
+    "id": "RET-012",
+    "query": "Explain the causes of the French Revolution",
+    "expected_documents": []
+  },
+  {
+    "id": "RET-013",
+    "query": "Recommend a destination for a summer vacation",
+    "expected_documents": []
+  },
+  {
+    "id": "RET-014",
+    "query": "How can I change the font size in a presentation application?",
+    "expected_documents": []
+  },
+  {
+    "id": "RET-015",
+    "query": "How do I configure automated database backups?",
+    "expected_documents": []
+  }
+]

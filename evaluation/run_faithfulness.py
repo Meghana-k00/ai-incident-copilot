@@ -2,7 +2,7 @@ import json
 import time
 
 from src.investigation import investigate_incident
-from src.retrieval import IncidentRetriever
+from src.advanced_retrieval import AdvancedRetriever
 from evaluation.faithfulness import evaluate_faithfulness
 
 
@@ -22,7 +22,7 @@ def build_incident():
 
 
 def main():
-    retriever = IncidentRetriever()
+    retriever = AdvancedRetriever()
     incident = build_incident()
 
     print("\nRunning AI incident investigation...")

@@ -10,6 +10,8 @@ from typing import Any, TypedDict
 from langgraph.graph import END, START, StateGraph
 
 from src.retrieval import IncidentRetriever
+from src.retrieval import IncidentRetriever
+from src.advanced_retrieval import AdvancedRetriever
 
 logger = logging.getLogger(__name__)
 
@@ -65,7 +67,7 @@ def validate_investigation_output(answer: str) -> str:
 class InvestigationState(TypedDict, total=False):
     incident: dict[str, Any]
     model: str
-    retriever: IncidentRetriever | None
+    retriever: IncidentRetriever | AdvancedRetriever | None
     context: dict[str, Any]
     retrieved_documents: list[dict[str, Any]]
     investigation: str
@@ -267,19 +269,30 @@ def retrieve_knowledge_node(
     try:
         retriever = state.get("retriever")
 
-        if retriever is None:
-            retriever = IncidentRetriever()
-
         query = (
             f"Incident: {context['title']}\n"
             f"Description: {context['description']}"
         )
 
-        retrieved_documents = retriever.search(
-            query,
-            top_k=3,
-            max_distance=0.25,
-        )
+        if retriever is None:
+            retriever = AdvancedRetriever(
+                IncidentRetriever()
+            )
+
+        if isinstance(retriever, AdvancedRetriever):
+            retrieved_documents = retriever.search(
+                query,
+                top_k=3,
+                candidate_k=6,
+                max_distance=0.43,
+                min_score_ratio=0.80,
+            )
+        else:
+            retrieved_documents = retriever.search(
+                query,
+                top_k=3,
+                max_distance=0.25,
+            )
 
         duration = time.perf_counter() - start_time
 
@@ -737,7 +750,7 @@ investigation_graph = build_investigation_graph()
 def investigate_incident(
     incident: dict[str, Any],
     model: str = "qwen2.5:3b",
-    retriever: IncidentRetriever | None = None,
+    retriever: IncidentRetriever | AdvancedRetriever | None = None,
     request_id: str | None = None,
 ) -> dict[str, Any]:
     """Run incident investigation and log total execution time."""
