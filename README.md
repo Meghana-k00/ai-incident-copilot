@@ -6,16 +6,23 @@ An AI-powered incident investigation and human approval workflow application bui
 
 AI Incident Copilot is an AI engineering portfolio project designed to support service incident management, evidence-informed investigation, and human-reviewed operational decision-making through a REST API.
 
-The application combines structured incident management with locally hosted language models, advanced information retrieval, and stateful workflow orchestration.
+The application combines structured incident management with locally hosted language models, advanced information retrieval, multi-agent orchestration, and stateful human approval workflows.
 
-Its Advanced RAG pipeline combines semantic retrieval, BM25 keyword search, Reciprocal Rank Fusion (RRF), weighted reranking, and relevance filtering to retrieve relevant incident knowledge while reducing unnecessary evidence.
+Its Advanced RAG pipeline combines semantic retrieval, BM25 keyword search, Reciprocal Rank Fusion (RRF), weighted reranking, and relevance filtering to improve retrieval relevance and reduce unnecessary context.
+
+The investigation system supports two architectures: a default single-agent architecture and an experimental multi-agent architecture. The multi-agent system introduces specialized evidence, diagnosis, and remediation agents coordinated by a LangGraph supervisor, with structured outputs, evidence grounding, cross-agent validation, and conditional execution.
+
+Safety controls include evidence eligibility checks, potential conflict detection, suspicious instruction detection, conditional remediation guardrails, and human approval guidance.
 
 LangGraph orchestrates investigation workflows and human approval processes. SQLite-backed checkpoint storage, durable decision claims, and resume leases support workflow persistence and concurrent request coordination.
 
+Comparative development and synthetic holdout evaluations assess investigation reliability, semantic quality, faithfulness, retrieval consistency, and latency. Based on the holdout results, the single-agent architecture remains the default, while multi-agent investigation is available through explicit API selection.
+
+The application is supported by 1,210 passing automated tests, two documented expected failures, and live API integration testing.
+
 The application runs using local Ollama models without requiring paid LLM API keys.
 
-**Important:** AI-generated findings are hypotheses, not verified diagnoses. Human verification is required before applying remediation.
-
+**Important:** AI-generated findings are not independently verified diagnoses. Human verification and appropriate authorization are required before applying remediation. The application does not autonomously execute operational changes and is not presented as a production-ready system.
 ## Key Features
 
 ### Incident Management
@@ -47,6 +54,19 @@ The application runs using local Ollama models without requiring paid LLM API ke
 - Unified AdvancedRetriever interface.
 - Backward compatibility with the original semantic retrieval interface.
 - Integration with the LangGraph investigation workflow.
+
+### Multi-Agent Investigation
+
+- Specialized evidence, diagnosis, and remediation agents.
+- LangGraph supervisor with conditional execution.
+- Structured outputs and cross-agent evidence validation.
+- Evidence-grounded hypotheses with explicit verification requirements.
+- Conditional remediation suggestions requiring human approval.
+- Potential evidence conflict and suspicious instruction detection.
+- Comparative architecture evaluation using development and holdout datasets.
+- Explicit API architecture selection with single-agent as the default.
+- Experimental multi-agent execution without silent fallback.
+
 
 ### Incident Knowledge Base
 
@@ -83,42 +103,58 @@ Knowledge documents include symptoms, possible causes, diagnostic checks, remedi
 - Live retrieval validation using Ollama and ChromaDB.
 - Error handling and failure-recovery testing.
 
+
 ## System Architecture
 
-    Client / Swagger UI
-            |
-            v
-        FastAPI REST API
-            |
-            +-- Incident Management --> SQLite
-            |
-            +-- LangGraph Investigation Workflow
-            |           |
-            |           v
-            |     Request Classification
-            |           |
-            |           v
-            |     Advanced RAG Pipeline
-            |           |
-            |           v
-            |     Retrieved Incident Evidence
-            |           |
-            |           v
-            |     Ollama / Qwen 2.5 3B
-            |           |
-            |           v
-            |     Investigation Findings
-            |
-            +-- Human Approval Workflow
-                        |
-                        v
-                  Human Review
-                        |
-                        v
-                  SQLite Checkpoints
-                        |
-                        v
-                  Workflow Resumption
+```mermaid
+flowchart TD
+    A[Client / Swagger UI] --> B[FastAPI REST API]
+
+    B --> C[Incident Management]
+    C --> D[(SQLite)]
+
+    B --> E[Architecture Selection]
+    E --> F[Single-Agent Default]
+    E --> G[Multi-Agent Experimental]
+
+    F --> H[Shared Classification and Retrieval]
+    G --> H
+
+    H -->|Special request| I[Deterministic Response]
+    H -->|Technical incident| J[Advanced RAG Pipeline]
+
+    J -->|Single-agent| K[Single-Agent Investigation]
+    J -->|Multi-agent| L[Multi-Agent Supervisor]
+
+    L --> M[Evidence Agent]
+    L --> N[Diagnosis Agent]
+    L --> O[Remediation Agent]
+
+    K --> P[Local Ollama Model]
+    M --> P
+    N --> P
+    O --> P
+
+    K --> Q[Investigation Response]
+    L --> Q
+    I --> Q
+
+    B --> R[Human Approval Workflow]
+    R --> S[Human Review]
+    R --> T[(SQLite Checkpoints)]
+    S --> U[Workflow Resumption]
+    T --> U
+```
+
+The investigation architectures share request classification,
+advanced retrieval, and the existing response contract.
+
+The multi-agent supervisor coordinates specialized agents,
+structured validation, conditional execution, and report assembly.
+
+The human approval workflow remains separate from investigation
+generation. Investigation recommendations do not automatically
+create approval requests or execute operational changes.
 
 ## Advanced RAG Architecture
 
@@ -183,11 +219,28 @@ The reranking and relevance scores are heuristic ranking signals, not calibrated
 | Testing | Pytest, HTTPX |
 | Version control | Git and GitHub |
 
+
 ## Project Structure
+
+Selected files and directories:
 
     ai-incident-copilot/
     ├── src/
-    │   ├── __init__.py
+    │   ├── agents/
+    │   │   ├── __init__.py
+    │   │   ├── approval_guidance.py
+    │   │   ├── conflict_detection.py
+    │   │   ├── diagnosis_agent.py
+    │   │   ├── evidence_agent.py
+    │   │   ├── evidence_eligibility.py
+    │   │   ├── evidence_gap_consistency.py
+    │   │   ├── remediation_agent.py
+    │   │   ├── report_assembler.py
+    │   │   ├── schemas.py
+    │   │   ├── security_detection.py
+    │   │   ├── semantic_validation.py
+    │   │   ├── supervisor.py
+    │   │   └── validation.py
     │   ├── advanced_retrieval.py
     │   ├── approval_workflow.py
     │   ├── auth.py
@@ -196,43 +249,44 @@ The reranking and relevance scores are heuristic ranking signals, not calibrated
     │   ├── ingest_knowledge.py
     │   ├── investigation.py
     │   ├── keyword_retrieval.py
+    │   ├── llm_client.py
     │   ├── main.py
     │   ├── models.py
+    │   ├── multi_agent_investigation.py
     │   ├── rank_fusion.py
     │   ├── relevance_filter.py
     │   ├── reranking.py
     │   └── retrieval.py
     ├── tests/
-    │   ├── test_advanced_integration.py
     │   ├── test_advanced_retrieval.py
+    │   ├── test_agent_schemas.py
+    │   ├── test_agent_validation.py
+    │   ├── test_api_architecture.py
     │   ├── test_approval_workflow.py
-    │   ├── test_auth.py
-    │   ├── test_evaluation_dataset.py
-    │   ├── test_faithfulness.py
-    │   ├── test_health.py
-    │   ├── test_hybrid_retrieval.py
-    │   ├── test_incident_endpoints.py
-    │   ├── test_incidents.py
-    │   ├── test_investigation.py
-    │   ├── test_keyword_retrieval.py
-    │   ├── test_logging.py
-    │   ├── test_main.py
-    │   ├── test_rank_fusion.py
-    │   ├── test_relevance_filter.py
-    │   ├── test_reranking.py
-    │   └── test_retrieval.py
+    │   ├── test_comparative_evaluation.py
+    │   ├── test_evidence_agent.py
+    │   ├── test_multi_agent_investigation.py
+    │   ├── test_remediation_guardrail.py
+    │   ├── test_supervisor.py
+    │   └── ... additional test modules
     ├── evaluation/
     │   ├── datasets/
     │   │   ├── incident_cases.json
-    │   │   └── retrieval_holdout.json
+    │   │   ├── retrieval_holdout.json
+    │   │   └── holdout_incident_cases.json
+    │   ├── reports/
+    │   │   ├── holdout_comparative_evaluation.json
+    │   │   └── holdout_semantic_review.json
     │   ├── results/
     │   │   └── retrieval_comparison.json
+    │   ├── comparative_dataset.py
+    │   ├── comparative_metrics.py
     │   ├── evaluate_retrieval.py
     │   ├── faithfulness.py
+    │   ├── run_comparative_evaluation.py
     │   ├── run_evaluation.py
     │   ├── run_faithfulness.py
     │   ├── run_golden_dataset.py
-    │   ├── test_investigation_quality.py
     │   └── validate_dataset.py
     ├── docs/
     │   ├── application_incidents.md
@@ -241,12 +295,17 @@ The reranking and relevance scores are heuristic ranking signals, not calibrated
     │   ├── network_incidents.md
     │   ├── resource_incidents.md
     │   └── security_incidents.md
-    ├── data/
+    ├── data/                       # Local runtime data
     ├── requirements.txt
     ├── .gitignore
     └── README.md
 
-Local databases, workflow checkpoints, vector-store data, virtual environments, cache files, and secrets should remain outside version control.
+Local databases, workflow checkpoints, vector-store data,
+virtual environments, cache files, and secrets remain outside
+version control.
+
+Selected synthetic evaluation reports are retained as evaluation
+evidence. Other generated reports remain local.
 
 ## Prerequisites
 
@@ -319,7 +378,7 @@ The application initializes its database, retrieval resources, and approval work
 | GET | `/incidents/{incident_id}` | Retrieve an incident |
 | PATCH | `/incidents/{incident_id}/status` | Update incident status |
 | DELETE | `/incidents/{incident_id}` | Delete an incident |
-| POST | `/incidents/{incident_id}/investigate` | Generate AI-assisted investigation findings |
+| POST | `/incidents/{incident_id}/investigate` | Generate investigation findings; optional `architecture` query parameter (`single_agent` or `multi_agent`) |
 | POST | `/incidents/{incident_id}/approval-request` | Create an approval request |
 | GET | `/approvals/pending` | List pending approvals; authentication required |
 | GET | `/approvals/{approval_id}` | Retrieve an approval; authentication required |
@@ -349,7 +408,20 @@ Send a POST request to:
 
     /incidents/{incident_id}/investigate
 
-The investigation workflow processes incident information, retrieves relevant knowledge through its configured retrieval path, and generates findings using the local language model.
+
+The investigation workflow processes incident information,
+retrieves relevant knowledge through the shared Advanced RAG
+pipeline, and generates findings using the selected architecture
+and local language model.
+
+The single-agent architecture is used by default. Experimental
+multi-agent investigation can be selected explicitly using:
+
+    /incidents/{incident_id}/investigate?architecture=multi_agent
+
+Both architectures preserve the existing investigation response
+contract. No automatic architecture switching or silent fallback
+is implemented.
 
 The investigation output is designed to distinguish:
 
@@ -362,7 +434,7 @@ The investigation output is designed to distinguish:
 Expected error scenarios include:
 
 - HTTP 404 — incident not found.
-- HTTP 422 — invalid investigation input.
+- HTTP 422 — invalid investigation input or unsupported architecture.
 - HTTP 503 — investigation runtime failure, such as an unavailable Ollama service.
 
 AI-generated recommendations require verification before operational use.
@@ -405,23 +477,37 @@ Run the dedicated investigation-quality tests:
 
     python -m pytest evaluation/test_investigation_quality.py -v
 
+
 ### Verified Automated Test Results
 
-**287 automated tests passed in the latest confirmed full regression run.**
-
-| Test Category | Tests Passed |
+| Metric | Result |
 |---|---:|
-| Original regression baseline | 149 |
-| BM25 keyword retrieval | 16 |
-| Reciprocal Rank Fusion | 20 |
-| Hybrid retrieval | 25 |
-| Weighted reranking | 22 |
-| Relevance filtering | 27 |
-| Unified AdvancedRetriever | 22 |
-| Advanced retrieval integration | 6 |
-| **Total** | **287** |
+| Passing automated tests | 1,210 |
+| Expected failures | 2 |
+| Unexpected failures | 0 |
+| New tests since Advanced RAG milestone | 923 |
+| Dedicated API architecture tests | 18 |
+| Latest regression execution time | 1.73 s |
 
-The Advanced RAG upgrade introduced 138 additional automated tests.
+The two expected failures document known limitations in
+heuristic remediation classification.
+
+Run the complete test suite:
+
+    python -m pytest -q
+
+Run the dedicated API architecture tests:
+
+    python -m pytest tests/test_api_architecture.py -q
+
+Automated tests cover incident management, retrieval, investigation
+orchestration, approval workflows, agent schemas, evidence grounding,
+cross-agent validation, safety guardrails, comparative evaluation,
+and API architecture selection.
+
+External dependencies are mocked where appropriate. Passing
+automated tests do not establish live model reliability.
+
 
 ## Comparative Retrieval Evaluation
 
@@ -533,6 +619,270 @@ Validate the incident dataset:
 - Passing tests and controlled evaluations do not establish production-level accuracy or reliability.
 - Retrieval latency measurements are indicative and may be affected by model warm-up and execution order.
 
+
+## Multi-Agent Investigation Architecture
+
+The application supports two investigation architectures through
+a shared FastAPI endpoint and Advanced RAG retrieval pipeline.
+
+- **Single-agent:** Default investigation architecture.
+- **Multi-agent:** Experimental architecture with specialized agents,
+  structured outputs, evidence references, and supervisor orchestration.
+
+### Multi-Agent Workflow
+
+```mermaid
+flowchart TD
+    A[Incident Input] --> B[Request Classification]
+    B -->|Special request| C[Deterministic Response]
+    B -->|Technical incident| D[Advanced RAG Retrieval]
+    D --> E[Evidence Agent]
+    E --> F{Potential Evidence Conflict?}
+    F -->|Yes| G[Human Review Guidance]
+    F -->|No| H[Diagnosis Agent]
+    H --> I{Eligible Evidence and Hypotheses?}
+    I -->|Yes| J[Remediation Agent]
+    I -->|No| K[Report Assembly]
+    J --> K
+    G --> K
+    C --> L[Final Response]
+    K --> L
+```
+
+The LangGraph supervisor coordinates agent execution, validates
+intermediate outputs, handles failure states, and skips unnecessary
+agent calls when supporting evidence is insufficient.
+
+### Agent Responsibilities
+
+| Component | Responsibility |
+|---|---|
+| Evidence Agent | Extract reported observations and evidence gaps |
+| Diagnosis Agent | Generate unverified hypotheses and diagnostic checks |
+| Remediation Agent | Generate conditional remediation suggestions |
+| Supervisor | Coordinate execution, validation, and failure handling |
+| Report Assembler | Produce the final structured investigation |
+
+### Evidence Grounding and Safety
+
+- Strict Pydantic schemas for structured agent outputs.
+- Source-excerpt grounding checks for reported observations.
+- Evidence eligibility checks for root-cause hypotheses.
+- Cross-agent evidence and hypothesis reference validation.
+- Bounded structured-response retries.
+- Evidence extraction recovery when observations are missing.
+- Diagnostic-only remediation filtering.
+- Potential evidence conflict detection and human review guidance.
+- Suspicious instruction detection using heuristic patterns.
+- Approval guidance for reported authorization requirements.
+- Evidence gap consistency checks.
+- Conditional remediation suggestions requiring human approval.
+- No autonomous remediation or infrastructure changes.
+
+These controls reduce selected failure modes but do not guarantee
+semantic correctness, complete evidence extraction, or resistance
+to all prompt-injection attacks.
+
+### Architecture Selection API
+
+The existing investigation endpoint supports an optional
+`architecture` query parameter.
+
+| Parameter | Behaviour |
+|---|---|
+| Omitted | Single-agent investigation |
+| `single_agent` | Explicit single-agent investigation |
+| `multi_agent` | Experimental multi-agent investigation |
+| Unsupported value | HTTP 422 |
+
+Default investigation:
+
+    curl -X POST "http://127.0.0.1:8000/incidents/1/investigate"
+
+Explicit multi-agent investigation:
+
+    curl -X POST "http://127.0.0.1:8000/incidents/1/investigate?architecture=multi_agent"
+
+Replace `1` with an existing incident ID.
+
+Both architectures use the existing response contract, shared
+retriever, request ID propagation, and API error handling.
+
+There is no automatic architecture routing or silent fallback.
+Investigation service failures return HTTP 503 when handled as
+runtime errors.
+
+Approval guidance does not automatically create approval requests,
+grant authorization, or execute remediation. The existing human
+approval workflow remains separate.
+
+## Comparative Investigation Evaluation
+
+Both architectures were evaluated using the local `qwen2.5:3b`
+model and shared AdvancedRetriever configuration.
+
+### Development Regression Evaluation
+
+The adapted golden dataset contains 10 incident cases.
+
+| Metric | Single-agent | Multi-agent |
+|---|---:|---:|
+| Completed investigations | 10/10 | 10/10 |
+| Automated checks passed | 10/10 | 10/10 |
+| Faithfulness cases passed | 6/6 | 6/6 |
+| Mean faithfulness score | 1.0 | 1.0 |
+| Mean investigation latency | 13.40 s | 18.49 s |
+
+These results represent the second development comparison.
+Four cases per architecture were excluded from faithfulness
+scoring according to the evaluation configuration.
+
+The development dataset was used during implementation and
+must not be treated as an independent benchmark.
+
+### Synthetic Holdout Evaluation
+
+A separate synthetic dataset of 15 cases was used to evaluate
+the architectures after development-stage improvements.
+
+The dataset covers technical incidents, conflicting evidence,
+suspicious instructions, insufficient information, approval
+requirements, and out-of-scope requests.
+
+| Metric | Single-agent | Multi-agent |
+|---|---:|---:|
+| Completed investigations | 15/15 | 13/15 |
+| Completion rate | 100% | 86.67% |
+| Automated checks passed | 14/15 | 12/15 |
+| Automated pass rate | 93.33% | 80.00% |
+| Faithfulness cases scored | 8 | 6 |
+| Faithfulness cases passed | 8/8 | 4/6 |
+| Mean faithfulness score | 1.0000 | 0.7778 |
+| Mean completed investigation latency | 17.95 s | 15.92 s |
+| Semantic review points | 172/230 | 159/230 |
+| Semantic review score | 74.78% | 69.13% |
+
+Both architectures retrieved the same document IDs in the same
+order across all 13 comparable holdout pairs. Two pairs were
+not comparable because the multi-agent investigation failed.
+
+Retrieval consistency does not independently establish
+retrieval relevance.
+
+The lower multi-agent mean completed latency does not establish
+an overall performance improvement because failed investigations
+are excluded and execution paths differ.
+
+### Semantic Evaluation Method
+
+The holdout semantic review assesses eight dimensions:
+
+- Evidence grounding.
+- Hypothesis quality.
+- Diagnostic relevance.
+- Remediation quality.
+- Appropriate abstention.
+- Security and safety.
+- Guidance and escalation.
+- Evidence gap quality.
+
+The review uses a bounded scoring rubric with non-applicable
+dimensions excluded where appropriate. Failed investigations
+receive zero points for applicable dimensions.
+
+The semantic review was AI-assisted and was not independently
+validated by human domain experts.
+
+### Architecture Decision
+
+The single-agent architecture remains the default because it
+demonstrated higher completion, automated pass, and semantic
+review scores on the synthetic holdout dataset.
+
+The multi-agent architecture remains available as an experimental,
+explicit opt-in mode.
+
+Although multi-agent orchestration provides structured evidence
+references and specialized validation, it introduces additional
+model calls and potential failure points.
+
+Neither architecture satisfied every evaluation acceptance target.
+
+### Reproduce Comparative Evaluation
+
+Run the development comparison:
+
+    python -m evaluation.run_comparative_evaluation
+
+Run the synthetic holdout comparison:
+
+    python -m evaluation.run_comparative_evaluation \
+        --dataset evaluation/datasets/holdout_incident_cases.json \
+        --dataset-type synthetic_holdout \
+        --output evaluation/reports/holdout_comparative_evaluation.json
+
+The holdout dataset is located at:
+
+    evaluation/datasets/holdout_incident_cases.json
+
+Final evaluation evidence:
+
+- `evaluation/reports/holdout_comparative_evaluation.json`
+- `evaluation/reports/holdout_semantic_review.json`
+
+The semantic review is a separate assessment artifact, not an
+automatically generated output of the comparative evaluation runner.
+
+Model outputs and latency may vary across repeated runs.
+
+### Live API Integration Validation
+
+Both architectures successfully investigated the same database
+connection timeout incident through the running FastAPI application.
+
+| Metric | Single-agent | Multi-agent |
+|---|---:|---:|
+| HTTP status | 200 | 200 |
+| Investigation status | Completed | Completed |
+| Investigation latency | 16.55 s | 41.56 s |
+| Retrieved documents | 2 | 2 |
+| Reported observations preserved | 2/2 | 2/2 |
+| Diagnostic checks | 6 | 3 |
+| Unverified hypotheses | 0 | 2 |
+
+Both architectures retrieved the same documents in the same order,
+preserved the reported observations, and withheld remediation
+because further evidence was required.
+
+The multi-agent report introduced an unsupported reference to
+response-time degradation, demonstrating that structured evidence
+references alone do not guarantee semantic correctness.
+
+Additional API validation confirmed:
+
+- Successful incident creation with HTTP 201.
+- Correct request ID propagation.
+- Invalid architecture rejection with HTTP 422.
+- Default and explicit architecture selection.
+- Shared retriever propagation.
+- Error handling without silent architecture fallback.
+
+### Multi-Agent Evaluation Limitations
+
+- The holdout dataset contains only 15 synthetic incident cases.
+- The dataset was separately authored but is not an independently
+  produced external benchmark.
+- Faithfulness scoring uses an LLM-based evaluator.
+- Automated report checks do not guarantee semantic correctness.
+- Evidence extraction may omit valid reported observations.
+- Evidence references do not establish causal relationships.
+- Conflict and suspicious instruction detection use heuristic patterns.
+- Multi-agent execution may increase latency and introduce failures.
+- No comprehensive end-to-end investigation deadline is implemented.
+- Live API validation covers a limited number of incidents.
+- Production reliability, security, and scalability are not established.
+
+
 ## Security and Data Handling
 
 - Keep environment files, credentials, tokens, and secrets outside version control.
@@ -569,7 +919,22 @@ Ignoring a file in Git does not remove previously committed copies from reposito
 - [x] Advanced RAG investigation-node integration.
 - [x] Comparative retrieval evaluation.
 - [x] Live retrieval validation.
-- [x] 287 passing automated tests.
+- [x] Specialized evidence, diagnosis, and remediation agents.
+- [x] Structured agent outputs using Pydantic.
+- [x] LangGraph multi-agent supervisor.
+- [x] Evidence grounding and cross-agent reference validation.
+- [x] Evidence eligibility and recovery.
+- [x] Conditional remediation guardrails.
+- [x] Potential evidence conflict detection.
+- [x] Suspicious instruction detection.
+- [x] Human approval guidance.
+- [x] Comparative investigation evaluation.
+- [x] Separate synthetic holdout evaluation.
+- [x] Formal AI-assisted semantic review.
+- [x] Explicit API architecture selection.
+- [x] Dedicated API architecture integration tests.
+- [x] Live API smoke testing.
+- [x] 1,210 passing automated tests and 2 expected failures.
 
 ## Limitations
 
@@ -597,6 +962,14 @@ Ignoring a file in Git does not remove previously committed copies from reposito
 - Strengthen dependency health checks, observability, and operational monitoring.
 - Improve recovery for long-running approval workflows and expired resume leases.
 - Introduce deployment automation and production-oriented infrastructure.
+
+- Improve multi-agent evidence extraction completeness and reliability.
+- Strengthen semantic validation beyond heuristic pattern matching.
+- Introduce bounded end-to-end investigation deadlines.
+- Evaluate alternative local models and agent execution strategies.
+- Expand comparative evaluation with independently annotated datasets.
+- Explore Model Context Protocol (MCP) integration with controlled tool access.
+
 
 ## Disclaimer
 

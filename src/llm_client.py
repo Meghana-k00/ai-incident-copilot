@@ -1,0 +1,260 @@
+"""Reusable Ollama client for structured agent generation."""
+
+import json
+import logging
+import time
+import urllib.error
+import urllib.request
+
+from typing import TypeVar
+
+from pydantic import BaseModel, ValidationError
+
+
+logger = logging.getLogger(__name__)
+
+T = TypeVar("T", bound=BaseModel)
+
+
+class LLMClientError(RuntimeError):
+    """Base exception for LLM client failures."""
+
+
+class LLMConnectionError(LLMClientError):
+    """Ollama connection or availability failure."""
+
+
+class LLMResponseError(LLMClientError):
+    """Invalid or unexpected model response."""
+
+
+class OllamaClient:
+    """Generate validated structured responses using Ollama."""
+
+    def __init__(
+        self,
+        model: str = "qwen2.5:3b",
+        base_url: str = "http://localhost:11434",
+        timeout: int = 120,
+        max_retries: int = 1,
+        num_predict: int = 768,
+    ):
+        if not isinstance(model, str) or not model.strip():
+            raise ValueError("Model name cannot be empty.")
+
+        if type(timeout) is not int or timeout <= 0:
+            raise ValueError(
+                "Timeout must be a positive integer."
+            )
+
+        if (
+            type(max_retries) is not int
+            or not 0 <= max_retries <= 2
+        ):
+            raise ValueError(
+                "max_retries must be between 0 and 2."
+            )
+
+        if (
+            type(num_predict) is not int
+            or num_predict <= 0
+        ):
+            raise ValueError(
+                "num_predict must be a positive integer."
+            )
+
+        self.model = model.strip()
+        self.base_url = base_url.rstrip("/")
+        self.timeout = timeout
+        self.max_retries = max_retries
+        self.num_predict = num_predict
+
+    def _request(
+        self,
+        prompt: str,
+        response_schema: type[T],
+    ) -> dict:
+        """Send a structured generation request to Ollama."""
+
+        payload = {
+            "model": self.model,
+            "prompt": prompt,
+            "stream": False,
+            "format": response_schema.model_json_schema(),
+            "options": {
+                "temperature": 0,
+                "seed": 42,
+                "num_predict": self.num_predict,
+            },
+        }
+
+        request = urllib.request.Request(
+            f"{self.base_url}/api/generate",
+            data=json.dumps(payload).encode("utf-8"),
+            headers={
+                "Content-Type": "application/json"
+            },
+            method="POST",
+        )
+
+        try:
+            with urllib.request.urlopen(
+                request,
+                timeout=self.timeout,
+            ) as response:
+                result = json.loads(
+                    response.read().decode("utf-8")
+                )
+
+        except urllib.error.HTTPError as exc:
+            raise LLMConnectionError(
+                f"Ollama returned HTTP error {exc.code}."
+            ) from exc
+
+        except (urllib.error.URLError, TimeoutError) as exc:
+            raise LLMConnectionError(
+                "Could not complete the Ollama request."
+            ) from exc
+
+        except (
+            json.JSONDecodeError,
+            UnicodeDecodeError,
+        ) as exc:
+            raise LLMResponseError(
+                "Ollama returned an invalid API response."
+            ) from exc
+
+        if not isinstance(result, dict):
+            raise LLMResponseError(
+                "Unexpected Ollama response format."
+            )
+
+        if result.get("error"):
+            raise LLMResponseError(
+                "Ollama reported a generation error."
+            )
+
+        if result.get("done") is not True:
+            raise LLMResponseError(
+                "Ollama generation did not complete."
+            )
+
+        if result.get("done_reason") == "length":
+            raise LLMResponseError(
+                "Ollama output reached the generation limit."
+            )
+
+        return result
+
+    def generate_structured(
+        self,
+        prompt: str,
+        response_schema: type[T],
+        agent_name: str = "unknown",
+        request_id: str | None = None,
+    ) -> T:
+        """Generate and validate an agent response."""
+
+        if not isinstance(prompt, str) or not prompt.strip():
+            raise ValueError("Prompt cannot be empty.")
+
+        if (
+            not isinstance(response_schema, type)
+            or not issubclass(response_schema, BaseModel)
+        ):
+            raise ValueError(
+                "Response schema must be a Pydantic model."
+            )
+
+        total_attempts = self.max_retries + 1
+
+        for attempt in range(1, total_attempts + 1):
+            start_time = time.perf_counter()
+
+            logger.info(
+                "Agent generation started | "
+                "agent=%s | request_id=%s | "
+                "model=%s | attempt=%d",
+                agent_name,
+                request_id or "not_available",
+                self.model,
+                attempt,
+            )
+
+            try:
+                result = self._request(
+                    prompt,
+                    response_schema,
+                )
+
+                answer = result.get("response")
+
+                if (
+                    not isinstance(answer, str)
+                    or not answer.strip()
+                ):
+                    raise LLMResponseError(
+                        "Ollama returned an empty response."
+                    )
+
+                try:
+                    validated = (
+                        response_schema.model_validate_json(
+                            answer
+                        )
+                    )
+
+                except ValidationError as exc:
+                    raise LLMResponseError(
+                        "Agent output failed schema validation."
+                    ) from exc
+
+                duration = (
+                    time.perf_counter() - start_time
+                )
+
+                logger.info(
+                    "Agent generation completed | "
+                    "agent=%s | request_id=%s | "
+                    "model=%s | attempt=%d | "
+                    "prompt_tokens=%s | "
+                    "generation_tokens=%s | "
+                    "duration_seconds=%.3f",
+                    agent_name,
+                    request_id or "not_available",
+                    self.model,
+                    attempt,
+                    result.get("prompt_eval_count", 0),
+                    result.get("eval_count", 0),
+                    duration,
+                )
+
+                return validated
+
+            except LLMConnectionError:
+                logger.error(
+                    "Agent connection failure | "
+                    "agent=%s | request_id=%s",
+                    agent_name,
+                    request_id or "not_available",
+                )
+
+                raise
+
+            except LLMResponseError as exc:
+                logger.warning(
+                    "Agent response validation failed | "
+                    "agent=%s | request_id=%s | "
+                    "attempt=%d | error=%s",
+                    agent_name,
+                    request_id or "not_available",
+                    attempt,
+                    str(exc),
+                )
+
+                if attempt == total_attempts:
+                    raise
+
+        raise LLMResponseError(
+            "Agent generation attempts exhausted."
+        )

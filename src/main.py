@@ -1,12 +1,14 @@
 import logging
 import time
 from contextlib import asynccontextmanager
+from typing import Literal
 
 from fastapi import FastAPI, HTTPException, Request
 
 from src.models import IncidentCreate, IncidentResponse, IncidentUpdate
 from src import database
 from src.investigation import investigate_incident
+from src.multi_agent_investigation import investigate_incident_multi_agent
 from src.advanced_retrieval import AdvancedRetriever
 from fastapi import Depends, HTTPException
 from src.auth import require_reviewer
@@ -206,10 +208,12 @@ def delete_incident_endpoint(incident_id: int):
     }
 
 
+
 @app.post("/incidents/{incident_id}/investigate")
 def investigate_incident_endpoint(
     incident_id: int,
     request: Request,
+    architecture: Literal["single_agent", "multi_agent"] = "single_agent",
 ):
     incident = database.get_incident_by_id(incident_id)
 
@@ -218,12 +222,24 @@ def investigate_incident_endpoint(
             status_code=404,
             detail="Incident not found",
         )
+
+    investigator = (
+        investigate_incident_multi_agent
+        if architecture == "multi_agent"
+        else investigate_incident
+    )
+
+    logger.info(
+        "Investigation architecture selected | incident_id=%s | architecture=%s",
+        incident_id,
+        architecture,
+    )
+
     try:
-        result = investigate_incident(
+        result = investigator(
             incident,
             retriever=getattr(app.state, "retriever", None),
             request_id=request.state.request_id,
-
         )
     except ValueError as exc:
         raise HTTPException(
@@ -235,7 +251,6 @@ def investigate_incident_endpoint(
             status_code=503,
             detail=str(exc),
         ) from exc
-
 
     return result
 
