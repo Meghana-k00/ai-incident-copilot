@@ -9,6 +9,7 @@ import urllib.request
 from typing import TypeVar
 
 from pydantic import BaseModel, ValidationError
+from src.execution_budget import bounded_timeout, remaining_budget
 
 
 logger = logging.getLogger(__name__)
@@ -69,6 +70,7 @@ class OllamaClient:
         self.max_retries = max_retries
         self.num_predict = num_predict
 
+
     def _request(
         self,
         prompt: str,
@@ -100,18 +102,38 @@ class OllamaClient:
         try:
             with urllib.request.urlopen(
                 request,
-                timeout=self.timeout,
+                timeout=bounded_timeout(self.timeout),
             ) as response:
                 result = json.loads(
                     response.read().decode("utf-8")
                 )
+
+            remaining_budget()
 
         except urllib.error.HTTPError as exc:
             raise LLMConnectionError(
                 f"Ollama returned HTTP error {exc.code}."
             ) from exc
 
-        except (urllib.error.URLError, TimeoutError) as exc:
+        except TimeoutError as exc:
+            if remaining_budget() is not None:
+                raise TimeoutError(
+                    "Ollama generation timed out"
+                ) from None
+
+            raise LLMConnectionError(
+                "Could not complete the Ollama request."
+            ) from exc
+
+        except urllib.error.URLError as exc:
+            if (
+                isinstance(exc.reason, TimeoutError)
+                and remaining_budget() is not None
+            ):
+                raise TimeoutError(
+                    "Ollama generation timed out"
+                ) from None
+
             raise LLMConnectionError(
                 "Could not complete the Ollama request."
             ) from exc
@@ -144,7 +166,11 @@ class OllamaClient:
                 "Ollama output reached the generation limit."
             )
 
+        remaining_budget()
+
         return result
+
+
 
     def generate_structured(
         self,
@@ -169,6 +195,9 @@ class OllamaClient:
         total_attempts = self.max_retries + 1
 
         for attempt in range(1, total_attempts + 1):
+
+            remaining_budget()
+
             start_time = time.perf_counter()
 
             logger.info(
@@ -186,6 +215,8 @@ class OllamaClient:
                     prompt,
                     response_schema,
                 )
+
+                remaining_budget()
 
                 answer = result.get("response")
 
@@ -229,7 +260,12 @@ class OllamaClient:
                     duration,
                 )
 
+                remaining_budget()
+
                 return validated
+
+            except TimeoutError:
+                raise
 
             except LLMConnectionError:
                 logger.error(
@@ -242,6 +278,8 @@ class OllamaClient:
                 raise
 
             except LLMResponseError as exc:
+                remaining_budget()
+
                 logger.warning(
                     "Agent response validation failed | "
                     "agent=%s | request_id=%s | "

@@ -13,17 +13,49 @@ DATA_DIR.mkdir(parents=True, exist_ok=True)
 
 DATABASE_PATH = DATA_DIR / "incidents.db"
 
+
 @contextmanager
 def get_connection():
+    """Provide a standard read-write database connection."""
+
     connection = sqlite3.connect(str(DATABASE_PATH))
     connection.row_factory = sqlite3.Row
 
     try:
         yield connection
         connection.commit()
+
     except Exception:
         connection.rollback()
         raise
+
+    finally:
+        connection.close()
+
+
+@contextmanager
+def get_read_only_connection():
+    """Provide a read-only connection to an existing database."""
+
+    database_uri = (
+        Path(DATABASE_PATH).resolve().as_uri()
+        + "?mode=ro"
+    )
+
+    connection = sqlite3.connect(
+        database_uri,
+        uri=True,
+    )
+
+    try:
+        connection.row_factory = sqlite3.Row
+
+        connection.execute(
+            "PRAGMA query_only = ON"
+        )
+
+        yield connection
+
     finally:
         connection.close()
 
@@ -148,8 +180,39 @@ def get_all_incidents():
 
         return [dict(row) for row in rows]
 
+
+def get_incidents_page(limit: int = 20, offset: int = 0):
+    """Retrieve a bounded page of incident records."""
+
+    if type(limit) is not int or not 1 <= limit <= 100:
+        raise ValueError(
+            "Limit must be an integer between 1 and 100"
+        )
+
+    if type(offset) is not int or not 0 <= offset <= 1_000_000:
+        raise ValueError(
+            "Offset must be an integer between 0 and 1000000"
+        )
+
+    with get_read_only_connection() as connection:
+        rows = connection.execute(
+            """
+            SELECT id, title, description, severity,
+                   service_name, status
+            FROM incidents
+            ORDER BY id
+            LIMIT ? OFFSET ?
+            """,
+            (limit, offset),
+        ).fetchall()
+
+        return [dict(row) for row in rows]
+
+
 def get_incident_by_id(incident_id):
-    with get_connection() as connection:
+    """Retrieve an incident using a read-only connection."""
+
+    with get_read_only_connection() as connection:
         row = connection.execute(
             "SELECT * FROM incidents WHERE id = ?",
             (incident_id,),

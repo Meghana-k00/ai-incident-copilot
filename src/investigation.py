@@ -12,6 +12,7 @@ from langgraph.graph import END, START, StateGraph
 from src.retrieval import IncidentRetriever
 from src.retrieval import IncidentRetriever
 from src.advanced_retrieval import AdvancedRetriever
+from src.execution_budget import bounded_timeout, remaining_budget
 
 logger = logging.getLogger(__name__)
 
@@ -548,9 +549,20 @@ or additional sections.
         method="POST",
     )
 
+
     try:
-        with urllib.request.urlopen(request, timeout=120) as response:
-            result = json.loads(response.read().decode("utf-8"))
+        with urllib.request.urlopen(
+            request,
+            timeout=bounded_timeout(120),
+        ) as response:
+            result = json.loads(
+                response.read().decode("utf-8")
+            )
+
+        remaining_budget()
+
+    except TimeoutError:
+        raise
 
     except urllib.error.HTTPError as exc:
         duration = time.perf_counter() - start_time
@@ -568,6 +580,13 @@ or additional sections.
         ) from exc
 
     except urllib.error.URLError as exc:
+        if (
+            isinstance(exc.reason, TimeoutError)
+            and remaining_budget() is not None
+        ):
+            raise TimeoutError(
+                "Ollama generation timed out"
+            ) from None
         duration = time.perf_counter() - start_time
 
         logger.error(
@@ -691,6 +710,8 @@ or additional sections.
         model,
         duration,
     )
+
+    remaining_budget()
 
     return {"investigation": answer.strip()}
 

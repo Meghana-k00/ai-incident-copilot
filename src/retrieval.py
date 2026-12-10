@@ -8,6 +8,7 @@ from pathlib import Path
 from typing import Any
 
 import chromadb
+from src.execution_budget import bounded_timeout, remaining_budget
 
 
 logger = logging.getLogger(__name__)
@@ -64,14 +65,20 @@ class IncidentRetriever:
             method="POST",
         )
 
+
         try:
             with urllib.request.urlopen(
                 request,
-                timeout=120,
+                timeout=bounded_timeout(120),
             ) as response:
                 result = json.loads(
                     response.read().decode("utf-8")
                 )
+
+            remaining_budget()
+
+        except TimeoutError:
+            raise
 
         except urllib.error.HTTPError as exc:
             logger.exception(
@@ -83,6 +90,13 @@ class IncidentRetriever:
             ) from exc
 
         except urllib.error.URLError as exc:
+            if (
+                isinstance(exc.reason, TimeoutError)
+                and remaining_budget() is not None
+            ):
+                raise TimeoutError(
+                    "Embedding request timed out"
+                ) from None
             logger.exception(
                 "Embedding request failed | connection error | model=%s",
                 self.embedding_model,
@@ -261,7 +275,11 @@ class IncidentRetriever:
         if collection_count == 0:
             return []
 
+        remaining_budget()
+
         embedding = self._embed(query)
+
+        remaining_budget()
 
         start_time = time.perf_counter()
 

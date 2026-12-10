@@ -4,7 +4,7 @@ An AI-powered incident investigation and human approval workflow application bui
 
 ## Overview
 
-AI Incident Copilot is an AI engineering portfolio project designed to support service incident management, evidence-informed investigation, and human-reviewed operational decision-making through a REST API.
+AI Incident Copilot is an AI engineering portfolio project designed to support service incident management, evidence-informed investigation, and human-reviewed operational decision-making through a REST API and a local Model Context Protocol (MCP) interface.
 
 The application combines structured incident management with locally hosted language models, advanced information retrieval, multi-agent orchestration, and stateful human approval workflows.
 
@@ -16,9 +16,9 @@ Safety controls include evidence eligibility checks, potential conflict detectio
 
 LangGraph orchestrates investigation workflows and human approval processes. SQLite-backed checkpoint storage, durable decision claims, and resume leases support workflow persistence and concurrent request coordination.
 
-Comparative development and synthetic holdout evaluations assess investigation reliability, semantic quality, faithfulness, retrieval consistency, and latency. Based on the holdout results, the single-agent architecture remains the default, while multi-agent investigation is available through explicit API selection.
+Comparative development and synthetic holdout evaluations assess investigation reliability, semantic quality, faithfulness, retrieval consistency, and latency. Based on the holdout results, the single-agent architecture remains the default, while multi-agent investigation is available through explicit REST API or MCP tool selection.
 
-The application is supported by 1,210 passing automated tests, two documented expected failures, and live API integration testing.
+The application is supported by 1,772 passing automated tests, including 562 MCP tests, two documented expected failures, and live REST API and MCP integration testing.
 
 The application runs using local Ollama models without requiring paid LLM API keys.
 
@@ -102,6 +102,22 @@ Knowledge documents include symptoms, possible causes, diagnostic checks, remedi
 - Golden incident dataset and faithfulness evaluation.
 - Live retrieval validation using Ollama and ChromaDB.
 - Error handling and failure-recovery testing.
+
+
+### Model Context Protocol (MCP)
+
+- Local MCP server using FastMCP and STDIO transport.
+- Five controlled tools for incident access, knowledge retrieval,
+  service status, and AI-assisted investigation.
+- Support for both single-agent and experimental multi-agent
+  investigation architectures.
+- Static and dynamic MCP resources with reusable investigation
+  and review prompts.
+- Strict input validation, read-only incident database access,
+  credential redaction, and response-size protection.
+- Asynchronous transport wrappers, concurrency limits,
+  and cooperative execution deadlines.
+- Automated MCP protocol, security, and concurrency regression tests.
 
 
 ## System Architecture
@@ -204,6 +220,9 @@ The reranking and relevance scores are heuristic ranking signals, not calibrated
 |---|---|
 | Programming language | Python |
 | API framework | FastAPI |
+| MCP framework | MCP Python SDK 1.30.0 / FastMCP |
+| MCP transport | STDIO |
+| Asynchronous execution | asyncio and worker threads |
 | ASGI server | Uvicorn |
 | Data validation | Pydantic |
 | Relational database | SQLite |
@@ -245,12 +264,14 @@ Selected files and directories:
     │   ├── approval_workflow.py
     │   ├── auth.py
     │   ├── database.py
+    │   ├── execution_budget.py
     │   ├── hybrid_retrieval.py
     │   ├── ingest_knowledge.py
     │   ├── investigation.py
     │   ├── keyword_retrieval.py
     │   ├── llm_client.py
     │   ├── main.py
+    │   ├── mcp_server.py
     │   ├── models.py
     │   ├── multi_agent_investigation.py
     │   ├── rank_fusion.py
@@ -265,6 +286,7 @@ Selected files and directories:
     │   ├── test_approval_workflow.py
     │   ├── test_comparative_evaluation.py
     │   ├── test_evidence_agent.py
+    │   ├── test_mcp_server.py
     │   ├── test_multi_agent_investigation.py
     │   ├── test_remediation_guardrail.py
     │   ├── test_supervisor.py
@@ -477,17 +499,23 @@ Run the dedicated investigation-quality tests:
 
     python -m pytest evaluation/test_investigation_quality.py -v
 
+Run the dedicated MCP regression suite:
+
+    python -m pytest tests/test_mcp_server.py -q
+
 
 ### Verified Automated Test Results
 
 | Metric | Result |
 |---|---:|
-| Passing automated tests | 1,210 |
+| Passing automated tests | 1,772 |
 | Expected failures | 2 |
 | Unexpected failures | 0 |
-| New tests since Advanced RAG milestone | 923 |
+| New passing tests since Advanced RAG milestone | 1,485 |
+| Dedicated MCP regression tests | 562 |
 | Dedicated API architecture tests | 18 |
-| Latest regression execution time | 1.73 s |
+| Latest full regression execution time | 29.72 s |
+| Latest MCP regression execution time | 26.11 s |
 
 The two expected failures document known limitations in
 heuristic remediation classification.
@@ -503,7 +531,9 @@ Run the dedicated API architecture tests:
 Automated tests cover incident management, retrieval, investigation
 orchestration, approval workflows, agent schemas, evidence grounding,
 cross-agent validation, safety guardrails, comparative evaluation,
-and API architecture selection.
+API architecture selection, MCP tools, resources, prompts,
+strict input validation, read-only database access, response
+protection, execution deadlines, and STDIO concurrency.
 
 External dependencies are mocked where appropriate. Passing
 automated tests do not establish live model reliability.
@@ -883,6 +913,252 @@ Additional API validation confirmed:
 - Production reliability, security, and scalability are not established.
 
 
+## Model Context Protocol (MCP) Integration
+
+The AI Incident Copilot provides a local Model Context Protocol
+(MCP) interface alongside its existing FastAPI interface.
+
+The MCP server enables compatible AI clients to access incident
+records, retrieve historical knowledge, and request AI-assisted
+investigations through a controlled set of tools.
+
+The implementation uses MCP Python SDK 1.30.0 with FastMCP
+and STDIO transport.
+
+### MCP Architecture
+
+```mermaid
+flowchart TD
+    A[MCP Client] --> B[STDIO Transport]
+    B --> C[FastMCP Server]
+    C --> D[Input Validation]
+    D --> E[Incident Access]
+    D --> F[Async Knowledge Search]
+    D --> G[Async Investigation]
+    E --> H[Read-Only SQLite]
+    F --> I[Worker Thread]
+    G --> J[Worker Thread]
+    I --> K[Advanced RAG]
+    J --> L[Investigation Architecture]
+    L --> M[Single-Agent]
+    L --> N[Multi-Agent]
+    M --> K
+    N --> K
+    K --> O[ChromaDB and Ollama Embeddings]
+    M --> P[Ollama LLM]
+    N --> P
+    H --> Q[Response Protection]
+    K --> Q
+    M --> Q
+    N --> Q
+    Q --> R[MCP Response]
+```
+
+The existing retrieval and investigation pipelines are reused
+rather than duplicated within the MCP interface.
+
+Expensive knowledge search and investigation operations execute
+in worker threads through asynchronous MCP wrappers.
+
+### Available MCP Tools
+
+| Tool | Purpose |
+|---|---|
+| `get_service_status` | Return MCP service information |
+| `list_incidents` | Retrieve paginated incident records |
+| `get_incident` | Retrieve a specific incident |
+| `search_incident_knowledge` | Search historical incident references |
+| `investigate_incident` | Generate an AI-assisted investigation |
+
+The single-agent investigation architecture is the default.
+The experimental multi-agent architecture must be explicitly
+selected.
+
+The service status tool reports interface availability and
+configuration; it is not a comprehensive dependency health check.
+
+Incident mutation, remediation execution, approval creation,
+and approval decisions are not exposed through MCP.
+
+### MCP Resources
+
+| Resource URI | Purpose |
+|---|---|
+| `incident://service/info` | Service capabilities and configuration |
+| `incident://guidance/safety` | Investigation safety guidance |
+| `incident://records/{incident_id}` | Protected incident record |
+
+Dynamic incident resources use the same validated and protected
+incident retrieval logic as the corresponding MCP tool.
+
+### MCP Prompts
+
+| Prompt | Purpose |
+|---|---|
+| `investigate_incident_prompt` | Guide evidence-grounded incident investigation |
+| `review_investigation_prompt` | Review investigation quality, evidence, and safety |
+
+Prompts provide reusable workflow guidance. They do not grant
+additional permissions or replace application-level security
+controls and human verification.
+
+### MCP Security Controls
+
+| Control | Implementation |
+|---|---|
+| Input validation | Strict argument types, ranges, and architecture validation |
+| Database access | SQLite read-only connections with query-only restrictions |
+| Tool exposure | Explicit allowlist of five tools |
+| Response fields | Explicit field allowlists |
+| Credential protection | Pattern-based sensitive-text redaction |
+| Response size | Field-length limits and 256 KiB compact JSON payload limit |
+| Knowledge concurrency | One active knowledge search per server process |
+| Investigation concurrency | One active investigation per server process |
+| Knowledge deadline | 30-second cooperative execution budget |
+| Investigation deadline | 180-second cooperative execution budget |
+| Dependency timeouts | Bounded by the remaining execution budget |
+| Error handling | Controlled operational error responses |
+
+Knowledge search and investigation use independent concurrency
+guards. Overlapping requests for an occupied operation receive
+a busy error when they reach the corresponding guard.
+
+The execution budget is propagated through the retrieval and
+LLM request paths using context-local deadline information.
+
+Credential redaction supports tested password assignments,
+API keys, access tokens, refresh tokens, client secrets,
+quoted credential fields, and bearer token formats.
+
+Redaction is applied to protected output fields without
+modifying the original stored incident records.
+
+### Running the MCP Server
+
+Complete the existing installation, database initialization,
+Ollama preparation, and knowledge indexing steps before using
+the relevant MCP tools.
+
+Start the MCP server from the project root:
+
+```bash
+python -m src.mcp_server
+```
+
+For an environment where the virtual environment is not
+activated:
+
+```bash
+.venv/bin/python -m src.mcp_server
+```
+
+The server communicates using STDIO. A compatible MCP client
+normally launches the server as a subprocess.
+
+Server logging is directed to standard error to avoid
+interfering with protocol messages on standard output.
+
+### Example MCP Client Configuration
+
+The following is an illustrative configuration for a compatible
+STDIO MCP client:
+
+```json
+{
+  "mcpServers": {
+    "ai-incident-copilot": {
+      "command": "/absolute/path/to/project/.venv/bin/python",
+      "args": ["-m", "src.mcp_server"],
+      "cwd": "/absolute/path/to/project"
+    }
+  }
+}
+```
+
+Replace the example paths with the actual project paths.
+Configuration fields and working-directory support may vary
+between MCP clients.
+
+### MCP Testing and Verification
+
+Run the MCP regression suite:
+
+```bash
+python -m pytest tests/test_mcp_server.py -q
+```
+
+Run the complete project regression suite:
+
+```bash
+python -m pytest -q
+```
+
+Verified automated test results:
+
+| Test suite | Result |
+|---|---:|
+| MCP regression suite | 562 passed |
+| Complete project regression suite | 1772 passed |
+| Expected failures | 2 |
+| Unexpected failures | 0 |
+
+The MCP regression suite is included in the complete project
+test count.
+
+Additional verification included:
+
+- Live MCP knowledge retrieval using local Ollama embeddings
+  and ChromaDB.
+- Live single-agent and multi-agent investigations through
+  MCP STDIO.
+- Adversarial credential redaction audit, improving from
+  7 of 14 passing cases to 14 of 14 after targeted fixes.
+- 24 permanent adversarial redaction regression tests.
+- Overlapping application-level threaded execution checks.
+- 26 manual STDIO concurrency verification checks.
+- Three permanent STDIO concurrency regression tests.
+- 23 integrated MCP protocol security verification checks.
+
+Concurrency verification used controlled dependencies to
+produce reproducible overlapping requests.
+
+Integrated security verification used an isolated SQLite
+database and confirmed that original incident records
+remained unchanged.
+
+Manual verification checks are separate from the automated
+pytest totals.
+
+### MCP Limitations and Trust Boundaries
+
+- The server is intended for a trusted local STDIO environment.
+- Public network exposure, multi-tenant isolation, and
+  MCP-specific authentication are not implemented.
+- Pattern-based redaction is not comprehensive data-loss
+  prevention and does not cover every possible secret format.
+- Output redaction does not guarantee that sensitive input
+  is excluded from internal retrieval or model processing.
+- Execution deadlines are cooperative and do not forcibly
+  terminate running worker threads or model generation.
+- The compact JSON payload limit is not a complete limit on
+  every serialized MCP protocol message.
+- Concurrency limits are process-local and do not provide
+  distributed rate limiting or bounded request queues.
+- Transport concurrency verification is not a production
+  scalability or live-model load benchmark.
+- Investigation findings and remediation suggestions require
+  human verification.
+- The multi-agent investigation architecture remains
+  experimental.
+- MCP does not execute remediation or make approval decisions.
+
+The MCP implementation has been verified for the tested local
+STDIO use case. It is not presented as a production-ready
+multi-tenant service.
+
+---
+
+
 ## Security and Data Handling
 
 - Keep environment files, credentials, tokens, and secrets outside version control.
@@ -890,6 +1166,10 @@ Additional API validation confirmed:
 - Exclude Python caches and virtual environments.
 - Reviewer authentication protects approval review and decision endpoints.
 - Comprehensive authentication and authorization across the entire API are not implemented.
+- MCP incident access uses read-only SQLite connections.
+- MCP exposes five controlled tools without operational mutation capabilities.
+- MCP responses use explicit field allowlists, pattern-based credential redaction, and payload-size limits.
+- MCP is intended for trusted local STDIO use; public network exposure and multi-tenant authorization are not implemented.
 - Review security, authorization, data protection, and operational configuration before exposing the application publicly.
 
 Ignoring a file in Git does not remove previously committed copies from repository history.
@@ -934,7 +1214,24 @@ Ignoring a file in Git does not remove previously committed copies from reposito
 - [x] Explicit API architecture selection.
 - [x] Dedicated API architecture integration tests.
 - [x] Live API smoke testing.
-- [x] 1,210 passing automated tests and 2 expected failures.
+- [x] Local MCP server using FastMCP and STDIO.
+- [x] Five controlled MCP tools.
+- [x] Static and dynamic MCP resources.
+- [x] Reusable investigation and review prompts.
+- [x] MCP integration with Advanced RAG.
+- [x] MCP integration with both investigation architectures.
+- [x] Strict MCP argument validation.
+- [x] Read-only incident database access.
+- [x] Credential redaction and response-size protection.
+- [x] Process-local concurrency guards.
+- [x] Cooperative MCP execution deadlines.
+- [x] Asynchronous MCP transport wrappers.
+- [x] Adversarial credential redaction regression tests.
+- [x] Live MCP retrieval and investigation validation.
+- [x] STDIO concurrency verification and regression tests.
+- [x] Integrated MCP protocol security verification.
+- [x] 562 passing MCP regression tests.
+- [x] 1,772 passing automated tests and 2 expected failures.
 
 ## Limitations
 
@@ -949,6 +1246,10 @@ Ignoring a file in Git does not remove previously committed copies from reposito
 - Reviewer authentication is not applied uniformly across the entire API.
 - Automatic organizational assignment, enterprise role-based permissions, and escalation policies are not implemented.
 - Long-running approval workflows may require additional resume lease management.
+- MCP security controls are designed for trusted local STDIO use.
+- Pattern-based credential redaction is not comprehensive data-loss prevention.
+- MCP execution deadlines are cooperative rather than hard cancellation guarantees.
+- Process-local concurrency guards do not provide distributed rate limiting or comprehensive overload protection.
 - Production deployment, operational monitoring, and broader security validation require further work.
 
 ## Future Improvements
@@ -965,10 +1266,12 @@ Ignoring a file in Git does not remove previously committed copies from reposito
 
 - Improve multi-agent evidence extraction completeness and reliability.
 - Strengthen semantic validation beyond heuristic pattern matching.
-- Introduce bounded end-to-end investigation deadlines.
+- Extend cooperative deadline protection beyond MCP and evaluate stronger cancellation mechanisms.
 - Evaluate alternative local models and agent execution strategies.
 - Expand comparative evaluation with independently annotated datasets.
-- Explore Model Context Protocol (MCP) integration with controlled tool access.
+- Evaluate authenticated MCP deployment and stronger authorization boundaries before considering remote access.
+- Strengthen MCP credential protection and overload management.
+- Evaluate MCP performance under representative concurrent workloads.
 
 
 ## Disclaimer
