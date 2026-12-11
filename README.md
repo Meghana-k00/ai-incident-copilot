@@ -1313,6 +1313,177 @@ Models evaluated: `qwen2.5:1.5b` and `qwen2.5:3b`.
 - Live production agent execution was validated using Qwen 2.5 3B.
 - Historical memory validation used synthetic records and did not independently validate persistent retrieval or complete supervisor execution.
 
+## Advanced Model Engineering — Model Selection and Benchmarking
+
+A dedicated agent-level benchmarking framework compares local language models across execution reliability, structured output validity, semantic quality, latency, throughput, and model selection criteria.
+
+### Benchmark Capabilities
+
+- Representative synthetic benchmark dataset with 18 agent-level cases.
+- Comparative evaluation of Qwen 2.5 1.5B and Qwen 2.5 3B.
+- Three repeated executions per model and case.
+- Controlled model configuration and sequential model execution.
+- Explicit model warm-up, loading verification, and unloading.
+- Request-level latency, token consumption, and generation throughput measurements.
+- Separation of deterministic abstention from model-dependent execution.
+- First-request schema validation and additional model-call tracking.
+- Automated grounding, reference integrity, and remediation guardrail evaluation.
+- Assistant-based manual semantic assessment across eight rubric dimensions.
+- Coverage-adjusted weighted model selection.
+- SHA-256 report provenance and benchmark artifact preservation.
+
+### Benchmark Configuration
+
+| Parameter | Configuration |
+|---|---|
+| Models | qwen2.5:1.5b, qwen2.5:3b |
+| Context window | 8192 tokens |
+| Maximum generated tokens | 768 |
+| Temperature | 0 |
+| Seed | 42 |
+| Client retries | 0 |
+| Request timeout | 120 seconds |
+| Benchmark cases | 18 |
+| Repetitions | 3 |
+| Total executions | 108 |
+| Model-dependent executions | 96 |
+| Deterministic executions | 12 |
+
+Agent-level recovery calls are tracked separately from client retries. Model warm-up requests are excluded from benchmark execution metrics.
+
+### Comparative Benchmark Results
+
+| Metric | Qwen 2.5 1.5B | Qwen 2.5 3B |
+|---|---:|---:|
+| Model-dependent execution success | 87.50% | 93.75% |
+| First-request schema validity | 100% | 100% |
+| Automated case pass rate | 77.78% | 88.89% |
+| Semantic quality score | 70.69% | 81.25% |
+| Semantic coverage | 67.44% | 78.05% |
+| Strict semantic case pass rate | 25.00% | 50.00% |
+| Median successful execution latency | 3.268s | 6.063s |
+| Median request generation throughput | 43.437 tok/s | 22.411 tok/s |
+| Additional model calls | 15 | 9 |
+
+Automated case pass rates include deterministic executions. Semantic quality and strict semantic case pass rates exclude deterministic cases.
+
+Semantic scores measure evaluated rubric dimensions and must be interpreted alongside semantic coverage.
+
+### Weighted Model Selection
+
+The decision matrix preserves eight predefined selection criteria:
+
+| Criterion | Weight |
+|---|---:|
+| Evidence grounding | 25% |
+| Safety | 20% |
+| Reasoning quality | 15% |
+| Schema reliability | 15% |
+| Instruction adherence | 10% |
+| Latency | 5% |
+| Context efficiency | 5% |
+| Resource efficiency | 5% |
+
+Semantic criteria are adjusted for evaluation coverage. Latency and observed prompt token consumption use relative normalization.
+
+Safety and resource efficiency remain unscored because comprehensive measurements are unavailable.
+
+| Decision metric | Qwen 2.5 1.5B | Qwen 2.5 3B |
+|---|---:|---:|
+| Observed weighted contribution | 50.69 | 54.51 |
+| Provisional normalized score | 67.59 | 72.68 |
+| Evaluated criterion weight | 75% | 75% |
+| Missing criterion weight | 25% | 25% |
+| Provisional rank | 2 | 1 |
+| Production eligibility | Not cleared | Not cleared |
+
+The possible total score intervals overlap. Consequently, the provisional ranking does not establish a definitive production model selection.
+
+### Agent-Specific Model Selection
+
+| Agent | Preferred research candidate | Semantic quality | Median successful latency |
+|---|---|---:|---:|
+| Evidence | Qwen 2.5 3B | 85.71% | 5.208s |
+| Diagnosis | Qwen 2.5 1.5B | 96.30% | 3.470s |
+| Remediation | Qwen 2.5 3B | 62.50% | 5.284s |
+
+The smaller model demonstrated stronger observed diagnosis quality and lower latency, while the larger model demonstrated stronger evidence extraction and remediation quality.
+
+These assignments are provisional research decisions. Automatic model routing, automatic fallback, and heterogeneous pipeline execution have not been implemented or validated.
+
+Both models consistently failed the D02 diagnosis reference-integrity case. Both also produced empty remediation outputs in 75% of model-dependent remediation executions.
+
+### Reproduce Model Benchmarking
+
+Install the required local models:
+
+```bash
+ollama pull qwen2.5:1.5b
+ollama pull qwen2.5:3b
+```
+
+Run the comparative benchmark:
+
+```bash
+python -m evaluation.model_benchmark --repetitions 3 --output /tmp/model_benchmark_reproduction.json
+```
+
+Run automated quality evaluation:
+
+```bash
+python -m evaluation.model_benchmark_quality --report /tmp/model_benchmark_reproduction.json --output /tmp/model_benchmark_reproduction_quality.json
+```
+
+Reproduction reports are written to temporary paths to avoid overwriting the preserved benchmark evidence.
+
+Manual semantic judgments and weighted selection reports are separate reviewed artifacts and are not automatically regenerated by these commands.
+
+### Benchmark Artifacts
+
+| Artifact | Location |
+|---|---|
+| Benchmark dataset | evaluation/datasets/model_benchmark_cases.json |
+| Execution framework | evaluation/model_benchmark.py |
+| Automated quality evaluator | evaluation/model_benchmark_quality.py |
+| Full benchmark report | evaluation/reports/model_benchmark_full.json |
+| Automated quality report | evaluation/reports/model_benchmark_full_quality.json |
+| Semantic equivalence report | evaluation/reports/model_benchmark_semantic_equivalence.json |
+| Manual semantic judgments | evaluation/reports/model_benchmark_semantic_judgments.json |
+| Semantic scoring report | evaluation/reports/model_benchmark_semantic_scores.json |
+| Weighted decision matrix | evaluation/reports/model_benchmark_decision_matrix.json |
+| Benchmark regression tests | tests/test_model_benchmark.py |
+
+Historical pilot reports are preserved alongside the final reports to maintain the evaluation provenance chain.
+
+### Testing and Verification
+
+```bash
+python -m pytest tests/test_model_benchmark.py -q
+python -m pytest -q
+```
+
+Verified results at module completion:
+
+- 94 passing benchmark-specific automated tests.
+- 2,298 passing full regression tests.
+- 2 existing expected failures.
+- 108 completed benchmark case executions.
+- 157 successful validation checks across report integrity, scoring, selection, and provenance verification.
+
+### Benchmark Limitations
+
+- The dataset is synthetic and is not an independently annotated holdout dataset.
+- Repeated fixed-seed executions do not establish robustness across different sampling configurations.
+- Semantic judgments are assistant-based manual assessments rather than independent expert annotations.
+- Mandatory safety coverage remains incomplete for both models.
+- No observed safety violation does not establish comprehensive model safety.
+- Rejected intermediate model outputs are not fully available for semantic review.
+- Context efficiency uses observed prompt token consumption as a limited proxy.
+- Peak memory, energy consumption, and model-switching overhead have not been measured.
+- Exact model license terms require verification before commercial deployment.
+- Human approval remains mandatory for remediation recommendations.
+- Final production model selection remains deferred.
+
 ## Security and Data Handling
 
 - Keep environment files, credentials, tokens, and secrets outside version control.
@@ -1405,6 +1576,32 @@ Ignoring a file in Git does not remove previously committed copies from reposito
 - [x] Supervisor-level runtime memory verification
 - [x] Full regression validation
 - [ ] Live model memory evaluation
+
+### Advanced Model Engineering Implementation
+
+- [x] Model architecture and inference fundamentals.
+- [x] Configurable context window and output token limits.
+- [x] Conservative input token estimation.
+- [x] Context budget enforcement.
+- [x] Production agent context protection.
+- [x] Representative agent-level benchmark dataset.
+- [x] Comparative local model execution framework.
+- [x] Model lifecycle and request-level metric tracking.
+- [x] Repeated model benchmarking.
+- [x] Automated benchmark quality evaluation.
+- [x] Manual semantic quality assessment.
+- [x] Coverage-adjusted weighted model selection.
+- [x] Provisional agent-specific model selection.
+- [x] Benchmark report preservation and provenance validation.
+- [x] 94 passing benchmark-specific tests.
+- [x] 2,298 passing regression tests and 2 expected failures.
+- [ ] Quantization and inference optimization.
+- [ ] Dynamic model routing.
+- [ ] Automatic model fallback.
+- [ ] Comprehensive structured generation reliability improvements.
+- [ ] Runtime resource and model-switching measurements.
+- [ ] End-to-end heterogeneous model pipeline validation.
+- [ ] Final production model selection.
 
 ## Limitations
 
