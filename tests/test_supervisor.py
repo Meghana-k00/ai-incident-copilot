@@ -25,6 +25,8 @@ from src.llm_client import (
     OllamaClient,
     LLMConnectionError,
     LLMResponseError,
+    LLMContextBudgetError,
+    LLMContextBudgetError,
 )
 from datetime import datetime, timedelta, timezone
 
@@ -449,11 +451,15 @@ def test_empty_remediation_is_valid(
     assert result["skipped_agents"] == []
 
 
+@pytest.mark.parametrize(
+    "error_type",
+    [LLMConnectionError, LLMContextBudgetError],
+)
 def test_evidence_failure_stops_downstream_agents(
-    supervisor, incident, agents
+    supervisor, incident, agents, error_type
 ):
     agents["evidence"].run.side_effect = (
-        LLMConnectionError("Ollama unavailable.")
+        error_type("Evidence generation failed.")
     )
 
     result = supervisor.run(incident)
@@ -472,15 +478,19 @@ def test_evidence_failure_stops_downstream_agents(
 
     assert result["remediation"].suggestions == []
 
+    agents["evidence"].run.assert_called_once()
     agents["diagnosis"].run.assert_not_called()
     agents["remediation"].run.assert_not_called()
 
-
+@pytest.mark.parametrize(
+    "error_type",
+    [LLMResponseError, LLMContextBudgetError],
+)
 def test_diagnosis_failure_stops_remediation(
-    supervisor, incident, agents, evidence
+    supervisor, incident, agents, evidence, error_type
 ):
     agents["diagnosis"].run.side_effect = (
-        LLMResponseError("Invalid diagnosis.")
+        error_type("Diagnosis generation failed.")
     )
 
     result = supervisor.run(incident)
@@ -500,14 +510,20 @@ def test_diagnosis_failure_stops_remediation(
 
     assert result["remediation"].suggestions == []
 
+    agents["evidence"].run.assert_called_once()
+    agents["diagnosis"].run.assert_called_once()
     agents["remediation"].run.assert_not_called()
 
-
+@pytest.mark.parametrize(
+    "error_type",
+    [LLMResponseError, LLMContextBudgetError],
+)
 def test_remediation_failure_preserves_upstream_outputs(
-    supervisor, incident, agents, evidence, diagnosis
+    supervisor, incident, agents, evidence,
+    diagnosis, error_type
 ):
     agents["remediation"].run.side_effect = (
-        LLMResponseError("Invalid remediation.")
+        error_type("Remediation generation failed.")
     )
 
     result = supervisor.run(incident)
@@ -519,6 +535,9 @@ def test_remediation_failure_preserves_upstream_outputs(
     assert result["remediation"].suggestions == []
     assert result["skipped_agents"] == []
 
+    agents["evidence"].run.assert_called_once()
+    agents["diagnosis"].run.assert_called_once()
+    agents["remediation"].run.assert_called_once()
 
 def test_unsupported_evidence_rejected(
     supervisor, incident, agents
@@ -595,11 +614,15 @@ def test_approval_requirement_preserved(
     )
 
 
+@pytest.mark.parametrize(
+    "error_type",
+    [LLMResponseError, LLMContextBudgetError],
+)
 def test_failure_message_does_not_expose_raw_error(
-    supervisor, incident, agents
+    supervisor, incident, agents, error_type
 ):
     agents["evidence"].run.side_effect = (
-        LLMResponseError("Sensitive internal error details.")
+        error_type("Sensitive internal error details.")
     )
 
     result = supervisor.run(incident)
@@ -616,6 +639,9 @@ def test_failure_message_does_not_expose_raw_error(
         "a validated response."
     )
 
+    agents["evidence"].run.assert_called_once()
+    agents["diagnosis"].run.assert_not_called()
+    agents["remediation"].run.assert_not_called()
 
 def test_failed_agent_duration_recorded(
     supervisor, incident, agents

@@ -5,6 +5,10 @@ import sqlite3
 import time
 import urllib.error
 import urllib.request
+from src.llm_client import (
+    OllamaClient,
+    LLMContextBudgetError,
+)
 
 from typing import Any, TypedDict
 
@@ -522,14 +526,19 @@ def generate_investigation_node(
 
     remaining_budget()
 
-    prompt = f"""
+    incident_content = json.dumps(
+        prompt_context,
+        indent=2,
+    )
+
+    prompt_template = """
 You are a cautious Site Reliability Engineering incident investigator.
 
 Your task is to analyze the current incident using only the information
 provided. Accuracy is more important than producing a long investigation.
 
 CURRENT INCIDENT:
-{json.dumps(prompt_context, indent=2)}
+{incident_content}
 
 HISTORICAL KNOWLEDGE:
 {historical_knowledge}
@@ -706,6 +715,47 @@ Never print validation instructions, validation headings,
 or additional sections.
 
 """
+    prompt = prompt_template.format(
+        incident_content=incident_content,
+        historical_knowledge=historical_knowledge,
+        historical_memory_context=historical_memory_context,
+    )
+    context_client = OllamaClient(
+        model=model,
+        num_ctx=8192,
+        num_predict=220,
+    )
+
+
+    if model in ("qwen2.5:1.5b", "qwen2.5:3b"):
+        fixed_instruction_budget = 2048
+
+        dynamic_content_tokens = sum(
+            context_client.estimate_input_tokens(content)
+            for content in (
+                incident_content,
+                historical_knowledge,
+                historical_memory_context,
+            )
+        )
+
+        estimated_input_tokens = (
+            fixed_instruction_budget
+            + dynamic_content_tokens
+        )
+
+        available_input_tokens = (
+            context_client.available_input_tokens()
+        )
+
+        if estimated_input_tokens > available_input_tokens:
+            raise LLMContextBudgetError(
+                "Prompt exceeds the available context budget. "
+                f"Estimated input tokens: {estimated_input_tokens}. "
+                f"Available input tokens: {available_input_tokens}."
+            )
+    else:
+        context_client.validate_context_budget(prompt)
 
     payload = json.dumps({
         "model": model,
@@ -714,7 +764,8 @@ or additional sections.
         "options": {
             "temperature": 0,
             "seed": 42,
-            "num_predict": 220,
+            "num_predict": context_client.num_predict,
+            "num_ctx": context_client.num_ctx,
         },
     }).encode("utf-8")
 

@@ -1261,6 +1261,58 @@ Validation includes:
 - Supervisor-level runtime verification uses mocked agents.
 - Live model memory behaviour requires separate evaluation.
 
+## Advanced Model Engineering — Tokenization and Context Management
+
+Implemented context-aware inference controls across structured multi-agent generation and legacy incident investigation workflows.
+
+### Capabilities
+
+- Configurable model context window with validated configuration boundaries.
+- Conservative UTF-8 byte-based input token estimation.
+- Explicit input and output token budget allocation.
+- Reserved context capacity for model formatting overhead.
+- Pre-inference context overflow detection using `LLMContextBudgetError`.
+- Prevention of unnecessary model requests and retries for oversized prompts.
+- Model-specific fixed-template budget calibration for legacy investigations.
+- Context protection across evidence extraction, diagnosis, remediation and evidence recovery.
+- Historical memory and retrieved knowledge included in context budget calculations.
+- Safe supervisor failure handling that preserves valid upstream outputs.
+
+### Default Context Configuration
+
+| Configuration | Value |
+|---|---:|
+| Context window | 8,192 tokens |
+| Structured generation output budget | 768 tokens |
+| Reserved context overhead | 512 tokens |
+| Structured generation input budget | 6,912 tokens |
+| Legacy generation output budget | 220 tokens |
+| Legacy fixed-template reservation | 2,048 tokens |
+| Legacy dynamic content budget | 5,412 tokens |
+
+### Validation Results
+
+Models evaluated: `qwen2.5:1.5b` and `qwen2.5:3b`.
+
+| Validation | Result |
+|---|---:|
+| Live context boundary validation | 8/8 |
+| Live structured generation | 6/6 |
+| Production agent context protection | 7/7 |
+| Live production agent execution | 3/3 |
+| Historical memory context validation | 8/8 |
+| Legacy investigation context validation | 4/4 |
+| Total runtime validation checks | 36/36 |
+
+### Known Limitations
+
+- UTF-8 byte-based estimation is conservative and is not an exact model tokenizer.
+- Conservative estimation may reject prompts that would otherwise fit within the actual model context.
+- Fixed-template calibration is model-specific and requires revalidation when instructions or models change.
+- Runtime validation covers selected inputs and does not guarantee the absence of silent truncation for every possible prompt.
+- Live production agent execution was validated using Qwen 2.5 3B.
+- Historical memory validation used synthetic records and did not independently validate persistent retrieval or complete supervisor execution.
+
 ## Security and Data Handling
 
 - Keep environment files, credentials, tokens, and secrets outside version control.

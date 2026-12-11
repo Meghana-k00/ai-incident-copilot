@@ -5,7 +5,7 @@ import urllib.error
 
 import pytest
 
-
+from src.llm_client import LLMContextBudgetError
 
 from src.investigation import (
     prepare_investigation,
@@ -93,8 +93,14 @@ def test_investigate_incident_returns_result(monkeypatch):
             }).encode("utf-8")
 
     def fake_urlopen(request, timeout=120):
-        return FakeResponse()
+        payload = json.loads(
+            request.data.decode("utf-8")
+        )
 
+        assert payload["options"]["num_ctx"] == 8192
+        assert payload["options"]["num_predict"] == 220
+
+        return FakeResponse()
     monkeypatch.setattr(
         "src.investigation.urllib.request.urlopen",
         fake_urlopen,
@@ -786,3 +792,150 @@ def test_out_of_scope_request_skips_retrieval_and_ollama(monkeypatch):
 
     assert "investigation" in result
     assert "outside the scope" in result["investigation"]
+
+@pytest.mark.parametrize(
+    "model",
+    ["qwen2.5:1.5b", "qwen2.5:3b"],
+)
+def test_legacy_context_rejects_oversized_incident(
+    monkeypatch, model
+):
+    from src.investigation import investigate_incident
+
+    incident = sample_incident()
+
+    incident["description"] += (
+        " Database connection timeout." * 1000
+    )
+
+    def forbidden_urlopen(*args, **kwargs):
+        pytest.fail(
+            "HTTP request must not occur after context overflow."
+        )
+
+    monkeypatch.setattr(
+        "src.investigation.urllib.request.urlopen",
+        forbidden_urlopen,
+    )
+
+    with pytest.raises(
+        LLMContextBudgetError,
+        match="exceeds the available context budget",
+    ):
+        investigate_incident(
+            incident,
+            model=model,
+            retriever=FakeRetriever(),
+        )
+
+
+@pytest.mark.parametrize(
+    "model",
+    ["qwen2.5:1.5b", "qwen2.5:3b"],
+)
+def test_legacy_context_rejects_oversized_knowledge(
+    monkeypatch, model
+):
+    from src.investigation import investigate_incident
+
+    class OversizedRetriever:
+        def search(
+            self, query, top_k=3, max_distance=None
+        ):
+            return [
+                {
+                    "text": (
+                        "Database connection timeout. "
+                        * 1000
+                    ),
+                    "source": "database_incidents.md",
+                    "distance": 0.1,
+                }
+            ]
+
+    def forbidden_urlopen(*args, **kwargs):
+        pytest.fail(
+            "HTTP request must not occur after context overflow."
+        )
+
+    monkeypatch.setattr(
+        "src.investigation.urllib.request.urlopen",
+        forbidden_urlopen,
+    )
+
+    with pytest.raises(
+        LLMContextBudgetError,
+        match="exceeds the available context budget",
+    ):
+        investigate_incident(
+            sample_incident(),
+            model=model,
+            retriever=OversizedRetriever(),
+        )
+
+
+def test_legacy_unknown_model_uses_context_guard(
+    monkeypatch,
+):
+    from src.investigation import investigate_incident
+
+    incident = sample_incident()
+
+    incident["description"] += (
+        " Database connection timeout." * 1000
+    )
+
+    def forbidden_urlopen(*args, **kwargs):
+        pytest.fail(
+            "Unknown model must not bypass context protection."
+        )
+
+    monkeypatch.setattr(
+        "src.investigation.urllib.request.urlopen",
+        forbidden_urlopen,
+    )
+
+    with pytest.raises(LLMContextBudgetError):
+        investigate_incident(
+            incident,
+            model="unknown-test-model",
+            retriever=FakeRetriever(),
+        )
+
+
+def test_legacy_context_error_excludes_sensitive_content(
+    monkeypatch,
+):
+    from src.investigation import investigate_incident
+
+    secret = "SENSITIVE_TEST_VALUE"
+
+    incident = sample_incident()
+
+    incident["description"] += (
+        f" {secret}" * 1000
+    )
+
+    def forbidden_urlopen(*args, **kwargs):
+        pytest.fail(
+            "HTTP request must not occur after context overflow."
+        )
+
+    monkeypatch.setattr(
+        "src.investigation.urllib.request.urlopen",
+        forbidden_urlopen,
+    )
+
+    with pytest.raises(
+        LLMContextBudgetError
+    ) as exc_info:
+        investigate_incident(
+            incident,
+            retriever=FakeRetriever(),
+        )
+
+    message = str(exc_info.value)
+
+    assert secret not in message
+    assert "Estimated input tokens:" in message
+    assert "Available input tokens:" in message

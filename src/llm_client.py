@@ -28,6 +28,8 @@ class LLMConnectionError(LLMClientError):
 class LLMResponseError(LLMClientError):
     """Invalid or unexpected model response."""
 
+class LLMContextBudgetError(LLMClientError):
+    """Prompt exceeds the available context budget."""
 
 class OllamaClient:
     """Generate validated structured responses using Ollama."""
@@ -39,6 +41,7 @@ class OllamaClient:
         timeout: int = 120,
         max_retries: int = 1,
         num_predict: int = 768,
+        num_ctx: int = 8192,
     ):
         if not isinstance(model, str) or not model.strip():
             raise ValueError("Model name cannot be empty.")
@@ -63,13 +66,66 @@ class OllamaClient:
             raise ValueError(
                 "num_predict must be a positive integer."
             )
+        if (
+            type(num_ctx) is not int
+            or not 2048 <= num_ctx <= 32768
+        ):
+            raise ValueError(
+                "num_ctx must be an integer between "
+                "2048 and 32768."
+            )
 
+        if num_predict >= num_ctx:
+            raise ValueError(
+                "num_predict must be smaller than num_ctx."
+            )
         self.model = model.strip()
         self.base_url = base_url.rstrip("/")
         self.timeout = timeout
         self.max_retries = max_retries
         self.num_predict = num_predict
+        self.num_ctx = num_ctx
 
+    @staticmethod
+    def estimate_input_tokens(prompt: str) -> int:
+        """Return a conservative UTF-8 byte-based estimate.
+
+        This is not an exact tokenizer count. It favors
+        context safety over maximum context utilization.
+        """
+
+        if not isinstance(prompt, str):
+            raise ValueError("Prompt must be a string.")
+
+        return len(prompt.encode("utf-8"))
+
+    def available_input_tokens(self) -> int:
+        """Calculate the estimated input token allowance."""
+
+        safety_margin = 512
+
+        return max(
+            0,
+            self.num_ctx
+            - self.num_predict
+            - safety_margin,
+        )
+
+    def validate_context_budget(self, prompt: str) -> None:
+        """Reject prompts exceeding the estimated input budget."""
+
+        estimated_tokens = self.estimate_input_tokens(
+            prompt
+        )
+
+        available_tokens = self.available_input_tokens()
+
+        if estimated_tokens > available_tokens:
+            raise LLMContextBudgetError(
+                "Prompt exceeds the available context budget. "
+                f"Estimated input tokens: {estimated_tokens}. "
+                f"Available input tokens: {available_tokens}."
+            )
 
     def _request(
         self,
@@ -87,6 +143,7 @@ class OllamaClient:
                 "temperature": 0,
                 "seed": 42,
                 "num_predict": self.num_predict,
+                "num_ctx": self.num_ctx,
             },
         }
 
@@ -191,6 +248,8 @@ class OllamaClient:
             raise ValueError(
                 "Response schema must be a Pydantic model."
             )
+
+        self.validate_context_budget(prompt)
 
         total_attempts = self.max_retries + 1
 
