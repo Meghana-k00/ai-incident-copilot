@@ -15,6 +15,7 @@ from src.investigation import (
     prepare_incident_node,
     handle_special_request_node,
     route_after_preparation,
+    retrieve_historical_memory_node,
     retrieve_knowledge_node,
     finalize_investigation_node,
     validate_investigation_output,
@@ -85,12 +86,24 @@ def generate_multi_agent_investigation_node(
         client=client
     )
 
-    agent_result = supervisor.run(
-        incident=incident_input,
-        historical_knowledge=historical_knowledge,
-        request_id=request_id,
-    )
+    working_memory = state.get("working_memory")
 
+    if (
+        working_memory is not None
+        and not context.get("metadata_is_synthetic")
+    ):
+        agent_result = supervisor.run(
+            incident=incident_input,
+            historical_knowledge=historical_knowledge,
+            request_id=request_id,
+            working_memory=working_memory,
+        )
+    else:
+        agent_result = supervisor.run(
+            incident=incident_input,
+            historical_knowledge=historical_knowledge,
+            request_id=request_id,
+        )
     # Never finalize a failed agent workflow
     # as a successful investigation.
     if agent_result.get("status") != "completed":
@@ -134,8 +147,9 @@ def generate_multi_agent_investigation_node(
     return {"investigation": report}
 
 
+
 def build_multi_agent_investigation_graph():
-    """Build the multi-agent investigation workflow."""
+    """Build and compile the multi-agent investigation workflow."""
 
     workflow = StateGraph(InvestigationState)
 
@@ -147,6 +161,11 @@ def build_multi_agent_investigation_graph():
     workflow.add_node(
         "handle_special_request",
         handle_special_request_node,
+    )
+
+    workflow.add_node(
+        "retrieve_historical_memory",
+        retrieve_historical_memory_node,
     )
 
     workflow.add_node(
@@ -174,13 +193,18 @@ def build_multi_agent_investigation_graph():
         route_after_preparation,
         {
             "special_request": "handle_special_request",
-            "retrieve_knowledge": "retrieve_knowledge",
+            "retrieve_knowledge": "retrieve_historical_memory",
         },
     )
 
     workflow.add_edge(
         "handle_special_request",
         "finalize_investigation",
+    )
+
+    workflow.add_edge(
+        "retrieve_historical_memory",
+        "retrieve_knowledge",
     )
 
     workflow.add_edge(

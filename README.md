@@ -119,6 +119,16 @@ Knowledge documents include symptoms, possible causes, diagnostic checks, remedi
   and cooperative execution deadlines.
 - Automated MCP protocol, security, and concurrency regression tests.
 
+### Agent Memory
+
+- Investigation-scoped working memory.
+- Persistent human-verified episodic memory.
+- Deterministic historical memory retrieval and ranking.
+- Domain-aware and negation-aware relevance filtering.
+- Role-specific historical memory access.
+- Bounded historical context serialization.
+- Memory expiration, revocation and investigation isolation.
+- Separation of historical context from current evidence.
 
 ## System Architecture
 
@@ -538,6 +548,13 @@ protection, execution deadlines, and STDIO concurrency.
 External dependencies are mocked where appropriate. Passing
 automated tests do not establish live model reliability.
 
+**Latest complete project regression results
+(Agent Memory milestone):**
+
+- Tests passed: 2152
+- Expected failures: 2
+- Unexpected failures: 0
+- Execution time: 28.47 seconds
 
 ## Comparative Retrieval Evaluation
 
@@ -1158,6 +1175,91 @@ multi-tenant service.
 
 ---
 
+## Agent Memory Architecture
+
+The AI Incident Copilot implements a controlled agent memory
+architecture that uses verified historical incident outcomes
+to support investigations without compromising current
+evidence integrity.
+
+### Memory Types
+
+- **Working Memory:** Temporary, isolated memory scoped to
+  an individual investigation.
+- **Persistent Episodic Memory:** Stores human-verified
+  incident symptoms, root causes, resolutions and
+  verification evidence.
+
+### Historical Memory Retrieval
+
+The retrieval pipeline incorporates:
+
+- Memory eligibility and lifecycle validation.
+- Deterministic relevance scoring and ranking.
+- Domain-aware compatibility filtering.
+- Negation-aware resource condition matching.
+- Bounded historical context serialization.
+- Exclusion of incompatible historical incidents.
+
+### Agent Memory Access Control
+
+| Agent | Historical Memory Access |
+|---|---|
+| Supervisor | Validates, formats and distributes historical memory |
+| Evidence Agent | No historical memory access |
+| Diagnosis Agent | Historical symptoms and root causes; historical resolutions excluded |
+| Remediation Agent | Permitted historical context, including resolutions, conditional on current observations and hypotheses |
+
+### Memory Security and Reliability
+
+- Human verification requirements for persistent memory.
+- Memory expiration and revocation controls.
+- Investigation-level memory isolation.
+- Synthetic incident memory restrictions.
+- Role-specific memory access boundaries.
+- Separation of historical memory from current evidence.
+- Evidence-reference validation.
+- Safe handling of empty memory.
+- Backward compatibility with memory-free investigations.
+
+Historical memory provides contextual guidance and must
+not be treated as proof of the current incident's root cause.
+
+### Memory Testing and Verification
+
+Validation includes:
+
+- Memory schema and lifecycle validation.
+- Persistent storage and transaction integrity.
+- Retrieval eligibility and relevance scoring.
+- Domain-aware and negation-aware retrieval.
+- Agent-specific memory integration.
+- Outer workflow memory integration.
+- Agent access boundary inspection.
+- Supervisor-level runtime memory propagation.
+- Investigation isolation and backward compatibility.
+
+| Validation | Result |
+|---|---:|
+| Memory schema validation | 32/32 |
+| Supervisor memory integration | 25/25 |
+| Diagnosis memory integration | 27/27 |
+| Remediation memory integration | 33/33 |
+| Outer workflow memory integration | 19/19 |
+| Agent access boundary validation | 20/20 |
+| Runtime memory verification | 9/9 |
+| Total targeted validation checks | 165/165 |
+| Complete project regression suite | 2152 passed |
+| Expected failures | 2 |
+
+### Memory Limitations
+
+- Historical relevance does not establish current causality.
+- Memory quality depends on human-verified incident outcomes.
+- Domain-aware and negation-aware retrieval do not guarantee
+  complete semantic understanding.
+- Supervisor-level runtime verification uses mocked agents.
+- Live model memory behaviour requires separate evaluation.
 
 ## Security and Data Handling
 
@@ -1232,6 +1334,25 @@ Ignoring a file in Git does not remove previously committed copies from reposito
 - [x] Integrated MCP protocol security verification.
 - [x] 562 passing MCP regression tests.
 - [x] 1,772 passing automated tests and 2 expected failures.
+
+### Agent Memory Implementation
+
+- [x] Memory schemas and lifecycle validation
+- [x] Investigation-scoped working memory
+- [x] Persistent episodic memory
+- [x] Historical memory eligibility filtering
+- [x] Deterministic relevance scoring
+- [x] Domain-aware retrieval
+- [x] Negation-aware retrieval
+- [x] Bounded historical context formatting
+- [x] Supervisor memory integration
+- [x] Diagnosis memory integration
+- [x] Remediation memory integration
+- [x] Outer workflow memory integration
+- [x] Agent access boundary validation
+- [x] Supervisor-level runtime memory verification
+- [x] Full regression validation
+- [ ] Live model memory evaluation
 
 ## Limitations
 

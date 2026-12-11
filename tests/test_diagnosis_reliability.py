@@ -313,8 +313,13 @@ def test_prompt_contains_current_input(
 ):
     prompt = agent.build_prompt(valid_input)
 
-    assert valid_input.model_dump_json(indent=2) in prompt
+    expected_current_input = valid_input.model_dump_json(
+        indent=2,
+        exclude={"historical_memories"},
+    )
 
+    assert expected_current_input in prompt
+    assert '"historical_memories"' not in prompt
 
 # Normal diagnosis generation
 

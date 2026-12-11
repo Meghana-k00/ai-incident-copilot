@@ -161,6 +161,36 @@ class KnowledgeReference(AgentSchema):
     document_id: str = Field(min_length=1)
     text: str = Field(min_length=1)
 
+class DiagnosisMemoryReference(AgentSchema):
+    """Historical context permitted for diagnostic reasoning."""
+
+    historical_reference: str = Field(
+        pattern=r"^M[1-3]$",
+    )
+
+    service_name: str = Field(
+        min_length=1,
+        max_length=200,
+    )
+
+    historical_symptoms: str = Field(
+        min_length=1,
+        max_length=300,
+    )
+
+    historical_root_cause: str = Field(
+        min_length=1,
+        max_length=300,
+    )
+
+
+class RemediationMemoryReference(DiagnosisMemoryReference):
+    """Historical context permitted for conditional remediation."""
+
+    historical_resolution: str = Field(
+        min_length=1,
+        max_length=400,
+    )
 
 class EvidenceAgentInput(AgentSchema):
     """Current incident information supplied to the evidence agent."""
@@ -179,6 +209,24 @@ class DiagnosisAgentInput(AgentSchema):
         default_factory=list
     )
 
+    historical_memories: list[DiagnosisMemoryReference] = Field(
+        default_factory=list,
+        max_length=3,
+    )
+
+    @model_validator(mode="after")
+    def validate_unique_memory_references(self):
+        references = [
+            memory.historical_reference
+            for memory in self.historical_memories
+        ]
+
+        if len(references) != len(set(references)):
+            raise ValueError(
+                "Historical memory references must be unique."
+            )
+
+        return self
 
 class RemediationAgentInput(AgentSchema):
     """Validated evidence and hypotheses for remediation."""
@@ -190,3 +238,22 @@ class RemediationAgentInput(AgentSchema):
     historical_knowledge: list[KnowledgeReference] = Field(
         default_factory=list
     )
+
+    historical_memories: list[RemediationMemoryReference] = Field(
+        default_factory=list,
+        max_length=3,
+    )
+
+    @model_validator(mode="after")
+    def validate_unique_memory_references(self):
+        references = [
+            memory.historical_reference
+            for memory in self.historical_memories
+        ]
+
+        if len(references) != len(set(references)):
+            raise ValueError(
+                "Historical memory references must be unique."
+            )
+
+        return self

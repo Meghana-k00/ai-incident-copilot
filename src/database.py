@@ -59,6 +59,7 @@ def get_read_only_connection():
     finally:
         connection.close()
 
+
 def init_db():
     with get_connection() as connection:
         connection.execute(
@@ -109,27 +110,36 @@ def init_db():
             """
         )
 
-
-        # Durable decision claim; existing approval status CHECK stays unchanged.
+        # Durable decision claim.
         connection.execute(
             """
             CREATE TABLE IF NOT EXISTS approval_decision_claims (
                 approval_id INTEGER PRIMARY KEY,
                 decision TEXT NOT NULL CHECK (
-                    decision IN ('approved', 'rejected', 'changes_requested')
+                    decision IN (
+                        'approved',
+                        'rejected',
+                        'changes_requested'
+                    )
                 ),
                 reviewer_id TEXT NOT NULL,
                 decision_note TEXT NOT NULL DEFAULT '',
                 state TEXT NOT NULL DEFAULT 'claimed' CHECK (
-                    state IN ('claimed', 'workflow_resumed', 'completed')
+                    state IN (
+                        'claimed',
+                        'workflow_resumed',
+                        'completed'
+                    )
                 ),
                 created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
                 updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
-                FOREIGN KEY (approval_id) REFERENCES approval_requests(id)
+                FOREIGN KEY (approval_id)
+                    REFERENCES approval_requests(id)
             )
             """
         )
-                # Add resume-lease columns to existing databases safely.
+
+        # Add resume-lease columns to existing databases safely.
         existing_columns = {
             row["name"]
             for row in connection.execute(
@@ -153,6 +163,186 @@ def init_db():
                 """
             )
 
+        # -----------------------------------------------
+        # Persistent episodic memory
+        # -----------------------------------------------
+
+        connection.execute(
+            """
+            CREATE TABLE IF NOT EXISTS incident_memories (
+                memory_id INTEGER PRIMARY KEY AUTOINCREMENT,
+
+                incident_id INTEGER NOT NULL
+                    CHECK (incident_id > 0),
+
+                service_name TEXT NOT NULL
+                    CHECK (
+                        length(trim(service_name))
+                        BETWEEN 1 AND 200
+                    ),
+
+                symptom_summary TEXT NOT NULL
+                    CHECK (
+                        length(trim(symptom_summary))
+                        BETWEEN 1 AND 2000
+                    ),
+
+                verified_root_cause TEXT NOT NULL
+                    CHECK (
+                        length(trim(verified_root_cause))
+                        BETWEEN 1 AND 2000
+                    ),
+
+                verified_resolution TEXT NOT NULL
+                    CHECK (
+                        length(trim(verified_resolution))
+                        BETWEEN 1 AND 3000
+                    ),
+
+                verification_evidence TEXT NOT NULL
+                    CHECK (
+                        length(trim(verification_evidence))
+                        BETWEEN 1 AND 3000
+                    ),
+
+                verified_by TEXT NOT NULL
+                    CHECK (
+                        length(trim(verified_by))
+                        BETWEEN 1 AND 200
+                    ),
+
+                verified_at TEXT NOT NULL,
+                created_at TEXT NOT NULL,
+                expires_at TEXT NOT NULL,
+
+                status TEXT NOT NULL DEFAULT 'active'
+                    CHECK (
+                        status IN (
+                            'active',
+                            'revoked',
+                            'expired'
+                        )
+                    ),
+
+                FOREIGN KEY (incident_id)
+                    REFERENCES incidents(id)
+                    ON DELETE CASCADE
+            )
+            """
+        )
+
+        # Prevent multiple active memories for one incident.
+        connection.execute(
+            """
+            CREATE UNIQUE INDEX IF NOT EXISTS
+                idx_incident_memories_active_incident
+            ON incident_memories (incident_id)
+            WHERE status = 'active'
+            """
+        )
+
+        # Support service-specific memory retrieval.
+        connection.execute(
+            """
+            CREATE INDEX IF NOT EXISTS
+                idx_incident_memories_service_status
+            ON incident_memories (
+                service_name,
+                status,
+                expires_at
+            )
+            """
+        )
+
+        # Support source incident lookup and deletion.
+        connection.execute(
+            """
+            CREATE INDEX IF NOT EXISTS
+                idx_incident_memories_incident
+            ON incident_memories (incident_id)
+            """
+        )
+
+        # Reject memory insertion for nonexistent incidents.
+        connection.execute(
+            """
+            CREATE TRIGGER IF NOT EXISTS
+                trg_incident_memory_validate_insert
+            BEFORE INSERT ON incident_memories
+            FOR EACH ROW
+            WHEN NOT EXISTS (
+                SELECT 1
+                FROM incidents
+                WHERE id = NEW.incident_id
+            )
+            BEGIN
+                SELECT RAISE(
+                    ABORT,
+                    'Memory source incident does not exist'
+                );
+            END
+            """
+        )
+
+        # Prevent reassignment to a nonexistent incident.
+        connection.execute(
+            """
+            CREATE TRIGGER IF NOT EXISTS
+                trg_incident_memory_validate_update
+            BEFORE UPDATE OF incident_id
+            ON incident_memories
+            FOR EACH ROW
+            WHEN NOT EXISTS (
+                SELECT 1
+                FROM incidents
+                WHERE id = NEW.incident_id
+            )
+            BEGIN
+                SELECT RAISE(
+                    ABORT,
+                    'Memory source incident does not exist'
+                );
+            END
+            """
+        )
+
+        # Delete associated memories when an incident is deleted.
+        connection.execute(
+            """
+            CREATE TRIGGER IF NOT EXISTS
+                trg_incident_memory_delete
+            AFTER DELETE ON incidents
+            FOR EACH ROW
+            BEGIN
+                DELETE FROM incident_memories
+                WHERE incident_id = OLD.id;
+            END
+            """
+        )
+
+        # Prevent source identity changes from orphaning memories.
+        connection.execute(
+            """
+            CREATE TRIGGER IF NOT EXISTS
+                trg_incident_memory_protect_source_id
+            BEFORE UPDATE OF id ON incidents
+            FOR EACH ROW
+            WHEN NEW.id != OLD.id
+                AND EXISTS (
+                    SELECT 1
+                    FROM incident_memories
+                    WHERE incident_id = OLD.id
+                )
+            BEGIN
+                SELECT RAISE(
+                    ABORT,
+                    'Cannot change incident ID with existing memories'
+                );
+            END
+            """
+        )
+
+
 def create_incident(title, description, severity, service_name):
     with get_connection() as connection:
         cursor = connection.execute(
@@ -170,6 +360,8 @@ def create_incident(title, description, severity, service_name):
         ).fetchone()
 
         return dict(row)
+
+
 
 
 def get_all_incidents():

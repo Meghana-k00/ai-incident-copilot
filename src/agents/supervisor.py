@@ -2,6 +2,7 @@
 
 import logging
 import time
+import json
 
 from typing import TypedDict
 
@@ -22,6 +23,8 @@ from src.agents.schemas import (
     RemediationAgentInput,
     RemediationAgentOutput,
     KnowledgeReference,
+    DiagnosisMemoryReference,
+    RemediationMemoryReference,
 )
 
 from src.agents.validation import (
@@ -34,6 +37,12 @@ from src.llm_client import (
     OllamaClient,
     LLMClientError,
 )
+from src.memory import (
+    WorkingMemory,
+    format_historical_memory_context,
+)
+
+from src.execution_budget import remaining_budget
 
 logger = logging.getLogger(__name__)
 
@@ -43,6 +52,7 @@ class MultiAgentState(TypedDict, total=False):
 
     incident: EvidenceAgentInput
     historical_knowledge: list[KnowledgeReference]
+    historical_memories: list[RemediationMemoryReference]
     request_id: str | None
 
     evidence: EvidenceAgentOutput
@@ -182,6 +192,7 @@ class MultiAgentSupervisor:
             "evidence": result,
         }
 
+
     def diagnosis_node(
         self,
         state: MultiAgentState,
@@ -192,12 +203,27 @@ class MultiAgentSupervisor:
         start_time = time.perf_counter()
 
         try:
+            remaining_budget()
+
+            diagnosis_memories = [
+                DiagnosisMemoryReference.model_validate(
+                    memory.model_dump(
+                        exclude={"historical_resolution"}
+                    )
+                )
+                for memory in state.get(
+                    "historical_memories",
+                    [],
+                )
+            ]
+
             agent_input = DiagnosisAgentInput(
                 evidence=state["evidence"],
                 historical_knowledge=state.get(
                     "historical_knowledge",
                     [],
                 ),
+                historical_memories=diagnosis_memories,
             )
 
             result = self.diagnosis_agent.run(
@@ -227,6 +253,8 @@ class MultiAgentSupervisor:
             "diagnosis": result,
         }
 
+
+
     def remediation_node(
         self,
         state: MultiAgentState,
@@ -237,6 +265,29 @@ class MultiAgentSupervisor:
         start_time = time.perf_counter()
 
         try:
+            remaining_budget()
+
+            validate_diagnosis_references(
+                state["evidence"],
+                state["diagnosis"],
+            )
+
+            remediation_memories = []
+
+            if (
+                state["evidence"].observations
+                and state["diagnosis"].hypotheses
+            ):
+                remediation_memories = [
+                    RemediationMemoryReference.model_validate(
+                        memory.model_dump()
+                    )
+                    for memory in state.get(
+                        "historical_memories",
+                        [],
+                    )
+                ]
+
             agent_input = RemediationAgentInput(
                 evidence=state["evidence"],
                 diagnosis=state["diagnosis"],
@@ -244,6 +295,7 @@ class MultiAgentSupervisor:
                     "historical_knowledge",
                     [],
                 ),
+                historical_memories=remediation_memories,
             )
 
             result = self.remediation_agent.run(
@@ -503,13 +555,39 @@ class MultiAgentSupervisor:
 
         return graph.compile()
 
+
     def run(
         self,
         incident: EvidenceAgentInput,
         historical_knowledge: list[KnowledgeReference] | None = None,
         request_id: str | None = None,
+        *,
+        working_memory: WorkingMemory | None = None,
     ) -> MultiAgentState:
         """Run a new isolated multi-agent investigation."""
+
+        remaining_budget()
+
+        historical_memories = []
+
+        if working_memory is not None:
+
+            formatted_memory = (
+                format_historical_memory_context(
+                    working_memory
+                )
+            )
+
+            memory_data = json.loads(formatted_memory)
+
+            historical_memories = [
+                RemediationMemoryReference.model_validate(
+                    record
+                )
+                for record in memory_data["memories"]
+            ]
+
+        remaining_budget()
 
         initial_state: MultiAgentState = {
             "incident": incident.model_copy(deep=True),
@@ -517,6 +595,7 @@ class MultiAgentSupervisor:
                 reference.model_copy(deep=True)
                 for reference in (historical_knowledge or [])
             ],
+            "historical_memories": historical_memories,
             "request_id": request_id,
             "executed_agents": [],
             "skipped_agents": [],

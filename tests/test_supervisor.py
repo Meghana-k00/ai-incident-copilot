@@ -26,6 +26,10 @@ from src.llm_client import (
     LLMConnectionError,
     LLMResponseError,
 )
+from datetime import datetime, timedelta, timezone
+
+from src.memory import initialize_working_memory
+from src.memory_schemas import EpisodicMemory
 
 
 @pytest.fixture
@@ -746,3 +750,217 @@ def test_unexpected_programming_error_propagates(
         match="Unexpected programming error",
     ):
         supervisor.run(incident)
+
+# ============================================================
+# Runtime End-to-End Memory Integration
+# ============================================================
+
+
+@pytest.fixture
+def runtime_working_memory():
+    now = datetime.now(timezone.utc)
+
+    memory = EpisodicMemory(
+        memory_id=1001,
+        incident_id=1001,
+        service_name="database",
+        symptom_summary="Connection pool exhaustion.",
+        verified_root_cause="Unreleased database connections.",
+        verified_resolution="Correct connection lifecycle management.",
+        verification_evidence="Connection release metrics confirmed.",
+        verified_by="test_reviewer",
+        verified_at=now - timedelta(days=2),
+        created_at=now - timedelta(days=1),
+        expires_at=now + timedelta(days=30),
+        status="active",
+    )
+
+    working_memory = initialize_working_memory()
+    working_memory["historical_memories"] = (memory,)
+
+    return working_memory
+
+
+def test_runtime_memory_propagation(
+    supervisor, incident, runtime_working_memory
+):
+    result = supervisor.run(
+        incident,
+        working_memory=runtime_working_memory,
+    )
+
+    assert result["status"] == "completed"
+    assert len(result["historical_memories"]) == 1
+
+    memory = result["historical_memories"][0]
+
+    assert memory.historical_reference == "M1"
+    assert memory.service_name == "database"
+
+
+def test_runtime_diagnosis_memory_access(
+    supervisor, agents, incident, runtime_working_memory
+):
+    result = supervisor.run(
+        incident,
+        working_memory=runtime_working_memory,
+    )
+
+    assert result["status"] == "completed"
+
+    agent_input = agents["diagnosis"].run.call_args.args[0]
+
+    assert len(agent_input.historical_memories) == 1
+
+    memory = agent_input.historical_memories[0]
+    data = memory.model_dump()
+
+    assert data["historical_reference"] == "M1"
+    assert data["historical_root_cause"] == (
+        "Unreleased database connections."
+    )
+    assert "historical_resolution" not in data
+
+
+def test_runtime_remediation_memory_access(
+    supervisor, agents, incident, runtime_working_memory
+):
+    result = supervisor.run(
+        incident,
+        working_memory=runtime_working_memory,
+    )
+
+    assert result["status"] == "completed"
+
+    agent_input = agents["remediation"].run.call_args.args[0]
+
+    assert len(agent_input.historical_memories) == 1
+
+    memory = agent_input.historical_memories[0]
+
+    assert memory.historical_reference == "M1"
+    assert memory.historical_resolution == (
+        "Correct connection lifecycle management."
+    )
+
+
+def test_runtime_evidence_memory_isolation(
+    supervisor, agents, incident, runtime_working_memory
+):
+    result = supervisor.run(
+        incident,
+        working_memory=runtime_working_memory,
+    )
+
+    assert result["status"] == "completed"
+
+    agent_input = agents["evidence"].run.call_args.args[0]
+    data = agent_input.model_dump()
+
+    assert "historical_memories" not in data
+    assert "historical_resolution" not in data
+
+    assert data == incident.model_dump()
+
+
+def test_runtime_empty_working_memory(
+    supervisor, agents, incident
+):
+    result = supervisor.run(
+        incident,
+        working_memory=initialize_working_memory(),
+    )
+
+    assert result["status"] == "completed"
+    assert result["historical_memories"] == []
+
+    diagnosis_input = agents["diagnosis"].run.call_args.args[0]
+    remediation_input = agents["remediation"].run.call_args.args[0]
+
+    assert diagnosis_input.historical_memories == []
+    assert remediation_input.historical_memories == []
+
+
+def test_runtime_without_working_memory(
+    supervisor, agents, incident
+):
+    result = supervisor.run(incident)
+
+    assert result["status"] == "completed"
+    assert result["historical_memories"] == []
+
+    diagnosis_input = agents["diagnosis"].run.call_args.args[0]
+    remediation_input = agents["remediation"].run.call_args.args[0]
+
+    assert diagnosis_input.historical_memories == []
+    assert remediation_input.historical_memories == []
+
+
+def test_runtime_memory_request_isolation(
+    supervisor, agents, incident, runtime_working_memory
+):
+    first = supervisor.run(
+        incident,
+        request_id="memory-request-1",
+        working_memory=runtime_working_memory,
+    )
+
+    assert first["status"] == "completed"
+    assert len(first["historical_memories"]) == 1
+
+    second = supervisor.run(
+        incident,
+        request_id="memory-request-2",
+        working_memory=initialize_working_memory(),
+    )
+
+    assert second["status"] == "completed"
+    assert second["historical_memories"] == []
+
+    diagnosis_input = agents["diagnosis"].run.call_args.args[0]
+    remediation_input = agents["remediation"].run.call_args.args[0]
+
+    assert diagnosis_input.historical_memories == []
+    assert remediation_input.historical_memories == []
+
+    assert len(first["historical_memories"]) == 1
+
+
+def test_runtime_memory_input_preserved(
+    supervisor, incident, runtime_working_memory
+):
+    original_id = runtime_working_memory["investigation_id"]
+    original_memories = runtime_working_memory["historical_memories"]
+
+    result = supervisor.run(
+        incident,
+        working_memory=runtime_working_memory,
+    )
+
+    assert result["status"] == "completed"
+
+    assert runtime_working_memory["investigation_id"] == original_id
+    assert runtime_working_memory["historical_memories"] == original_memories
+
+
+def test_runtime_memory_without_hypotheses(
+    supervisor, agents, incident, runtime_working_memory
+):
+    agents["diagnosis"].run.return_value = DiagnosisAgentOutput(
+        hypotheses=[],
+        diagnostic_checks=[],
+    )
+
+    result = supervisor.run(
+        incident,
+        working_memory=runtime_working_memory,
+    )
+
+    assert result["status"] == "completed"
+
+    if agents["remediation"].run.called:
+        agent_input = agents["remediation"].run.call_args.args[0]
+
+        assert agent_input.historical_memories == []
+    else:
+        assert "remediation_agent" not in result["executed_agents"]
