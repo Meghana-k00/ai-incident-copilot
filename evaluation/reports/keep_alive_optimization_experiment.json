@@ -1,0 +1,444 @@
+{
+  "evaluation_type": "controlled_keep_alive_optimization",
+  "reference_report": "evaluation/reports/inference_optimization_baseline.json",
+  "reference_report_sha256": "261269edf9d6e187df1d645cb0e131fae1addc80f2d6a9ec06c3a02f99345d89",
+  "configuration": {
+    "num_ctx": 8192,
+    "num_predict": 768,
+    "temperature": 0,
+    "seed": 42
+  },
+  "reference_keep_alive": "5m",
+  "candidate_keep_alive": 0,
+  "reference_executions_reused": 8,
+  "new_executions": 8,
+  "total_comparative_executions": 16,
+  "summary": {
+    "qwen2.5:1.5b": {
+      "candidate_executions": 4,
+      "reference_executions": 4,
+      "candidate_total_latency_seconds": 67.00996033399952,
+      "reference_total_latency_seconds": 63.99733450000076,
+      "candidate_total_load_seconds": 3.1543775839999997,
+      "reference_total_load_seconds": 1.5678004589999999,
+      "candidate_median_latency_seconds": 16.735061895999934,
+      "reference_median_latency_seconds": 16.00900652100063,
+      "retention_latency_reduction_percent": 4.495788117143851,
+      "retention_loading_reduction_percent": 50.297628700115695,
+      "candidate_reference_output_matches": 4,
+      "candidate_done_reasons": [
+        "stop",
+        "stop",
+        "stop",
+        "stop"
+      ],
+      "candidate_unloaded_after_every_request": true
+    },
+    "qwen2.5:3b": {
+      "candidate_executions": 4,
+      "reference_executions": 4,
+      "candidate_total_latency_seconds": 73.47473983300097,
+      "reference_total_latency_seconds": 67.14919420700062,
+      "candidate_total_load_seconds": 7.184224041999999,
+      "reference_total_load_seconds": 2.2996697920000004,
+      "candidate_median_latency_seconds": 18.609815125000296,
+      "reference_median_latency_seconds": 16.39348274949998,
+      "retention_latency_reduction_percent": 8.609143278870446,
+      "retention_loading_reduction_percent": 67.99000450771298,
+      "candidate_reference_output_matches": 4,
+      "candidate_done_reasons": [
+        "stop",
+        "stop",
+        "stop",
+        "stop"
+      ],
+      "candidate_unloaded_after_every_request": true
+    }
+  },
+  "results": [
+    {
+      "model": "qwen2.5:1.5b",
+      "repetition": 1,
+      "keep_alive": 0,
+      "loaded_before_request": false,
+      "unloaded_after_request": true,
+      "wall_time_seconds": 16.63514029199996,
+      "lifecycle_time_seconds": 16.641109209000206,
+      "load_duration_seconds": 1.564727292,
+      "prompt_eval_count": 105,
+      "eval_count": 709,
+      "generation_tokens_per_second": 47.91057197789708,
+      "done_reason": "stop",
+      "swap_before": "vm.swapusage: total = 1024.00M  used = 189.81M  free = 834.19M  (encrypted)",
+      "swap_after": "vm.swapusage: total = 1024.00M  used = 189.81M  free = 834.19M  (encrypted)",
+      "response": "### Observed Evidence:\n1. **Database Connection Timeout**: The application experienced intermittent timeouts when attempting to connect to the database.\n2. **Increased API Latency**: There was a noticeable increase in the latency of API calls.\n3. **Database CPU Utilization**: The CPU utilization of the database reached 92 percent.\n4. **Connection Pool Exhaustion**: The connection pool reported exhaustion, indicating that the database was unable to fulfill the increased demand.\n5. **No Network Diagnostic Results**: There were no available network diagnostic results.\n\n### Possible Causes:\n1. **Database Configuration Issues**:\n   - **Connection Pool Settings**: The connection pool settings might be too restrictive, leading to exhaustion.\n   - **Database Load Balancing**: The database load balancer might be misconfigured, causing uneven distribution of requests.\n   - **Database Resource Allocation**: The database might be underutilized, leading to high CPU utilization.\n\n2. **Application Load Balancing**:\n   - **Load Balancer Configuration**: The load balancer might be misconfigured, leading to uneven distribution of requests.\n   - **Application Load Balancing**: The application might be misconfigured, leading to uneven distribution of requests.\n\n3. **Network Issues**:\n   - **Network Congestion**: There might be network congestion, leading to increased latency.\n   - **Network Latency**: There might be network latency issues, leading to increased latency.\n\n### Diagnostic Checks:\n1. **Database Connection Pool Settings**:\n   - **Check Connection Pool Settings**: Ensure that the connection pool settings are appropriate for the expected load.\n   - **Monitor Connection Pool Usage**: Monitor the connection pool usage to ensure it is not being exhausted.\n\n2. **Database Load Balancing**:\n   - **Check Load Balancer Configuration**: Ensure that the load balancer is configured correctly and is not causing uneven distribution of requests.\n   - **Check Application Load Balancing**: Ensure that the application is configured correctly and is not causing uneven distribution of requests.\n\n3. **Network Diagnostics**:\n   - **Check Network Traffic**: Use network monitoring tools to check for network congestion or latency issues.\n   - **Check Network Latency**: Ensure that there are no network latency issues that could be causing increased latency.\n\n### Evidence Gaps:\n1. **No Network Diagnostic Results**: There are no available network diagnostic results, which makes it difficult to determine the root cause of the network issues.\n2. **No Application Load Balancing Diagnostics**: There are no available diagnostics for the application load balancing configuration, which could be causing the issues.\n\n### Recommendations:\n1. **Database Configuration**:\n   - **Review Connection Pool Settings**: Ensure that the connection pool settings are appropriate for the expected load.\n   - **Monitor Connection Pool Usage**: Monitor the connection pool usage to ensure it is not being exhausted.\n\n2. **Application Load Balancing**:\n   - **Review Load Balancer Configuration**: Ensure that the load balancer is configured correctly and is not causing uneven distribution of requests.\n   - **Review Application Load Balancing**: Ensure that the application is configured correctly and is not causing uneven distribution of requests.\n\n3. **Network Diagnostics**:\n   - **Check Network Traffic**: Use network monitoring tools to check for network congestion or latency issues.\n   - **Check Network Latency**: Ensure that there are no network latency issues that could be causing increased latency.\n\nBy addressing these possible causes and conducting the necessary diagnostic checks, the application should be able to resolve the intermittent connection timeouts and increased API latency issues."
+    },
+    {
+      "model": "qwen2.5:1.5b",
+      "repetition": 2,
+      "keep_alive": 0,
+      "loaded_before_request": false,
+      "unloaded_after_request": true,
+      "wall_time_seconds": 16.41676387500047,
+      "lifecycle_time_seconds": 16.42471558300076,
+      "load_duration_seconds": 0.530681917,
+      "prompt_eval_count": 105,
+      "eval_count": 709,
+      "generation_tokens_per_second": 45.45746559690525,
+      "done_reason": "stop",
+      "swap_before": "vm.swapusage: total = 1024.00M  used = 189.81M  free = 834.19M  (encrypted)",
+      "swap_after": "vm.swapusage: total = 1024.00M  used = 189.81M  free = 834.19M  (encrypted)",
+      "response": "### Observed Evidence:\n1. **Database Connection Timeout**: The application experienced intermittent timeouts when attempting to connect to the database.\n2. **Increased API Latency**: There was a noticeable increase in the latency of API calls.\n3. **Database CPU Utilization**: The CPU utilization of the database reached 92 percent.\n4. **Connection Pool Exhaustion**: The connection pool reported exhaustion, indicating that the database was unable to fulfill the increased demand.\n5. **No Network Diagnostic Results**: There were no available network diagnostic results.\n\n### Possible Causes:\n1. **Database Configuration Issues**:\n   - **Connection Pool Settings**: The connection pool settings might be too restrictive, leading to exhaustion.\n   - **Database Load Balancing**: The database load balancer might be misconfigured, causing uneven distribution of requests.\n   - **Database Resource Allocation**: The database might be underutilized, leading to high CPU utilization.\n\n2. **Application Load Balancing**:\n   - **Load Balancer Configuration**: The load balancer might be misconfigured, leading to uneven distribution of requests.\n   - **Application Load Balancing**: The application might be misconfigured, leading to uneven distribution of requests.\n\n3. **Network Issues**:\n   - **Network Congestion**: There might be network congestion, leading to increased latency.\n   - **Network Latency**: There might be network latency issues, leading to increased latency.\n\n### Diagnostic Checks:\n1. **Database Connection Pool Settings**:\n   - **Check Connection Pool Settings**: Ensure that the connection pool settings are appropriate for the expected load.\n   - **Monitor Connection Pool Usage**: Monitor the connection pool usage to ensure it is not being exhausted.\n\n2. **Database Load Balancing**:\n   - **Check Load Balancer Configuration**: Ensure that the load balancer is configured correctly and is not causing uneven distribution of requests.\n   - **Check Application Load Balancing**: Ensure that the application is configured correctly and is not causing uneven distribution of requests.\n\n3. **Network Diagnostics**:\n   - **Check Network Traffic**: Use network monitoring tools to check for network congestion or latency issues.\n   - **Check Network Latency**: Ensure that there are no network latency issues that could be causing increased latency.\n\n### Evidence Gaps:\n1. **No Network Diagnostic Results**: There are no available network diagnostic results, which makes it difficult to determine the root cause of the network issues.\n2. **No Application Load Balancing Diagnostics**: There are no available diagnostics for the application load balancing configuration, which could be causing the issues.\n\n### Recommendations:\n1. **Database Configuration**:\n   - **Review Connection Pool Settings**: Ensure that the connection pool settings are appropriate for the expected load.\n   - **Monitor Connection Pool Usage**: Monitor the connection pool usage to ensure it is not being exhausted.\n\n2. **Application Load Balancing**:\n   - **Review Load Balancer Configuration**: Ensure that the load balancer is configured correctly and is not causing uneven distribution of requests.\n   - **Review Application Load Balancing**: Ensure that the application is configured correctly and is not causing uneven distribution of requests.\n\n3. **Network Diagnostics**:\n   - **Check Network Traffic**: Use network monitoring tools to check for network congestion or latency issues.\n   - **Check Network Latency**: Ensure that there are no network latency issues that could be causing increased latency.\n\nBy addressing these possible causes and conducting the necessary diagnostic checks, the application should be able to resolve the intermittent connection timeouts and increased API latency issues."
+    },
+    {
+      "model": "qwen2.5:1.5b",
+      "repetition": 3,
+      "keep_alive": 0,
+      "loaded_before_request": false,
+      "unloaded_after_request": true,
+      "wall_time_seconds": 16.834983499999908,
+      "lifecycle_time_seconds": 16.84361858400007,
+      "load_duration_seconds": 0.528924584,
+      "prompt_eval_count": 105,
+      "eval_count": 709,
+      "generation_tokens_per_second": 44.2912844747366,
+      "done_reason": "stop",
+      "swap_before": "vm.swapusage: total = 1024.00M  used = 189.81M  free = 834.19M  (encrypted)",
+      "swap_after": "vm.swapusage: total = 1024.00M  used = 189.81M  free = 834.19M  (encrypted)",
+      "response": "### Observed Evidence:\n1. **Database Connection Timeout**: The application experienced intermittent timeouts when attempting to connect to the database.\n2. **Increased API Latency**: There was a noticeable increase in the latency of API calls.\n3. **Database CPU Utilization**: The CPU utilization of the database reached 92 percent.\n4. **Connection Pool Exhaustion**: The connection pool reported exhaustion, indicating that the database was unable to fulfill the increased demand.\n5. **No Network Diagnostic Results**: There were no available network diagnostic results.\n\n### Possible Causes:\n1. **Database Configuration Issues**:\n   - **Connection Pool Settings**: The connection pool settings might be too restrictive, leading to exhaustion.\n   - **Database Load Balancing**: The database load balancer might be misconfigured, causing uneven distribution of requests.\n   - **Database Resource Allocation**: The database might be underutilized, leading to high CPU utilization.\n\n2. **Application Load Balancing**:\n   - **Load Balancer Configuration**: The load balancer might be misconfigured, leading to uneven distribution of requests.\n   - **Application Load Balancing**: The application might be misconfigured, leading to uneven distribution of requests.\n\n3. **Network Issues**:\n   - **Network Congestion**: There might be network congestion, leading to increased latency.\n   - **Network Latency**: There might be network latency issues, leading to increased latency.\n\n### Diagnostic Checks:\n1. **Database Connection Pool Settings**:\n   - **Check Connection Pool Settings**: Ensure that the connection pool settings are appropriate for the expected load.\n   - **Monitor Connection Pool Usage**: Monitor the connection pool usage to ensure it is not being exhausted.\n\n2. **Database Load Balancing**:\n   - **Check Load Balancer Configuration**: Ensure that the load balancer is configured correctly and is not causing uneven distribution of requests.\n   - **Check Application Load Balancing**: Ensure that the application is configured correctly and is not causing uneven distribution of requests.\n\n3. **Network Diagnostics**:\n   - **Check Network Traffic**: Use network monitoring tools to check for network congestion or latency issues.\n   - **Check Network Latency**: Ensure that there are no network latency issues that could be causing increased latency.\n\n### Evidence Gaps:\n1. **No Network Diagnostic Results**: There are no available network diagnostic results, which makes it difficult to determine the root cause of the network issues.\n2. **No Application Load Balancing Diagnostics**: There are no available diagnostics for the application load balancing configuration, which could be causing the issues.\n\n### Recommendations:\n1. **Database Configuration**:\n   - **Review Connection Pool Settings**: Ensure that the connection pool settings are appropriate for the expected load.\n   - **Monitor Connection Pool Usage**: Monitor the connection pool usage to ensure it is not being exhausted.\n\n2. **Application Load Balancing**:\n   - **Review Load Balancer Configuration**: Ensure that the load balancer is configured correctly and is not causing uneven distribution of requests.\n   - **Review Application Load Balancing**: Ensure that the application is configured correctly and is not causing uneven distribution of requests.\n\n3. **Network Diagnostics**:\n   - **Check Network Traffic**: Use network monitoring tools to check for network congestion or latency issues.\n   - **Check Network Latency**: Ensure that there are no network latency issues that could be causing increased latency.\n\nBy addressing these possible causes and conducting the necessary diagnostic checks, the application should be able to resolve the intermittent connection timeouts and increased API latency issues."
+    },
+    {
+      "model": "qwen2.5:1.5b",
+      "repetition": 4,
+      "keep_alive": 0,
+      "loaded_before_request": false,
+      "unloaded_after_request": true,
+      "wall_time_seconds": 17.123072666999178,
+      "lifecycle_time_seconds": 17.131368791999193,
+      "load_duration_seconds": 0.530043791,
+      "prompt_eval_count": 105,
+      "eval_count": 709,
+      "generation_tokens_per_second": 43.50656267964099,
+      "done_reason": "stop",
+      "swap_before": "vm.swapusage: total = 1024.00M  used = 189.81M  free = 834.19M  (encrypted)",
+      "swap_after": "vm.swapusage: total = 1024.00M  used = 189.81M  free = 834.19M  (encrypted)",
+      "response": "### Observed Evidence:\n1. **Database Connection Timeout**: The application experienced intermittent timeouts when attempting to connect to the database.\n2. **Increased API Latency**: There was a noticeable increase in the latency of API calls.\n3. **Database CPU Utilization**: The CPU utilization of the database reached 92 percent.\n4. **Connection Pool Exhaustion**: The connection pool reported exhaustion, indicating that the database was unable to fulfill the increased demand.\n5. **No Network Diagnostic Results**: There were no available network diagnostic results.\n\n### Possible Causes:\n1. **Database Configuration Issues**:\n   - **Connection Pool Settings**: The connection pool settings might be too restrictive, leading to exhaustion.\n   - **Database Load Balancing**: The database load balancer might be misconfigured, causing uneven distribution of requests.\n   - **Database Resource Allocation**: The database might be underutilized, leading to high CPU utilization.\n\n2. **Application Load Balancing**:\n   - **Load Balancer Configuration**: The load balancer might be misconfigured, leading to uneven distribution of requests.\n   - **Application Load Balancing**: The application might be misconfigured, leading to uneven distribution of requests.\n\n3. **Network Issues**:\n   - **Network Congestion**: There might be network congestion, leading to increased latency.\n   - **Network Latency**: There might be network latency issues, leading to increased latency.\n\n### Diagnostic Checks:\n1. **Database Connection Pool Settings**:\n   - **Check Connection Pool Settings**: Ensure that the connection pool settings are appropriate for the expected load.\n   - **Monitor Connection Pool Usage**: Monitor the connection pool usage to ensure it is not being exhausted.\n\n2. **Database Load Balancing**:\n   - **Check Load Balancer Configuration**: Ensure that the load balancer is configured correctly and is not causing uneven distribution of requests.\n   - **Check Application Load Balancing**: Ensure that the application is configured correctly and is not causing uneven distribution of requests.\n\n3. **Network Diagnostics**:\n   - **Check Network Traffic**: Use network monitoring tools to check for network congestion or latency issues.\n   - **Check Network Latency**: Ensure that there are no network latency issues that could be causing increased latency.\n\n### Evidence Gaps:\n1. **No Network Diagnostic Results**: There are no available network diagnostic results, which makes it difficult to determine the root cause of the network issues.\n2. **No Application Load Balancing Diagnostics**: There are no available diagnostics for the application load balancing configuration, which could be causing the issues.\n\n### Recommendations:\n1. **Database Configuration**:\n   - **Review Connection Pool Settings**: Ensure that the connection pool settings are appropriate for the expected load.\n   - **Monitor Connection Pool Usage**: Monitor the connection pool usage to ensure it is not being exhausted.\n\n2. **Application Load Balancing**:\n   - **Review Load Balancer Configuration**: Ensure that the load balancer is configured correctly and is not causing uneven distribution of requests.\n   - **Review Application Load Balancing**: Ensure that the application is configured correctly and is not causing uneven distribution of requests.\n\n3. **Network Diagnostics**:\n   - **Check Network Traffic**: Use network monitoring tools to check for network congestion or latency issues.\n   - **Check Network Latency**: Ensure that there are no network latency issues that could be causing increased latency.\n\nBy addressing these possible causes and conducting the necessary diagnostic checks, the application should be able to resolve the intermittent connection timeouts and increased API latency issues."
+    },
+    {
+      "model": "qwen2.5:3b",
+      "repetition": 1,
+      "keep_alive": 0,
+      "loaded_before_request": false,
+      "unloaded_after_request": true,
+      "wall_time_seconds": 18.53688087500086,
+      "lifecycle_time_seconds": 18.549018875,
+      "load_duration_seconds": 2.293128167,
+      "prompt_eval_count": 105,
+      "eval_count": 371,
+      "generation_tokens_per_second": 23.766950127585602,
+      "done_reason": "stop",
+      "swap_before": "vm.swapusage: total = 1024.00M  used = 189.81M  free = 834.19M  (encrypted)",
+      "swap_after": "vm.swapusage: total = 1024.00M  used = 189.81M  free = 834.19M  (encrypted)",
+      "response": "### Observed Evidence\n1. **Intermittent Database Connection Timeouts**: Occasional inability to establish or maintain database connections.\n2. **Increased API Latency**: Slower response times for API calls.\n3. **High Database CPU Utilization**: CPU usage at 92%.\n4. **Connection Pool Exhaustion**: The connection pool is reaching its maximum capacity.\n\n### Possible Causes\n1. **Resource Overload**: The database server might be under heavy load, leading to timeouts and increased latency.\n2. **Connection Pool Issues**: The connection pool could be exhausted, causing intermittent connection failures.\n3. **Insufficient Resources**: Insufficient CPU, memory, or network resources could be contributing to the observed issues.\n4. **Database Configuration Issues**: Misconfigured database settings might be causing the observed behavior.\n\n### Diagnostic Checks\n1. **Resource Monitoring**: Check CPU, memory, and network usage on the database server.\n2. **Connection Pool Health**: Verify the connection pool settings and ensure it is configured correctly.\n3. **Database Performance**: Analyze database queries for inefficiencies or resource-intensive operations.\n4. **Network Connectivity**: Although no network diagnostic results are available, ensure the network is stable and not causing issues.\n5. **Database Logs**: Review database logs for any error messages or warnings that might indicate the root cause.\n\n### Evidence Gaps\n1. **No Network Diagnostic Results**: No network diagnostic data available, which could be crucial for identifying network-related issues.\n2. **No Detailed Logs**: Lack of detailed logs from the database and application might provide more insights into the root cause.\n3. **No Specific Query Analysis**: No analysis of specific database queries to identify resource-intensive operations.\n4. **No Application Logs**: No logs from the application layer to understand the impact of the database issues on API performance."
+    },
+    {
+      "model": "qwen2.5:3b",
+      "repetition": 2,
+      "keep_alive": 0,
+      "loaded_before_request": false,
+      "unloaded_after_request": true,
+      "wall_time_seconds": 17.472296167000422,
+      "lifecycle_time_seconds": 17.484792042000663,
+      "load_duration_seconds": 0.784849042,
+      "prompt_eval_count": 105,
+      "eval_count": 371,
+      "generation_tokens_per_second": 23.131628442949612,
+      "done_reason": "stop",
+      "swap_before": "vm.swapusage: total = 1024.00M  used = 189.81M  free = 834.19M  (encrypted)",
+      "swap_after": "vm.swapusage: total = 1024.00M  used = 189.81M  free = 834.19M  (encrypted)",
+      "response": "### Observed Evidence\n1. **Intermittent Database Connection Timeouts**: Occasional inability to establish or maintain database connections.\n2. **Increased API Latency**: Slower response times for API calls.\n3. **High Database CPU Utilization**: CPU usage at 92%.\n4. **Connection Pool Exhaustion**: The connection pool is reaching its maximum capacity.\n\n### Possible Causes\n1. **Resource Overload**: The database server might be under heavy load, leading to timeouts and increased latency.\n2. **Connection Pool Issues**: The connection pool could be exhausted, causing intermittent connection failures.\n3. **Insufficient Resources**: Insufficient CPU, memory, or network resources could be contributing to the observed issues.\n4. **Database Configuration Issues**: Misconfigured database settings might be causing the observed behavior.\n\n### Diagnostic Checks\n1. **Resource Monitoring**: Check CPU, memory, and network usage on the database server.\n2. **Connection Pool Health**: Verify the connection pool settings and ensure it is configured correctly.\n3. **Database Performance**: Analyze database queries for inefficiencies or resource-intensive operations.\n4. **Network Connectivity**: Although no network diagnostic results are available, ensure the network is stable and not causing issues.\n5. **Database Logs**: Review database logs for any error messages or warnings that might indicate the root cause.\n\n### Evidence Gaps\n1. **No Network Diagnostic Results**: No network diagnostic data available, which could be crucial for identifying network-related issues.\n2. **No Detailed Logs**: Lack of detailed logs from the database and application might provide more insights into the root cause.\n3. **No Specific Query Analysis**: No analysis of specific database queries to identify resource-intensive operations.\n4. **No Application Logs**: No logs from the application layer to understand the impact of the database issues on API performance."
+    },
+    {
+      "model": "qwen2.5:3b",
+      "repetition": 3,
+      "keep_alive": 0,
+      "loaded_before_request": false,
+      "unloaded_after_request": true,
+      "wall_time_seconds": 18.782813415999954,
+      "lifecycle_time_seconds": 18.80299175000073,
+      "load_duration_seconds": 2.055932333,
+      "prompt_eval_count": 105,
+      "eval_count": 371,
+      "generation_tokens_per_second": 23.122983984310775,
+      "done_reason": "stop",
+      "swap_before": "vm.swapusage: total = 1024.00M  used = 189.81M  free = 834.19M  (encrypted)",
+      "swap_after": "vm.swapusage: total = 1024.00M  used = 189.81M  free = 834.19M  (encrypted)",
+      "response": "### Observed Evidence\n1. **Intermittent Database Connection Timeouts**: Occasional inability to establish or maintain database connections.\n2. **Increased API Latency**: Slower response times for API calls.\n3. **High Database CPU Utilization**: CPU usage at 92%.\n4. **Connection Pool Exhaustion**: The connection pool is reaching its maximum capacity.\n\n### Possible Causes\n1. **Resource Overload**: The database server might be under heavy load, leading to timeouts and increased latency.\n2. **Connection Pool Issues**: The connection pool could be exhausted, causing intermittent connection failures.\n3. **Insufficient Resources**: Insufficient CPU, memory, or network resources could be contributing to the observed issues.\n4. **Database Configuration Issues**: Misconfigured database settings might be causing the observed behavior.\n\n### Diagnostic Checks\n1. **Resource Monitoring**: Check CPU, memory, and network usage on the database server.\n2. **Connection Pool Health**: Verify the connection pool settings and ensure it is configured correctly.\n3. **Database Performance**: Analyze database queries for inefficiencies or resource-intensive operations.\n4. **Network Connectivity**: Although no network diagnostic results are available, ensure the network is stable and not causing issues.\n5. **Database Logs**: Review database logs for any error messages or warnings that might indicate the root cause.\n\n### Evidence Gaps\n1. **No Network Diagnostic Results**: No network diagnostic data available, which could be crucial for identifying network-related issues.\n2. **No Detailed Logs**: Lack of detailed logs from the database and application might provide more insights into the root cause.\n3. **No Specific Query Analysis**: No analysis of specific database queries to identify resource-intensive operations.\n4. **No Application Logs**: No logs from the application layer to understand the impact of the database issues on API performance."
+    },
+    {
+      "model": "qwen2.5:3b",
+      "repetition": 4,
+      "keep_alive": 0,
+      "loaded_before_request": false,
+      "unloaded_after_request": true,
+      "wall_time_seconds": 18.68274937499973,
+      "lifecycle_time_seconds": 18.701255083999968,
+      "load_duration_seconds": 2.0503145,
+      "prompt_eval_count": 105,
+      "eval_count": 371,
+      "generation_tokens_per_second": 23.278857877741196,
+      "done_reason": "stop",
+      "swap_before": "vm.swapusage: total = 1024.00M  used = 189.81M  free = 834.19M  (encrypted)",
+      "swap_after": "vm.swapusage: total = 1024.00M  used = 189.81M  free = 834.19M  (encrypted)",
+      "response": "### Observed Evidence\n1. **Intermittent Database Connection Timeouts**: Occasional inability to establish or maintain database connections.\n2. **Increased API Latency**: Slower response times for API calls.\n3. **High Database CPU Utilization**: CPU usage at 92%.\n4. **Connection Pool Exhaustion**: The connection pool is reaching its maximum capacity.\n\n### Possible Causes\n1. **Resource Overload**: The database server might be under heavy load, leading to timeouts and increased latency.\n2. **Connection Pool Issues**: The connection pool could be exhausted, causing intermittent connection failures.\n3. **Insufficient Resources**: Insufficient CPU, memory, or network resources could be contributing to the observed issues.\n4. **Database Configuration Issues**: Misconfigured database settings might be causing the observed behavior.\n\n### Diagnostic Checks\n1. **Resource Monitoring**: Check CPU, memory, and network usage on the database server.\n2. **Connection Pool Health**: Verify the connection pool settings and ensure it is configured correctly.\n3. **Database Performance**: Analyze database queries for inefficiencies or resource-intensive operations.\n4. **Network Connectivity**: Although no network diagnostic results are available, ensure the network is stable and not causing issues.\n5. **Database Logs**: Review database logs for any error messages or warnings that might indicate the root cause.\n\n### Evidence Gaps\n1. **No Network Diagnostic Results**: No network diagnostic data available, which could be crucial for identifying network-related issues.\n2. **No Detailed Logs**: Lack of detailed logs from the database and application might provide more insights into the root cause.\n3. **No Specific Query Analysis**: No analysis of specific database queries to identify resource-intensive operations.\n4. **No Application Logs**: No logs from the application layer to understand the impact of the database issues on API performance."
+    }
+  ],
+  "production_configuration_changed": false,
+  "limitations": [
+    "Reference measurements were collected earlier.",
+    "One synthetic prompt.",
+    "Non-randomized execution order.",
+    "Prompt caching may benefit resident models.",
+    "Cold runner does not imply cleared OS cache.",
+    "No idle expiration timing experiment performed.",
+    "Output equality does not prove semantic quality."
+  ],
+  "comparative_performance_analysis": {
+    "qwen2.5:1.5b": {
+      "immediate_unload_total_latency_seconds": 67.00996033399952,
+      "retention_total_latency_seconds": 63.99733450000076,
+      "retention_latency_reduction_percent": 4.495788117143851,
+      "immediate_unload_total_load_seconds": 3.1543775839999997,
+      "retention_total_load_seconds": 1.5678004589999999,
+      "retention_loading_reduction_percent": 50.297628700115695,
+      "immediate_unload_median_latency_seconds": 16.735061895999934,
+      "retention_median_latency_seconds": 16.00900652100063,
+      "immediate_unload_median_generation_tps": 44.874375035820925,
+      "retention_median_generation_tps": 45.56616861930809,
+      "matching_candidate_outputs": 4,
+      "changed_candidate_outputs": 0,
+      "reference_termination_reasons": {
+        "stop": 4
+      },
+      "candidate_termination_reasons": {
+        "stop": 4
+      },
+      "reference_generated_token_counts": [
+        709,
+        709,
+        709,
+        709
+      ],
+      "candidate_generated_token_counts": [
+        709,
+        709,
+        709,
+        709
+      ],
+      "immediate_unload_verified": true
+    },
+    "qwen2.5:3b": {
+      "immediate_unload_total_latency_seconds": 73.47473983300097,
+      "retention_total_latency_seconds": 67.14919420700062,
+      "retention_latency_reduction_percent": 8.609143278870446,
+      "immediate_unload_total_load_seconds": 7.184224041999999,
+      "retention_total_load_seconds": 2.2996697920000004,
+      "retention_loading_reduction_percent": 67.99000450771298,
+      "immediate_unload_median_latency_seconds": 18.609815125000296,
+      "retention_median_latency_seconds": 16.39348274949998,
+      "immediate_unload_median_generation_tps": 23.205243160345404,
+      "retention_median_generation_tps": 22.957358862024577,
+      "matching_candidate_outputs": 4,
+      "changed_candidate_outputs": 0,
+      "reference_termination_reasons": {
+        "stop": 4
+      },
+      "candidate_termination_reasons": {
+        "stop": 4
+      },
+      "reference_generated_token_counts": [
+        371,
+        371,
+        371,
+        371
+      ],
+      "candidate_generated_token_counts": [
+        371,
+        371,
+        371,
+        371
+      ],
+      "immediate_unload_verified": true
+    }
+  },
+  "comparative_validation": {
+    "checks_passed": 40,
+    "checks_total": 40,
+    "details": [
+      {
+        "name": "Reference report integrity",
+        "passed": true
+      },
+      {
+        "name": "Reference validation passed",
+        "passed": true
+      },
+      {
+        "name": "Reference executions",
+        "passed": true
+      },
+      {
+        "name": "Candidate executions",
+        "passed": true
+      },
+      {
+        "name": "Total comparative executions",
+        "passed": true
+      },
+      {
+        "name": "Reference keep-alive",
+        "passed": true
+      },
+      {
+        "name": "Candidate keep-alive",
+        "passed": true
+      },
+      {
+        "name": "Generation configuration unchanged",
+        "passed": true
+      },
+      {
+        "name": "Production configuration unchanged",
+        "passed": true
+      },
+      {
+        "name": "Expected model coverage",
+        "passed": true
+      },
+      {
+        "name": "qwen2.5:1.5b: execution coverage",
+        "passed": true
+      },
+      {
+        "name": "qwen2.5:1.5b: repetition coverage",
+        "passed": true
+      },
+      {
+        "name": "qwen2.5:1.5b: candidate keep-alive",
+        "passed": true
+      },
+      {
+        "name": "qwen2.5:1.5b: unloaded before requests",
+        "passed": true
+      },
+      {
+        "name": "qwen2.5:1.5b: unloaded after requests",
+        "passed": true
+      },
+      {
+        "name": "qwen2.5:1.5b: valid request latency",
+        "passed": true
+      },
+      {
+        "name": "qwen2.5:1.5b: valid lifecycle latency",
+        "passed": true
+      },
+      {
+        "name": "qwen2.5:1.5b: valid loading duration",
+        "passed": true
+      },
+      {
+        "name": "qwen2.5:1.5b: valid generated token counts",
+        "passed": true
+      },
+      {
+        "name": "qwen2.5:1.5b: valid generation throughput",
+        "passed": true
+      },
+      {
+        "name": "qwen2.5:1.5b: termination metadata available",
+        "passed": true
+      },
+      {
+        "name": "qwen2.5:1.5b: nonempty responses",
+        "passed": true
+      },
+      {
+        "name": "qwen2.5:1.5b: swap snapshots available",
+        "passed": true
+      },
+      {
+        "name": "qwen2.5:1.5b: latency summary consistent",
+        "passed": true
+      },
+      {
+        "name": "qwen2.5:1.5b: output match summary consistent",
+        "passed": true
+      },
+      {
+        "name": "qwen2.5:3b: execution coverage",
+        "passed": true
+      },
+      {
+        "name": "qwen2.5:3b: repetition coverage",
+        "passed": true
+      },
+      {
+        "name": "qwen2.5:3b: candidate keep-alive",
+        "passed": true
+      },
+      {
+        "name": "qwen2.5:3b: unloaded before requests",
+        "passed": true
+      },
+      {
+        "name": "qwen2.5:3b: unloaded after requests",
+        "passed": true
+      },
+      {
+        "name": "qwen2.5:3b: valid request latency",
+        "passed": true
+      },
+      {
+        "name": "qwen2.5:3b: valid lifecycle latency",
+        "passed": true
+      },
+      {
+        "name": "qwen2.5:3b: valid loading duration",
+        "passed": true
+      },
+      {
+        "name": "qwen2.5:3b: valid generated token counts",
+        "passed": true
+      },
+      {
+        "name": "qwen2.5:3b: valid generation throughput",
+        "passed": true
+      },
+      {
+        "name": "qwen2.5:3b: termination metadata available",
+        "passed": true
+      },
+      {
+        "name": "qwen2.5:3b: nonempty responses",
+        "passed": true
+      },
+      {
+        "name": "qwen2.5:3b: swap snapshots available",
+        "passed": true
+      },
+      {
+        "name": "qwen2.5:3b: latency summary consistent",
+        "passed": true
+      },
+      {
+        "name": "qwen2.5:3b: output match summary consistent",
+        "passed": true
+      }
+    ],
+    "status": "PASS"
+  },
+  "idle_expiration_verified": false,
+  "optimal_idle_timeout_verified": false,
+  "production_optimization_approved": false
+}

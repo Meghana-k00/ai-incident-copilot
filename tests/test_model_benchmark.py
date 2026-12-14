@@ -1939,3 +1939,77 @@ def test_quality_cli_rejects_dataset_hash_mismatch(
         quality.main()
 
     assert not output.exists()
+
+@pytest.mark.parametrize(
+    "eval_count, eval_duration, expected_throughput",
+    [
+        (128, 3200000000, 40.0),
+        (128, 0, None),
+        (None, None, None),
+        (-1, 3200000000, None),
+        (0, 3200000000, 0.0),
+    ],
+)
+def test_benchmark_preserves_failed_generation_metadata(
+    eval_count,
+    eval_duration,
+    expected_throughput,
+):
+    import io
+    import json
+    from unittest.mock import patch
+
+    from pydantic import BaseModel
+    from src.llm_client import LLMResponseError
+    from evaluation.model_benchmark import (
+        BenchmarkOllamaClient,
+    )
+
+    class VerificationSchema(BaseModel):
+        answer: str
+
+    client = BenchmarkOllamaClient(max_retries=0)
+
+    payload = {
+        "done": True,
+        "done_reason": "length",
+        "response": '{"answer": "Incomplete',
+        "prompt_eval_count": 420,
+        "eval_count": eval_count,
+        "eval_duration": eval_duration,
+    }
+
+    with patch(
+        "src.llm_client.urllib.request.urlopen",
+        return_value=io.BytesIO(
+            json.dumps(payload).encode("utf-8")
+        ),
+    ):
+        with pytest.raises(
+            LLMResponseError,
+            match="generation limit",
+        ):
+            client._request(
+                "Analyze the incident.",
+                VerificationSchema,
+            )
+
+    assert len(client.request_metrics) == 1
+
+    metrics = client.request_metrics[0]
+
+    assert metrics["request_success"] is False
+    assert metrics["schema_valid"] is None
+    assert metrics["done_reason"] == "length"
+    assert metrics["eval_count"] == eval_count
+    assert metrics["eval_duration"] == eval_duration
+    assert metrics["prompt_eval_count"] == 420
+
+    assert (
+        metrics["tokens_per_second"]
+        == expected_throughput
+    )
+
+    assert metrics["error_type"] == "LLMResponseError"
+    assert metrics["request_latency_seconds"] >= 0
+    assert "response" not in metrics

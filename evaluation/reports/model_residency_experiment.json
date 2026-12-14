@@ -1,0 +1,881 @@
+{
+  "evaluation_type": "model_residency_memory_pressure_experiment",
+  "source_report": "evaluation/reports/model_switching_experiment.json",
+  "source_sha256": "ecb80c8df592bd35e25c860a26430143a489014cda4ed2d5ba74d0a2a9ec5aef",
+  "physical_memory_bytes": 8589934592,
+  "keep_alive": "5m",
+  "generation_context_window": 8192,
+  "models": [
+    "nomic-embed-text:latest",
+    "qwen2.5:1.5b",
+    "qwen2.5:3b"
+  ],
+  "initial_memory": {
+    "memory_pressure_output": "The system has 8589934592 (524288 pages with a page size of 16384).\n\nStats: \nPages free: 30465 \nPages purgeable: 28502 \nPages purged: 1323241 \n\nSwap I/O:\nSwapins: 2398 \nSwapouts: 42252 \n\nPage Q counts:\nPages active: 165587 \nPages inactive: 163144 \nPages speculative: 2326 \nPages throttled: 0 \nPages wired down: 93310 \n\nCompressor Stats:\nPages used by compressor: 40395 \nPages decompressed: 3963722 \nPages compressed: 5099092 \n\nFile I/O:\nPageins: 4058499 \nPageouts: 7655 \n\nSystem-wide memory free percentage: 72%",
+    "system_wide_memory_free_percentage": 72,
+    "swap_usage": "vm.swapusage: total = 1024.00M  used = 628.19M  free = 395.81M  (encrypted)",
+    "vm_stat": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                    30444.\nPages active:                                 165601.\nPages inactive:                               163149.\nPages speculative:                              2328.\nPages throttled:                                   0.\nPages wired down:                              93310.\nPages purgeable:                               28502.\n\"Translation faults\":                       53015811.\nPages copy-on-write:                        13251123.\nPages zero filled:                          22814491.\nPages reactivated:                           4706177.\nPages purged:                                1323241.\nFile-backed pages:                             96426.\nAnonymous pages:                              234652.\nPages stored in compressor:                    76636.\nPages occupied by compressor:                  40395.\nDecompressions:                              3963722.\nCompressions:                                5099092.\nPageins:                                     4058502.\nPageouts:                                       7655.\nSwapins:                                        2398.\nSwapouts:                                      42252."
+  },
+  "final_memory": {
+    "memory_pressure_output": "The system has 8589934592 (524288 pages with a page size of 16384).\n\nStats: \nPages free: 57479 \nPages purgeable: 2 \nPages purged: 1354847 \n\nSwap I/O:\nSwapins: 2414 \nSwapouts: 48284 \n\nPage Q counts:\nPages active: 100200 \nPages inactive: 170766 \nPages speculative: 2951 \nPages throttled: 0 \nPages wired down: 74692 \n\nCompressor Stats:\nPages used by compressor: 89135 \nPages decompressed: 4112453 \nPages compressed: 5432090 \n\nFile I/O:\nPageins: 4292563 \nPageouts: 7820 \n\nSystem-wide memory free percentage: 66%",
+    "system_wide_memory_free_percentage": 66,
+    "swap_usage": "vm.swapusage: total = 1024.00M  used = 722.44M  free = 301.56M  (encrypted)",
+    "vm_stat": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                    60802.\nPages active:                                  99449.\nPages inactive:                               170250.\nPages speculative:                              2995.\nPages throttled:                                   0.\nPages wired down:                              74676.\nPages purgeable:                                   4.\n\"Translation faults\":                       53653396.\nPages copy-on-write:                        13257756.\nPages zero filled:                          22977678.\nPages reactivated:                           4920646.\nPages purged:                                1354847.\nFile-backed pages:                            221556.\nAnonymous pages:                               51138.\nPages stored in compressor:                   183743.\nPages occupied by compressor:                  87049.\nDecompressions:                              4113466.\nCompressions:                                5432090.\nPageins:                                     4292630.\nPageouts:                                       7820.\nSwapins:                                        2414.\nSwapouts:                                      48284."
+  },
+  "results": [
+    {
+      "stage": "initial_large",
+      "model": "qwen2.5:3b",
+      "operation": "preload",
+      "target_resident_before": false,
+      "loaded_models_before": [],
+      "loaded_models_after": [
+        "qwen2.5:3b"
+      ],
+      "runtime_models_after": [
+        {
+          "name": "qwen2.5:3b",
+          "model": "qwen2.5:3b",
+          "size": 2318747565,
+          "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+          "details": {
+            "parent_model": "",
+            "format": "gguf",
+            "family": "qwen2",
+            "families": [
+              "qwen2"
+            ],
+            "parameter_size": "3.1B",
+            "quantization_level": "Q4_K_M"
+          },
+          "expires_at": "2026-12-14T12:42:19.367004+05:30",
+          "size_vram": 2318747565,
+          "context_length": 8192,
+          "runner": "llamacpp"
+        }
+      ],
+      "evicted_models": [],
+      "wall_time_seconds": 2.358176749999984,
+      "load_duration_ns": null,
+      "embedding_dimension": null,
+      "runtime_allocation_bytes": 2318747565,
+      "memory_before": {
+        "memory_pressure_output": "The system has 8589934592 (524288 pages with a page size of 16384).\n\nStats: \nPages free: 30439 \nPages purgeable: 28502 \nPages purged: 1323241 \n\nSwap I/O:\nSwapins: 2398 \nSwapouts: 42252 \n\nPage Q counts:\nPages active: 165606 \nPages inactive: 163149 \nPages speculative: 2328 \nPages throttled: 0 \nPages wired down: 93310 \n\nCompressor Stats:\nPages used by compressor: 40395 \nPages decompressed: 3963722 \nPages compressed: 5099092 \n\nFile I/O:\nPageins: 4058503 \nPageouts: 7655 \n\nSystem-wide memory free percentage: 72%",
+        "system_wide_memory_free_percentage": 72,
+        "swap_usage": "vm.swapusage: total = 1024.00M  used = 628.19M  free = 395.81M  (encrypted)",
+        "vm_stat": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                    30445.\nPages active:                                 165600.\nPages inactive:                               163149.\nPages speculative:                              2328.\nPages throttled:                                   0.\nPages wired down:                              93310.\nPages purgeable:                               28502.\n\"Translation faults\":                       53017346.\nPages copy-on-write:                        13251526.\nPages zero filled:                          22814649.\nPages reactivated:                           4706177.\nPages purged:                                1323241.\nFile-backed pages:                             96426.\nAnonymous pages:                              234651.\nPages stored in compressor:                    76636.\nPages occupied by compressor:                  40395.\nDecompressions:                              3963722.\nCompressions:                                5099092.\nPageins:                                     4058505.\nPageouts:                                       7655.\nSwapins:                                        2398.\nSwapouts:                                      42252."
+      },
+      "memory_after": {
+        "memory_pressure_output": "The system has 8589934592 (524288 pages with a page size of 16384).\n\nStats: \nPages free: 4167 \nPages purgeable: 1325 \nPages purged: 1339333 \n\nSwap I/O:\nSwapins: 2398 \nSwapouts: 42252 \n\nPage Q counts:\nPages active: 88924 \nPages inactive: 86282 \nPages speculative: 1902 \nPages throttled: 0 \nPages wired down: 246155 \n\nCompressor Stats:\nPages used by compressor: 67797 \nPages decompressed: 3968781 \nPages compressed: 5184700 \n\nFile I/O:\nPageins: 4181571 \nPageouts: 7737 \n\nSystem-wide memory free percentage: 36%",
+        "system_wide_memory_free_percentage": 36,
+        "swap_usage": "vm.swapusage: total = 1024.00M  used = 628.19M  free = 395.81M  (encrypted)",
+        "vm_stat": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                     4711.\nPages active:                                  88486.\nPages inactive:                                85829.\nPages speculative:                              1889.\nPages throttled:                                   0.\nPages wired down:                             246155.\nPages purgeable:                                1325.\n\"Translation faults\":                       53185628.\nPages copy-on-write:                        13252219.\nPages zero filled:                          22866726.\nPages reactivated:                           4795373.\nPages purged:                                1339345.\nFile-backed pages:                             70228.\nAnonymous pages:                              105976.\nPages stored in compressor:                   143370.\nPages occupied by compressor:                  68157.\nDecompressions:                              3968800.\nCompressions:                                5185441.\nPageins:                                     4181579.\nPageouts:                                       7737.\nSwapins:                                        2398.\nSwapouts:                                      42252."
+      }
+    },
+    {
+      "stage": "initial_small",
+      "model": "qwen2.5:1.5b",
+      "operation": "preload",
+      "target_resident_before": false,
+      "loaded_models_before": [
+        "qwen2.5:3b"
+      ],
+      "loaded_models_after": [
+        "qwen2.5:1.5b",
+        "qwen2.5:3b"
+      ],
+      "runtime_models_after": [
+        {
+          "name": "qwen2.5:1.5b",
+          "model": "qwen2.5:1.5b",
+          "size": 1291006770,
+          "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+          "details": {
+            "parent_model": "",
+            "format": "gguf",
+            "family": "qwen2",
+            "families": [
+              "qwen2"
+            ],
+            "parameter_size": "1.5B",
+            "quantization_level": "Q4_K_M"
+          },
+          "expires_at": "2026-12-14T12:42:20.985499+05:30",
+          "size_vram": 1291006770,
+          "context_length": 8192,
+          "runner": "llamacpp"
+        },
+        {
+          "name": "qwen2.5:3b",
+          "model": "qwen2.5:3b",
+          "size": 2318747565,
+          "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+          "details": {
+            "parent_model": "",
+            "format": "gguf",
+            "family": "qwen2",
+            "families": [
+              "qwen2"
+            ],
+            "parameter_size": "3.1B",
+            "quantization_level": "Q4_K_M"
+          },
+          "expires_at": "2026-12-14T12:42:19.367004+05:30",
+          "size_vram": 2318747565,
+          "context_length": 8192,
+          "runner": "llamacpp"
+        }
+      ],
+      "evicted_models": [],
+      "wall_time_seconds": 1.5552676249999422,
+      "load_duration_ns": null,
+      "embedding_dimension": null,
+      "runtime_allocation_bytes": 3609754335,
+      "memory_before": {
+        "memory_pressure_output": "The system has 8589934592 (524288 pages with a page size of 16384).\n\nStats: \nPages free: 4630 \nPages purgeable: 1325 \nPages purged: 1339345 \n\nSwap I/O:\nSwapins: 2398 \nSwapouts: 42252 \n\nPage Q counts:\nPages active: 88531 \nPages inactive: 85827 \nPages speculative: 1926 \nPages throttled: 0 \nPages wired down: 246156 \n\nCompressor Stats:\nPages used by compressor: 68151 \nPages decompressed: 3968817 \nPages compressed: 5185441 \n\nFile I/O:\nPageins: 4181607 \nPageouts: 7737 \n\nSystem-wide memory free percentage: 36%",
+        "system_wide_memory_free_percentage": 36,
+        "swap_usage": "vm.swapusage: total = 1024.00M  used = 628.19M  free = 395.81M  (encrypted)",
+        "vm_stat": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                     4564.\nPages active:                                  88816.\nPages inactive:                                85961.\nPages speculative:                              1966.\nPages throttled:                                   0.\nPages wired down:                             246156.\nPages purgeable:                                1325.\n\"Translation faults\":                       53188433.\nPages copy-on-write:                        13252601.\nPages zero filled:                          22866904.\nPages reactivated:                           4795439.\nPages purged:                                1339353.\nFile-backed pages:                             70180.\nAnonymous pages:                              106563.\nPages stored in compressor:                   142793.\nPages occupied by compressor:                  67762.\nDecompressions:                              3969660.\nCompressions:                                5185709.\nPageins:                                     4181648.\nPageouts:                                       7737.\nSwapins:                                        2398.\nSwapouts:                                      42252."
+      },
+      "memory_after": {
+        "memory_pressure_output": "The system has 8589934592 (524288 pages with a page size of 16384).\n\nStats: \nPages free: 4998 \nPages purgeable: 2 \nPages purged: 1345052 \n\nSwap I/O:\nSwapins: 2398 \nSwapouts: 42252 \n\nPage Q counts:\nPages active: 36031 \nPages inactive: 32224 \nPages speculative: 3079 \nPages throttled: 0 \nPages wired down: 316028 \n\nCompressor Stats:\nPages used by compressor: 102867 \nPages decompressed: 3987416 \nPages compressed: 5290371 \n\nFile I/O:\nPageins: 4246807 \nPageouts: 7737 \n\nSystem-wide memory free percentage: 15%",
+        "system_wide_memory_free_percentage": 15,
+        "swap_usage": "vm.swapusage: total = 1024.00M  used = 628.19M  free = 395.81M  (encrypted)",
+        "vm_stat": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                     4968.\nPages active:                                  35917.\nPages inactive:                                32386.\nPages speculative:                              3079.\nPages throttled:                                   0.\nPages wired down:                             316028.\nPages purgeable:                                   2.\n\"Translation faults\":                       53295251.\nPages copy-on-write:                        13253196.\nPages zero filled:                          22901431.\nPages reactivated:                           4816154.\nPages purged:                                1345052.\nFile-backed pages:                             42553.\nAnonymous pages:                               28829.\nPages stored in compressor:                   220772.\nPages occupied by compressor:                 102849.\nDecompressions:                              3987484.\nCompressions:                                5290371.\nPageins:                                     4246809.\nPageouts:                                       7737.\nSwapins:                                        2398.\nSwapouts:                                      42252."
+      }
+    },
+    {
+      "stage": "initial_embedding",
+      "model": "nomic-embed-text:latest",
+      "operation": "embedding",
+      "target_resident_before": false,
+      "loaded_models_before": [
+        "qwen2.5:1.5b",
+        "qwen2.5:3b"
+      ],
+      "loaded_models_after": [
+        "nomic-embed-text:latest",
+        "qwen2.5:1.5b",
+        "qwen2.5:3b"
+      ],
+      "runtime_models_after": [
+        {
+          "name": "nomic-embed-text:latest",
+          "model": "nomic-embed-text:latest",
+          "size": 336246865,
+          "digest": "0a109f422b47e3a30ba2b10eca18548e944e8a23073ee3f3e947efcf3c45e59f",
+          "details": {
+            "parent_model": "",
+            "format": "gguf",
+            "family": "nomic-bert",
+            "families": [
+              "nomic-bert"
+            ],
+            "parameter_size": "137M",
+            "quantization_level": "F16"
+          },
+          "expires_at": "2026-12-14T12:42:30.399231+05:30",
+          "size_vram": 336246865,
+          "context_length": 2048,
+          "runner": "llamacpp"
+        },
+        {
+          "name": "qwen2.5:1.5b",
+          "model": "qwen2.5:1.5b",
+          "size": 1291006770,
+          "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+          "details": {
+            "parent_model": "",
+            "format": "gguf",
+            "family": "qwen2",
+            "families": [
+              "qwen2"
+            ],
+            "parameter_size": "1.5B",
+            "quantization_level": "Q4_K_M"
+          },
+          "expires_at": "2026-12-14T12:42:20.985499+05:30",
+          "size_vram": 1291006770,
+          "context_length": 8192,
+          "runner": "llamacpp"
+        },
+        {
+          "name": "qwen2.5:3b",
+          "model": "qwen2.5:3b",
+          "size": 2318747565,
+          "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+          "details": {
+            "parent_model": "",
+            "format": "gguf",
+            "family": "qwen2",
+            "families": [
+              "qwen2"
+            ],
+            "parameter_size": "3.1B",
+            "quantization_level": "Q4_K_M"
+          },
+          "expires_at": "2026-12-14T12:42:19.367004+05:30",
+          "size_vram": 2318747565,
+          "context_length": 8192,
+          "runner": "llamacpp"
+        }
+      ],
+      "evicted_models": [],
+      "wall_time_seconds": 9.383367500000531,
+      "load_duration_ns": 9246286334,
+      "embedding_dimension": 768,
+      "runtime_allocation_bytes": 3946001200,
+      "memory_before": {
+        "memory_pressure_output": "The system has 8589934592 (524288 pages with a page size of 16384).\n\nStats: \nPages free: 4896 \nPages purgeable: 2 \nPages purged: 1345052 \n\nSwap I/O:\nSwapins: 2398 \nSwapouts: 42252 \n\nPage Q counts:\nPages active: 35994 \nPages inactive: 32442 \nPages speculative: 3079 \nPages throttled: 0 \nPages wired down: 316028 \n\nCompressor Stats:\nPages used by compressor: 102788 \nPages decompressed: 3987609 \nPages compressed: 5290371 \n\nFile I/O:\nPageins: 4246810 \nPageouts: 7737 \n\nSystem-wide memory free percentage: 15%",
+        "system_wide_memory_free_percentage": 15,
+        "swap_usage": "vm.swapusage: total = 1024.00M  used = 628.19M  free = 395.81M  (encrypted)",
+        "vm_stat": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                     4689.\nPages active:                                  36546.\nPages inactive:                                32544.\nPages speculative:                              3079.\nPages throttled:                                   0.\nPages wired down:                             316028.\nPages purgeable:                                   2.\n\"Translation faults\":                       53299564.\nPages copy-on-write:                        13253576.\nPages zero filled:                          22901607.\nPages reactivated:                           4816160.\nPages purged:                                1345062.\nFile-backed pages:                             42519.\nAnonymous pages:                               29650.\nPages stored in compressor:                   219963.\nPages occupied by compressor:                 102341.\nDecompressions:                              3989664.\nCompressions:                                5291715.\nPageins:                                     4246812.\nPageouts:                                       7737.\nSwapins:                                        2398.\nSwapouts:                                      42252."
+      },
+      "memory_after": {
+        "memory_pressure_output": "The system has 8589934592 (524288 pages with a page size of 16384).\n\nStats: \nPages free: 4770 \nPages purgeable: 0 \nPages purged: 1354758 \n\nSwap I/O:\nSwapins: 2414 \nSwapouts: 48284 \n\nPage Q counts:\nPages active: 38051 \nPages inactive: 33695 \nPages speculative: 3391 \nPages throttled: 0 \nPages wired down: 313346 \n\nCompressor Stats:\nPages used by compressor: 101974 \nPages decompressed: 4070420 \nPages compressed: 5400583 \n\nFile I/O:\nPageins: 4290402 \nPageouts: 7817 \n\nSystem-wide memory free percentage: 15%",
+        "system_wide_memory_free_percentage": 15,
+        "swap_usage": "vm.swapusage: total = 1024.00M  used = 722.44M  free = 301.56M  (encrypted)",
+        "vm_stat": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                     4099.\nPages active:                                  38260.\nPages inactive:                                34265.\nPages speculative:                              3397.\nPages throttled:                                   0.\nPages wired down:                             313346.\nPages purgeable:                                   0.\n\"Translation faults\":                       53579761.\nPages copy-on-write:                        13255092.\nPages zero filled:                          22972560.\nPages reactivated:                           4904223.\nPages purged:                                1354762.\nFile-backed pages:                             31409.\nAnonymous pages:                               44513.\nPages stored in compressor:                   210165.\nPages occupied by compressor:                 101857.\nDecompressions:                              4072802.\nCompressions:                                5402213.\nPageins:                                     4290415.\nPageouts:                                       7817.\nSwapins:                                        2414.\nSwapouts:                                      48284."
+      }
+    },
+    {
+      "stage": "revisit_large",
+      "model": "qwen2.5:3b",
+      "operation": "preload",
+      "target_resident_before": true,
+      "loaded_models_before": [
+        "nomic-embed-text:latest",
+        "qwen2.5:1.5b",
+        "qwen2.5:3b"
+      ],
+      "loaded_models_after": [
+        "qwen2.5:3b",
+        "nomic-embed-text:latest",
+        "qwen2.5:1.5b"
+      ],
+      "runtime_models_after": [
+        {
+          "name": "qwen2.5:3b",
+          "model": "qwen2.5:3b",
+          "size": 2318747565,
+          "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+          "details": {
+            "parent_model": "",
+            "format": "gguf",
+            "family": "qwen2",
+            "families": [
+              "qwen2"
+            ],
+            "parameter_size": "3.1B",
+            "quantization_level": "Q4_K_M"
+          },
+          "expires_at": "2026-12-14T12:42:30.503346+05:30",
+          "size_vram": 2318747565,
+          "context_length": 8192,
+          "runner": "llamacpp"
+        },
+        {
+          "name": "nomic-embed-text:latest",
+          "model": "nomic-embed-text:latest",
+          "size": 336246865,
+          "digest": "0a109f422b47e3a30ba2b10eca18548e944e8a23073ee3f3e947efcf3c45e59f",
+          "details": {
+            "parent_model": "",
+            "format": "gguf",
+            "family": "nomic-bert",
+            "families": [
+              "nomic-bert"
+            ],
+            "parameter_size": "137M",
+            "quantization_level": "F16"
+          },
+          "expires_at": "2026-12-14T12:42:30.399231+05:30",
+          "size_vram": 336246865,
+          "context_length": 2048,
+          "runner": "llamacpp"
+        },
+        {
+          "name": "qwen2.5:1.5b",
+          "model": "qwen2.5:1.5b",
+          "size": 1291006770,
+          "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+          "details": {
+            "parent_model": "",
+            "format": "gguf",
+            "family": "qwen2",
+            "families": [
+              "qwen2"
+            ],
+            "parameter_size": "1.5B",
+            "quantization_level": "Q4_K_M"
+          },
+          "expires_at": "2026-12-14T12:42:20.985499+05:30",
+          "size_vram": 1291006770,
+          "context_length": 8192,
+          "runner": "llamacpp"
+        }
+      ],
+      "evicted_models": [],
+      "wall_time_seconds": 0.009222625000802509,
+      "load_duration_ns": null,
+      "embedding_dimension": null,
+      "runtime_allocation_bytes": 3946001200,
+      "memory_before": {
+        "memory_pressure_output": "The system has 8589934592 (524288 pages with a page size of 16384).\n\nStats: \nPages free: 4362 \nPages purgeable: 0 \nPages purged: 1354764 \n\nSwap I/O:\nSwapins: 2414 \nSwapouts: 48284 \n\nPage Q counts:\nPages active: 38073 \nPages inactive: 34251 \nPages speculative: 3397 \nPages throttled: 0 \nPages wired down: 313347 \n\nCompressor Stats:\nPages used by compressor: 101795 \nPages decompressed: 4074107 \nPages compressed: 5403654 \n\nFile I/O:\nPageins: 4290429 \nPageouts: 7817 \n\nSystem-wide memory free percentage: 15%",
+        "system_wide_memory_free_percentage": 15,
+        "swap_usage": "vm.swapusage: total = 1024.00M  used = 722.44M  free = 301.56M  (encrypted)",
+        "vm_stat": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                     4491.\nPages active:                                  38491.\nPages inactive:                                34381.\nPages speculative:                              3405.\nPages throttled:                                   0.\nPages wired down:                             313347.\nPages purgeable:                                   0.\n\"Translation faults\":                       53590803.\nPages copy-on-write:                        13255461.\nPages zero filled:                          22972758.\nPages reactivated:                           4907238.\nPages purged:                                1354774.\nFile-backed pages:                             31453.\nAnonymous pages:                               44824.\nPages stored in compressor:                   209585.\nPages occupied by compressor:                 101112.\nDecompressions:                              4078925.\nCompressions:                                5407873.\nPageins:                                     4290485.\nPageouts:                                       7817.\nSwapins:                                        2414.\nSwapouts:                                      48284."
+      },
+      "memory_after": {
+        "memory_pressure_output": "The system has 8589934592 (524288 pages with a page size of 16384).\n\nStats: \nPages free: 4407 \nPages purgeable: 0 \nPages purged: 1354782 \n\nSwap I/O:\nSwapins: 2414 \nSwapouts: 48284 \n\nPage Q counts:\nPages active: 38487 \nPages inactive: 34398 \nPages speculative: 3438 \nPages throttled: 0 \nPages wired down: 313347 \n\nCompressor Stats:\nPages used by compressor: 101131 \nPages decompressed: 4082014 \nPages compressed: 5410400 \n\nFile I/O:\nPageins: 4290679 \nPageouts: 7817 \n\nSystem-wide memory free percentage: 15%",
+        "system_wide_memory_free_percentage": 15,
+        "swap_usage": "vm.swapusage: total = 1024.00M  used = 722.44M  free = 301.56M  (encrypted)",
+        "vm_stat": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                     4438.\nPages active:                                  38623.\nPages inactive:                                34366.\nPages speculative:                              3461.\nPages throttled:                                   0.\nPages wired down:                             313347.\nPages purgeable:                                   2.\n\"Translation faults\":                       53600476.\nPages copy-on-write:                        13255839.\nPages zero filled:                          22972940.\nPages reactivated:                           4911657.\nPages purged:                                1354795.\nFile-backed pages:                             30636.\nAnonymous pages:                               45814.\nPages stored in compressor:                   208555.\nPages occupied by compressor:                 100990.\nDecompressions:                              4083972.\nCompressions:                                5411888.\nPageins:                                     4290737.\nPageouts:                                       7817.\nSwapins:                                        2414.\nSwapouts:                                      48284."
+      }
+    },
+    {
+      "stage": "revisit_small",
+      "model": "qwen2.5:1.5b",
+      "operation": "preload",
+      "target_resident_before": true,
+      "loaded_models_before": [
+        "qwen2.5:3b",
+        "nomic-embed-text:latest",
+        "qwen2.5:1.5b"
+      ],
+      "loaded_models_after": [
+        "qwen2.5:3b",
+        "qwen2.5:1.5b",
+        "nomic-embed-text:latest"
+      ],
+      "runtime_models_after": [
+        {
+          "name": "qwen2.5:3b",
+          "model": "qwen2.5:3b",
+          "size": 2318747565,
+          "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+          "details": {
+            "parent_model": "",
+            "format": "gguf",
+            "family": "qwen2",
+            "families": [
+              "qwen2"
+            ],
+            "parameter_size": "3.1B",
+            "quantization_level": "Q4_K_M"
+          },
+          "expires_at": "2026-12-14T12:42:30.503346+05:30",
+          "size_vram": 2318747565,
+          "context_length": 8192,
+          "runner": "llamacpp"
+        },
+        {
+          "name": "qwen2.5:1.5b",
+          "model": "qwen2.5:1.5b",
+          "size": 1291006770,
+          "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+          "details": {
+            "parent_model": "",
+            "format": "gguf",
+            "family": "qwen2",
+            "families": [
+              "qwen2"
+            ],
+            "parameter_size": "1.5B",
+            "quantization_level": "Q4_K_M"
+          },
+          "expires_at": "2026-12-14T12:42:30.537556+05:30",
+          "size_vram": 1291006770,
+          "context_length": 8192,
+          "runner": "llamacpp"
+        },
+        {
+          "name": "nomic-embed-text:latest",
+          "model": "nomic-embed-text:latest",
+          "size": 336246865,
+          "digest": "0a109f422b47e3a30ba2b10eca18548e944e8a23073ee3f3e947efcf3c45e59f",
+          "details": {
+            "parent_model": "",
+            "format": "gguf",
+            "family": "nomic-bert",
+            "families": [
+              "nomic-bert"
+            ],
+            "parameter_size": "137M",
+            "quantization_level": "F16"
+          },
+          "expires_at": "2026-12-14T12:42:30.399231+05:30",
+          "size_vram": 336246865,
+          "context_length": 2048,
+          "runner": "llamacpp"
+        }
+      ],
+      "evicted_models": [],
+      "wall_time_seconds": 0.0024329999996552942,
+      "load_duration_ns": null,
+      "embedding_dimension": null,
+      "runtime_allocation_bytes": 3946001200,
+      "memory_before": {
+        "memory_pressure_output": "The system has 8589934592 (524288 pages with a page size of 16384).\n\nStats: \nPages free: 4681 \nPages purgeable: 0 \nPages purged: 1354805 \n\nSwap I/O:\nSwapins: 2414 \nSwapouts: 48284 \n\nPage Q counts:\nPages active: 38431 \nPages inactive: 34257 \nPages speculative: 3461 \nPages throttled: 0 \nPages wired down: 313348 \n\nCompressor Stats:\nPages used by compressor: 101026 \nPages decompressed: 4084957 \nPages compressed: 5413028 \n\nFile I/O:\nPageins: 4290776 \nPageouts: 7817 \n\nSystem-wide memory free percentage: 15%",
+        "system_wide_memory_free_percentage": 15,
+        "swap_usage": "vm.swapusage: total = 1024.00M  used = 722.44M  free = 301.56M  (encrypted)",
+        "vm_stat": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                     4882.\nPages active:                                  38256.\nPages inactive:                                34163.\nPages speculative:                              3476.\nPages throttled:                                   0.\nPages wired down:                             313348.\nPages purgeable:                                   0.\n\"Translation faults\":                       53605604.\nPages copy-on-write:                        13256212.\nPages zero filled:                          22973121.\nPages reactivated:                           4914138.\nPages purged:                                1354815.\nFile-backed pages:                             30360.\nAnonymous pages:                               45535.\nPages stored in compressor:                   208835.\nPages occupied by compressor:                 101097.\nDecompressions:                              4086101.\nCompressions:                                5414285.\nPageins:                                     4290841.\nPageouts:                                       7817.\nSwapins:                                        2414.\nSwapouts:                                      48284."
+      },
+      "memory_after": {
+        "memory_pressure_output": "The system has 8589934592 (524288 pages with a page size of 16384).\n\nStats: \nPages free: 4486 \nPages purgeable: 2 \nPages purged: 1354821 \n\nSwap I/O:\nSwapins: 2414 \nSwapouts: 48284 \n\nPage Q counts:\nPages active: 38796 \nPages inactive: 34259 \nPages speculative: 3488 \nPages throttled: 0 \nPages wired down: 313349 \n\nCompressor Stats:\nPages used by compressor: 100846 \nPages decompressed: 4087506 \nPages compressed: 5415099 \n\nFile I/O:\nPageins: 4290899 \nPageouts: 7817 \n\nSystem-wide memory free percentage: 16%",
+        "system_wide_memory_free_percentage": 16,
+        "swap_usage": "vm.swapusage: total = 1024.00M  used = 722.44M  free = 301.56M  (encrypted)",
+        "vm_stat": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                     4316.\nPages active:                                  38776.\nPages inactive:                                34385.\nPages speculative:                              3501.\nPages throttled:                                   0.\nPages wired down:                             313349.\nPages purgeable:                                   2.\n\"Translation faults\":                       53610950.\nPages copy-on-write:                        13256595.\nPages zero filled:                          22973280.\nPages reactivated:                           4915592.\nPages purged:                                1354823.\nFile-backed pages:                             30470.\nAnonymous pages:                               46192.\nPages stored in compressor:                   208061.\nPages occupied by compressor:                 100895.\nDecompressions:                              4088564.\nCompressions:                                5416077.\nPageins:                                     4290966.\nPageouts:                                       7817.\nSwapins:                                        2414.\nSwapouts:                                      48284."
+      }
+    },
+    {
+      "stage": "revisit_embedding",
+      "model": "nomic-embed-text:latest",
+      "operation": "embedding",
+      "target_resident_before": true,
+      "loaded_models_before": [
+        "qwen2.5:3b",
+        "qwen2.5:1.5b",
+        "nomic-embed-text:latest"
+      ],
+      "loaded_models_after": [
+        "qwen2.5:3b",
+        "qwen2.5:1.5b",
+        "nomic-embed-text:latest"
+      ],
+      "runtime_models_after": [
+        {
+          "name": "qwen2.5:3b",
+          "model": "qwen2.5:3b",
+          "size": 2318747565,
+          "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+          "details": {
+            "parent_model": "",
+            "format": "gguf",
+            "family": "qwen2",
+            "families": [
+              "qwen2"
+            ],
+            "parameter_size": "3.1B",
+            "quantization_level": "Q4_K_M"
+          },
+          "expires_at": "2026-12-14T12:42:30.503346+05:30",
+          "size_vram": 2318747565,
+          "context_length": 8192,
+          "runner": "llamacpp"
+        },
+        {
+          "name": "qwen2.5:1.5b",
+          "model": "qwen2.5:1.5b",
+          "size": 1291006770,
+          "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+          "details": {
+            "parent_model": "",
+            "format": "gguf",
+            "family": "qwen2",
+            "families": [
+              "qwen2"
+            ],
+            "parameter_size": "1.5B",
+            "quantization_level": "Q4_K_M"
+          },
+          "expires_at": "2026-12-14T12:42:30.537556+05:30",
+          "size_vram": 1291006770,
+          "context_length": 8192,
+          "runner": "llamacpp"
+        },
+        {
+          "name": "nomic-embed-text:latest",
+          "model": "nomic-embed-text:latest",
+          "size": 336246865,
+          "digest": "0a109f422b47e3a30ba2b10eca18548e944e8a23073ee3f3e947efcf3c45e59f",
+          "details": {
+            "parent_model": "",
+            "format": "gguf",
+            "family": "nomic-bert",
+            "families": [
+              "nomic-bert"
+            ],
+            "parameter_size": "137M",
+            "quantization_level": "F16"
+          },
+          "expires_at": "2026-12-14T12:42:30.587378+05:30",
+          "size_vram": 336246865,
+          "context_length": 2048,
+          "runner": "llamacpp"
+        }
+      ],
+      "evicted_models": [],
+      "wall_time_seconds": 0.026627166000253055,
+      "load_duration_ns": 1631542,
+      "embedding_dimension": 768,
+      "runtime_allocation_bytes": 3946001200,
+      "memory_before": {
+        "memory_pressure_output": "The system has 8589934592 (524288 pages with a page size of 16384).\n\nStats: \nPages free: 4767 \nPages purgeable: 2 \nPages purged: 1354831 \n\nSwap I/O:\nSwapins: 2414 \nSwapouts: 48284 \n\nPage Q counts:\nPages active: 38323 \nPages inactive: 34233 \nPages speculative: 3517 \nPages throttled: 0 \nPages wired down: 313350 \n\nCompressor Stats:\nPages used by compressor: 101030 \nPages decompressed: 4089241 \nPages compressed: 5417123 \n\nFile I/O:\nPageins: 4291038 \nPageouts: 7820 \n\nSystem-wide memory free percentage: 16%",
+        "system_wide_memory_free_percentage": 16,
+        "swap_usage": "vm.swapusage: total = 1024.00M  used = 722.44M  free = 301.56M  (encrypted)",
+        "vm_stat": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                     4312.\nPages active:                                  38807.\nPages inactive:                                34422.\nPages speculative:                              3546.\nPages throttled:                                   0.\nPages wired down:                             313350.\nPages purgeable:                                   2.\n\"Translation faults\":                       53615424.\nPages copy-on-write:                        13256977.\nPages zero filled:                          22973451.\nPages reactivated:                           4918274.\nPages purged:                                1354833.\nFile-backed pages:                             30172.\nAnonymous pages:                               46603.\nPages stored in compressor:                   207661.\nPages occupied by compressor:                 100779.\nDecompressions:                              4090315.\nCompressions:                                5417410.\nPageins:                                     4291127.\nPageouts:                                       7820.\nSwapins:                                        2414.\nSwapouts:                                      48284."
+      },
+      "memory_after": {
+        "memory_pressure_output": "The system has 8589934592 (524288 pages with a page size of 16384).\n\nStats: \nPages free: 4622 \nPages purgeable: 0 \nPages purged: 1354837 \n\nSwap I/O:\nSwapins: 2414 \nSwapouts: 48284 \n\nPage Q counts:\nPages active: 37971 \nPages inactive: 36101 \nPages speculative: 2422 \nPages throttled: 0 \nPages wired down: 313363 \n\nCompressor Stats:\nPages used by compressor: 100742 \nPages decompressed: 4096515 \nPages compressed: 5423052 \n\nFile I/O:\nPageins: 4291490 \nPageouts: 7820 \n\nSystem-wide memory free percentage: 15%",
+        "system_wide_memory_free_percentage": 15,
+        "swap_usage": "vm.swapusage: total = 1024.00M  used = 722.44M  free = 301.56M  (encrypted)",
+        "vm_stat": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                     4885.\nPages active:                                  38268.\nPages inactive:                                35013.\nPages speculative:                              2451.\nPages throttled:                                   0.\nPages wired down:                             313363.\nPages purgeable:                                   2.\n\"Translation faults\":                       53628540.\nPages copy-on-write:                        13257348.\nPages zero filled:                          22973641.\nPages reactivated:                           4920274.\nPages purged:                                1354845.\nFile-backed pages:                             29416.\nAnonymous pages:                               46316.\nPages stored in compressor:                   207938.\nPages occupied by compressor:                 101239.\nDecompressions:                              4097829.\nCompressions:                                5425183.\nPageins:                                     4291609.\nPageouts:                                       7820.\nSwapins:                                        2414.\nSwapouts:                                      48284."
+      }
+    }
+  ],
+  "summary": {
+    "operations": 6,
+    "generation_preloads": 4,
+    "embedding_requests": 2,
+    "full_text_generation_requests": 0,
+    "maximum_observed_resident_models": 3,
+    "triple_residency_observed": true,
+    "total_observed_evictions": 0,
+    "maximum_observed_allocation_gib": 3.6749999970197678,
+    "resident_revisit_requests": 3,
+    "remaining_loaded_models": 0
+  },
+  "production_configuration_changed": false,
+  "limitations": [
+    "Sequential preload and embedding workload.",
+    "No concurrent inference requests.",
+    "No full generation workload.",
+    "Memory measurements are point-in-time snapshots.",
+    "Runtime allocation is not peak physical memory.",
+    "System-wide memory free percentage is not unused RAM.",
+    "Swap measurements include other system processes.",
+    "One execution sequence on one device."
+  ],
+  "residency_memory_analysis": {
+    "maximum_observed_resident_models": 3,
+    "triple_residency_observed": true,
+    "embedding_generation_co_residency": true,
+    "total_observed_evictions": 0,
+    "resident_revisit_requests": 3,
+    "maximum_observed_allocation_gib": 3.6749999970197678,
+    "initial_swap_used_mib": 628.19,
+    "maximum_observed_swap_used_mib": 722.44,
+    "final_swap_used_mib": 722.44,
+    "net_swap_change_mib": 94.25,
+    "maximum_observed_swap_increase_mib": 94.25,
+    "initial_memory_free_percentage": 72,
+    "minimum_observed_memory_free_percentage": 15,
+    "final_memory_free_percentage": 66,
+    "embedding_dimensions": [
+      768,
+      768
+    ]
+  },
+  "validation": {
+    "checks_passed": 75,
+    "checks_total": 75,
+    "details": [
+      {
+        "name": "Source report integrity",
+        "passed": true
+      },
+      {
+        "name": "Source validation passed",
+        "passed": true
+      },
+      {
+        "name": "Expected models",
+        "passed": true
+      },
+      {
+        "name": "Physical memory available",
+        "passed": true
+      },
+      {
+        "name": "Keep-alive configuration",
+        "passed": true
+      },
+      {
+        "name": "Generation context",
+        "passed": true
+      },
+      {
+        "name": "Operation count",
+        "passed": true
+      },
+      {
+        "name": "Expected operation sequence",
+        "passed": true
+      },
+      {
+        "name": "Initial runtime empty",
+        "passed": true
+      },
+      {
+        "name": "Initial memory snapshot",
+        "passed": true
+      },
+      {
+        "name": "Final memory snapshot",
+        "passed": true
+      },
+      {
+        "name": "Production configuration unchanged",
+        "passed": true
+      },
+      {
+        "name": "initial_large: expected resident models",
+        "passed": true
+      },
+      {
+        "name": "initial_large: target residency consistency",
+        "passed": true
+      },
+      {
+        "name": "initial_large: requested model loaded",
+        "passed": true
+      },
+      {
+        "name": "initial_large: eviction consistency",
+        "passed": true
+      },
+      {
+        "name": "initial_large: valid latency",
+        "passed": true
+      },
+      {
+        "name": "initial_large: runtime model consistency",
+        "passed": true
+      },
+      {
+        "name": "initial_large: runtime allocation consistency",
+        "passed": true
+      },
+      {
+        "name": "initial_large: valid memory snapshots",
+        "passed": true
+      },
+      {
+        "name": "initial_large: generation context verified",
+        "passed": true
+      },
+      {
+        "name": "initial_small: expected resident models",
+        "passed": true
+      },
+      {
+        "name": "initial_small: target residency consistency",
+        "passed": true
+      },
+      {
+        "name": "initial_small: requested model loaded",
+        "passed": true
+      },
+      {
+        "name": "initial_small: eviction consistency",
+        "passed": true
+      },
+      {
+        "name": "initial_small: valid latency",
+        "passed": true
+      },
+      {
+        "name": "initial_small: runtime model consistency",
+        "passed": true
+      },
+      {
+        "name": "initial_small: runtime allocation consistency",
+        "passed": true
+      },
+      {
+        "name": "initial_small: valid memory snapshots",
+        "passed": true
+      },
+      {
+        "name": "initial_small: generation context verified",
+        "passed": true
+      },
+      {
+        "name": "initial_embedding: expected resident models",
+        "passed": true
+      },
+      {
+        "name": "initial_embedding: target residency consistency",
+        "passed": true
+      },
+      {
+        "name": "initial_embedding: requested model loaded",
+        "passed": true
+      },
+      {
+        "name": "initial_embedding: eviction consistency",
+        "passed": true
+      },
+      {
+        "name": "initial_embedding: valid latency",
+        "passed": true
+      },
+      {
+        "name": "initial_embedding: runtime model consistency",
+        "passed": true
+      },
+      {
+        "name": "initial_embedding: runtime allocation consistency",
+        "passed": true
+      },
+      {
+        "name": "initial_embedding: valid memory snapshots",
+        "passed": true
+      },
+      {
+        "name": "initial_embedding: embedding dimension",
+        "passed": true
+      },
+      {
+        "name": "revisit_large: expected resident models",
+        "passed": true
+      },
+      {
+        "name": "revisit_large: target residency consistency",
+        "passed": true
+      },
+      {
+        "name": "revisit_large: requested model loaded",
+        "passed": true
+      },
+      {
+        "name": "revisit_large: eviction consistency",
+        "passed": true
+      },
+      {
+        "name": "revisit_large: valid latency",
+        "passed": true
+      },
+      {
+        "name": "revisit_large: runtime model consistency",
+        "passed": true
+      },
+      {
+        "name": "revisit_large: runtime allocation consistency",
+        "passed": true
+      },
+      {
+        "name": "revisit_large: valid memory snapshots",
+        "passed": true
+      },
+      {
+        "name": "revisit_large: generation context verified",
+        "passed": true
+      },
+      {
+        "name": "revisit_small: expected resident models",
+        "passed": true
+      },
+      {
+        "name": "revisit_small: target residency consistency",
+        "passed": true
+      },
+      {
+        "name": "revisit_small: requested model loaded",
+        "passed": true
+      },
+      {
+        "name": "revisit_small: eviction consistency",
+        "passed": true
+      },
+      {
+        "name": "revisit_small: valid latency",
+        "passed": true
+      },
+      {
+        "name": "revisit_small: runtime model consistency",
+        "passed": true
+      },
+      {
+        "name": "revisit_small: runtime allocation consistency",
+        "passed": true
+      },
+      {
+        "name": "revisit_small: valid memory snapshots",
+        "passed": true
+      },
+      {
+        "name": "revisit_small: generation context verified",
+        "passed": true
+      },
+      {
+        "name": "revisit_embedding: expected resident models",
+        "passed": true
+      },
+      {
+        "name": "revisit_embedding: target residency consistency",
+        "passed": true
+      },
+      {
+        "name": "revisit_embedding: requested model loaded",
+        "passed": true
+      },
+      {
+        "name": "revisit_embedding: eviction consistency",
+        "passed": true
+      },
+      {
+        "name": "revisit_embedding: valid latency",
+        "passed": true
+      },
+      {
+        "name": "revisit_embedding: runtime model consistency",
+        "passed": true
+      },
+      {
+        "name": "revisit_embedding: runtime allocation consistency",
+        "passed": true
+      },
+      {
+        "name": "revisit_embedding: valid memory snapshots",
+        "passed": true
+      },
+      {
+        "name": "revisit_embedding: embedding dimension",
+        "passed": true
+      },
+      {
+        "name": "Summary consistency: maximum_observed_resident_models",
+        "passed": true
+      },
+      {
+        "name": "Summary consistency: triple_residency_observed",
+        "passed": true
+      },
+      {
+        "name": "Summary consistency: total_observed_evictions",
+        "passed": true
+      },
+      {
+        "name": "Summary consistency: resident_revisit_requests",
+        "passed": true
+      },
+      {
+        "name": "Allocation summary consistency",
+        "passed": true
+      },
+      {
+        "name": "Generation preload count",
+        "passed": true
+      },
+      {
+        "name": "Embedding request count",
+        "passed": true
+      },
+      {
+        "name": "No full generation requests",
+        "passed": true
+      },
+      {
+        "name": "Final cleanup recorded",
+        "passed": true
+      }
+    ],
+    "status": "PASS"
+  },
+  "embedding_residency_evaluated": true,
+  "peak_physical_memory_verified": false,
+  "concurrent_workload_verified": false,
+  "production_optimization_approved": false
+}

@@ -1484,6 +1484,134 @@ Verified results at module completion:
 - Human approval remains mandatory for remediation recommendations.
 - Final production model selection remains deferred.
 
+## Advanced Model Engineering — Quantization and Inference Optimization
+
+This module evaluates local LLM inference efficiency on resource-constrained hardware while preserving existing context safety, structured generation validation, and human approval boundaries.
+
+### Optimization Capabilities
+
+- Comparative weight quantization evaluation using Q4_K_M, Q5_K_M, and Q8_0.
+- Historical KV-cache precision assessment using f16, q8_0, and q4_0.
+- Context window and generation budget compatibility analysis.
+- Output token budget and temperature experiments.
+- Cold and warm inference performance measurement.
+- Model keep-alive, idle expiration, switching, and residency evaluation.
+- Request-level latency, generation throughput, and runtime allocation analysis.
+- Structured output reliability and semantic quality assessment.
+- Evidence-based configuration recommendations with explicit production approval boundaries.
+
+### Weight Quantization Evaluation
+
+The Qwen2.5 1.5B model was evaluated across three weight quantization variants using controlled sequential inference.
+
+| Quantization | Storage (GiB) | Observed runtime allocation (GiB) | Median warm latency (s) | Generation throughput (tokens/s) |
+|---|---:|---:|---:|---:|
+| Q4_K_M | 0.918 | 1.273 | 15.912 | 44.67 |
+| Q5_K_M | 1.048 | 1.403 | 15.401 | 28.91 |
+| Q8_0 | 1.534 | 1.818 | 16.432 | 30.75 |
+
+The evaluation included 12 performance requests and 54 structured agent benchmark executions.
+
+Q4_K_M remains the preferred experimental efficiency candidate. Q5_K_M remains an alternative candidate. These observations do not establish universal performance rankings or final production model selection.
+
+### Generation Parameter Optimization
+
+Output token budgets of 128, 192, 256, and 768 were assessed using historical and new benchmark evidence.
+
+- The 128-token budget introduced additional generation failures.
+- The 256-token budget retained the observed execution success rate of the reference configuration.
+- Reducing the maximum output budget from 768 to 256 represents a 66.67% reduction in the configured limit, not a measured reduction in actual inference cost or latency.
+- Temperature 0 remains the reference configuration.
+- Temperature 0.1 remains an experimental alternative.
+- Automatic temperature fallback is not approved.
+
+### Context Window Optimization
+
+Historical prompt token measurements were evaluated against alternative context and output budget configurations.
+
+The production client retains its conservative UTF-8 byte-based input token estimator and 512-token safety margin.
+
+A reduced-context experiment introduced 18 additional execution failures because the conservative estimator rejected prompts before inference.
+
+These failures do not demonstrate actual model context overflow or semantic quality degradation. Model-aware tokenization requires separate validation before replacing the existing safety mechanism.
+
+### KV-Cache and Model Lifecycle Optimization
+
+- f16 remains the reference KV-cache precision.
+- q8_0 remains a candidate for further evaluation.
+- q4_0 is not approved as a general replacement.
+- Warm inference and model retention were evaluated against cold loading and repeated model switching.
+- Model residency experiments demonstrated that multiple models could remain loaded on the tested hardware.
+- Model residency does not establish concurrent inference capacity.
+- The optimal idle timeout and effective production KV-cache configuration remain unverified.
+
+### Configuration Comparison
+
+| Configuration | Context window | Maximum output tokens | Observed model-dependent execution success | Decision |
+|---|---:|---:|---:|---|
+| Historical reference | 8192 | 768 | 90.625% (87/96) | Retain production defaults |
+| Candidate A | 8192 | 256 | 90.625% (29/32) | Provisional experimental candidate |
+| Candidate B | 4096 | 256 | 34.375% (11/32) | Reject under current estimator |
+
+The historical reference used three repetitions per case, while the experimental candidates used one repetition per case.
+
+The benchmark configurations used temperature 0, seed 42, and no automatic retries. The existing production client retry configuration remains unchanged.
+
+Candidate A has not been approved for production deployment. Candidate B was rejected because of conservative context budget enforcement.
+
+### Generation Termination Observability
+
+Generation-limit failures continue to raise the existing LLMResponseError exception.
+
+The client now preserves selected generation metadata, including:
+
+- Prompt and generated token counts.
+- Total and model loading durations.
+- Prompt evaluation and generation durations.
+- Generation termination reason.
+
+The benchmark captures this metadata for failed requests and calculates generation throughput when valid token counts and durations are available.
+
+Truncated responses remain rejected. Existing exception propagation and context safety behavior are preserved.
+
+### Optimization Evidence and Testing
+
+- 42 optimization evidence reports retained.
+- 1,585 previously completed optimization validation checks.
+- 60 recognized source hash relationships verified during final dependency validation.
+- 180 passing targeted LLM client and benchmark regression tests.
+- Eight new termination-specific regression test executions.
+- 2,306 passing full-project automated tests and two expected failures.
+
+Key evidence artifacts are available under evaluation/reports/:
+
+- inference_optimization_baseline.json
+- weight_quantization_experiment.json
+- weight_quantization_structured_comparison.json
+- generation_parameter_optimization_decision.json
+- context_window_compatibility.json
+- kv_cache_historical_assessment.json
+- lifecycle_optimization_decision.json
+- quality_performance_tradeoff_decision.json
+- optimization_configuration_comparison.json
+- optimization_final_recommendations.json
+
+### Optimization Limitations and Production Boundaries
+
+- Measurements are specific to the tested local hardware, models, prompts, and runtime conditions.
+- Historical runtime equivalence has not been independently established.
+- Some historical raw context and KV-cache experiment evidence is unavailable.
+- Eight comparative source links lack recognized hash verification in the final integrity check.
+- Source path corrections and dependent hash updates preserved the verified benchmark report contents.
+- Semantic assessment and judgment reuse do not constitute an independent semantic audit.
+- Latency improvement from reduced generation limits has not been established.
+- Concurrent inference capacity and peak physical memory usage remain unverified.
+- Combined optimization configuration approval and independent holdout quality evaluation remain pending.
+- Fourteen production validation requirements remain outstanding.
+- Production model selection, automatic routing, and automatic fallback remain unapproved.
+
+The optimization module is experimentally complete. Production configuration defaults remain unchanged, and all optimization recommendations remain provisional.
+
 ## Security and Data Handling
 
 - Keep environment files, credentials, tokens, and secrets outside version control.
@@ -1594,8 +1722,19 @@ Ignoring a file in Git does not remove previously committed copies from reposito
 - [x] Provisional agent-specific model selection.
 - [x] Benchmark report preservation and provenance validation.
 - [x] 94 passing benchmark-specific tests.
-- [x] 2,298 passing regression tests and 2 expected failures.
-- [ ] Quantization and inference optimization.
+- [x] 2,306 passing regression tests and 2 expected failures.
+- [x] Quantization and inference optimization experiments.
+- [x] Comparative weight quantization evaluation.
+- [x] KV-cache precision assessment.
+- [x] Generation budget and temperature optimization.
+- [x] Context window compatibility evaluation.
+- [x] Model lifecycle and residency experiments.
+- [x] Structured output and optimization quality assessment.
+- [x] Failed generation metadata preservation.
+- [x] Optimization evidence provenance validation with documented limitations.
+- [x] 180 passing targeted LLM client and benchmark regression tests.
+- [ ] Independent optimization semantic audit.
+- [ ] Production optimization configuration approval.
 - [ ] Dynamic model routing.
 - [ ] Automatic model fallback.
 - [ ] Comprehensive structured generation reliability improvements.

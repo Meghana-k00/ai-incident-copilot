@@ -660,3 +660,81 @@ def test_context_budget_error_excludes_prompt_content():
     assert secret not in message
     assert "Estimated input tokens:" in message
     assert "Available input tokens:" in message
+
+@pytest.mark.parametrize(
+    "response",
+    [
+        '{"answer": "Incomplete',
+        '{"answer": "Complete JSON"}',
+    ],
+)
+def test_generation_limit_preserves_metadata(response):
+    client = OllamaClient(max_retries=0)
+
+    payload = {
+        "done": True,
+        "done_reason": "length",
+        "response": response,
+        "prompt_eval_count": 420,
+        "eval_count": 128,
+        "total_duration": 4000000000,
+        "load_duration": 100000000,
+        "prompt_eval_duration": 500000000,
+        "eval_duration": 3200000000,
+    }
+
+    with patch(
+        "src.llm_client.urllib.request.urlopen",
+        return_value=make_response(payload),
+    ):
+        with pytest.raises(
+            LLMResponseError,
+            match="generation limit",
+        ) as captured:
+            client.generate_structured(
+                "Analyze the incident.",
+                EvidenceAgentOutput,
+            )
+
+    metadata = captured.value.generation_metadata
+
+    assert metadata == {
+        "prompt_eval_count": 420,
+        "eval_count": 128,
+        "total_duration": 4000000000,
+        "load_duration": 100000000,
+        "prompt_eval_duration": 500000000,
+        "eval_duration": 3200000000,
+        "done_reason": "length",
+    }
+
+    assert "response" not in metadata
+
+
+def test_generation_limit_missing_metadata():
+    client = OllamaClient(max_retries=0)
+
+    payload = {
+        "done": True,
+        "done_reason": "length",
+    }
+
+    with patch(
+        "src.llm_client.urllib.request.urlopen",
+        return_value=make_response(payload),
+    ):
+        with pytest.raises(
+            LLMResponseError,
+            match="generation limit",
+        ) as captured:
+            client.generate_structured(
+                "Analyze the incident.",
+                EvidenceAgentOutput,
+            )
+
+    metadata = captured.value.generation_metadata
+
+    assert metadata["done_reason"] == "length"
+    assert metadata["eval_count"] is None
+    assert metadata["eval_duration"] is None
+    assert "response" not in metadata

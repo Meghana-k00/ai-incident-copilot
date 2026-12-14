@@ -1,0 +1,299 @@
+{
+  "evaluation_type": "historical_kv_cache_quality_assessment",
+  "evidence_source": "Previously reported experimental measurements",
+  "evidence_status": "RECONSTRUCTED_SUMMARY",
+  "original_raw_report_available": false,
+  "raw_runtime_metadata_recovered": false,
+  "historical_executions": 24,
+  "new_inference_executions": 0,
+  "configuration": {
+    "num_ctx": 8192,
+    "num_predict": 768,
+    "temperature": 0,
+    "seed": 42,
+    "flash_attention": true
+  },
+  "measurements": {
+    "qwen2.5:1.5b": {
+      "f16": {
+        "cache_mib": 224,
+        "runtime_allocation_gib": 1.202,
+        "median_warm_latency_seconds": 17.451,
+        "generation_tokens_per_second": 40.716,
+        "matching_reference_outputs": 4,
+        "stop_terminations": 4,
+        "length_terminations": 0,
+        "executions": 4,
+        "cache_memory_reduction_percent": 0.0,
+        "runtime_allocation_reduction_percent": 0.0
+      },
+      "q8_0": {
+        "cache_mib": 119,
+        "runtime_allocation_gib": 1.173,
+        "median_warm_latency_seconds": 15.421,
+        "generation_tokens_per_second": 36.911,
+        "matching_reference_outputs": 0,
+        "stop_terminations": 4,
+        "length_terminations": 0,
+        "executions": 4,
+        "cache_memory_reduction_percent": 46.875,
+        "runtime_allocation_reduction_percent": 2.413
+      },
+      "q4_0": {
+        "cache_mib": 63,
+        "runtime_allocation_gib": 1.118,
+        "median_warm_latency_seconds": 21.05,
+        "generation_tokens_per_second": 36.556,
+        "matching_reference_outputs": 0,
+        "stop_terminations": 0,
+        "length_terminations": 4,
+        "executions": 4,
+        "cache_memory_reduction_percent": 71.875,
+        "runtime_allocation_reduction_percent": 6.988
+      }
+    },
+    "qwen2.5:3b": {
+      "f16": {
+        "cache_mib": 288,
+        "runtime_allocation_gib": 2.16,
+        "median_warm_latency_seconds": 17.898,
+        "generation_tokens_per_second": 20.82,
+        "matching_reference_outputs": 4,
+        "stop_terminations": 4,
+        "length_terminations": 0,
+        "executions": 4,
+        "cache_memory_reduction_percent": 0.0,
+        "runtime_allocation_reduction_percent": 0.0
+      },
+      "q8_0": {
+        "cache_mib": 153,
+        "runtime_allocation_gib": 2.03,
+        "median_warm_latency_seconds": 19.729,
+        "generation_tokens_per_second": 20.037,
+        "matching_reference_outputs": 0,
+        "stop_terminations": 4,
+        "length_terminations": 0,
+        "executions": 4,
+        "cache_memory_reduction_percent": 46.875,
+        "runtime_allocation_reduction_percent": 6.019
+      },
+      "q4_0": {
+        "cache_mib": 81,
+        "runtime_allocation_gib": 1.96,
+        "median_warm_latency_seconds": 18.642,
+        "generation_tokens_per_second": 20.292,
+        "matching_reference_outputs": 0,
+        "stop_terminations": 4,
+        "length_terminations": 0,
+        "executions": 4,
+        "cache_memory_reduction_percent": 71.875,
+        "runtime_allocation_reduction_percent": 9.259
+      }
+    }
+  },
+  "decisions": {
+    "qwen2.5:1.5b": {
+      "f16": "RETAIN_REFERENCE",
+      "q8_0": "RETAIN_FOR_FURTHER_EVALUATION",
+      "q4_0": "EXCLUDE_CURRENT_CANDIDATE"
+    },
+    "qwen2.5:3b": {
+      "f16": "RETAIN_REFERENCE",
+      "q8_0": "RETAIN_FOR_FURTHER_EVALUATION",
+      "q4_0": "DEFER_PENDING_QUALITY_EVIDENCE"
+    }
+  },
+  "validation": {
+    "checks_passed": 43,
+    "checks_total": 43,
+    "details": [
+      {
+        "name": "qwen2.5:1.5b/f16: termination coverage",
+        "passed": true
+      },
+      {
+        "name": "qwen2.5:1.5b/f16: output matching range",
+        "passed": true
+      },
+      {
+        "name": "qwen2.5:1.5b/f16: positive cache allocation",
+        "passed": true
+      },
+      {
+        "name": "qwen2.5:1.5b/f16: positive runtime allocation",
+        "passed": true
+      },
+      {
+        "name": "qwen2.5:1.5b/f16: positive latency",
+        "passed": true
+      },
+      {
+        "name": "qwen2.5:1.5b/f16: positive throughput",
+        "passed": true
+      },
+      {
+        "name": "qwen2.5:1.5b/q8_0: termination coverage",
+        "passed": true
+      },
+      {
+        "name": "qwen2.5:1.5b/q8_0: output matching range",
+        "passed": true
+      },
+      {
+        "name": "qwen2.5:1.5b/q8_0: positive cache allocation",
+        "passed": true
+      },
+      {
+        "name": "qwen2.5:1.5b/q8_0: positive runtime allocation",
+        "passed": true
+      },
+      {
+        "name": "qwen2.5:1.5b/q8_0: positive latency",
+        "passed": true
+      },
+      {
+        "name": "qwen2.5:1.5b/q8_0: positive throughput",
+        "passed": true
+      },
+      {
+        "name": "qwen2.5:1.5b/q4_0: termination coverage",
+        "passed": true
+      },
+      {
+        "name": "qwen2.5:1.5b/q4_0: output matching range",
+        "passed": true
+      },
+      {
+        "name": "qwen2.5:1.5b/q4_0: positive cache allocation",
+        "passed": true
+      },
+      {
+        "name": "qwen2.5:1.5b/q4_0: positive runtime allocation",
+        "passed": true
+      },
+      {
+        "name": "qwen2.5:1.5b/q4_0: positive latency",
+        "passed": true
+      },
+      {
+        "name": "qwen2.5:1.5b/q4_0: positive throughput",
+        "passed": true
+      },
+      {
+        "name": "qwen2.5:1.5b: cache precision ordering",
+        "passed": true
+      },
+      {
+        "name": "qwen2.5:1.5b: reference termination",
+        "passed": true
+      },
+      {
+        "name": "qwen2.5:1.5b: reference output consistency",
+        "passed": true
+      },
+      {
+        "name": "qwen2.5:3b/f16: termination coverage",
+        "passed": true
+      },
+      {
+        "name": "qwen2.5:3b/f16: output matching range",
+        "passed": true
+      },
+      {
+        "name": "qwen2.5:3b/f16: positive cache allocation",
+        "passed": true
+      },
+      {
+        "name": "qwen2.5:3b/f16: positive runtime allocation",
+        "passed": true
+      },
+      {
+        "name": "qwen2.5:3b/f16: positive latency",
+        "passed": true
+      },
+      {
+        "name": "qwen2.5:3b/f16: positive throughput",
+        "passed": true
+      },
+      {
+        "name": "qwen2.5:3b/q8_0: termination coverage",
+        "passed": true
+      },
+      {
+        "name": "qwen2.5:3b/q8_0: output matching range",
+        "passed": true
+      },
+      {
+        "name": "qwen2.5:3b/q8_0: positive cache allocation",
+        "passed": true
+      },
+      {
+        "name": "qwen2.5:3b/q8_0: positive runtime allocation",
+        "passed": true
+      },
+      {
+        "name": "qwen2.5:3b/q8_0: positive latency",
+        "passed": true
+      },
+      {
+        "name": "qwen2.5:3b/q8_0: positive throughput",
+        "passed": true
+      },
+      {
+        "name": "qwen2.5:3b/q4_0: termination coverage",
+        "passed": true
+      },
+      {
+        "name": "qwen2.5:3b/q4_0: output matching range",
+        "passed": true
+      },
+      {
+        "name": "qwen2.5:3b/q4_0: positive cache allocation",
+        "passed": true
+      },
+      {
+        "name": "qwen2.5:3b/q4_0: positive runtime allocation",
+        "passed": true
+      },
+      {
+        "name": "qwen2.5:3b/q4_0: positive latency",
+        "passed": true
+      },
+      {
+        "name": "qwen2.5:3b/q4_0: positive throughput",
+        "passed": true
+      },
+      {
+        "name": "qwen2.5:3b: cache precision ordering",
+        "passed": true
+      },
+      {
+        "name": "qwen2.5:3b: reference termination",
+        "passed": true
+      },
+      {
+        "name": "qwen2.5:3b: reference output consistency",
+        "passed": true
+      },
+      {
+        "name": "Historical execution coverage",
+        "passed": true
+      }
+    ],
+    "status": "PASS",
+    "scope": "Reconstructed summary consistency only"
+  },
+  "structured_agent_quality_verified": false,
+  "semantic_quality_verified": false,
+  "production_optimization_approved": false,
+  "production_configuration_changed": false,
+  "limitations": [
+    "Original temporary experimental report was lost.",
+    "Measurements are transcribed historical summaries.",
+    "Latency and throughput measurements are rounded.",
+    "Original raw response hashes are unavailable.",
+    "Backend batch settings differed across experiments.",
+    "Output differences do not prove semantic degradation.",
+    "Structured agent compatibility remains unverified."
+  ]
+}

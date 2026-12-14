@@ -1,0 +1,44 @@
+{
+  "evaluation_type": "structured_weight_quantization_benchmark",
+  "reference_report": "evaluation/reports/model_benchmark_full.json",
+  "quantization_source_report": "evaluation/reports/weight_quantization_experiment.json",
+  "quantization_source_sha256": "4da522c47445ed26d632460e2d8840bda6cbb5a3997ee7abf4c0efdccb8b776d",
+  "dataset_sha256": "709a5ef001f98bcc8cc54367985698ea56973f4fdc52736373cd46001fbb0430",
+  "configuration": {
+    "num_ctx": 8192,
+    "num_predict": 768,
+    "temperature": 0,
+    "seed": 42
+  },
+  "variants": {
+    "Q4_K_M": "qwen2.5:1.5b",
+    "Q5_K_M": "qwen2.5:1.5b-instruct-q5_K_M",
+    "Q8_0": "qwen2.5:1.5b-instruct-q8_0"
+  },
+  "variant_reports": {
+    "Q4_K_M": "evaluation/reports/weight_quantization_structured_q4_k_m.json",
+    "Q5_K_M": "evaluation/reports/weight_quantization_structured_q5_k_m.json",
+    "Q8_0": "evaluation/reports/weight_quantization_structured_q8_0.json"
+  },
+  "variant_report_sha256": {
+    "Q4_K_M": "fe5ab769ee9fb2377e36b1c2ccf14c366484147e50d14dcdd2ebe04280edff6e",
+    "Q5_K_M": "3582cb6bf1d0c42ab692e105a2f4b044638f56a297f7bf363d007b0ff990e9f9",
+    "Q8_0": "93c4af16b965edc1cc98d0aa6a328e039ed8d3b48277700b888386929ba513ef"
+  },
+  "repetitions_per_case": 1,
+  "total_executions": 54,
+  "new_executions": 54,
+  "reused_executions": 0,
+  "deterministic_executions": 6,
+  "model_dependent_executions": 48,
+  "benchmark_configuration_restored": true,
+  "production_configuration_changed": false,
+  "semantic_quality_verified": false,
+  "limitations": [
+    "One repetition per benchmark case.",
+    "Existing regression dataset, not independent holdout.",
+    "Fixed variant execution order.",
+    "Cross-seed stability not evaluated.",
+    "Execution success does not establish semantic quality."
+  ]
+}

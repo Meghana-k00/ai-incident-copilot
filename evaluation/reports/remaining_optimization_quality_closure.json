@@ -1,0 +1,231 @@
+{
+  "evaluation_type": "remaining_optimization_quality_closure",
+  "phase": "147.4.8.7",
+  "status": "COMPLETED",
+  "decision_status": "PROVISIONAL",
+  "source_reports": {
+    "generation": "evaluation/reports/generation_parameter_semantic_review.json",
+    "generation_decision": "evaluation/reports/generation_parameter_optimization_decision.json",
+    "context": "evaluation/reports/context_window_compatibility.json",
+    "kv_cache": "evaluation/reports/kv_cache_historical_assessment.json",
+    "lifecycle": "evaluation/reports/lifecycle_quality_assessment.json"
+  },
+  "source_sha256": {
+    "generation": "ed121595a46bb0315a8981ee3acf554ede1c40770d898bbc597624aad0c4dc85",
+    "generation_decision": "8ad108a91cc0b1e6f6c70c40878f81f2ec385fa6301c920e0cce92538867df27",
+    "context": "35633426e4d5aab375bf5dacdfad3532abc86bc95931636686570e305d8b2afc",
+    "kv_cache": "755723a485e21ba12f37ab800c3095e75f235498315dcc8f00fe280a78954629",
+    "lifecycle": "ae489d43f8195434591540f583d0c4bb5fcd617ef80c8b748f9ca71a5da0319f"
+  },
+  "assessment_areas_completed": [
+    "generation_parameter_quality",
+    "context_window_compatibility",
+    "kv_cache_quality",
+    "model_lifecycle_quality"
+  ],
+  "recommendations": {
+    "preferred_experimental_num_predict": 256,
+    "reference_temperature": 0,
+    "alternative_temperature": 0.1,
+    "automatic_temperature_fallback_approved": false,
+    "production_reference_num_ctx": 8192,
+    "alternative_num_ctx": 4096,
+    "reference_kv_cache_precision": "f16",
+    "alternative_kv_cache_precision": "q8_0",
+    "kv_cache_decisions": {
+      "qwen2.5:1.5b": {
+        "f16": "RETAIN_REFERENCE",
+        "q8_0": "RETAIN_FOR_FURTHER_EVALUATION",
+        "q4_0": "EXCLUDE_CURRENT_CANDIDATE"
+      },
+      "qwen2.5:3b": {
+        "f16": "RETAIN_REFERENCE",
+        "q8_0": "RETAIN_FOR_FURTHER_EVALUATION",
+        "q4_0": "DEFER_PENDING_QUALITY_EVIDENCE"
+      }
+    },
+    "reference_keep_alive": "5m",
+    "prefer_resident_models_when_appropriate": true,
+    "mandatory_triple_residency": false
+  },
+  "pending_validation": {
+    "generation_semantic_review_independent_audit": true,
+    "cross_seed_stability": true,
+    "joint_parameter_configuration": true,
+    "reduced_context_runtime_compatibility": true,
+    "reduced_context_semantic_quality": true,
+    "quantized_kv_structured_agent_quality": true,
+    "quantized_kv_semantic_quality": true,
+    "heterogeneous_agent_workflow": true,
+    "concurrent_inference_capacity": true,
+    "peak_physical_memory": true,
+    "optimal_idle_timeout": true
+  },
+  "validation": {
+    "checks_passed": 37,
+    "checks_total": 37,
+    "status": "PASS",
+    "details": [
+      {
+        "name": "generation: valid JSON object",
+        "passed": true
+      },
+      {
+        "name": "generation_decision: valid JSON object",
+        "passed": true
+      },
+      {
+        "name": "context: valid JSON object",
+        "passed": true
+      },
+      {
+        "name": "kv_cache: valid JSON object",
+        "passed": true
+      },
+      {
+        "name": "lifecycle: valid JSON object",
+        "passed": true
+      },
+      {
+        "name": "Preferred experimental output budget",
+        "passed": true
+      },
+      {
+        "name": "Reference temperature retained",
+        "passed": true
+      },
+      {
+        "name": "Generation production optimization not approved",
+        "passed": true
+      },
+      {
+        "name": "Historical context request coverage",
+        "passed": true
+      },
+      {
+        "name": "No missing historical prompt counts",
+        "passed": true
+      },
+      {
+        "name": "Maximum historical prompt count",
+        "passed": true
+      },
+      {
+        "name": "Six context configurations evaluated",
+        "passed": true
+      },
+      {
+        "name": "2048 context with 768 output incompatible",
+        "passed": true
+      },
+      {
+        "name": "2048 context with 256 output limited headroom",
+        "passed": true
+      },
+      {
+        "name": "4096 context with 256 output historical compatibility",
+        "passed": true
+      },
+      {
+        "name": "Context runtime compatibility not claimed",
+        "passed": true
+      },
+      {
+        "name": "KV cache historical coverage",
+        "passed": true
+      },
+      {
+        "name": "KV cache consistency validation",
+        "passed": true
+      },
+      {
+        "name": "KV cache evidence correctly classified",
+        "passed": true
+      },
+      {
+        "name": "KV cache raw report not recovered",
+        "passed": true
+      },
+      {
+        "name": "1.5B Q4 cache candidate excluded",
+        "passed": true
+      },
+      {
+        "name": "KV cache semantic quality not claimed",
+        "passed": true
+      },
+      {
+        "name": "Lifecycle validation",
+        "passed": true
+      },
+      {
+        "name": "Five lifecycle experiments assessed",
+        "passed": true
+      },
+      {
+        "name": "Two lifecycle models assessed",
+        "passed": true
+      },
+      {
+        "name": "qwen2.5:1.5b: retention output consistency",
+        "passed": true
+      },
+      {
+        "name": "qwen2.5:1.5b: switching output consistency",
+        "passed": true
+      },
+      {
+        "name": "qwen2.5:3b: retention output consistency",
+        "passed": true
+      },
+      {
+        "name": "qwen2.5:3b: switching output consistency",
+        "passed": true
+      },
+      {
+        "name": "Heterogeneous workflow validation pending",
+        "passed": true
+      },
+      {
+        "name": "Concurrent inference not approved",
+        "passed": true
+      },
+      {
+        "name": "context: production configuration unchanged",
+        "passed": true
+      },
+      {
+        "name": "context: production optimization not approved",
+        "passed": true
+      },
+      {
+        "name": "kv_cache: production configuration unchanged",
+        "passed": true
+      },
+      {
+        "name": "kv_cache: production optimization not approved",
+        "passed": true
+      },
+      {
+        "name": "lifecycle: production configuration unchanged",
+        "passed": true
+      },
+      {
+        "name": "lifecycle: production optimization not approved",
+        "passed": true
+      }
+    ]
+  },
+  "new_inference_executions": 0,
+  "production_optimization_approved": false,
+  "production_configuration_changed": false,
+  "next_step": "147.4.8.8",
+  "next_step_name": "Quality-Performance Trade-off Consolidation",
+  "limitations": [
+    "Generation semantic report is included as evidence; its individual judgments are not independently revalidated by this closure script.",
+    "Context compatibility is historical and not runtime validation.",
+    "KV cache measurements are reconstructed summaries.",
+    "Lifecycle output consistency is not semantic validation.",
+    "Individual optimization candidates have not been validated as a combined production configuration."
+  ]
+}

@@ -165,6 +165,43 @@ class BenchmarkOllamaClient(OllamaClient):
         except Exception as exc:
             metrics["error_type"] = type(exc).__name__
             metrics["error_message"] = str(exc)
+
+            metadata = getattr(
+                exc,
+                "generation_metadata",
+                None,
+            )
+
+            if isinstance(metadata, dict):
+                for field in (
+                    "prompt_eval_count",
+                    "eval_count",
+                    "total_duration",
+                    "load_duration",
+                    "prompt_eval_duration",
+                    "eval_duration",
+                    "done_reason",
+                ):
+                    metrics[field] = metadata.get(field)
+
+                generation_tokens = metadata.get("eval_count")
+                generation_duration = metadata.get("eval_duration")
+
+                metrics["tokens_per_second"] = None
+
+                if (
+                    isinstance(generation_tokens, int)
+                    and isinstance(generation_duration, int)
+                    and generation_tokens >= 0
+                    and generation_duration > 0
+                ):
+                    metrics["tokens_per_second"] = round(
+                        generation_tokens
+                        * 1_000_000_000
+                        / generation_duration,
+                        3,
+                    )
+
             raise
 
         finally:

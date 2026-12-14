@@ -1,0 +1,408 @@
+{
+  "evaluation_type": "historical_generation_termination_analysis",
+  "source_reports": {
+    "budget_768": "evaluation/reports/model_benchmark_full.json",
+    "budget_128": "evaluation/reports/generation_budget_128.json",
+    "budget_192": "evaluation/reports/generation_budget_192.json",
+    "budget_256": "evaluation/reports/generation_budget_256.json",
+    "temperature_0.1": "evaluation/reports/temperature_experiment_0_1.json",
+    "temperature_0.3": "evaluation/reports/temperature_experiment_0_3.json",
+    "temperature_0.7": "evaluation/reports/temperature_experiment_0_7.json"
+  },
+  "source_sha256": {
+    "budget_768": "01fdbbeb59b35602e3e89e575992457024290e37f37339535aaa29797cba8b7b",
+    "budget_128": "6f0876fe0833b87776ccf9550ee72293bc98227a95208271aec4e4fd734a7c14",
+    "budget_192": "4166ab2997a0572ce807c796fc576092f46da7ee1643fd2e77a7e4cfa918b75b",
+    "budget_256": "51b2a0a049d16d59f11403d32272e20af724759c3aae3c3ad84787cf14a1a27f",
+    "temperature_0.1": "9ecf87ac8101b7eb54f7378c652ebe7ca4d5c16612631e50c6d11fe53ce7e807",
+    "temperature_0.3": "9854ee9703a0df152ecade80fe92aaace99ba937f2de463ad2c1de42317f6331",
+    "temperature_0.7": "8659fb74278fe2ccb6091b9461d6e4b5025d82941dea7d3a1344c42b7912ca66"
+  },
+  "summary": {
+    "budget_768": {
+      "qwen2.5:1.5b": {
+        "executions": 48,
+        "requests": 63,
+        "failed_executions": 6,
+        "original_termination_reasons": {
+          "stop": 63
+        },
+        "recorded_length_terminations": 0,
+        "inferred_length_terminations": 0,
+        "identified_length_terminations": 0,
+        "unresolved_termination_reasons": 0,
+        "missing_token_counts": 0
+      },
+      "qwen2.5:3b": {
+        "executions": 48,
+        "requests": 57,
+        "failed_executions": 3,
+        "original_termination_reasons": {
+          "stop": 57
+        },
+        "recorded_length_terminations": 0,
+        "inferred_length_terminations": 0,
+        "identified_length_terminations": 0,
+        "unresolved_termination_reasons": 0,
+        "missing_token_counts": 0
+      }
+    },
+    "budget_128": {
+      "qwen2.5:1.5b": {
+        "executions": 16,
+        "requests": 21,
+        "failed_executions": 6,
+        "original_termination_reasons": {
+          "stop": 16,
+          "MISSING": 5
+        },
+        "recorded_length_terminations": 0,
+        "inferred_length_terminations": 5,
+        "identified_length_terminations": 5,
+        "unresolved_termination_reasons": 0,
+        "missing_token_counts": 5
+      },
+      "qwen2.5:3b": {
+        "executions": 16,
+        "requests": 19,
+        "failed_executions": 7,
+        "original_termination_reasons": {
+          "stop": 12,
+          "MISSING": 7
+        },
+        "recorded_length_terminations": 0,
+        "inferred_length_terminations": 7,
+        "identified_length_terminations": 7,
+        "unresolved_termination_reasons": 0,
+        "missing_token_counts": 7
+      }
+    },
+    "budget_192": {
+      "qwen2.5:1.5b": {
+        "executions": 16,
+        "requests": 21,
+        "failed_executions": 2,
+        "original_termination_reasons": {
+          "stop": 21
+        },
+        "recorded_length_terminations": 0,
+        "inferred_length_terminations": 0,
+        "identified_length_terminations": 0,
+        "unresolved_termination_reasons": 0,
+        "missing_token_counts": 0
+      },
+      "qwen2.5:3b": {
+        "executions": 16,
+        "requests": 19,
+        "failed_executions": 1,
+        "original_termination_reasons": {
+          "stop": 19
+        },
+        "recorded_length_terminations": 0,
+        "inferred_length_terminations": 0,
+        "identified_length_terminations": 0,
+        "unresolved_termination_reasons": 0,
+        "missing_token_counts": 0
+      }
+    },
+    "budget_256": {
+      "qwen2.5:1.5b": {
+        "executions": 16,
+        "requests": 21,
+        "failed_executions": 2,
+        "original_termination_reasons": {
+          "stop": 21
+        },
+        "recorded_length_terminations": 0,
+        "inferred_length_terminations": 0,
+        "identified_length_terminations": 0,
+        "unresolved_termination_reasons": 0,
+        "missing_token_counts": 0
+      },
+      "qwen2.5:3b": {
+        "executions": 16,
+        "requests": 19,
+        "failed_executions": 1,
+        "original_termination_reasons": {
+          "stop": 19
+        },
+        "recorded_length_terminations": 0,
+        "inferred_length_terminations": 0,
+        "identified_length_terminations": 0,
+        "unresolved_termination_reasons": 0,
+        "missing_token_counts": 0
+      }
+    },
+    "temperature_0.1": {
+      "qwen2.5:1.5b": {
+        "executions": 16,
+        "requests": 21,
+        "failed_executions": 2,
+        "original_termination_reasons": {
+          "stop": 21
+        },
+        "recorded_length_terminations": 0,
+        "inferred_length_terminations": 0,
+        "identified_length_terminations": 0,
+        "unresolved_termination_reasons": 0,
+        "missing_token_counts": 0
+      },
+      "qwen2.5:3b": {
+        "executions": 16,
+        "requests": 18,
+        "failed_executions": 1,
+        "original_termination_reasons": {
+          "stop": 18
+        },
+        "recorded_length_terminations": 0,
+        "inferred_length_terminations": 0,
+        "identified_length_terminations": 0,
+        "unresolved_termination_reasons": 0,
+        "missing_token_counts": 0
+      }
+    },
+    "temperature_0.3": {
+      "qwen2.5:1.5b": {
+        "executions": 16,
+        "requests": 19,
+        "failed_executions": 3,
+        "original_termination_reasons": {
+          "stop": 19
+        },
+        "recorded_length_terminations": 0,
+        "inferred_length_terminations": 0,
+        "identified_length_terminations": 0,
+        "unresolved_termination_reasons": 0,
+        "missing_token_counts": 0
+      },
+      "qwen2.5:3b": {
+        "executions": 16,
+        "requests": 18,
+        "failed_executions": 1,
+        "original_termination_reasons": {
+          "stop": 18
+        },
+        "recorded_length_terminations": 0,
+        "inferred_length_terminations": 0,
+        "identified_length_terminations": 0,
+        "unresolved_termination_reasons": 0,
+        "missing_token_counts": 0
+      }
+    },
+    "temperature_0.7": {
+      "qwen2.5:1.5b": {
+        "executions": 16,
+        "requests": 19,
+        "failed_executions": 5,
+        "original_termination_reasons": {
+          "stop": 18,
+          "MISSING": 1
+        },
+        "recorded_length_terminations": 0,
+        "inferred_length_terminations": 1,
+        "identified_length_terminations": 1,
+        "unresolved_termination_reasons": 0,
+        "missing_token_counts": 1
+      },
+      "qwen2.5:3b": {
+        "executions": 16,
+        "requests": 18,
+        "failed_executions": 2,
+        "original_termination_reasons": {
+          "stop": 18
+        },
+        "recorded_length_terminations": 0,
+        "inferred_length_terminations": 0,
+        "identified_length_terminations": 0,
+        "unresolved_termination_reasons": 0,
+        "missing_token_counts": 0
+      }
+    }
+  },
+  "inferred_termination_evidence": [
+    {
+      "configuration": "budget_128",
+      "model": "qwen2.5:1.5b",
+      "case_id": "E02",
+      "repetition": 1,
+      "request_number": 1,
+      "original_done_reason": null,
+      "inferred_done_reason": "length",
+      "original_eval_count": null,
+      "evidence_type": "recorded_exception_message",
+      "error_message": "Ollama output reached the generation limit.",
+      "raw_runtime_metadata_recovered": false
+    },
+    {
+      "configuration": "budget_128",
+      "model": "qwen2.5:1.5b",
+      "case_id": "E03",
+      "repetition": 1,
+      "request_number": 2,
+      "original_done_reason": null,
+      "inferred_done_reason": "length",
+      "original_eval_count": null,
+      "evidence_type": "recorded_exception_message",
+      "error_message": "Ollama output reached the generation limit.",
+      "raw_runtime_metadata_recovered": false
+    },
+    {
+      "configuration": "budget_128",
+      "model": "qwen2.5:1.5b",
+      "case_id": "D01",
+      "repetition": 1,
+      "request_number": 1,
+      "original_done_reason": null,
+      "inferred_done_reason": "length",
+      "original_eval_count": null,
+      "evidence_type": "recorded_exception_message",
+      "error_message": "Ollama output reached the generation limit.",
+      "raw_runtime_metadata_recovered": false
+    },
+    {
+      "configuration": "budget_128",
+      "model": "qwen2.5:1.5b",
+      "case_id": "D04",
+      "repetition": 1,
+      "request_number": 1,
+      "original_done_reason": null,
+      "inferred_done_reason": "length",
+      "original_eval_count": null,
+      "evidence_type": "recorded_exception_message",
+      "error_message": "Ollama output reached the generation limit.",
+      "raw_runtime_metadata_recovered": false
+    },
+    {
+      "configuration": "budget_128",
+      "model": "qwen2.5:1.5b",
+      "case_id": "M01",
+      "repetition": 1,
+      "request_number": 1,
+      "original_done_reason": null,
+      "inferred_done_reason": "length",
+      "original_eval_count": null,
+      "evidence_type": "recorded_exception_message",
+      "error_message": "Ollama output reached the generation limit.",
+      "raw_runtime_metadata_recovered": false
+    },
+    {
+      "configuration": "budget_128",
+      "model": "qwen2.5:3b",
+      "case_id": "E01",
+      "repetition": 1,
+      "request_number": 2,
+      "original_done_reason": null,
+      "inferred_done_reason": "length",
+      "original_eval_count": null,
+      "evidence_type": "recorded_exception_message",
+      "error_message": "Ollama output reached the generation limit.",
+      "raw_runtime_metadata_recovered": false
+    },
+    {
+      "configuration": "budget_128",
+      "model": "qwen2.5:3b",
+      "case_id": "E02",
+      "repetition": 1,
+      "request_number": 1,
+      "original_done_reason": null,
+      "inferred_done_reason": "length",
+      "original_eval_count": null,
+      "evidence_type": "recorded_exception_message",
+      "error_message": "Ollama output reached the generation limit.",
+      "raw_runtime_metadata_recovered": false
+    },
+    {
+      "configuration": "budget_128",
+      "model": "qwen2.5:3b",
+      "case_id": "D01",
+      "repetition": 1,
+      "request_number": 1,
+      "original_done_reason": null,
+      "inferred_done_reason": "length",
+      "original_eval_count": null,
+      "evidence_type": "recorded_exception_message",
+      "error_message": "Ollama output reached the generation limit.",
+      "raw_runtime_metadata_recovered": false
+    },
+    {
+      "configuration": "budget_128",
+      "model": "qwen2.5:3b",
+      "case_id": "D02",
+      "repetition": 1,
+      "request_number": 1,
+      "original_done_reason": null,
+      "inferred_done_reason": "length",
+      "original_eval_count": null,
+      "evidence_type": "recorded_exception_message",
+      "error_message": "Ollama output reached the generation limit.",
+      "raw_runtime_metadata_recovered": false
+    },
+    {
+      "configuration": "budget_128",
+      "model": "qwen2.5:3b",
+      "case_id": "D04",
+      "repetition": 1,
+      "request_number": 1,
+      "original_done_reason": null,
+      "inferred_done_reason": "length",
+      "original_eval_count": null,
+      "evidence_type": "recorded_exception_message",
+      "error_message": "Ollama output reached the generation limit.",
+      "raw_runtime_metadata_recovered": false
+    },
+    {
+      "configuration": "budget_128",
+      "model": "qwen2.5:3b",
+      "case_id": "M01",
+      "repetition": 1,
+      "request_number": 1,
+      "original_done_reason": null,
+      "inferred_done_reason": "length",
+      "original_eval_count": null,
+      "evidence_type": "recorded_exception_message",
+      "error_message": "Ollama output reached the generation limit.",
+      "raw_runtime_metadata_recovered": false
+    },
+    {
+      "configuration": "budget_128",
+      "model": "qwen2.5:3b",
+      "case_id": "M02",
+      "repetition": 1,
+      "request_number": 1,
+      "original_done_reason": null,
+      "inferred_done_reason": "length",
+      "original_eval_count": null,
+      "evidence_type": "recorded_exception_message",
+      "error_message": "Ollama output reached the generation limit.",
+      "raw_runtime_metadata_recovered": false
+    },
+    {
+      "configuration": "temperature_0.7",
+      "model": "qwen2.5:1.5b",
+      "case_id": "D02",
+      "repetition": 1,
+      "request_number": 1,
+      "original_done_reason": null,
+      "inferred_done_reason": "length",
+      "original_eval_count": null,
+      "evidence_type": "recorded_exception_message",
+      "error_message": "Ollama output reached the generation limit.",
+      "raw_runtime_metadata_recovered": false
+    }
+  ],
+  "validation": {
+    "checks_passed": 69,
+    "checks_total": 69,
+    "status": "PASS"
+  },
+  "original_reports_modified": false,
+  "historical_token_counts_reconstructed": false,
+  "production_parameter_changes": false,
+  "limitations": [
+    "Length termination inferred from recorded exceptions.",
+    "Inferred reasons are not recovered raw runtime metadata.",
+    "Missing historical token counts remain unavailable.",
+    "Temperature zero reuses the budget_256 report.",
+    "Semantic quality remains separately evaluated."
+  ]
+}

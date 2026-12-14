@@ -219,9 +219,24 @@ class OllamaClient:
             )
 
         if result.get("done_reason") == "length":
-            raise LLMResponseError(
+            error = LLMResponseError(
                 "Ollama output reached the generation limit."
             )
+
+            error.generation_metadata = {
+                field: result.get(field)
+                for field in (
+                    "prompt_eval_count",
+                    "eval_count",
+                    "total_duration",
+                    "load_duration",
+                    "prompt_eval_duration",
+                    "eval_duration",
+                    "done_reason",
+                )
+            }
+
+            raise error
 
         remaining_budget()
 

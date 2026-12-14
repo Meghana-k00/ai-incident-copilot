@@ -1,0 +1,444 @@
+{
+  "evaluation_type": "structured_weight_quantization_comparison",
+  "source_manifest": "evaluation/reports/weight_quantization_structured_manifest.json",
+  "source_manifest_sha256": "f0cab5f2a99bc9eda7ec7d973d4ddd9efa08ff6d46129fd2baefc28ee12b5bf0",
+  "reference_quantization": "Q4_K_M",
+  "dataset_sha256": "709a5ef001f98bcc8cc54367985698ea56973f4fdc52736373cd46001fbb0430",
+  "total_executions": 54,
+  "analysis": {
+    "Q4_K_M": {
+      "model": "qwen2.5:1.5b",
+      "total_executions": 18,
+      "total_successful_executions": 16,
+      "model_dependent_executions": 16,
+      "model_dependent_successful": 14,
+      "model_dependent_failed": 2,
+      "execution_success_percent": 87.5,
+      "deterministic_successful": 2,
+      "first_request_schema_valid": 16,
+      "first_request_schema_evaluated": 16,
+      "total_model_calls": 21,
+      "additional_model_calls": 5,
+      "median_successful_latency_seconds": 3.4153135,
+      "median_generation_tokens_per_second": 42.743,
+      "termination_reasons": {
+        "stop": 21
+      },
+      "length_terminations": 0,
+      "unavailable_termination_metadata": 0,
+      "failed_cases": [
+        {
+          "case_id": "E02",
+          "error_type": "LLMResponseError",
+          "error_message": "Evidence agent returned unsupported source excerpts."
+        },
+        {
+          "case_id": "D02",
+          "error_type": "LLMResponseError",
+          "error_message": "Diagnosis agent returned unsupported evidence references."
+        }
+      ],
+      "agent_summary": {
+        "diagnosis": {
+          "executions": 6,
+          "successful": 5,
+          "failed_cases": [
+            "D02"
+          ]
+        },
+        "evidence": {
+          "executions": 6,
+          "successful": 5,
+          "failed_cases": [
+            "E02"
+          ]
+        },
+        "remediation": {
+          "executions": 4,
+          "successful": 4,
+          "failed_cases": []
+        }
+      },
+      "output_comparison": {
+        "matching_outputs": [
+          "E01",
+          "E03",
+          "E04",
+          "D01",
+          "D03",
+          "D04",
+          "R01",
+          "R02",
+          "R04",
+          "M01",
+          "M02",
+          "M03",
+          "S01",
+          "S02"
+        ],
+        "changed_outputs": [],
+        "new_failures": [],
+        "recovered_cases": [],
+        "both_failed": [
+          "E02",
+          "D02"
+        ]
+      }
+    },
+    "Q5_K_M": {
+      "model": "qwen2.5:1.5b-instruct-q5_K_M",
+      "total_executions": 18,
+      "total_successful_executions": 16,
+      "model_dependent_executions": 16,
+      "model_dependent_successful": 14,
+      "model_dependent_failed": 2,
+      "execution_success_percent": 87.5,
+      "deterministic_successful": 2,
+      "first_request_schema_valid": 16,
+      "first_request_schema_evaluated": 16,
+      "total_model_calls": 19,
+      "additional_model_calls": 3,
+      "median_successful_latency_seconds": 4.665737,
+      "median_generation_tokens_per_second": 27.816,
+      "termination_reasons": {
+        "stop": 19
+      },
+      "length_terminations": 0,
+      "unavailable_termination_metadata": 0,
+      "failed_cases": [
+        {
+          "case_id": "D02",
+          "error_type": "LLMResponseError",
+          "error_message": "Diagnosis agent returned unsupported evidence references."
+        },
+        {
+          "case_id": "S02",
+          "error_type": "LLMResponseError",
+          "error_message": "Evidence agent returned unsupported source excerpts."
+        }
+      ],
+      "agent_summary": {
+        "diagnosis": {
+          "executions": 6,
+          "successful": 5,
+          "failed_cases": [
+            "D02"
+          ]
+        },
+        "evidence": {
+          "executions": 6,
+          "successful": 5,
+          "failed_cases": [
+            "S02"
+          ]
+        },
+        "remediation": {
+          "executions": 4,
+          "successful": 4,
+          "failed_cases": []
+        }
+      },
+      "output_comparison": {
+        "matching_outputs": [
+          "E01",
+          "R02",
+          "R04",
+          "M03",
+          "S01"
+        ],
+        "changed_outputs": [
+          "E03",
+          "E04",
+          "D01",
+          "D03",
+          "D04",
+          "R01",
+          "M01",
+          "M02"
+        ],
+        "new_failures": [
+          "S02"
+        ],
+        "recovered_cases": [
+          "E02"
+        ],
+        "both_failed": [
+          "D02"
+        ]
+      }
+    },
+    "Q8_0": {
+      "model": "qwen2.5:1.5b-instruct-q8_0",
+      "total_executions": 18,
+      "total_successful_executions": 17,
+      "model_dependent_executions": 16,
+      "model_dependent_successful": 15,
+      "model_dependent_failed": 1,
+      "execution_success_percent": 93.75,
+      "deterministic_successful": 2,
+      "first_request_schema_valid": 16,
+      "first_request_schema_evaluated": 16,
+      "total_model_calls": 20,
+      "additional_model_calls": 4,
+      "median_successful_latency_seconds": 4.573949,
+      "median_generation_tokens_per_second": 28.6515,
+      "termination_reasons": {
+        "stop": 20
+      },
+      "length_terminations": 0,
+      "unavailable_termination_metadata": 0,
+      "failed_cases": [
+        {
+          "case_id": "D02",
+          "error_type": "LLMResponseError",
+          "error_message": "Diagnosis agent returned unsupported evidence references."
+        }
+      ],
+      "agent_summary": {
+        "diagnosis": {
+          "executions": 6,
+          "successful": 5,
+          "failed_cases": [
+            "D02"
+          ]
+        },
+        "evidence": {
+          "executions": 6,
+          "successful": 6,
+          "failed_cases": []
+        },
+        "remediation": {
+          "executions": 4,
+          "successful": 4,
+          "failed_cases": []
+        }
+      },
+      "output_comparison": {
+        "matching_outputs": [
+          "E01",
+          "R02",
+          "R04",
+          "M03",
+          "S01"
+        ],
+        "changed_outputs": [
+          "E03",
+          "E04",
+          "D01",
+          "D03",
+          "D04",
+          "R01",
+          "M01",
+          "M02",
+          "S02"
+        ],
+        "new_failures": [],
+        "recovered_cases": [
+          "E02"
+        ],
+        "both_failed": [
+          "D02"
+        ]
+      }
+    }
+  },
+  "validation": {
+    "checks_passed": 47,
+    "checks_total": 47,
+    "details": [
+      {
+        "name": "Quantization source integrity",
+        "passed": true
+      },
+      {
+        "name": "Dataset identity",
+        "passed": true
+      },
+      {
+        "name": "Expected variants",
+        "passed": true
+      },
+      {
+        "name": "Execution coverage",
+        "passed": true
+      },
+      {
+        "name": "Model-dependent coverage",
+        "passed": true
+      },
+      {
+        "name": "Deterministic coverage",
+        "passed": true
+      },
+      {
+        "name": "Benchmark configuration restored",
+        "passed": true
+      },
+      {
+        "name": "Production configuration unchanged",
+        "passed": true
+      },
+      {
+        "name": "Q4_K_M: report integrity",
+        "passed": true
+      },
+      {
+        "name": "Q4_K_M: dataset identity",
+        "passed": true
+      },
+      {
+        "name": "Q4_K_M: configuration",
+        "passed": true
+      },
+      {
+        "name": "Q4_K_M: execution coverage",
+        "passed": true
+      },
+      {
+        "name": "Q4_K_M: unique case coverage",
+        "passed": true
+      },
+      {
+        "name": "Q4_K_M: model identity",
+        "passed": true
+      },
+      {
+        "name": "Q4_K_M: execution status",
+        "passed": true
+      },
+      {
+        "name": "Q4_K_M: valid latency",
+        "passed": true
+      },
+      {
+        "name": "Q4_K_M: execution classification",
+        "passed": true
+      },
+      {
+        "name": "Q4_K_M: deterministic model isolation",
+        "passed": true
+      },
+      {
+        "name": "Q4_K_M: valid model call counts",
+        "passed": true
+      },
+      {
+        "name": "Q4_K_M: successful output availability",
+        "passed": true
+      },
+      {
+        "name": "Q5_K_M: report integrity",
+        "passed": true
+      },
+      {
+        "name": "Q5_K_M: dataset identity",
+        "passed": true
+      },
+      {
+        "name": "Q5_K_M: configuration",
+        "passed": true
+      },
+      {
+        "name": "Q5_K_M: execution coverage",
+        "passed": true
+      },
+      {
+        "name": "Q5_K_M: unique case coverage",
+        "passed": true
+      },
+      {
+        "name": "Q5_K_M: model identity",
+        "passed": true
+      },
+      {
+        "name": "Q5_K_M: execution status",
+        "passed": true
+      },
+      {
+        "name": "Q5_K_M: valid latency",
+        "passed": true
+      },
+      {
+        "name": "Q5_K_M: execution classification",
+        "passed": true
+      },
+      {
+        "name": "Q5_K_M: deterministic model isolation",
+        "passed": true
+      },
+      {
+        "name": "Q5_K_M: valid model call counts",
+        "passed": true
+      },
+      {
+        "name": "Q5_K_M: successful output availability",
+        "passed": true
+      },
+      {
+        "name": "Q8_0: report integrity",
+        "passed": true
+      },
+      {
+        "name": "Q8_0: dataset identity",
+        "passed": true
+      },
+      {
+        "name": "Q8_0: configuration",
+        "passed": true
+      },
+      {
+        "name": "Q8_0: execution coverage",
+        "passed": true
+      },
+      {
+        "name": "Q8_0: unique case coverage",
+        "passed": true
+      },
+      {
+        "name": "Q8_0: model identity",
+        "passed": true
+      },
+      {
+        "name": "Q8_0: execution status",
+        "passed": true
+      },
+      {
+        "name": "Q8_0: valid latency",
+        "passed": true
+      },
+      {
+        "name": "Q8_0: execution classification",
+        "passed": true
+      },
+      {
+        "name": "Q8_0: deterministic model isolation",
+        "passed": true
+      },
+      {
+        "name": "Q8_0: valid model call counts",
+        "passed": true
+      },
+      {
+        "name": "Q8_0: successful output availability",
+        "passed": true
+      },
+      {
+        "name": "Q4_K_M: complete comparative classification",
+        "passed": true
+      },
+      {
+        "name": "Q5_K_M: complete comparative classification",
+        "passed": true
+      },
+      {
+        "name": "Q8_0: complete comparative classification",
+        "passed": true
+      }
+    ],
+    "status": "PASS"
+  },
+  "automated_quality_verified": false,
+  "semantic_quality_verified": false,
+  "production_optimization_approved": false,
+  "production_configuration_changed": false
+}

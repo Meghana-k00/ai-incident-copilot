@@ -1,0 +1,375 @@
+{
+  "evaluation_type": "optimization_configuration_comparison",
+  "phase": "147.4.9.6",
+  "status": "COMPLETED",
+  "source_reports": {
+    "reference": "evaluation/reports/model_benchmark_full.json",
+    "candidate_a": "evaluation/reports/generation_budget_256.json",
+    "candidate_b": "evaluation/reports/optimization_candidate_b.json",
+    "candidate_b_validation": "evaluation/reports/optimization_candidate_b_validation.json",
+    "design": "evaluation/reports/optimization_configuration_design.json",
+    "semantic_equivalence": "evaluation/reports/generation_parameter_semantic_equivalence.json"
+  },
+  "source_sha256": {
+    "reference": "01fdbbeb59b35602e3e89e575992457024290e37f37339535aaa29797cba8b7b",
+    "candidate_a": "51b2a0a049d16d59f11403d32272e20af724759c3aae3c3ad84787cf14a1a27f",
+    "candidate_b": "b6b148e3e093b194e99268d60aedf4211ae18b844528f22344bc8ceb5e7be397",
+    "candidate_b_validation": "c918d90dd69461ce2cf3961c174bafeba1d0a4de8b4f9975d1d6b534749a5f47",
+    "design": "15a46d0e5a2029f9c91fb9e2f566ff922302c155f576a7449b3e495b7883fcae",
+    "semantic_equivalence": "b422c6874ca6da8b23d47dc8963e69fd113e67c262a9c2855c66aafcecafb0d0"
+  },
+  "dataset_sha256": "709a5ef001f98bcc8cc54367985698ea56973f4fdc52736373cd46001fbb0430",
+  "analysis": {
+    "reference": {
+      "configuration": {
+        "temperature": 0,
+        "seed": 42,
+        "max_retries": 0,
+        "timeout": 120,
+        "num_ctx": 8192,
+        "num_predict": 768,
+        "evidence_status": "HISTORICAL_REFERENCE",
+        "safety_margin": 512,
+        "available_input_budget": 6912,
+        "historical_prompt_headroom": 5677
+      },
+      "total_executions": 108,
+      "model_dependent_executions": 96,
+      "model_dependent_successes": 87,
+      "model_dependent_success_percent": 90.625,
+      "deterministic_successes": 12,
+      "models": {
+        "qwen2.5:1.5b": {
+          "executions": 48,
+          "successes": 42,
+          "failures": 6,
+          "success_percent": 87.5,
+          "first_request_schema_valid": 48,
+          "first_request_schema_evaluated": 48,
+          "additional_model_calls": 15,
+          "median_successful_latency_seconds": 3.268,
+          "median_successful_case_request_tps": 43.574,
+          "failure_types": {
+            "LLMResponseError": 6
+          },
+          "context_budget_failures": 0
+        },
+        "qwen2.5:3b": {
+          "executions": 48,
+          "successes": 45,
+          "failures": 3,
+          "success_percent": 93.75,
+          "first_request_schema_valid": 48,
+          "first_request_schema_evaluated": 48,
+          "additional_model_calls": 9,
+          "median_successful_latency_seconds": 6.063,
+          "median_successful_case_request_tps": 22.422,
+          "failure_types": {
+            "LLMResponseError": 3
+          },
+          "context_budget_failures": 0
+        }
+      }
+    },
+    "candidate_a": {
+      "configuration": {
+        "temperature": 0,
+        "seed": 42,
+        "max_retries": 0,
+        "timeout": 120,
+        "num_ctx": 8192,
+        "num_predict": 256,
+        "evidence_status": "HISTORICAL_EXPERIMENT",
+        "safety_margin": 512,
+        "available_input_budget": 7424,
+        "historical_prompt_headroom": 6189
+      },
+      "total_executions": 36,
+      "model_dependent_executions": 32,
+      "model_dependent_successes": 29,
+      "model_dependent_success_percent": 90.625,
+      "deterministic_successes": 4,
+      "models": {
+        "qwen2.5:1.5b": {
+          "executions": 16,
+          "successes": 14,
+          "failures": 2,
+          "success_percent": 87.5,
+          "first_request_schema_valid": 16,
+          "first_request_schema_evaluated": 16,
+          "additional_model_calls": 5,
+          "median_successful_latency_seconds": 3.846,
+          "median_successful_case_request_tps": 38.731,
+          "failure_types": {
+            "LLMResponseError": 2
+          },
+          "context_budget_failures": 0
+        },
+        "qwen2.5:3b": {
+          "executions": 16,
+          "successes": 15,
+          "failures": 1,
+          "success_percent": 93.75,
+          "first_request_schema_valid": 16,
+          "first_request_schema_evaluated": 16,
+          "additional_model_calls": 3,
+          "median_successful_latency_seconds": 6.464,
+          "median_successful_case_request_tps": 21.3,
+          "failure_types": {
+            "LLMResponseError": 1
+          },
+          "context_budget_failures": 0
+        }
+      }
+    },
+    "candidate_b": {
+      "configuration": {
+        "temperature": 0,
+        "seed": 42,
+        "max_retries": 0,
+        "timeout": 120,
+        "num_ctx": 4096,
+        "num_predict": 256,
+        "evidence_status": "PENDING_RUNTIME_VALIDATION",
+        "safety_margin": 512,
+        "available_input_budget": 3328,
+        "historical_prompt_headroom": 2093
+      },
+      "total_executions": 36,
+      "model_dependent_executions": 32,
+      "model_dependent_successes": 11,
+      "model_dependent_success_percent": 34.375,
+      "deterministic_successes": 4,
+      "models": {
+        "qwen2.5:1.5b": {
+          "executions": 16,
+          "successes": 5,
+          "failures": 11,
+          "success_percent": 31.25,
+          "first_request_schema_valid": 6,
+          "first_request_schema_evaluated": 6,
+          "additional_model_calls": 5,
+          "median_successful_latency_seconds": 2.951,
+          "median_successful_case_request_tps": 47.805,
+          "failure_types": {
+            "LLMResponseError": 1,
+            "LLMContextBudgetError": 10
+          },
+          "context_budget_failures": 10
+        },
+        "qwen2.5:3b": {
+          "executions": 16,
+          "successes": 6,
+          "failures": 10,
+          "success_percent": 37.5,
+          "first_request_schema_valid": 6,
+          "first_request_schema_evaluated": 6,
+          "additional_model_calls": 3,
+          "median_successful_latency_seconds": 4.802,
+          "median_successful_case_request_tps": 24.828,
+          "failure_types": {
+            "LLMContextBudgetError": 10
+          },
+          "context_budget_failures": 10
+        }
+      }
+    }
+  },
+  "candidate_a_b_output_comparison": {
+    "MATCHING_OUTPUT": 15,
+    "BOTH_FAILED": 3,
+    "NEW_FAILURE": 18
+  },
+  "decisions": {
+    "reference": "RETAIN_PRODUCTION_REFERENCE",
+    "candidate_a": "RETAIN_PROVISIONAL_EXPERIMENTAL_CANDIDATE",
+    "candidate_b": "REJECT_CURRENT_CONFIGURATION"
+  },
+  "candidate_b_root_cause": {
+    "status": "CONFIRMED",
+    "scope": "All 18 new execution failures",
+    "root_cause": "CONSERVATIVE_CONTEXT_ESTIMATOR_REJECTION",
+    "estimator": "UTF8_BYTE_COUNT",
+    "source_file": "src/llm_client.py",
+    "source_sha256": "290acee1ad1e1b7807f4f28c028777c466920aada65f62a777f1f35f893c9392",
+    "new_context_budget_failures": 18,
+    "new_failures_with_recorded_requests": 0,
+    "distinct_rejected_estimates": 9,
+    "minimum_rejected_estimate": 4935,
+    "maximum_rejected_estimate": 6135,
+    "candidate_a_available_input_budget": 7424,
+    "candidate_b_available_input_budget": 3328,
+    "estimated_prompt_distribution": {
+      "4935": 2,
+      "5077": 2,
+      "5161": 2,
+      "5273": 2,
+      "5319": 2,
+      "5512": 2,
+      "5543": 2,
+      "5652": 2,
+      "6135": 2
+    },
+    "actual_context_overflow_demonstrated": false,
+    "model_quality_degradation_demonstrated": false,
+    "exact_tokenizer_validation_performed": false,
+    "context_safety_mechanism_preserved": true,
+    "decision": "REJECT_CANDIDATE_B_CURRENT_ESTIMATOR",
+    "future_improvement": "MODEL_AWARE_TOKENIZATION"
+  },
+  "candidate_a_semantic_judgment_reuse_verified": true,
+  "independent_semantic_audit_completed": false,
+  "latency_improvement_established": false,
+  "combined_configuration_verified": false,
+  "production_optimization_approved": false,
+  "production_configuration_changed": false,
+  "new_inference_executions": 0,
+  "validation": {
+    "checks_passed": 33,
+    "checks_total": 33,
+    "status": "PASS",
+    "details": [
+      {
+        "name": "reference: valid evidence object",
+        "passed": true
+      },
+      {
+        "name": "candidate_a: valid evidence object",
+        "passed": true
+      },
+      {
+        "name": "candidate_b: valid evidence object",
+        "passed": true
+      },
+      {
+        "name": "candidate_b_validation: valid evidence object",
+        "passed": true
+      },
+      {
+        "name": "design: valid evidence object",
+        "passed": true
+      },
+      {
+        "name": "semantic_equivalence: valid evidence object",
+        "passed": true
+      },
+      {
+        "name": "Candidate B root cause verified",
+        "passed": true
+      },
+      {
+        "name": "Candidate B reliability gate failed",
+        "passed": true
+      },
+      {
+        "name": "Root cause validation complete",
+        "passed": true
+      },
+      {
+        "name": "Candidate B experiment closed",
+        "passed": true
+      },
+      {
+        "name": "Context safety mechanism preserved",
+        "passed": true
+      },
+      {
+        "name": "Candidate A semantic judgment reuse verified",
+        "passed": true
+      },
+      {
+        "name": "candidate_a: validation source integrity",
+        "passed": true
+      },
+      {
+        "name": "candidate_b: validation source integrity",
+        "passed": true
+      },
+      {
+        "name": "reference: dataset identity",
+        "passed": true
+      },
+      {
+        "name": "reference: execution coverage",
+        "passed": true
+      },
+      {
+        "name": "reference: model-dependent success count",
+        "passed": true
+      },
+      {
+        "name": "reference: deterministic success",
+        "passed": true
+      },
+      {
+        "name": "candidate_a: dataset identity",
+        "passed": true
+      },
+      {
+        "name": "candidate_a: execution coverage",
+        "passed": true
+      },
+      {
+        "name": "candidate_a: model-dependent success count",
+        "passed": true
+      },
+      {
+        "name": "candidate_a: deterministic success",
+        "passed": true
+      },
+      {
+        "name": "candidate_b: dataset identity",
+        "passed": true
+      },
+      {
+        "name": "candidate_b: execution coverage",
+        "passed": true
+      },
+      {
+        "name": "candidate_b: model-dependent success count",
+        "passed": true
+      },
+      {
+        "name": "candidate_b: deterministic success",
+        "passed": true
+      },
+      {
+        "name": "Candidate case identity",
+        "passed": true
+      },
+      {
+        "name": "All matched cases accounted for",
+        "passed": true
+      },
+      {
+        "name": "Candidate B new failures",
+        "passed": true
+      },
+      {
+        "name": "Candidate B recovered cases",
+        "passed": true
+      },
+      {
+        "name": "Candidate B context failure count",
+        "passed": true
+      },
+      {
+        "name": "Production configuration unchanged",
+        "passed": true
+      },
+      {
+        "name": "Combined configuration not approved",
+        "passed": true
+      }
+    ]
+  },
+  "limitations": [
+    "Historical reference uses three repetitions per case.",
+    "Candidates use one repetition per case.",
+    "Historical runtime equivalence is not established.",
+    "Successful-case latency is subject to selection bias.",
+    "Semantic judgment reuse is not an independent audit.",
+    "Actual context overflow was not demonstrated.",
+    "Candidate B is incompatible with the current estimator."
+  ]
+}

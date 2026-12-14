@@ -1,0 +1,334 @@
+{
+  "evaluation_type": "optimization_configuration_compatibility",
+  "phase": "147.4.9.4",
+  "status": "COMPLETED",
+  "source_report": "evaluation/reports/optimization_configuration_design.json",
+  "source_report_sha256": "15a46d0e5a2029f9c91fb9e2f566ff922302c155f576a7449b3e495b7883fcae",
+  "dataset_sha256": "709a5ef001f98bcc8cc54367985698ea56973f4fdc52736373cd46001fbb0430",
+  "source_reports": {
+    "tradeoff": "evaluation/reports/quality_performance_tradeoff_decision.json",
+    "reference": "evaluation/reports/model_benchmark_full.json",
+    "candidate_a": "evaluation/reports/generation_budget_256.json",
+    "context": "evaluation/reports/context_window_compatibility.json"
+  },
+  "source_sha256": {
+    "tradeoff": "a21992f989f4ba582d0f2128f710e90ce6cc2e4de5104eb4558799370a2a2c86",
+    "reference": "01fdbbeb59b35602e3e89e575992457024290e37f37339535aaa29797cba8b7b",
+    "candidate_a": "51b2a0a049d16d59f11403d32272e20af724759c3aae3c3ad84787cf14a1a27f",
+    "context": "35633426e4d5aab375bf5dacdfad3532abc86bc95931636686570e305d8b2afc"
+  },
+  "profiles_validated": 3,
+  "models_validated": 2,
+  "client_configurations_validated": 6,
+  "results": [
+    {
+      "profile": "reference",
+      "model": "qwen2.5:1.5b",
+      "constructor_compatible": true,
+      "num_ctx": 8192,
+      "num_predict": 768,
+      "max_retries": 0,
+      "timeout": 120,
+      "calculated_input_budget": 6912,
+      "runtime_verified": false
+    },
+    {
+      "profile": "reference",
+      "model": "qwen2.5:3b",
+      "constructor_compatible": true,
+      "num_ctx": 8192,
+      "num_predict": 768,
+      "max_retries": 0,
+      "timeout": 120,
+      "calculated_input_budget": 6912,
+      "runtime_verified": false
+    },
+    {
+      "profile": "candidate_a",
+      "model": "qwen2.5:1.5b",
+      "constructor_compatible": true,
+      "num_ctx": 8192,
+      "num_predict": 256,
+      "max_retries": 0,
+      "timeout": 120,
+      "calculated_input_budget": 7424,
+      "runtime_verified": false
+    },
+    {
+      "profile": "candidate_a",
+      "model": "qwen2.5:3b",
+      "constructor_compatible": true,
+      "num_ctx": 8192,
+      "num_predict": 256,
+      "max_retries": 0,
+      "timeout": 120,
+      "calculated_input_budget": 7424,
+      "runtime_verified": false
+    },
+    {
+      "profile": "candidate_b",
+      "model": "qwen2.5:1.5b",
+      "constructor_compatible": true,
+      "num_ctx": 4096,
+      "num_predict": 256,
+      "max_retries": 0,
+      "timeout": 120,
+      "calculated_input_budget": 3328,
+      "runtime_verified": false
+    },
+    {
+      "profile": "candidate_b",
+      "model": "qwen2.5:3b",
+      "constructor_compatible": true,
+      "num_ctx": 4096,
+      "num_predict": 256,
+      "max_retries": 0,
+      "timeout": 120,
+      "calculated_input_budget": 3328,
+      "runtime_verified": false
+    }
+  ],
+  "historical_evidence": {
+    "reference_executions": 108,
+    "candidate_a_executions": 36,
+    "dataset_integrity_verified": true,
+    "source_integrity_verified": true,
+    "runtime_equivalence_verified": false
+  },
+  "benchmark_configuration_preserved": true,
+  "constructor_compatibility_verified": true,
+  "calculated_budget_compatibility_verified": true,
+  "client_estimator_compatibility_verified": false,
+  "runtime_compatibility_verified": false,
+  "semantic_quality_verified": false,
+  "combined_configuration_verified": false,
+  "production_optimization_approved": false,
+  "production_configuration_changed": false,
+  "new_inference_executions": 0,
+  "validation": {
+    "checks_passed": 53,
+    "checks_total": 53,
+    "status": "PASS",
+    "details": [
+      {
+        "name": "tradeoff: source hash verified",
+        "passed": true
+      },
+      {
+        "name": "reference: source hash verified",
+        "passed": true
+      },
+      {
+        "name": "candidate_a: source hash verified",
+        "passed": true
+      },
+      {
+        "name": "context: source hash verified",
+        "passed": true
+      },
+      {
+        "name": "Reference dataset integrity",
+        "passed": true
+      },
+      {
+        "name": "Candidate A dataset integrity",
+        "passed": true
+      },
+      {
+        "name": "Configuration design validation passed",
+        "passed": true
+      },
+      {
+        "name": "Reference execution coverage",
+        "passed": true
+      },
+      {
+        "name": "Candidate A execution coverage",
+        "passed": true
+      },
+      {
+        "name": "Benchmark reference context unchanged",
+        "passed": true
+      },
+      {
+        "name": "Benchmark reference output budget unchanged",
+        "passed": true
+      },
+      {
+        "name": "Benchmark retries unchanged",
+        "passed": true
+      },
+      {
+        "name": "Benchmark timeout unchanged",
+        "passed": true
+      },
+      {
+        "name": "reference/qwen2.5:1.5b: context accepted",
+        "passed": true
+      },
+      {
+        "name": "reference/qwen2.5:1.5b: output budget accepted",
+        "passed": true
+      },
+      {
+        "name": "reference/qwen2.5:1.5b: retry configuration accepted",
+        "passed": true
+      },
+      {
+        "name": "reference/qwen2.5:1.5b: timeout accepted",
+        "passed": true
+      },
+      {
+        "name": "reference/qwen2.5:1.5b: calculated input budget",
+        "passed": true
+      },
+      {
+        "name": "reference/qwen2.5:1.5b: historical prompt headroom",
+        "passed": true
+      },
+      {
+        "name": "reference/qwen2.5:3b: context accepted",
+        "passed": true
+      },
+      {
+        "name": "reference/qwen2.5:3b: output budget accepted",
+        "passed": true
+      },
+      {
+        "name": "reference/qwen2.5:3b: retry configuration accepted",
+        "passed": true
+      },
+      {
+        "name": "reference/qwen2.5:3b: timeout accepted",
+        "passed": true
+      },
+      {
+        "name": "reference/qwen2.5:3b: calculated input budget",
+        "passed": true
+      },
+      {
+        "name": "reference/qwen2.5:3b: historical prompt headroom",
+        "passed": true
+      },
+      {
+        "name": "candidate_a/qwen2.5:1.5b: context accepted",
+        "passed": true
+      },
+      {
+        "name": "candidate_a/qwen2.5:1.5b: output budget accepted",
+        "passed": true
+      },
+      {
+        "name": "candidate_a/qwen2.5:1.5b: retry configuration accepted",
+        "passed": true
+      },
+      {
+        "name": "candidate_a/qwen2.5:1.5b: timeout accepted",
+        "passed": true
+      },
+      {
+        "name": "candidate_a/qwen2.5:1.5b: calculated input budget",
+        "passed": true
+      },
+      {
+        "name": "candidate_a/qwen2.5:1.5b: historical prompt headroom",
+        "passed": true
+      },
+      {
+        "name": "candidate_a/qwen2.5:3b: context accepted",
+        "passed": true
+      },
+      {
+        "name": "candidate_a/qwen2.5:3b: output budget accepted",
+        "passed": true
+      },
+      {
+        "name": "candidate_a/qwen2.5:3b: retry configuration accepted",
+        "passed": true
+      },
+      {
+        "name": "candidate_a/qwen2.5:3b: timeout accepted",
+        "passed": true
+      },
+      {
+        "name": "candidate_a/qwen2.5:3b: calculated input budget",
+        "passed": true
+      },
+      {
+        "name": "candidate_a/qwen2.5:3b: historical prompt headroom",
+        "passed": true
+      },
+      {
+        "name": "candidate_b/qwen2.5:1.5b: context accepted",
+        "passed": true
+      },
+      {
+        "name": "candidate_b/qwen2.5:1.5b: output budget accepted",
+        "passed": true
+      },
+      {
+        "name": "candidate_b/qwen2.5:1.5b: retry configuration accepted",
+        "passed": true
+      },
+      {
+        "name": "candidate_b/qwen2.5:1.5b: timeout accepted",
+        "passed": true
+      },
+      {
+        "name": "candidate_b/qwen2.5:1.5b: calculated input budget",
+        "passed": true
+      },
+      {
+        "name": "candidate_b/qwen2.5:1.5b: historical prompt headroom",
+        "passed": true
+      },
+      {
+        "name": "candidate_b/qwen2.5:3b: context accepted",
+        "passed": true
+      },
+      {
+        "name": "candidate_b/qwen2.5:3b: output budget accepted",
+        "passed": true
+      },
+      {
+        "name": "candidate_b/qwen2.5:3b: retry configuration accepted",
+        "passed": true
+      },
+      {
+        "name": "candidate_b/qwen2.5:3b: timeout accepted",
+        "passed": true
+      },
+      {
+        "name": "candidate_b/qwen2.5:3b: calculated input budget",
+        "passed": true
+      },
+      {
+        "name": "candidate_b/qwen2.5:3b: historical prompt headroom",
+        "passed": true
+      },
+      {
+        "name": "Six client configurations inspected",
+        "passed": true
+      },
+      {
+        "name": "Benchmark configuration preserved",
+        "passed": true
+      },
+      {
+        "name": "Production configuration unchanged",
+        "passed": true
+      },
+      {
+        "name": "Production optimization not approved",
+        "passed": true
+      }
+    ]
+  },
+  "limitations": [
+    "Client construction does not prove runtime compatibility.",
+    "Input budget arithmetic does not validate the actual estimator.",
+    "Matching source hashes do not establish runtime equivalence.",
+    "Effective KV cache precision remains unverified.",
+    "Actual reduced-context agent execution remains pending."
+  ]
+}

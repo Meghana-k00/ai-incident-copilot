@@ -1,0 +1,220 @@
+{
+  "evaluation_type": "generation_parameter_optimization_decision",
+  "status": "PROVISIONAL",
+  "source_reports": {
+    "budget": "evaluation/reports/generation_budget_comparative_analysis.json",
+    "sampling": "evaluation/reports/temperature_comparative_analysis.json",
+    "termination": "evaluation/reports/generation_termination_historical_analysis.json"
+  },
+  "source_sha256": {
+    "budget": "2ac9360ebf808534ea9157d87f3d90421e6ff47425519c57ab659c3d49b1cae2",
+    "sampling": "a308650ab90fc2092b01540ea50f6f9b5e6af3b171dab5895ab31abf99348bb0",
+    "termination": "f08905281837389058279050292325fe7cefd00f0c032bc335b3ce7b0b00b26f"
+  },
+  "production_reference": {
+    "num_predict": 768,
+    "num_ctx": 8192,
+    "temperature": 0,
+    "seed": 42
+  },
+  "preferred_experimental_configuration": {
+    "num_predict": 256,
+    "num_ctx": 8192,
+    "temperature": 0,
+    "seed": 42
+  },
+  "alternative_candidates": {
+    "num_predict": 192,
+    "temperature": 0.1,
+    "joint_configuration_validated": false
+  },
+  "rejected_output_budget": 128,
+  "rejected_general_temperature": 0.7,
+  "additional_termination_evidence": [
+    {
+      "configuration": "temperature_0.7",
+      "model": "qwen2.5:1.5b",
+      "case_id": "D02",
+      "repetition": 1,
+      "request_number": 1,
+      "original_done_reason": null,
+      "inferred_done_reason": "length",
+      "original_eval_count": null,
+      "evidence_type": "recorded_exception_message",
+      "error_message": "Ollama output reached the generation limit.",
+      "raw_runtime_metadata_recovered": false
+    }
+  ],
+  "maximum_output_budget_reduction_percent": 66.67,
+  "latency_improvement_demonstrated": false,
+  "semantic_quality_verified": false,
+  "semantic_judgment_reuse_verified": true,
+  "cross_seed_stability_verified": false,
+  "top_k_optimization_performed": false,
+  "top_p_optimization_performed": false,
+  "production_optimization_approved": false,
+  "production_parameter_changes": false,
+  "validation": {
+    "checks_passed": 22,
+    "checks_total": 22,
+    "details": [
+      {
+        "name": "Budget comparative validation",
+        "passed": true
+      },
+      {
+        "name": "Request payload verification",
+        "passed": true
+      },
+      {
+        "name": "Sampling comparative validation",
+        "passed": true
+      },
+      {
+        "name": "Sampling decision validation",
+        "passed": true
+      },
+      {
+        "name": "Historical termination validation",
+        "passed": true
+      },
+      {
+        "name": "128-token termination count",
+        "passed": true
+      },
+      {
+        "name": "Additional inferred termination identified",
+        "passed": true
+      },
+      {
+        "name": "Original reports preserved",
+        "passed": true
+      },
+      {
+        "name": "Historical token counts not invented",
+        "passed": true
+      },
+      {
+        "name": "Preferred budget selection",
+        "passed": true
+      },
+      {
+        "name": "Preferred temperature selection",
+        "passed": true
+      },
+      {
+        "name": "Preferred configuration termination reliability",
+        "passed": true
+      },
+      {
+        "name": "qwen2.5:1.5b: no new execution failures",
+        "passed": true
+      },
+      {
+        "name": "qwen2.5:1.5b: successful outputs unchanged",
+        "passed": true
+      },
+      {
+        "name": "qwen2.5:1.5b: complete schema measurements",
+        "passed": true
+      },
+      {
+        "name": "qwen2.5:1.5b: observed token ceiling",
+        "passed": true
+      },
+      {
+        "name": "qwen2.5:1.5b: no unresolved termination reasons",
+        "passed": true
+      },
+      {
+        "name": "qwen2.5:3b: no new execution failures",
+        "passed": true
+      },
+      {
+        "name": "qwen2.5:3b: successful outputs unchanged",
+        "passed": true
+      },
+      {
+        "name": "qwen2.5:3b: complete schema measurements",
+        "passed": true
+      },
+      {
+        "name": "qwen2.5:3b: observed token ceiling",
+        "passed": true
+      },
+      {
+        "name": "qwen2.5:3b: no unresolved termination reasons",
+        "passed": true
+      }
+    ]
+  },
+  "semantic_equivalence_evidence": {
+    "report": "evaluation/reports/generation_parameter_semantic_equivalence.json",
+    "sha256": "b422c6874ca6da8b23d47dc8963e69fd113e67c262a9c2855c66aafcecafb0d0",
+    "candidate_executions": 36,
+    "reusable_judgments": 33,
+    "unavailable_outputs": 3,
+    "new_reviews_required_for_available_outputs": 0,
+    "independent_semantic_review": false
+  },
+  "generation_parameter_phase_closure": {
+    "status": "COMPLETED",
+    "experimental_decision_status": "PROVISIONAL",
+    "termination_observability_gap_fixed": true,
+    "permanent_regression_tests_added": 8,
+    "semantic_equivalence_verified": true,
+    "temperature_0_1_changed_outputs_pending_review": 11,
+    "fallback_candidate_pending_review": true,
+    "cross_seed_stability_verified": false,
+    "production_optimization_approved": false,
+    "next_phase": "147.4.6",
+    "next_phase_name": "Model Loading and Lifecycle Optimization"
+  },
+  "closure_validation": {
+    "checks_passed": 10,
+    "checks_total": 10,
+    "details": [
+      {
+        "name": "Semantic validation passed",
+        "passed": true
+      },
+      {
+        "name": "All semantic checks passed",
+        "passed": true
+      },
+      {
+        "name": "33 reusable judgments",
+        "passed": true
+      },
+      {
+        "name": "3 unavailable outputs retained",
+        "passed": true
+      },
+      {
+        "name": "No changed available outputs",
+        "passed": true
+      },
+      {
+        "name": "Candidate configurations match",
+        "passed": true
+      },
+      {
+        "name": "Semantic judgment reuse verified",
+        "passed": true
+      },
+      {
+        "name": "No independent review claimed",
+        "passed": true
+      },
+      {
+        "name": "Production optimization remains unapproved",
+        "passed": true
+      },
+      {
+        "name": "Production parameters unchanged",
+        "passed": true
+      }
+    ],
+    "status": "PASS"
+  }
+}

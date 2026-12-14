@@ -1,0 +1,237 @@
+{
+  "evaluation_type": "optimization_configuration_design",
+  "phase": "147.4.9.3",
+  "status": "DESIGNED",
+  "decision_status": "PROVISIONAL",
+  "source_reports": {
+    "tradeoff": "evaluation/reports/quality_performance_tradeoff_decision.json",
+    "reference": "evaluation/reports/model_benchmark_full.json",
+    "candidate_a": "evaluation/reports/generation_budget_256.json",
+    "context": "evaluation/reports/context_window_compatibility.json"
+  },
+  "source_sha256": {
+    "tradeoff": "a21992f989f4ba582d0f2128f710e90ce6cc2e4de5104eb4558799370a2a2c86",
+    "reference": "01fdbbeb59b35602e3e89e575992457024290e37f37339535aaa29797cba8b7b",
+    "candidate_a": "51b2a0a049d16d59f11403d32272e20af724759c3aae3c3ad84787cf14a1a27f",
+    "context": "35633426e4d5aab375bf5dacdfad3532abc86bc95931636686570e305d8b2afc"
+  },
+  "models": [
+    "qwen2.5:1.5b",
+    "qwen2.5:3b"
+  ],
+  "profiles": {
+    "reference": {
+      "temperature": 0,
+      "seed": 42,
+      "max_retries": 0,
+      "timeout": 120,
+      "num_ctx": 8192,
+      "num_predict": 768,
+      "evidence_status": "HISTORICAL_REFERENCE",
+      "safety_margin": 512,
+      "available_input_budget": 6912,
+      "historical_prompt_headroom": 5677
+    },
+    "candidate_a": {
+      "temperature": 0,
+      "seed": 42,
+      "max_retries": 0,
+      "timeout": 120,
+      "num_ctx": 8192,
+      "num_predict": 256,
+      "evidence_status": "HISTORICAL_EXPERIMENT",
+      "safety_margin": 512,
+      "available_input_budget": 7424,
+      "historical_prompt_headroom": 6189
+    },
+    "candidate_b": {
+      "temperature": 0,
+      "seed": 42,
+      "max_retries": 0,
+      "timeout": 120,
+      "num_ctx": 4096,
+      "num_predict": 256,
+      "evidence_status": "PENDING_RUNTIME_VALIDATION",
+      "safety_margin": 512,
+      "available_input_budget": 3328,
+      "historical_prompt_headroom": 2093
+    }
+  },
+  "controlled_runtime_policy": {
+    "weight_quantization_change": false,
+    "kv_cache_precision_change": false,
+    "ollama_environment_change": false,
+    "benchmark_warmup_keep_alive": "30m",
+    "benchmark_warmup_behavior_changed": false,
+    "effective_kv_cache_precision_verified": false,
+    "production_keep_alive_verified": false,
+    "execution_mode": "sequential"
+  },
+  "planned_experiment": {
+    "candidate": "candidate_b",
+    "models": 2,
+    "cases_per_model": 18,
+    "repetitions_per_case": 1,
+    "planned_benchmark_executions": 36,
+    "planned_model_dependent_executions": 32,
+    "planned_deterministic_executions": 4,
+    "historical_comparison_requires_provenance_check": true,
+    "runtime_compatibility_verified": false,
+    "semantic_quality_verified": false
+  },
+  "pending_validation": {
+    "generation_semantic_review_independent_audit": true,
+    "cross_seed_stability": true,
+    "joint_parameter_configuration": true,
+    "reduced_context_runtime_compatibility": true,
+    "reduced_context_semantic_quality": true,
+    "quantized_kv_structured_agent_quality": true,
+    "quantized_kv_semantic_quality": true,
+    "heterogeneous_agent_workflow": true,
+    "concurrent_inference_capacity": true,
+    "peak_physical_memory": true,
+    "optimal_idle_timeout": true,
+    "weight_quantization_independent_semantic_audit": true,
+    "combined_optimization_configuration": true,
+    "independent_holdout_quality_evaluation": true
+  },
+  "validation": {
+    "checks_passed": 30,
+    "checks_total": 30,
+    "status": "PASS",
+    "scope": "Configuration design consistency",
+    "details": [
+      {
+        "name": "tradeoff: valid evidence object",
+        "passed": true
+      },
+      {
+        "name": "reference: valid evidence object",
+        "passed": true
+      },
+      {
+        "name": "candidate_a: valid evidence object",
+        "passed": true
+      },
+      {
+        "name": "context: valid evidence object",
+        "passed": true
+      },
+      {
+        "name": "Trade-off evaluation completed",
+        "passed": true
+      },
+      {
+        "name": "Recommendations remain provisional",
+        "passed": true
+      },
+      {
+        "name": "Production configuration unchanged",
+        "passed": true
+      },
+      {
+        "name": "Production optimization not approved",
+        "passed": true
+      },
+      {
+        "name": "Historical prompt measurements available",
+        "passed": true
+      },
+      {
+        "name": "Maximum observed historical prompt",
+        "passed": true
+      },
+      {
+        "name": "reference: supported context range",
+        "passed": true
+      },
+      {
+        "name": "reference: valid output budget",
+        "passed": true
+      },
+      {
+        "name": "reference: positive historical headroom",
+        "passed": true
+      },
+      {
+        "name": "reference: controlled sampling parameters",
+        "passed": true
+      },
+      {
+        "name": "reference: controlled benchmark parameters",
+        "passed": true
+      },
+      {
+        "name": "candidate_a: supported context range",
+        "passed": true
+      },
+      {
+        "name": "candidate_a: valid output budget",
+        "passed": true
+      },
+      {
+        "name": "candidate_a: positive historical headroom",
+        "passed": true
+      },
+      {
+        "name": "candidate_a: controlled sampling parameters",
+        "passed": true
+      },
+      {
+        "name": "candidate_a: controlled benchmark parameters",
+        "passed": true
+      },
+      {
+        "name": "candidate_b: supported context range",
+        "passed": true
+      },
+      {
+        "name": "candidate_b: valid output budget",
+        "passed": true
+      },
+      {
+        "name": "candidate_b: positive historical headroom",
+        "passed": true
+      },
+      {
+        "name": "candidate_b: controlled sampling parameters",
+        "passed": true
+      },
+      {
+        "name": "candidate_b: controlled benchmark parameters",
+        "passed": true
+      },
+      {
+        "name": "Candidate A isolates generation budget",
+        "passed": true
+      },
+      {
+        "name": "Candidate B isolates additional context change",
+        "passed": true
+      },
+      {
+        "name": "Candidate B combines two optimizations",
+        "passed": true
+      },
+      {
+        "name": "Candidate B runtime validation pending",
+        "passed": true
+      },
+      {
+        "name": "Two generation models retained",
+        "passed": true
+      }
+    ]
+  },
+  "combined_configuration_verified": false,
+  "production_optimization_approved": false,
+  "production_configuration_changed": false,
+  "new_inference_executions": 0,
+  "limitations": [
+    "Historical prompt compatibility does not prove runtime compatibility.",
+    "Effective Ollama KV cache precision remains unverified.",
+    "Historical benchmark comparisons may contain runtime drift.",
+    "One repetition cannot establish statistical stability.",
+    "Combined configuration requires runtime and quality evaluation."
+  ]
+}

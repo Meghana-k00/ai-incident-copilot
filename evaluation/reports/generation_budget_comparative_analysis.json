@@ -1,0 +1,794 @@
+{
+  "evaluation_type": "generation_budget_comparative_analysis",
+  "source_reports": {
+    "768": "evaluation/reports/model_benchmark_full.json",
+    "128": "evaluation/reports/generation_budget_128.json",
+    "192": "evaluation/reports/generation_budget_192.json",
+    "256": "evaluation/reports/generation_budget_256.json"
+  },
+  "summary": {
+    "768": {
+      "qwen2.5:1.5b": {
+        "executions": 48,
+        "successful": 42,
+        "success_rate_percent": 87.5,
+        "first_schema_valid": 48,
+        "schema_measurements": 48,
+        "model_requests": 63,
+        "measured_requests": 63,
+        "additional_calls": 15,
+        "median_successful_latency": 3.2681435,
+        "maximum_generated_tokens": 175,
+        "requests_above_budget": 0,
+        "length_limit_count": 0,
+        "done_reasons": {
+          "stop": 63
+        },
+        "failed_cases": [
+          "D02",
+          "E02"
+        ],
+        "new_failures": [],
+        "recovered_cases": [],
+        "matching_outputs": [],
+        "changed_outputs": [],
+        "agents": {
+          "evidence": {
+            "executions": 18,
+            "successful": 15,
+            "length_limit_count": 0,
+            "additional_calls": 15
+          },
+          "diagnosis": {
+            "executions": 18,
+            "successful": 15,
+            "length_limit_count": 0,
+            "additional_calls": 0
+          },
+          "remediation": {
+            "executions": 12,
+            "successful": 12,
+            "length_limit_count": 0,
+            "additional_calls": 0
+          }
+        }
+      },
+      "qwen2.5:3b": {
+        "executions": 48,
+        "successful": 45,
+        "success_rate_percent": 93.75,
+        "first_schema_valid": 48,
+        "schema_measurements": 48,
+        "model_requests": 57,
+        "measured_requests": 57,
+        "additional_calls": 9,
+        "median_successful_latency": 6.062871,
+        "maximum_generated_tokens": 174,
+        "requests_above_budget": 0,
+        "length_limit_count": 0,
+        "done_reasons": {
+          "stop": 57
+        },
+        "failed_cases": [
+          "D02"
+        ],
+        "new_failures": [],
+        "recovered_cases": [],
+        "matching_outputs": [],
+        "changed_outputs": [],
+        "agents": {
+          "evidence": {
+            "executions": 18,
+            "successful": 18,
+            "length_limit_count": 0,
+            "additional_calls": 9
+          },
+          "diagnosis": {
+            "executions": 18,
+            "successful": 15,
+            "length_limit_count": 0,
+            "additional_calls": 0
+          },
+          "remediation": {
+            "executions": 12,
+            "successful": 12,
+            "length_limit_count": 0,
+            "additional_calls": 0
+          }
+        }
+      }
+    },
+    "128": {
+      "qwen2.5:1.5b": {
+        "executions": 16,
+        "successful": 10,
+        "success_rate_percent": 62.5,
+        "first_schema_valid": 12,
+        "schema_measurements": 12,
+        "model_requests": 21,
+        "measured_requests": 16,
+        "additional_calls": 5,
+        "median_successful_latency": 2.9161145,
+        "maximum_generated_tokens": 124,
+        "requests_above_budget": 0,
+        "length_limit_count": 0,
+        "done_reasons": {
+          "stop": 16,
+          "unknown": 5
+        },
+        "failed_cases": [
+          "D01",
+          "D02",
+          "D04",
+          "E02",
+          "E03",
+          "M01"
+        ],
+        "new_failures": [
+          "D01",
+          "D04",
+          "E03",
+          "M01"
+        ],
+        "recovered_cases": [],
+        "matching_outputs": [
+          "D03",
+          "E01",
+          "E04",
+          "M02",
+          "M03",
+          "R01",
+          "R02",
+          "R04",
+          "S01",
+          "S02"
+        ],
+        "changed_outputs": [],
+        "agents": {
+          "evidence": {
+            "executions": 6,
+            "successful": 4,
+            "length_limit_count": 0,
+            "additional_calls": 5
+          },
+          "diagnosis": {
+            "executions": 6,
+            "successful": 2,
+            "length_limit_count": 0,
+            "additional_calls": 0
+          },
+          "remediation": {
+            "executions": 4,
+            "successful": 4,
+            "length_limit_count": 0,
+            "additional_calls": 0
+          }
+        }
+      },
+      "qwen2.5:3b": {
+        "executions": 16,
+        "successful": 9,
+        "success_rate_percent": 56.25,
+        "first_schema_valid": 10,
+        "schema_measurements": 10,
+        "model_requests": 19,
+        "measured_requests": 12,
+        "additional_calls": 3,
+        "median_successful_latency": 5.227856,
+        "maximum_generated_tokens": 124,
+        "requests_above_budget": 0,
+        "length_limit_count": 0,
+        "done_reasons": {
+          "stop": 12,
+          "unknown": 7
+        },
+        "failed_cases": [
+          "D01",
+          "D02",
+          "D04",
+          "E01",
+          "E02",
+          "M01",
+          "M02"
+        ],
+        "new_failures": [
+          "D01",
+          "D04",
+          "E01",
+          "E02",
+          "M01",
+          "M02"
+        ],
+        "recovered_cases": [],
+        "matching_outputs": [
+          "D03",
+          "E03",
+          "E04",
+          "M03",
+          "R01",
+          "R02",
+          "R04",
+          "S01",
+          "S02"
+        ],
+        "changed_outputs": [],
+        "agents": {
+          "evidence": {
+            "executions": 6,
+            "successful": 4,
+            "length_limit_count": 0,
+            "additional_calls": 3
+          },
+          "diagnosis": {
+            "executions": 6,
+            "successful": 1,
+            "length_limit_count": 0,
+            "additional_calls": 0
+          },
+          "remediation": {
+            "executions": 4,
+            "successful": 4,
+            "length_limit_count": 0,
+            "additional_calls": 0
+          }
+        }
+      }
+    },
+    "192": {
+      "qwen2.5:1.5b": {
+        "executions": 16,
+        "successful": 14,
+        "success_rate_percent": 87.5,
+        "first_schema_valid": 16,
+        "schema_measurements": 16,
+        "model_requests": 21,
+        "measured_requests": 21,
+        "additional_calls": 5,
+        "median_successful_latency": 4.361491,
+        "maximum_generated_tokens": 175,
+        "requests_above_budget": 0,
+        "length_limit_count": 0,
+        "done_reasons": {
+          "stop": 21
+        },
+        "failed_cases": [
+          "D02",
+          "E02"
+        ],
+        "new_failures": [],
+        "recovered_cases": [],
+        "matching_outputs": [
+          "D01",
+          "D03",
+          "D04",
+          "E01",
+          "E03",
+          "E04",
+          "M01",
+          "M02",
+          "M03",
+          "R01",
+          "R02",
+          "R04",
+          "S01",
+          "S02"
+        ],
+        "changed_outputs": [],
+        "agents": {
+          "evidence": {
+            "executions": 6,
+            "successful": 5,
+            "length_limit_count": 0,
+            "additional_calls": 5
+          },
+          "diagnosis": {
+            "executions": 6,
+            "successful": 5,
+            "length_limit_count": 0,
+            "additional_calls": 0
+          },
+          "remediation": {
+            "executions": 4,
+            "successful": 4,
+            "length_limit_count": 0,
+            "additional_calls": 0
+          }
+        }
+      },
+      "qwen2.5:3b": {
+        "executions": 16,
+        "successful": 15,
+        "success_rate_percent": 93.75,
+        "first_schema_valid": 16,
+        "schema_measurements": 16,
+        "model_requests": 19,
+        "measured_requests": 19,
+        "additional_calls": 3,
+        "median_successful_latency": 6.362014,
+        "maximum_generated_tokens": 174,
+        "requests_above_budget": 0,
+        "length_limit_count": 0,
+        "done_reasons": {
+          "stop": 19
+        },
+        "failed_cases": [
+          "D02"
+        ],
+        "new_failures": [],
+        "recovered_cases": [],
+        "matching_outputs": [
+          "D01",
+          "D03",
+          "D04",
+          "E01",
+          "E02",
+          "E03",
+          "E04",
+          "M01",
+          "M02",
+          "M03",
+          "R01",
+          "R02",
+          "R04",
+          "S01",
+          "S02"
+        ],
+        "changed_outputs": [],
+        "agents": {
+          "evidence": {
+            "executions": 6,
+            "successful": 6,
+            "length_limit_count": 0,
+            "additional_calls": 3
+          },
+          "diagnosis": {
+            "executions": 6,
+            "successful": 5,
+            "length_limit_count": 0,
+            "additional_calls": 0
+          },
+          "remediation": {
+            "executions": 4,
+            "successful": 4,
+            "length_limit_count": 0,
+            "additional_calls": 0
+          }
+        }
+      }
+    },
+    "256": {
+      "qwen2.5:1.5b": {
+        "executions": 16,
+        "successful": 14,
+        "success_rate_percent": 87.5,
+        "first_schema_valid": 16,
+        "schema_measurements": 16,
+        "model_requests": 21,
+        "measured_requests": 21,
+        "additional_calls": 5,
+        "median_successful_latency": 3.846417,
+        "maximum_generated_tokens": 175,
+        "requests_above_budget": 0,
+        "length_limit_count": 0,
+        "done_reasons": {
+          "stop": 21
+        },
+        "failed_cases": [
+          "D02",
+          "E02"
+        ],
+        "new_failures": [],
+        "recovered_cases": [],
+        "matching_outputs": [
+          "D01",
+          "D03",
+          "D04",
+          "E01",
+          "E03",
+          "E04",
+          "M01",
+          "M02",
+          "M03",
+          "R01",
+          "R02",
+          "R04",
+          "S01",
+          "S02"
+        ],
+        "changed_outputs": [],
+        "agents": {
+          "evidence": {
+            "executions": 6,
+            "successful": 5,
+            "length_limit_count": 0,
+            "additional_calls": 5
+          },
+          "diagnosis": {
+            "executions": 6,
+            "successful": 5,
+            "length_limit_count": 0,
+            "additional_calls": 0
+          },
+          "remediation": {
+            "executions": 4,
+            "successful": 4,
+            "length_limit_count": 0,
+            "additional_calls": 0
+          }
+        }
+      },
+      "qwen2.5:3b": {
+        "executions": 16,
+        "successful": 15,
+        "success_rate_percent": 93.75,
+        "first_schema_valid": 16,
+        "schema_measurements": 16,
+        "model_requests": 19,
+        "measured_requests": 19,
+        "additional_calls": 3,
+        "median_successful_latency": 6.463799,
+        "maximum_generated_tokens": 174,
+        "requests_above_budget": 0,
+        "length_limit_count": 0,
+        "done_reasons": {
+          "stop": 19
+        },
+        "failed_cases": [
+          "D02"
+        ],
+        "new_failures": [],
+        "recovered_cases": [],
+        "matching_outputs": [
+          "D01",
+          "D03",
+          "D04",
+          "E01",
+          "E02",
+          "E03",
+          "E04",
+          "M01",
+          "M02",
+          "M03",
+          "R01",
+          "R02",
+          "R04",
+          "S01",
+          "S02"
+        ],
+        "changed_outputs": [],
+        "agents": {
+          "evidence": {
+            "executions": 6,
+            "successful": 6,
+            "length_limit_count": 0,
+            "additional_calls": 3
+          },
+          "diagnosis": {
+            "executions": 6,
+            "successful": 5,
+            "length_limit_count": 0,
+            "additional_calls": 0
+          },
+          "remediation": {
+            "executions": 4,
+            "successful": 4,
+            "length_limit_count": 0,
+            "additional_calls": 0
+          }
+        }
+      }
+    }
+  },
+  "validation_checks": {
+    "passed": 48,
+    "total": 48,
+    "details": [
+      {
+        "name": "768: configured budget",
+        "passed": true
+      },
+      {
+        "name": "768: context window",
+        "passed": true
+      },
+      {
+        "name": "768: execution count",
+        "passed": true
+      },
+      {
+        "name": "768: dataset identity",
+        "passed": true
+      },
+      {
+        "name": "768: case coverage",
+        "passed": true
+      },
+      {
+        "name": "768: unique executions",
+        "passed": true
+      },
+      {
+        "name": "768: deterministic count",
+        "passed": true
+      },
+      {
+        "name": "768: deterministic reliability",
+        "passed": true
+      },
+      {
+        "name": "768/qwen2.5:1.5b: model-dependent count",
+        "passed": true
+      },
+      {
+        "name": "768/qwen2.5:1.5b: observed token ceiling",
+        "passed": true
+      },
+      {
+        "name": "768/qwen2.5:3b: model-dependent count",
+        "passed": true
+      },
+      {
+        "name": "768/qwen2.5:3b: observed token ceiling",
+        "passed": true
+      },
+      {
+        "name": "128: configured budget",
+        "passed": true
+      },
+      {
+        "name": "128: context window",
+        "passed": true
+      },
+      {
+        "name": "128: execution count",
+        "passed": true
+      },
+      {
+        "name": "128: dataset identity",
+        "passed": true
+      },
+      {
+        "name": "128: case coverage",
+        "passed": true
+      },
+      {
+        "name": "128: unique executions",
+        "passed": true
+      },
+      {
+        "name": "128: deterministic count",
+        "passed": true
+      },
+      {
+        "name": "128: deterministic reliability",
+        "passed": true
+      },
+      {
+        "name": "128/qwen2.5:1.5b: model-dependent count",
+        "passed": true
+      },
+      {
+        "name": "128/qwen2.5:1.5b: observed token ceiling",
+        "passed": true
+      },
+      {
+        "name": "128/qwen2.5:3b: model-dependent count",
+        "passed": true
+      },
+      {
+        "name": "128/qwen2.5:3b: observed token ceiling",
+        "passed": true
+      },
+      {
+        "name": "192: configured budget",
+        "passed": true
+      },
+      {
+        "name": "192: context window",
+        "passed": true
+      },
+      {
+        "name": "192: execution count",
+        "passed": true
+      },
+      {
+        "name": "192: dataset identity",
+        "passed": true
+      },
+      {
+        "name": "192: case coverage",
+        "passed": true
+      },
+      {
+        "name": "192: unique executions",
+        "passed": true
+      },
+      {
+        "name": "192: deterministic count",
+        "passed": true
+      },
+      {
+        "name": "192: deterministic reliability",
+        "passed": true
+      },
+      {
+        "name": "192/qwen2.5:1.5b: model-dependent count",
+        "passed": true
+      },
+      {
+        "name": "192/qwen2.5:1.5b: observed token ceiling",
+        "passed": true
+      },
+      {
+        "name": "192/qwen2.5:3b: model-dependent count",
+        "passed": true
+      },
+      {
+        "name": "192/qwen2.5:3b: observed token ceiling",
+        "passed": true
+      },
+      {
+        "name": "256: configured budget",
+        "passed": true
+      },
+      {
+        "name": "256: context window",
+        "passed": true
+      },
+      {
+        "name": "256: execution count",
+        "passed": true
+      },
+      {
+        "name": "256: dataset identity",
+        "passed": true
+      },
+      {
+        "name": "256: case coverage",
+        "passed": true
+      },
+      {
+        "name": "256: unique executions",
+        "passed": true
+      },
+      {
+        "name": "256: deterministic count",
+        "passed": true
+      },
+      {
+        "name": "256: deterministic reliability",
+        "passed": true
+      },
+      {
+        "name": "256/qwen2.5:1.5b: model-dependent count",
+        "passed": true
+      },
+      {
+        "name": "256/qwen2.5:1.5b: observed token ceiling",
+        "passed": true
+      },
+      {
+        "name": "256/qwen2.5:3b: model-dependent count",
+        "passed": true
+      },
+      {
+        "name": "256/qwen2.5:3b: observed token ceiling",
+        "passed": true
+      }
+    ]
+  },
+  "effective_request_budget_verified": false,
+  "semantic_quality_verified": false,
+  "production_configuration_changed": false,
+  "limitations": [
+    "Candidate reports were regenerated after temporary data loss.",
+    "Reference has three repetitions; candidates have one.",
+    "Successful latency excludes failed executions.",
+    "Observed token counts do not prove effective request limits.",
+    "Exact output matching does not independently prove correctness.",
+    "Changed and recovered outputs require semantic review."
+  ],
+  "request_payload_verification": {
+    "status": "PASS",
+    "method": "mocked_outgoing_http_request",
+    "configurations_verified": 8,
+    "checks_passed": 48,
+    "checks_total": 48,
+    "configurations": [
+      {
+        "model": "qwen2.5:1.5b",
+        "requested_budget": 128,
+        "serialized_options": {
+          "temperature": 0,
+          "seed": 42,
+          "num_predict": 128,
+          "num_ctx": 8192
+        }
+      },
+      {
+        "model": "qwen2.5:1.5b",
+        "requested_budget": 192,
+        "serialized_options": {
+          "temperature": 0,
+          "seed": 42,
+          "num_predict": 192,
+          "num_ctx": 8192
+        }
+      },
+      {
+        "model": "qwen2.5:1.5b",
+        "requested_budget": 256,
+        "serialized_options": {
+          "temperature": 0,
+          "seed": 42,
+          "num_predict": 256,
+          "num_ctx": 8192
+        }
+      },
+      {
+        "model": "qwen2.5:1.5b",
+        "requested_budget": 768,
+        "serialized_options": {
+          "temperature": 0,
+          "seed": 42,
+          "num_predict": 768,
+          "num_ctx": 8192
+        }
+      },
+      {
+        "model": "qwen2.5:3b",
+        "requested_budget": 128,
+        "serialized_options": {
+          "temperature": 0,
+          "seed": 42,
+          "num_predict": 128,
+          "num_ctx": 8192
+        }
+      },
+      {
+        "model": "qwen2.5:3b",
+        "requested_budget": 192,
+        "serialized_options": {
+          "temperature": 0,
+          "seed": 42,
+          "num_predict": 192,
+          "num_ctx": 8192
+        }
+      },
+      {
+        "model": "qwen2.5:3b",
+        "requested_budget": 256,
+        "serialized_options": {
+          "temperature": 0,
+          "seed": 42,
+          "num_predict": 256,
+          "num_ctx": 8192
+        }
+      },
+      {
+        "model": "qwen2.5:3b",
+        "requested_budget": 768,
+        "serialized_options": {
+          "temperature": 0,
+          "seed": 42,
+          "num_predict": 768,
+          "num_ctx": 8192
+        }
+      }
+    ],
+    "live_inference_executions": 0,
+    "historical_runtime_requests_independently_verified": false
+  },
+  "request_payload_configuration_verified": true,
+  "preliminary_decision": {
+    "status": "PROVISIONAL",
+    "preferred_candidate": 256,
+    "alternative_candidate": 192,
+    "rejected_candidate": 128,
+    "reference_budget": 768,
+    "latency_improvement_demonstrated": false,
+    "semantic_quality_verified": false,
+    "production_optimization_approved": false,
+    "production_configuration_changed": false
+  }
+}

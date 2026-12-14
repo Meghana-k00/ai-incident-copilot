@@ -1,0 +1,32 @@
+{
+  "evaluation_type": "controlled_temperature_experiment",
+  "reference_temperature": 0,
+  "reference_report": "evaluation/reports/generation_budget_256.json",
+  "candidate_temperatures": [
+    0.1,
+    0.3,
+    0.7
+  ],
+  "candidate_reports": {
+    "0.1": "evaluation/reports/temperature_experiment_0_1.json",
+    "0.3": "evaluation/reports/temperature_experiment_0_3.json",
+    "0.7": "evaluation/reports/temperature_experiment_0_7.json"
+  },
+  "output_budget": 256,
+  "context_window": 8192,
+  "seed": 42,
+  "repetitions_per_case": 1,
+  "reference_executions_reused": 36,
+  "total_new_executions": 108,
+  "production_configuration_changed": false,
+  "limitations": [
+    "Single repetition per candidate case.",
+    "Fixed seed does not measure cross-seed variability.",
+    "Historical reference executed in an earlier session.",
+    "Execution order was not randomized.",
+    "Serialized temperature verified at HTTP interception.",
+    "Server-effective sampling not independently verified.",
+    "Other effective sampling defaults not independently verified.",
+    "Semantic quality requires separate evaluation."
+  ]
+}
