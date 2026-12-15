@@ -4,7 +4,7 @@ import logging
 import time
 import json
 
-from typing import TypedDict
+from typing import Callable, TypedDict
 
 from langgraph.graph import StateGraph, START, END
 
@@ -36,6 +36,7 @@ from src.agents.validation import (
 from src.llm_client import (
     OllamaClient,
     LLMClientError,
+    LLMAdmissionError,
 )
 from src.memory import (
     WorkingMemory,
@@ -43,6 +44,17 @@ from src.memory import (
 )
 
 from src.execution_budget import remaining_budget
+from src.model_router import (
+    ModelRouter,
+    RoutingPolicy,
+    get_model_capability,
+    RuntimeSnapshot,
+    RuntimeDiscoveryError,
+    MacOSRuntimeSnapshotProvider,
+    AgentType,
+    RoutingRequest,
+    RoutingStatus,
+)
 
 logger = logging.getLogger(__name__)
 
@@ -77,7 +89,43 @@ class MultiAgentSupervisor:
         evidence_agent: EvidenceAgent | None = None,
         diagnosis_agent: DiagnosisAgent | None = None,
         remediation_agent: RemediationAgent | None = None,
+        *,
+        routing_policy: RoutingPolicy | None = None,
+        runtime_snapshot_provider: Callable[[], RuntimeSnapshot] | None = None,
     ):
+        if (
+            routing_policy is not None
+            and not isinstance(routing_policy, RoutingPolicy)
+        ):
+            raise TypeError("Invalid supervisor routing policy.")
+
+        if (
+            runtime_snapshot_provider is not None
+            and not callable(runtime_snapshot_provider)
+        ):
+            raise TypeError("Invalid runtime snapshot provider.")
+
+        if (
+            routing_policy is None
+            and runtime_snapshot_provider is not None
+        ):
+            raise ValueError("Runtime provider requires routing configuration.")
+
+        self.runtime_snapshot_provider = (
+            runtime_snapshot_provider
+            if runtime_snapshot_provider is not None
+            else MacOSRuntimeSnapshotProvider()
+            if routing_policy is not None
+            else None
+        )
+
+        self.routing_policy = routing_policy
+        self.model_router = (
+            ModelRouter(policy=routing_policy)
+            if routing_policy is not None
+            else None
+        )
+
         self.client = (
             client if client is not None
             else OllamaClient()
@@ -99,6 +147,253 @@ class MultiAgentSupervisor:
         )
 
         self.graph = self.build_graph()
+
+    def get_runtime_snapshot(self) -> RuntimeSnapshot:
+        """Obtain fresh runtime metadata for configured routing."""
+
+        if self.model_router is None:
+            raise RuntimeError(
+                "Supervisor model routing is not configured."
+            )
+
+        if self.runtime_snapshot_provider is None:
+            raise RuntimeDiscoveryError(
+                "Runtime snapshot provider is unavailable."
+            )
+
+        snapshot = self.runtime_snapshot_provider()
+
+        if not isinstance(snapshot, RuntimeSnapshot):
+            raise RuntimeDiscoveryError(
+                "Runtime provider returned an invalid snapshot."
+            )
+
+        return snapshot
+
+    def build_model_client(
+        self,
+        model: str,
+    ) -> OllamaClient:
+        """Construct a registered model client without inference."""
+
+        capability = get_model_capability(model)
+
+        if self.model_router is None:
+            raise RuntimeError(
+                "Supervisor model routing is not configured."
+            )
+
+        if type(self.client) is not OllamaClient:
+            raise TypeError(
+                "Model-specific construction requires "
+                "a standard OllamaClient."
+            )
+
+        if self.client.num_ctx > capability.supported_context:
+            raise ValueError(
+                "Client context exceeds registered model capability."
+            )
+
+        if self.client.model == capability.model:
+            return self.client
+
+        return OllamaClient(
+            model=capability.model,
+            base_url=self.client.base_url,
+            timeout=self.client.timeout,
+            max_retries=self.client.max_retries,
+            num_predict=self.client.num_predict,
+            num_ctx=self.client.num_ctx,
+        )
+
+    def build_guarded_model_client(
+        self,
+        agent: AgentType,
+    ) -> OllamaClient:
+        """Construct an isolated client with routing admission."""
+
+        if self.model_router is None:
+            raise LLMAdmissionError(
+                "Supervisor model routing is not configured."
+            )
+
+        router = self.model_router
+        request = RoutingRequest(agent=agent)
+
+        def log_decision(
+            event: str,
+            status: str,
+            reason: str,
+            model: str | None,
+            started_at: float,
+        ) -> None:
+            duration_ms = (
+                time.perf_counter() - started_at
+            ) * 1000
+
+            logger.log(
+                logging.INFO
+                if status == "selected"
+                else logging.WARNING,
+                "Model routing | event=%s | agent=%s | "
+                "mode=%s | model=%s | status=%s | "
+                "reason=%s | duration_ms=%.3f",
+                event,
+                agent.value,
+                router.policy.mode.value,
+                model or "none",
+                status,
+                reason,
+                duration_ms,
+            )
+
+        selection_started = time.perf_counter()
+        selection = router.select(request)
+
+        log_decision(
+            "policy_selection",
+            selection.status.value,
+            selection.reason.value,
+            selection.selected_model,
+            selection_started,
+        )
+
+        if selection.status is not RoutingStatus.SELECTED:
+            raise LLMAdmissionError(
+                f"Model selection rejected: {selection.reason.value}."
+            )
+
+        candidate = self.build_model_client(
+            selection.selected_model,
+        )
+
+        if candidate.base_url != "http://localhost:11434":
+            log_decision(
+                "client_construction",
+                "rejected",
+                "invalid_endpoint",
+                selection.selected_model,
+                selection_started,
+            )
+
+            raise LLMAdmissionError(
+                "Routed inference requires the local Ollama endpoint."
+            )
+
+        if self.client.admission_guard is not None:
+            log_decision(
+                "client_construction",
+                "rejected",
+                "existing_admission_guard",
+                selection.selected_model,
+                selection_started,
+            )
+
+            raise LLMAdmissionError(
+                "Existing admission guard cannot be replaced."
+            )
+
+        expected_model = candidate.model
+        expected_context = candidate.num_ctx
+        expected_output = candidate.num_predict
+
+        def admission_guard(prompt: str) -> None:
+            started_at = time.perf_counter()
+
+            def reject(
+                reason: str,
+                message: str,
+            ) -> None:
+                log_decision(
+                    "runtime_admission",
+                    "rejected",
+                    reason,
+                    expected_model,
+                    started_at,
+                )
+
+                raise LLMAdmissionError(message)
+
+            def validate_configuration() -> None:
+                if (
+                    guarded_client.model != expected_model
+                    or guarded_client.base_url
+                    != "http://localhost:11434"
+                    or guarded_client.num_ctx != expected_context
+                    or guarded_client.num_predict != expected_output
+                ):
+                    reject(
+                        "configuration_changed",
+                        "Routed client configuration changed.",
+                    )
+
+                if self.model_router is not router:
+                    reject(
+                        "configuration_changed",
+                        "Supervisor routing configuration changed.",
+                    )
+
+            validate_configuration()
+
+            try:
+                snapshot = self.get_runtime_snapshot()
+
+            except RuntimeDiscoveryError as exc:
+                log_decision(
+                    "runtime_admission",
+                    "rejected",
+                    "runtime_discovery_unavailable",
+                    expected_model,
+                    started_at,
+                )
+
+                raise LLMAdmissionError(
+                    "Runtime discovery unavailable."
+                ) from exc
+
+            validate_configuration()
+
+            decision = router.select_eligible(
+                request,
+                prompt,
+                snapshot,
+                num_ctx=expected_context,
+                num_predict=expected_output,
+            )
+
+            if decision.status is not RoutingStatus.SELECTED:
+                reject(
+                    decision.reason.value,
+                    f"Routing admission rejected: {decision.reason.value}.",
+                )
+
+            if decision.selected_model != expected_model:
+                reject(
+                    "routing_candidate_changed",
+                    "Routing candidate changed before inference.",
+                )
+
+            validate_configuration()
+
+            log_decision(
+                "runtime_admission",
+                "selected",
+                decision.reason.value,
+                expected_model,
+                started_at,
+            )
+
+        guarded_client = OllamaClient(
+            model=expected_model,
+            base_url=candidate.base_url,
+            timeout=candidate.timeout,
+            max_retries=candidate.max_retries,
+            num_predict=expected_output,
+            num_ctx=expected_context,
+            admission_guard=admission_guard,
+        )
+
+        return guarded_client
 
     @staticmethod
     def record_execution(
@@ -155,6 +450,27 @@ class MultiAgentSupervisor:
             ),
         }
 
+    def get_evidence_agent(self) -> EvidenceAgent:
+        """Resolve the evidence agent for the configured routing mode."""
+
+        if self.model_router is None:
+            return self.evidence_agent
+
+        if (
+            type(self.evidence_agent) is not EvidenceAgent
+            or self.evidence_agent.client is not self.client
+        ):
+            raise LLMAdmissionError(
+                "Custom evidence agents are not supported "
+                "by configured routing."
+            )
+
+        client = self.build_guarded_model_client(
+            AgentType.EVIDENCE,
+        )
+
+        return EvidenceAgent(client=client)
+
     def evidence_node(
         self,
         state: MultiAgentState,
@@ -165,7 +481,8 @@ class MultiAgentSupervisor:
         start_time = time.perf_counter()
 
         try:
-            result = self.evidence_agent.run(
+            evidence_agent = self.get_evidence_agent()
+            result = evidence_agent.run(
                 state["incident"],
                 request_id=state.get("request_id"),
             )
@@ -192,6 +509,27 @@ class MultiAgentSupervisor:
             "evidence": result,
         }
 
+
+    def get_diagnosis_agent(self) -> DiagnosisAgent:
+        """Resolve the diagnosis agent for configured routing."""
+
+        if self.model_router is None:
+            return self.diagnosis_agent
+
+        if (
+            type(self.diagnosis_agent) is not DiagnosisAgent
+            or self.diagnosis_agent.client is not self.client
+        ):
+            raise LLMAdmissionError(
+                "Custom diagnosis agents are not supported "
+                "by configured routing."
+            )
+
+        client = self.build_guarded_model_client(
+            AgentType.DIAGNOSIS,
+        )
+
+        return DiagnosisAgent(client=client)
 
     def diagnosis_node(
         self,
@@ -226,7 +564,8 @@ class MultiAgentSupervisor:
                 historical_memories=diagnosis_memories,
             )
 
-            result = self.diagnosis_agent.run(
+            diagnosis_agent = self.get_diagnosis_agent()
+            result = diagnosis_agent.run(
                 agent_input,
                 request_id=state.get("request_id"),
             )
@@ -254,6 +593,27 @@ class MultiAgentSupervisor:
         }
 
 
+
+    def get_remediation_agent(self) -> RemediationAgent:
+        """Resolve the remediation agent for configured routing."""
+
+        if self.model_router is None:
+            return self.remediation_agent
+
+        if (
+            type(self.remediation_agent) is not RemediationAgent
+            or self.remediation_agent.client is not self.client
+        ):
+            raise LLMAdmissionError(
+                "Custom remediation agents are not supported "
+                "by configured routing."
+            )
+
+        client = self.build_guarded_model_client(
+            AgentType.REMEDIATION,
+        )
+
+        return RemediationAgent(client=client)
 
     def remediation_node(
         self,
@@ -298,7 +658,8 @@ class MultiAgentSupervisor:
                 historical_memories=remediation_memories,
             )
 
-            result = self.remediation_agent.run(
+            remediation_agent = self.get_remediation_agent()
+            result = remediation_agent.run(
                 agent_input,
                 request_id=state.get("request_id"),
             )

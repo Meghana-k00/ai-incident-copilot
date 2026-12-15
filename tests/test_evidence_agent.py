@@ -313,3 +313,301 @@ def test_input_not_modified(
     agent.run(agent_input)
 
     assert agent_input.model_dump() == original_input
+
+from src.llm_client import LLMAdmissionError
+
+
+def mock_routed_evidence_transport(
+    monkeypatch,
+    responses,
+):
+    import io
+    import json
+    import urllib.request
+
+    requests = []
+    remaining = iter(responses)
+
+    class MockOpener:
+        def open(self, request, **kwargs):
+            payload = json.loads(
+                request.data.decode("utf-8")
+            )
+
+            requests.append(payload)
+
+            response = next(remaining)
+
+            return io.BytesIO(
+                json.dumps(response).encode("utf-8")
+            )
+
+    monkeypatch.setattr(
+        urllib.request,
+        "build_opener",
+        lambda *args: MockOpener(),
+    )
+
+    return requests
+
+
+def test_routed_evidence_validates_actual_primary_prompt(
+    monkeypatch,
+    agent_input,
+    valid_output,
+):
+    from src.llm_client import OllamaClient
+    from src.agents.evidence_agent import EvidenceAgent
+
+    admissions = []
+
+    client = OllamaClient(
+        admission_guard=admissions.append,
+    )
+
+    agent = EvidenceAgent(client=client)
+
+    requests = mock_routed_evidence_transport(
+        monkeypatch,
+        [{
+            "done": True,
+            "response": valid_output.model_dump_json(),
+        }],
+    )
+
+    result = agent.run(agent_input)
+
+    expected_prompt = agent.build_prompt(agent_input)
+
+    assert result.observations == valid_output.observations
+    assert admissions == [expected_prompt]
+    assert len(requests) == 1
+    assert requests[0]["prompt"] == expected_prompt
+
+
+def test_routed_evidence_validates_actual_recovery_prompt(
+    monkeypatch,
+    agent_input,
+    valid_output,
+):
+    from src.llm_client import OllamaClient
+    from src.agents.evidence_agent import EvidenceAgent
+
+    admissions = []
+
+    client = OllamaClient(
+        admission_guard=admissions.append,
+    )
+
+    agent = EvidenceAgent(client=client)
+
+    empty = valid_output.model_copy(
+        update={"observations": []},
+    )
+
+    requests = mock_routed_evidence_transport(
+        monkeypatch,
+        [
+            {
+                "done": True,
+                "response": empty.model_dump_json(),
+            },
+            {
+                "done": True,
+                "response": valid_output.model_dump_json(),
+            },
+        ],
+    )
+
+    result = agent.run(agent_input)
+
+    assert result.observations == valid_output.observations
+
+    assert admissions == [
+        agent.build_prompt(agent_input),
+        agent.build_recovery_prompt(agent_input),
+    ]
+
+    assert [
+        request["prompt"]
+        for request in requests
+    ] == admissions
+
+
+def test_routed_evidence_blocks_primary_admission(
+    monkeypatch,
+    agent_input,
+):
+    from src.llm_client import OllamaClient
+    from src.agents.evidence_agent import EvidenceAgent
+
+    admissions = []
+
+    def reject(prompt):
+        admissions.append(prompt)
+        raise LLMAdmissionError("Admission rejected.")
+
+    agent = EvidenceAgent(
+        client=OllamaClient(
+            admission_guard=reject,
+            max_retries=2,
+        ),
+    )
+
+    requests = mock_routed_evidence_transport(
+        monkeypatch,
+        [],
+    )
+
+    with pytest.raises(LLMAdmissionError):
+        agent.run(agent_input)
+
+    assert admissions == [
+        agent.build_prompt(agent_input),
+    ]
+
+    assert requests == []
+
+
+def test_routed_evidence_blocks_recovery_admission(
+    monkeypatch,
+    agent_input,
+    valid_output,
+):
+    from src.llm_client import OllamaClient
+    from src.agents.evidence_agent import EvidenceAgent
+
+    admissions = []
+
+    def guard(prompt):
+        admissions.append(prompt)
+
+        if len(admissions) == 2:
+            raise LLMAdmissionError(
+                "Recovery admission rejected."
+            )
+
+    agent = EvidenceAgent(
+        client=OllamaClient(
+            admission_guard=guard,
+            max_retries=2,
+        ),
+    )
+
+    empty = valid_output.model_copy(
+        update={"observations": []},
+    )
+
+    requests = mock_routed_evidence_transport(
+        monkeypatch,
+        [{
+            "done": True,
+            "response": empty.model_dump_json(),
+        }],
+    )
+
+    with pytest.raises(
+        LLMAdmissionError,
+        match="Recovery admission rejected",
+    ):
+        agent.run(agent_input)
+
+    assert admissions == [
+        agent.build_prompt(agent_input),
+        agent.build_recovery_prompt(agent_input),
+    ]
+
+    assert len(requests) == 1
+
+
+def test_routed_evidence_revalidates_structured_retry(
+    monkeypatch,
+    agent_input,
+    valid_output,
+):
+    from src.llm_client import OllamaClient
+    from src.agents.evidence_agent import EvidenceAgent
+
+    admissions = []
+
+    agent = EvidenceAgent(
+        client=OllamaClient(
+            admission_guard=admissions.append,
+            max_retries=1,
+        ),
+    )
+
+    requests = mock_routed_evidence_transport(
+        monkeypatch,
+        [
+            {
+                "done": True,
+                "response": "invalid JSON",
+            },
+            {
+                "done": True,
+                "response": valid_output.model_dump_json(),
+            },
+        ],
+    )
+
+    result = agent.run(agent_input)
+
+    assert result.observations == valid_output.observations
+
+    assert admissions == [
+        agent.build_prompt(agent_input),
+        agent.build_prompt(agent_input),
+    ]
+
+    assert len(requests) == 2
+
+
+def test_routed_evidence_preserves_grounding_validation(
+    monkeypatch,
+    agent_input,
+    valid_output,
+):
+    from src.llm_client import (
+        OllamaClient,
+        LLMResponseError,
+    )
+
+    from src.agents.evidence_agent import EvidenceAgent
+
+    admissions = []
+
+    agent = EvidenceAgent(
+        client=OllamaClient(
+            admission_guard=admissions.append,
+        ),
+    )
+
+    unsupported = valid_output.observations[0].model_copy(
+        update={
+            "source_excerpt": (
+                "Invented diagnostic result XYZ987."
+            ),
+        },
+    )
+
+    invalid = valid_output.model_copy(
+        update={"observations": [unsupported]},
+    )
+
+    requests = mock_routed_evidence_transport(
+        monkeypatch,
+        [{
+            "done": True,
+            "response": invalid.model_dump_json(),
+        }],
+    )
+
+    with pytest.raises(
+        LLMResponseError,
+        match="unsupported",
+    ):
+        agent.run(agent_input)
+
+    assert len(admissions) == 1
+    assert len(requests) == 1

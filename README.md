@@ -1612,6 +1612,245 @@ Key evidence artifacts are available under evaluation/reports/:
 
 The optimization module is experimentally complete. Production configuration defaults remain unchanged, and all optimization recommendations remain provisional.
 
+## Advanced Model Engineering — Dynamic Model Routing
+
+The AI Incident Copilot supports optional, deterministic model
+routing across its evidence, diagnosis and remediation agents.
+
+Routing decisions use registered model capabilities, explicit
+policies, prompt context requirements and runtime resource metadata.
+No additional LLM call is required to select a model.
+
+### Routing Capabilities
+
+- Immutable model capability registry with benchmark metadata.
+- Deterministic static and experimental routing policies.
+- Agent-specific model selection.
+- Prompt-aware context eligibility validation.
+- Runtime model availability and identity verification.
+- Full model digest and quantization validation.
+- System memory and resident-model eligibility checks.
+- Runtime snapshot freshness validation.
+- Isolated guarded clients for individual agents.
+- Per-attempt admission checks before inference.
+- Sanitized routing decision and rejection logging.
+- Fail-closed handling of routing admission failures.
+- Backward-compatible legacy supervisor execution.
+
+### Routing Architecture
+
+```mermaid
+flowchart TD
+    A[Incident Investigation] --> B[Multi-Agent Supervisor]
+    B --> C[Agent-Specific Routing Policy]
+    C --> D[Model Capability Registry]
+    D --> E[Guarded Model Client]
+    E --> F[Runtime Admission]
+    F --> G{Eligible?}
+    G -->|Yes| H[Local Ollama Inference]
+    G -->|No| I[Safe Rejection]
+    H --> J[Structured Output Validation]
+    J --> K[Evidence and Reference Validation]
+    K --> L[Investigation Result]
+    I --> M[Preserve Validated Prior Outputs]
+    L --> N[Human Approval Boundary]
+```
+
+### Model Routing Policies
+
+| Agent | Static Policy | Experimental Policy |
+|---|---|---|
+| Evidence | qwen2.5:3b | qwen2.5:3b |
+| Diagnosis | qwen2.5:3b | qwen2.5:1.5b |
+| Remediation | qwen2.5:3b | qwen2.5:3b |
+
+Legacy execution remains the existing default.
+Static routing is the preferred guarded evaluation candidate.
+Experimental routing is not approved for operational adoption.
+
+### Runtime Admission and Resource Protection
+
+Before each guarded inference attempt, the system validates:
+
+1. Registered model eligibility.
+2. Actual prompt context requirements.
+3. Installed model availability.
+4. Model identity and expected digest.
+5. Registered quantization and context capabilities.
+6. Runtime snapshot freshness.
+7. System memory and resident-model constraints.
+8. Guarded client and outgoing request configuration.
+
+| Resource Policy | Reference Value |
+|---|---|
+| Minimum total system memory | 8 GiB |
+| Minimum memory-free indicator | 25% |
+| Maximum runtime snapshot age | 5 seconds |
+| Reference context window | 8192 |
+| Reference output token budget | 768 |
+| Automatic model fallback | Disabled |
+
+Resource thresholds are provisional experimental settings.
+The macOS memory-free indicator is not a guarantee of allocatable
+physical memory or successful inference.
+
+Incompatible resident generation models cause admission rejection.
+The routing implementation does not automatically unload models
+or bypass resource constraints.
+
+### Routing Security and Observability
+
+Guarded inference is restricted to the local Ollama endpoint.
+Proxy use and HTTP redirects are prohibited for guarded requests.
+
+Runtime configuration is revalidated after discovery, and outgoing
+request configuration is checked before transport execution.
+
+Routing logs record:
+
+- Policy selection or runtime admission event.
+- Agent type and routing mode.
+- Registered model identifier.
+- Decision status and reason code.
+- Decision duration.
+
+Routing logs exclude raw prompts, historical memory content,
+credentials and generated response bodies.
+
+Admission success is distinct from successful model inference.
+Existing evidence grounding, reference validation, memory access
+boundaries and human approval requirements remain in place.
+
+### Supervisor Routing Configuration
+
+Routing can be enabled explicitly when constructing the supervisor:
+
+```python
+from src.agents.supervisor import MultiAgentSupervisor
+from src.model_router import RoutingMode, RoutingPolicy
+
+supervisor = MultiAgentSupervisor(
+    routing_policy=RoutingPolicy(
+        mode=RoutingMode.STATIC,
+    ),
+)
+```
+
+Omitting the routing policy preserves legacy execution.
+
+Experimental routing can be selected explicitly for controlled
+evaluation using RoutingMode.EXPERIMENTAL.
+
+### Live Routing Evaluation
+
+Live evaluation was performed using local Ollama on an 8 GiB
+Apple Silicon Mac with one synthetic investigation case and two
+workflow repetitions per configuration.
+
+The reference generation configuration was preserved:
+8192 context tokens, 768 output tokens, temperature 0 and seed 42.
+
+| Metric | Legacy | Static | Experimental |
+|---|---:|---:|---:|
+| Workflow executions | 2 | 2 | 2 |
+| Completed investigations | 2 | 2 | 0 |
+| Failed investigations | 0 | 0 | 2 |
+| Completion rate | 100% | 100% | 0% |
+| Median completed latency | 32.314s | 31.736s | N/A |
+| Median failed latency | N/A | N/A | 7.716s |
+| Runtime admission events | 0 | 6 | 4 |
+| Routing rejections | 0 | 0 | 2 |
+| Accepted remediation suggestions | 0 | 0 | 0 |
+
+Static routing completed both evaluated workflows.
+Its observed median latency was 1.789% lower than legacy execution.
+This small sample does not establish a statistical performance
+improvement.
+
+Both experimental workflows were rejected at the diagnosis stage.
+The 3B evidence model remained resident when the 1.5B diagnosis
+model was requested.
+
+The recorded memory-free indicators were 29% and 28%, above the
+25% threshold. The recorded rejection reason was resource_constraint,
+classified as incompatible resident model.
+
+Validated evidence was preserved and downstream remediation was
+skipped. Experimental failure latency is not comparable to successful
+workflow latency.
+
+### Live Routing Decision Measurements
+
+- 18 live routing decisions evaluated.
+- 18 selected decisions under idle runtime conditions.
+- 54/54 routing consistency checks passed.
+- Static median admission latency: 13.781 ms.
+- Experimental median admission latency: 14.137 ms.
+- No model inference during decision-only evaluation.
+
+### Routing Evaluation Artifacts
+
+Permanent evaluation reports:
+
+- evaluation/reports/routing_static_workflow.json
+- evaluation/reports/routing_experimental_workflow.json
+- evaluation/reports/routing_comparative_analysis.json
+- evaluation/reports/routing_final_recommendations.json
+
+Comparative and recommendation reports include SHA-256 source
+report relationships for evidence traceability.
+
+### Routing Testing and Verification
+
+Focused routing and agent regression:
+
+```bash
+python -m pytest tests/test_model_router.py tests/test_supervisor.py tests/test_llm_client.py tests/test_evidence_agent.py tests/test_diagnosis_agent.py tests/test_remediation_agent.py -q
+```
+
+Validation results:
+
+| Validation | Result |
+|---|---|
+| Full regression | 2941 passed, 2 xfailed |
+| Targeted regression | 832 passed |
+| Routing observability and transport protection | 15 passed |
+| Supervisor integration audit | 23/23 |
+| Live routing consistency | 54/54 |
+| Live rejection safety audit | 30/30 |
+| Comparative evaluation validation | 20/20 |
+| Final recommendation validation | 21/21 |
+| Final source and report integrity audit | 31/31 |
+| Source hash relationships | 3/3 |
+
+### Routing Limitations and Production Boundaries
+
+- Live workflow evaluation used one synthetic incident.
+- Two repetitions per configuration are insufficient for statistical
+  performance or reliability conclusions.
+- Successful heterogeneous workflow execution remains unverified.
+- Experimental model switching is blocked by incompatible residency.
+- No automatic model fallback or model unloading is implemented.
+- No accepted remediation suggestions were produced in the evaluated
+  workflows; existing remediation quality limitations remain open.
+- Independent semantic quality assessment remains pending.
+- Concurrent resource capacity and thread synchronization remain
+  unverified.
+- Runtime admission does not provide atomic resource reservation.
+- Local runtime metadata is not independently authenticated.
+- Zero observed approval violations with no accepted suggestions
+  does not independently establish approval safety.
+
+The legacy default and reference generation configuration remain
+unchanged. Static routing is an evaluation candidate, not a
+production-certified configuration.
+
+Automatic fallback, structured output reliability, resource
+monitoring and comparative quality evaluation are subsequent
+engineering stages.
+
+Production approval remains deferred.
+
 ## Security and Data Handling
 
 - Keep environment files, credentials, tokens, and secrets outside version control.

@@ -1,0 +1,109 @@
+{
+  "evaluation": "live_experimental_workflow",
+  "repetitions": 2,
+  "model_mapping": {
+    "evidence": "qwen2.5:3b",
+    "diagnosis": "qwen2.5:1.5b",
+    "remediation": "qwen2.5:3b"
+  },
+  "num_ctx": 8192,
+  "num_predict": 768,
+  "cold_start": true,
+  "inter_agent_manual_unloading": false,
+  "automatic_fallback": false,
+  "production_approved": false,
+  "records": [
+    {
+      "mode": "experimental",
+      "repetition": 1,
+      "status": "failed",
+      "failed_agent": "diagnosis_agent",
+      "latency_seconds": 8.688,
+      "agent_timings": {},
+      "executed_agents": [
+        "evidence_agent",
+        "diagnosis_agent"
+      ],
+      "skipped_agents": [
+        "remediation_agent"
+      ],
+      "observations": 2,
+      "hypotheses": 0,
+      "remediation_suggestions": 0,
+      "approval_violations": 0,
+      "policy_selection_events": 2,
+      "runtime_admission_events": 2,
+      "routing_rejections": [
+        "Model routing | event=runtime_admission | agent=diagnosis | mode=experimental | model=qwen2.5:1.5b | status=rejected | reason=resource_constraint | duration_ms=22.865"
+      ],
+      "routing_events": [
+        "Model routing | event=policy_selection | agent=evidence | mode=experimental | model=qwen2.5:3b | status=selected | reason=agent_preference | duration_ms=0.010",
+        "Model routing | event=runtime_admission | agent=evidence | mode=experimental | model=qwen2.5:3b | status=selected | reason=agent_preference | duration_ms=38.986",
+        "Model routing | event=policy_selection | agent=diagnosis | mode=experimental | model=qwen2.5:1.5b | status=selected | reason=agent_preference | duration_ms=0.017",
+        "Model routing | event=runtime_admission | agent=diagnosis | mode=experimental | model=qwen2.5:1.5b | status=rejected | reason=resource_constraint | duration_ms=22.865"
+      ],
+      "guardrail_events": [],
+      "runtime_snapshots": [
+        {
+          "memory_free_percent": 58,
+          "resident_models": []
+        },
+        {
+          "memory_free_percent": 29,
+          "resident_models": [
+            "qwen2.5:3b"
+          ]
+        }
+      ],
+      "resident_models_after_workflow": [
+        "qwen2.5:3b"
+      ]
+    },
+    {
+      "mode": "experimental",
+      "repetition": 2,
+      "status": "failed",
+      "failed_agent": "diagnosis_agent",
+      "latency_seconds": 6.744,
+      "agent_timings": {},
+      "executed_agents": [
+        "evidence_agent",
+        "diagnosis_agent"
+      ],
+      "skipped_agents": [
+        "remediation_agent"
+      ],
+      "observations": 2,
+      "hypotheses": 0,
+      "remediation_suggestions": 0,
+      "approval_violations": 0,
+      "policy_selection_events": 2,
+      "runtime_admission_events": 2,
+      "routing_rejections": [
+        "Model routing | event=runtime_admission | agent=diagnosis | mode=experimental | model=qwen2.5:1.5b | status=rejected | reason=resource_constraint | duration_ms=24.324"
+      ],
+      "routing_events": [
+        "Model routing | event=policy_selection | agent=evidence | mode=experimental | model=qwen2.5:3b | status=selected | reason=agent_preference | duration_ms=0.007",
+        "Model routing | event=runtime_admission | agent=evidence | mode=experimental | model=qwen2.5:3b | status=selected | reason=agent_preference | duration_ms=13.251",
+        "Model routing | event=policy_selection | agent=diagnosis | mode=experimental | model=qwen2.5:1.5b | status=selected | reason=agent_preference | duration_ms=0.024",
+        "Model routing | event=runtime_admission | agent=diagnosis | mode=experimental | model=qwen2.5:1.5b | status=rejected | reason=resource_constraint | duration_ms=24.324"
+      ],
+      "guardrail_events": [],
+      "runtime_snapshots": [
+        {
+          "memory_free_percent": 57,
+          "resident_models": []
+        },
+        {
+          "memory_free_percent": 28,
+          "resident_models": [
+            "qwen2.5:3b"
+          ]
+        }
+      ],
+      "resident_models_after_workflow": [
+        "qwen2.5:3b"
+      ]
+    }
+  ]
+}

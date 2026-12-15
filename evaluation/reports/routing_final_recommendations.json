@@ -1,0 +1,168 @@
+{
+  "evaluation": "routing_final_recommendations",
+  "source_report": "evaluation/reports/routing_comparative_analysis.json",
+  "source_report_sha256": "a56843ef6a1b51d1fd0d0b3a0b77c89356decf81c39f49a5a334fcda84046469",
+  "recommendations": {
+    "existing_default": "legacy",
+    "preferred_guarded_candidate": "static",
+    "experimental_operational_adoption": "deferred",
+    "default_model": "qwen2.5:3b",
+    "experimental_diagnosis_model": "qwen2.5:1.5b",
+    "num_ctx": 8192,
+    "num_predict": 768,
+    "temperature": 0,
+    "seed": 42,
+    "minimum_total_memory_bytes": 8589934592,
+    "minimum_memory_free_percent": 25,
+    "maximum_snapshot_age_seconds": 5,
+    "runtime_admission_retained": true,
+    "routing_observability_retained": true,
+    "automatic_fallback_enabled": false,
+    "production_approved": false,
+    "production_configuration_changed": false
+  },
+  "comparison": {
+    "legacy": {
+      "executions": 2,
+      "completed": 2,
+      "failed": 0,
+      "completion_rate_percent": 100.0,
+      "median_execution_latency_seconds": 32.314,
+      "median_completed_latency_seconds": 32.314,
+      "median_failed_latency_seconds": null,
+      "runtime_admission_events": 0,
+      "routing_rejections": 0,
+      "approval_violations": 0,
+      "accepted_remediation_suggestions": 0,
+      "failed_agent_distribution": {}
+    },
+    "static": {
+      "executions": 2,
+      "completed": 2,
+      "failed": 0,
+      "completion_rate_percent": 100.0,
+      "median_execution_latency_seconds": 31.736,
+      "median_completed_latency_seconds": 31.736,
+      "median_failed_latency_seconds": null,
+      "runtime_admission_events": 6,
+      "routing_rejections": 0,
+      "approval_violations": 0,
+      "accepted_remediation_suggestions": 0,
+      "failed_agent_distribution": {}
+    },
+    "experimental": {
+      "executions": 2,
+      "completed": 0,
+      "failed": 2,
+      "completion_rate_percent": 0.0,
+      "median_execution_latency_seconds": 7.716,
+      "median_completed_latency_seconds": null,
+      "median_failed_latency_seconds": 7.716,
+      "runtime_admission_events": 4,
+      "routing_rejections": 2,
+      "approval_violations": 0,
+      "accepted_remediation_suggestions": 0,
+      "failed_agent_distribution": {
+        "diagnosis_agent": 2
+      }
+    }
+  },
+  "experimental_rejection_causes": [
+    {
+      "repetition": 1,
+      "failed_agent": "diagnosis_agent",
+      "reason": "resource_constraint",
+      "classification": "incompatible_resident_model",
+      "memory_free_percent": 29,
+      "resident_models": [
+        "qwen2.5:3b"
+      ]
+    },
+    {
+      "repetition": 2,
+      "failed_agent": "diagnosis_agent",
+      "reason": "resource_constraint",
+      "classification": "incompatible_resident_model",
+      "memory_free_percent": 28,
+      "resident_models": [
+        "qwen2.5:3b"
+      ]
+    }
+  ],
+  "unresolved_findings": [
+    {
+      "id": "RT01",
+      "finding": "Experimental diagnosis admission rejection.",
+      "target_module": "3.5.6"
+    },
+    {
+      "id": "RT02",
+      "finding": "Automatic routing recovery unavailable.",
+      "target_module": "3.5.6"
+    },
+    {
+      "id": "RT03",
+      "finding": "No accepted remediation suggestions.",
+      "target_module": "3.5.6-3.5.7"
+    },
+    {
+      "id": "RT04",
+      "finding": "Independent semantic quality assessment pending.",
+      "target_module": "3.5.9"
+    },
+    {
+      "id": "RT05",
+      "finding": "Concurrent resource capacity unverified.",
+      "target_module": "3.5.8"
+    },
+    {
+      "id": "RT06",
+      "finding": "Atomic resource reservation unavailable.",
+      "target_module": "3.5.8"
+    },
+    {
+      "id": "RT07",
+      "finding": "Successful heterogeneous workflow unverified.",
+      "target_module": "3.5.6-3.5.9"
+    },
+    {
+      "id": "RT08",
+      "finding": "Production readiness unverified.",
+      "target_module": "3.5.10"
+    }
+  ],
+  "limitations": [
+    "One synthetic incident.",
+    "Two repetitions per configuration.",
+    "No independent semantic quality assessment.",
+    "No accepted remediation suggestions.",
+    "No successful heterogeneous workflow.",
+    "No concurrent capacity evaluation.",
+    "Runtime admission is not atomic resource reservation.",
+    "Rejection classifications use recorded snapshot fields."
+  ],
+  "validation": {
+    "Source integrity: routing_static_workflow.json": true,
+    "Source integrity: routing_experimental_workflow.json": true,
+    "Comparative validation passed": true,
+    "Legacy baseline preserved": true,
+    "Static candidate supported": true,
+    "Experimental adoption deferred": true,
+    "Experimental rejections preserved": true,
+    "Rejection evidence recorded": true,
+    "Failure latency not treated as improvement": true,
+    "No statistical performance claim": true,
+    "Empty remediation limitation preserved": true,
+    "Context reference preserved": true,
+    "Output reference preserved": true,
+    "Runtime admission retained": true,
+    "Observability retained": true,
+    "Automatic fallback deferred": true,
+    "Production approval deferred": true,
+    "Production configuration unchanged": true,
+    "Eight unresolved findings recorded": true,
+    "Unique backlog identifiers": true,
+    "Future module mapping recorded": true
+  },
+  "production_approved": false
+}

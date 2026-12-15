@@ -738,3 +738,679 @@ def test_generation_limit_missing_metadata():
     assert metadata["eval_count"] is None
     assert metadata["eval_duration"] is None
     assert "response" not in metadata
+
+from src.llm_client import (
+    OllamaClient,
+    LLMAdmissionError,
+    LLMClientError,
+    LLMResponseError,
+    LLMConnectionError,
+    LLMContextBudgetError,
+)
+
+from pydantic import BaseModel
+
+
+def mock_admission_transport(monkeypatch, client, request):
+    import io
+    import json
+    import urllib.request
+
+    class MockOpener:
+        def open(self, http_request, **kwargs):
+            payload = json.loads(
+                http_request.data.decode("utf-8")
+            )
+
+            result = request(
+                payload["prompt"],
+                AdmissionTestResponse,
+            )
+
+            return io.BytesIO(
+                json.dumps({
+                    "done": True,
+                    **result,
+                }).encode("utf-8")
+            )
+
+    if client.admission_guard is not None:
+        monkeypatch.setattr(
+            urllib.request,
+            "build_opener",
+            lambda *args: MockOpener(),
+        )
+    else:
+        monkeypatch.setattr(
+            urllib.request,
+            "urlopen",
+            MockOpener().open,
+        )
+
+
+class AdmissionTestResponse(BaseModel):
+    answer: str
+
+
+def test_admission_guard_disabled_by_default():
+    client = OllamaClient()
+
+    assert client.admission_guard is None
+
+
+@pytest.mark.parametrize(
+    "guard",
+    [True, False, 1, {}, "guard"],
+)
+def test_client_rejects_invalid_admission_guard(guard):
+    with pytest.raises(
+        TypeError,
+        match="Invalid inference admission guard",
+    ):
+        OllamaClient(admission_guard=guard)
+
+
+def test_admission_error_inherits_client_error():
+    assert issubclass(
+        LLMAdmissionError,
+        LLMClientError,
+    )
+
+    assert not issubclass(
+        LLMAdmissionError,
+        LLMResponseError,
+    )
+
+    assert not issubclass(
+        LLMAdmissionError,
+        LLMConnectionError,
+    )
+
+
+def test_admission_guard_initialization_is_lazy():
+    def forbidden(prompt):
+        pytest.fail("Guard called during initialization.")
+
+    client = OllamaClient(
+        admission_guard=forbidden,
+    )
+
+    assert client.admission_guard is forbidden
+
+
+def test_admission_guard_receives_complete_prompt(
+    monkeypatch,
+):
+    events = []
+
+    prompt = (
+        "System instructions\n"
+        "Incident evidence\n"
+        "Historical memory\n"
+        "Diagnostic requirements"
+    )
+
+    def guard(actual_prompt):
+        events.append(("guard", actual_prompt))
+
+    def request(actual_prompt, schema):
+        events.append(("request", actual_prompt))
+
+        return {
+            "response": '{"answer": "validated"}',
+        }
+
+    client = OllamaClient(
+        admission_guard=guard,
+    )
+
+    mock_admission_transport(
+        monkeypatch,
+        client,
+        request,
+    )
+
+    result = client.generate_structured(
+        prompt,
+        AdmissionTestResponse,
+    )
+
+    assert result.answer == "validated"
+
+    assert events == [
+        ("guard", prompt),
+        ("request", prompt),
+    ]
+
+
+@pytest.mark.parametrize("max_retries", [0, 1, 2])
+def test_admission_rejection_never_retries(
+    monkeypatch,
+    max_retries,
+):
+    calls = []
+
+    def reject(prompt):
+        calls.append(prompt)
+
+        raise LLMAdmissionError(
+            "Inference admission rejected."
+        )
+
+    def forbidden(*args, **kwargs):
+        pytest.fail("Rejected inference reached transport.")
+
+    client = OllamaClient(
+        max_retries=max_retries,
+        admission_guard=reject,
+    )
+
+    mock_admission_transport(
+        monkeypatch,
+        client,
+        forbidden,
+    )
+
+    with pytest.raises(LLMAdmissionError):
+        client.generate_structured(
+            "Complete prompt",
+            AdmissionTestResponse,
+        )
+
+    assert calls == ["Complete prompt"]
+
+
+def test_admission_guard_runs_before_every_retry(
+    monkeypatch,
+):
+    events = []
+    attempts = []
+
+    def guard(prompt):
+        events.append("guard")
+
+    def request(prompt, schema):
+        events.append("request")
+        attempts.append(prompt)
+
+        if len(attempts) == 1:
+            raise LLMResponseError(
+                "Invalid model response."
+            )
+
+        return {
+            "response": '{"answer": "recovered"}',
+        }
+
+    client = OllamaClient(
+        max_retries=1,
+        admission_guard=guard,
+    )
+
+    mock_admission_transport(
+        monkeypatch,
+        client,
+        request,
+    )
+
+    result = client.generate_structured(
+        "Complete prompt",
+        AdmissionTestResponse,
+    )
+
+    assert result.answer == "recovered"
+
+    assert events == [
+        "guard",
+        "request",
+        "guard",
+        "request",
+    ]
+
+
+def test_admission_guard_can_reject_retry(
+    monkeypatch,
+):
+    guard_calls = []
+    requests = []
+
+    def guard(prompt):
+        guard_calls.append(prompt)
+
+        if len(guard_calls) == 2:
+            raise LLMAdmissionError(
+                "Runtime conditions changed."
+            )
+
+    def request(prompt, schema):
+        requests.append(prompt)
+
+        raise LLMResponseError(
+            "Invalid model response."
+        )
+
+    client = OllamaClient(
+        max_retries=2,
+        admission_guard=guard,
+    )
+
+    mock_admission_transport(
+        monkeypatch,
+        client,
+        request,
+    )
+
+    with pytest.raises(
+        LLMAdmissionError,
+        match="Runtime conditions changed",
+    ):
+        client.generate_structured(
+            "Complete prompt",
+            AdmissionTestResponse,
+        )
+
+    assert len(guard_calls) == 2
+    assert len(requests) == 1
+
+
+def test_admission_guard_checks_separate_recovery_prompt(
+    monkeypatch,
+):
+    prompts = []
+
+    def guard(prompt):
+        prompts.append(prompt)
+
+    def request(prompt, schema):
+        return {
+            "response": '{"answer": "validated"}',
+        }
+
+    client = OllamaClient(
+        admission_guard=guard,
+    )
+
+    mock_admission_transport(
+        monkeypatch,
+        client,
+        request,
+    )
+
+    client.generate_structured(
+        "Initial evidence prompt",
+        AdmissionTestResponse,
+        agent_name="evidence_agent",
+    )
+
+    client.generate_structured(
+        "Evidence recovery prompt",
+        AdmissionTestResponse,
+        agent_name="evidence_agent_recovery",
+    )
+
+    assert prompts == [
+        "Initial evidence prompt",
+        "Evidence recovery prompt",
+    ]
+
+
+def test_context_rejection_precedes_admission(
+    monkeypatch,
+):
+    def forbidden(*args, **kwargs):
+        pytest.fail("Oversized prompt reached admission.")
+
+    client = OllamaClient(
+        admission_guard=forbidden,
+    )
+
+    mock_admission_transport(
+        monkeypatch,
+        client,
+        forbidden,
+    )
+
+    oversized = "x" * (
+        client.available_input_tokens() + 1
+    )
+
+    with pytest.raises(LLMContextBudgetError):
+        client.generate_structured(
+            oversized,
+            AdmissionTestResponse,
+        )
+
+
+def test_admission_guard_preserves_legacy_generation(
+    monkeypatch,
+):
+    client = OllamaClient()
+
+    mock_admission_transport(
+        monkeypatch,
+        client,
+        lambda prompt, schema: {
+            "response": '{"answer": "legacy"}',
+        },
+    )
+
+    result = client.generate_structured(
+        "Legacy prompt",
+        AdmissionTestResponse,
+    )
+
+    assert result.answer == "legacy"
+
+
+def test_admission_guard_propagates_unexpected_failure(
+    monkeypatch,
+):
+    calls = []
+
+    def guard(prompt):
+        calls.append(prompt)
+
+        raise RuntimeError(
+            "Admission provider unavailable."
+        )
+
+    def forbidden(*args, **kwargs):
+        pytest.fail("Failed admission reached inference.")
+
+    client = OllamaClient(
+        max_retries=2,
+        admission_guard=guard,
+    )
+
+    mock_admission_transport(
+        monkeypatch,
+        client,
+        forbidden,
+    )
+
+    with pytest.raises(
+        RuntimeError,
+        match="Admission provider unavailable",
+    ):
+        client.generate_structured(
+            "Complete prompt",
+            AdmissionTestResponse,
+        )
+
+    assert len(calls) == 1
+
+
+def test_admission_guard_property_cannot_be_replaced():
+    guard = lambda prompt: None
+
+    client = OllamaClient(
+        admission_guard=guard,
+    )
+
+    with pytest.raises(AttributeError):
+        client.admission_guard = None
+
+    assert client.admission_guard is guard
+
+
+def test_direct_request_requires_admission(monkeypatch):
+    calls = []
+
+    def guard(prompt):
+        calls.append(prompt)
+
+    client = OllamaClient(
+        admission_guard=guard,
+    )
+
+    mock_admission_transport(
+        monkeypatch,
+        client,
+        lambda prompt, schema: {
+            "response": '{"answer": "success"}',
+        },
+    )
+
+    result = client._request(
+        "Direct request prompt",
+        AdmissionTestResponse,
+    )
+
+    assert result["done"] is True
+    assert calls == ["Direct request prompt"]
+
+
+def test_direct_request_rejection_blocks_transport(monkeypatch):
+    def reject(prompt):
+        raise LLMAdmissionError("Admission rejected.")
+
+    def forbidden(*args, **kwargs):
+        pytest.fail("Rejected request reached transport.")
+
+    client = OllamaClient(
+        admission_guard=reject,
+    )
+
+    mock_admission_transport(
+        monkeypatch,
+        client,
+        forbidden,
+    )
+
+    with pytest.raises(LLMAdmissionError):
+        client._request(
+            "Direct request prompt",
+            AdmissionTestResponse,
+        )
+
+
+def test_guarded_direct_request_preserves_context_budget(
+    monkeypatch,
+):
+    def forbidden(*args, **kwargs):
+        pytest.fail("Oversized request passed context validation.")
+
+    client = OllamaClient(
+        admission_guard=forbidden,
+    )
+
+    mock_admission_transport(
+        monkeypatch,
+        client,
+        forbidden,
+    )
+
+    with pytest.raises(LLMContextBudgetError):
+        client._request(
+            "x" * (client.available_input_tokens() + 1),
+            AdmissionTestResponse,
+        )
+
+
+@pytest.mark.parametrize(
+    "endpoint",
+    [
+        "http://example.com:11434",
+        "http://localhost:8080",
+        "https://localhost:11434",
+        "http://127.0.0.1:11434",
+    ],
+)
+def test_guarded_transport_rejects_unverified_endpoint(
+    monkeypatch,
+    endpoint,
+):
+    import urllib.request
+
+    def forbidden(*args, **kwargs):
+        pytest.fail("Unverified endpoint reached transport.")
+
+    monkeypatch.setattr(
+        urllib.request,
+        "build_opener",
+        forbidden,
+    )
+
+    monkeypatch.setattr(
+        urllib.request,
+        "urlopen",
+        forbidden,
+    )
+
+    client = OllamaClient(
+        base_url=endpoint,
+        admission_guard=lambda prompt: None,
+    )
+
+    with pytest.raises(
+        LLMAdmissionError,
+        match="local endpoint",
+    ):
+        client.generate_structured(
+            "Complete prompt",
+            AdmissionTestResponse,
+        )
+
+
+def test_guarded_transport_disables_proxies(monkeypatch):
+    import io
+    import urllib.request
+
+    handlers = []
+
+    class MockOpener:
+        def open(self, request, **kwargs):
+            return io.BytesIO(
+                b'{"done": true, '
+                b'"response": "{\\"answer\\": \\"ok\\"}"}'
+            )
+
+    def build_opener(*args):
+        handlers.extend(args)
+        return MockOpener()
+
+    monkeypatch.setattr(
+        urllib.request,
+        "build_opener",
+        build_opener,
+    )
+
+    monkeypatch.setenv(
+        "HTTP_PROXY",
+        "http://example.com:8080",
+    )
+
+    client = OllamaClient(
+        admission_guard=lambda prompt: None,
+    )
+
+    result = client.generate_structured(
+        "Complete prompt",
+        AdmissionTestResponse,
+    )
+
+    proxies = [
+        handler
+        for handler in handlers
+        if isinstance(
+            handler,
+            urllib.request.ProxyHandler,
+        )
+    ]
+
+    assert result.answer == "ok"
+    assert len(proxies) == 1
+    assert proxies[0].proxies == {}
+
+
+@pytest.mark.parametrize("status", [301, 302, 303, 307, 308])
+def test_guarded_transport_rejects_redirect_without_retry(
+    monkeypatch,
+    status,
+):
+    import urllib.request
+
+    admissions = []
+    requests = []
+
+    def build_opener(*handlers):
+        redirect = next(
+            handler
+            for handler in handlers
+            if isinstance(
+                handler,
+                urllib.request.HTTPRedirectHandler,
+            )
+        )
+
+        class MockOpener:
+            def open(self, request, **kwargs):
+                requests.append(request)
+
+                return redirect.redirect_request(
+                    request,
+                    None,
+                    status,
+                    "Redirect",
+                    {},
+                    "http://example.com/api/generate",
+                )
+
+        return MockOpener()
+
+    monkeypatch.setattr(
+        urllib.request,
+        "build_opener",
+        build_opener,
+    )
+
+    client = OllamaClient(
+        max_retries=2,
+        admission_guard=admissions.append,
+    )
+
+    with pytest.raises(
+        LLMAdmissionError,
+        match="redirects are prohibited",
+    ):
+        client.generate_structured(
+            "Complete prompt",
+            AdmissionTestResponse,
+        )
+
+    assert len(admissions) == 1
+    assert len(requests) == 1
+
+
+def test_guarded_transport_never_uses_default_urlopen(
+    monkeypatch,
+):
+    import urllib.request
+
+    def forbidden(*args, **kwargs):
+        pytest.fail("Guarded inference used unrestricted transport.")
+
+    monkeypatch.setattr(
+        urllib.request,
+        "urlopen",
+        forbidden,
+    )
+
+    client = OllamaClient(
+        admission_guard=lambda prompt: None,
+    )
+
+    mock_admission_transport(
+        monkeypatch,
+        client,
+        lambda prompt, schema: {
+            "response": '{"answer": "success"}',
+        },
+    )
+
+    result = client.generate_structured(
+        "Complete prompt",
+        AdmissionTestResponse,
+    )
+
+    assert result.answer == "success"

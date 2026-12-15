@@ -6,7 +6,7 @@ import time
 import urllib.error
 import urllib.request
 
-from typing import TypeVar
+from typing import Callable, TypeVar
 
 from pydantic import BaseModel, ValidationError
 from src.execution_budget import bounded_timeout, remaining_budget
@@ -31,6 +31,10 @@ class LLMResponseError(LLMClientError):
 class LLMContextBudgetError(LLMClientError):
     """Prompt exceeds the available context budget."""
 
+class LLMAdmissionError(LLMClientError):
+    """Inference rejected by the admission policy."""
+
+
 class OllamaClient:
     """Generate validated structured responses using Ollama."""
 
@@ -42,6 +46,8 @@ class OllamaClient:
         max_retries: int = 1,
         num_predict: int = 768,
         num_ctx: int = 8192,
+        *,
+        admission_guard: Callable[[str], None] | None = None,
     ):
         if not isinstance(model, str) or not model.strip():
             raise ValueError("Model name cannot be empty.")
@@ -79,12 +85,24 @@ class OllamaClient:
             raise ValueError(
                 "num_predict must be smaller than num_ctx."
             )
+        if (
+            admission_guard is not None
+            and not callable(admission_guard)
+        ):
+            raise TypeError("Invalid inference admission guard.")
+
+        self._admission_guard = admission_guard
         self.model = model.strip()
         self.base_url = base_url.rstrip("/")
         self.timeout = timeout
         self.max_retries = max_retries
         self.num_predict = num_predict
         self.num_ctx = num_ctx
+
+    @property
+    def admission_guard(self) -> Callable[[str], None] | None:
+        """Expose the configured admission guard."""
+        return self._admission_guard
 
     @staticmethod
     def estimate_input_tokens(prompt: str) -> int:
@@ -156,8 +174,55 @@ class OllamaClient:
             method="POST",
         )
 
+        open_request = urllib.request.urlopen
+
+        if self.admission_guard is not None:
+            if self.base_url != "http://localhost:11434":
+                raise LLMAdmissionError(
+                    "Guarded inference requires the local endpoint."
+                )
+
+            class RejectRedirects(urllib.request.HTTPRedirectHandler):
+                def redirect_request(
+                    self, req, fp, code, msg, headers, newurl,
+                ):
+                    raise LLMAdmissionError(
+                        "Guarded inference redirects are prohibited."
+                    )
+
+            opener = urllib.request.build_opener(
+                urllib.request.ProxyHandler({}),
+                RejectRedirects(),
+            )
+            open_request = opener.open
+
+            self.validate_context_budget(prompt)
+            remaining_budget()
+            self.admission_guard(prompt)
+            remaining_budget()
+
+            if (
+                request.full_url
+                != "http://localhost:11434/api/generate"
+                or self.base_url != "http://localhost:11434"
+                or payload["model"] != self.model
+                or payload["options"]["num_ctx"] != self.num_ctx
+                or payload["options"]["num_predict"]
+                != self.num_predict
+                or request.data
+                != json.dumps(payload).encode("utf-8")
+            ):
+                logger.warning(
+                    "Guarded inference rejected | "
+                    "reason=request_configuration_changed"
+                )
+
+                raise LLMAdmissionError(
+                    "Guarded request configuration changed."
+                )
+
         try:
-            with urllib.request.urlopen(
+            with open_request(
                 request,
                 timeout=bounded_timeout(self.timeout),
             ) as response:
