@@ -2010,6 +2010,6 @@ def test_benchmark_preserves_failed_generation_metadata(
         == expected_throughput
     )
 
-    assert metrics["error_type"] == "LLMResponseError"
+    assert metrics["error_type"] == "StructuredResponseError"
     assert metrics["request_latency_seconds"] >= 0
     assert "response" not in metrics

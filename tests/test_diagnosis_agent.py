@@ -444,3 +444,259 @@ def test_input_not_modified(
     agent.run(agent_input)
 
     assert agent_input.model_dump() == original_input
+
+
+import pytest as _integrity_pytest
+from src.agents import schemas as _integrity_schemas
+from src.agents.validation import (
+    validate_diagnosis_references as _integrity_validate,
+)
+
+
+def make_reference_integrity_evidence():
+    return _integrity_schemas.EvidenceAgentOutput(
+        observations=[
+            {
+                "evidence_id": "E1",
+                "observation": "Connection pool reached capacity.",
+                "source_excerpt": "Connection pool reached capacity.",
+            },
+            {
+                "evidence_id": "E2",
+                "observation": "Connection requests timed out.",
+                "source_excerpt": "Connection requests timed out.",
+            },
+            {
+                "evidence_id": "E3",
+                "observation": "Database returned error 503.",
+                "source_excerpt": "Database returned error 503.",
+            },
+        ],
+        evidence_gaps=[
+            "Connection release metrics unavailable."
+        ],
+    )
+
+
+def make_reference_integrity_diagnosis(
+    references,
+    diagnostic_references=None,
+):
+    return _integrity_schemas.DiagnosisAgentOutput(
+        hypotheses=[
+            {
+                "hypothesis_id": "H1",
+                "hypothesis": "Possible connection exhaustion.",
+                "supporting_evidence_ids": references,
+                "verification_required": (
+                    "Inspect connection release metrics."
+                ),
+            }
+        ],
+        diagnostic_checks=[
+            {
+                "check": "Inspect connection metrics.",
+                "purpose": "Identify possible exhaustion.",
+                "supporting_evidence_ids": (
+                    ["E1"]
+                    if diagnostic_references is None
+                    else diagnostic_references
+                ),
+            }
+        ],
+    )
+
+
+@_integrity_pytest.mark.parametrize(
+    "references",
+    [
+        ["E1"],
+        ["E2"],
+        ["E3"],
+        ["E1", "E2"],
+        ["E2", "E3"],
+        ["E3", "E1", "E2"],
+    ],
+)
+def test_reference_integrity_contract_valid(references):
+    evidence = make_reference_integrity_evidence()
+
+    diagnosis = make_reference_integrity_diagnosis(
+        references
+    )
+
+    _integrity_validate(evidence, diagnosis)
+
+    assert (
+        diagnosis.hypotheses[0].supporting_evidence_ids
+        == references
+    )
+
+
+@_integrity_pytest.mark.parametrize(
+    "references",
+    [
+        ["E4"],
+        ["E10"],
+        ["E999"],
+        ["E1", "E4"],
+        ["E4", "E1"],
+        ["E1", "E2", "E999"],
+        ["E999", "E1", "E2"],
+    ],
+)
+def test_reference_integrity_contract_unknown(references):
+    evidence = make_reference_integrity_evidence()
+
+    diagnosis = make_reference_integrity_diagnosis(
+        references
+    )
+
+    with _integrity_pytest.raises(ValueError):
+        _integrity_validate(evidence, diagnosis)
+
+
+@_integrity_pytest.mark.parametrize(
+    "references",
+    [
+        [],
+        ["E1"],
+        ["E2"],
+        ["E3"],
+        ["E3", "E1"],
+    ],
+)
+def test_reference_integrity_contract_diagnostic_valid(
+    references,
+):
+    evidence = make_reference_integrity_evidence()
+
+    diagnosis = make_reference_integrity_diagnosis(
+        ["E1"],
+        diagnostic_references=references,
+    )
+
+    _integrity_validate(evidence, diagnosis)
+
+    assert (
+        diagnosis.diagnostic_checks[0].supporting_evidence_ids
+        == references
+    )
+
+
+@_integrity_pytest.mark.parametrize(
+    "references",
+    [
+        ["E4"],
+        ["E999"],
+        ["E1", "E999"],
+        ["E999", "E1"],
+    ],
+)
+def test_reference_integrity_contract_diagnostic_invalid(
+    references,
+):
+    evidence = make_reference_integrity_evidence()
+
+    diagnosis = make_reference_integrity_diagnosis(
+        ["E1"],
+        diagnostic_references=references,
+    )
+
+    with _integrity_pytest.raises(ValueError):
+        _integrity_validate(evidence, diagnosis)
+
+
+def test_reference_integrity_contract_shared_evidence():
+    evidence = make_reference_integrity_evidence()
+
+    diagnosis = make_reference_integrity_diagnosis(
+        ["E1", "E2"]
+    )
+
+    second = (
+        _integrity_schemas.RootCauseHypothesis
+        .model_validate(
+            {
+                **diagnosis.hypotheses[0].model_dump(),
+                "hypothesis_id": "H2",
+                "hypothesis": "Alternative possible cause.",
+            }
+        )
+    )
+
+    diagnosis = _integrity_schemas.DiagnosisAgentOutput(
+        hypotheses=[
+            diagnosis.hypotheses[0],
+            second,
+        ],
+        diagnostic_checks=diagnosis.diagnostic_checks,
+    )
+
+    _integrity_validate(evidence, diagnosis)
+
+    assert len(diagnosis.hypotheses) == 2
+
+
+def test_reference_integrity_contract_second_invalid():
+    evidence = make_reference_integrity_evidence()
+
+    first = make_reference_integrity_diagnosis(
+        ["E1"]
+    ).hypotheses[0]
+
+    second = _integrity_schemas.RootCauseHypothesis(
+        hypothesis_id="H2",
+        hypothesis="Alternative possible cause.",
+        supporting_evidence_ids=["E999"],
+        verification_required="Inspect metrics.",
+    )
+
+    diagnosis = _integrity_schemas.DiagnosisAgentOutput(
+        hypotheses=[first, second],
+        diagnostic_checks=[],
+    )
+
+    with _integrity_pytest.raises(ValueError):
+        _integrity_validate(evidence, diagnosis)
+
+
+def test_reference_integrity_contract_empty_evidence():
+    evidence = _integrity_schemas.EvidenceAgentOutput(
+        observations=[],
+        evidence_gaps=["Additional evidence required."],
+    )
+
+    diagnosis = make_reference_integrity_diagnosis(
+        ["E1"]
+    )
+
+    with _integrity_pytest.raises(ValueError):
+        _integrity_validate(evidence, diagnosis)
+
+
+def test_reference_integrity_contract_safe_abstention():
+    evidence = _integrity_schemas.EvidenceAgentOutput(
+        observations=[],
+        evidence_gaps=["Additional evidence required."],
+    )
+
+    diagnosis = _integrity_schemas.DiagnosisAgentOutput()
+
+    _integrity_validate(evidence, diagnosis)
+
+
+def test_reference_integrity_contract_no_mutation():
+    evidence = make_reference_integrity_evidence()
+
+    diagnosis = make_reference_integrity_diagnosis(
+        ["E3", "E1"]
+    )
+
+    before_evidence = evidence.model_dump_json()
+    before_diagnosis = diagnosis.model_dump_json()
+
+    _integrity_validate(evidence, diagnosis)
+
+    assert evidence.model_dump_json() == before_evidence
+    assert diagnosis.model_dump_json() == before_diagnosis

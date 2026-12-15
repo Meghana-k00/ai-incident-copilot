@@ -2172,3 +2172,137 @@ Ignoring a file in Git does not remove previously committed copies from reposito
 AI Incident Copilot is intended for educational and portfolio demonstration purposes. It assists incident investigation and human-reviewed decision-making but does not independently verify root causes, guarantee remediation outcomes, or replace qualified human judgment.
 
 The application is not presented as a production-ready incident-management or enterprise change-approval platform.
+
+<!-- structured-reliability:start -->
+
+## Structured Output Reliability
+
+The multi-agent investigation pipeline includes
+structured response validation, evidence grounding,
+reference integrity checks, advisory semantic
+assessment, and bounded structured response repair.
+
+### Reliability architecture
+
+- Typed structured failure classification.
+- Strict Pydantic output contracts and reference IDs.
+- Evidence source-excerpt grounding validation.
+- Diagnosis and remediation reference integrity.
+- Runtime validation of upstream agent outputs.
+- Advisory observation consistency and hypothesis
+  uncertainty assessment.
+- Remediation safety filtering and human approval
+  requirements.
+
+### Bounded structured repair
+
+Structured repair is experimental and disabled
+by default.
+
+When explicitly enabled, an investigation may
+perform at most one structured repair attempt.
+
+Repair eligibility requires a verified structured
+validation failure, an active investigation scope,
+sufficient execution time, and guarded resource
+admission.
+
+The repair mechanism:
+
+- Preserves the original task, model and schema.
+- Does not append the invalid model response
+  to the repair prompt.
+- Uses single-use failure provenance.
+- Enforces an investigation-wide repair budget.
+- Requires fresh resource admission.
+- Prevents simultaneous activation of model
+  fallback and structured repair.
+- Preserves downstream grounding, reference,
+  safety and human approval checks.
+- Rejects expired investigation scopes and
+  stale guarded-client replay.
+
+### Security and adversarial validation
+
+Regression coverage includes:
+
+- Malformed and malicious response isolation.
+- Admission guard identity verification.
+- Concurrent investigation scope isolation.
+- Atomic repair-budget claims.
+- Deadline transition enforcement.
+- Cross-thread scope closure during resource
+  snapshot acquisition.
+- Generated instruction-override detection.
+- Destructive remediation filtering.
+
+### Live evaluation
+
+The experimental mechanism was evaluated locally
+using Ollama and qwen2.5:3b on an 8 GB ARM64 Mac.
+
+Configuration:
+
+- Context window: 8192.
+- Output token budget: 768.
+- Standard retries: 0.
+- Investigation deadline: 120 seconds.
+- Maximum structured repairs: 1.
+- Model fallback: disabled.
+
+| Evaluation | Result |
+| --- | --- |
+| Natural investigations | 4 |
+| Controlled investigations | 4 |
+| Natural baseline completion | 1/2 |
+| Natural repair-enabled completion | 2/2 |
+| Naturally triggered repairs | 0 |
+| Controlled repair attempts | 3 |
+| Successful structured repairs | 3/3 |
+| Controlled repair-enabled investigation completion | 1/3 |
+| Full application regression | 4680 passed, 2 xfailed |
+| Additional passing tests in this phase | 1096 |
+
+Controlled failure injection demonstrated
+schema-valid regeneration for evidence, diagnosis,
+and remediation agents.
+
+Structured repair success does not establish
+end-to-end investigation correctness.
+
+Natural reliability improvement was not established
+because no natural repair was triggered.
+
+The disabled controlled baseline failed before
+failure injection, so a matched live comparison
+was not established.
+
+The natural evaluation schema-failure metric was
+excluded because of unreliable instrumentation.
+
+Detailed evaluation report:
+[Structured repair live evaluation](evaluation/reports/structured_repair_live_evaluation.json).
+
+### Known limitations
+
+- Evaluation used one synthetic incident and
+  a small number of executions.
+- Independent semantic correctness is not established.
+- SV02: unsupported observations may survive
+  source-excerpt grounding.
+- SV04: unsupported causal certainty may survive
+  reference validation.
+- Lexical safety checks are not exhaustive.
+- Advisory semantic checks may produce false
+  positives and false negatives.
+- Atomic admission-to-transport protection
+  is not established.
+- In-flight request cancellation is not tested.
+- Concurrent live inference is not tested.
+- Exact downstream failure causes in the
+  controlled evaluation remain unverified.
+
+Structured repair remains experimental,
+opt-in only, and not production approved.
+
+<!-- structured-reliability:end -->

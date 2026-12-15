@@ -48,6 +48,17 @@ def validate_diagnosis_references(
 ) -> None:
     """Reject hypotheses and checks referencing unknown evidence."""
 
+    from src.agents import schemas as _boundary_schemas
+
+    _revalidate_reference_boundary(
+        evidence,
+        _boundary_schemas.EvidenceAgentOutput,
+    )
+    _revalidate_reference_boundary(
+        diagnosis,
+        _boundary_schemas.DiagnosisAgentOutput,
+    )
+
     valid_evidence_ids = {
         item.evidence_id
         for item in evidence.observations
@@ -101,6 +112,21 @@ def validate_remediation_references(
     remediation: RemediationAgentOutput,
 ) -> None:
     """Verify remediation references and supporting evidence."""
+
+    from src.agents import schemas as _boundary_schemas
+
+    _revalidate_reference_boundary(
+        evidence,
+        _boundary_schemas.EvidenceAgentOutput,
+    )
+    _revalidate_reference_boundary(
+        diagnosis,
+        _boundary_schemas.DiagnosisAgentOutput,
+    )
+    _revalidate_reference_boundary(
+        remediation,
+        _boundary_schemas.RemediationAgentOutput,
+    )
 
     validate_diagnosis_references(evidence, diagnosis)
 
@@ -163,3 +189,21 @@ def validate_remediation_references(
                 "Remediation must reference evidence "
                 "supporting its related hypothesis."
             )
+
+
+def _revalidate_reference_boundary(value, schema):
+    """Recheck schema invariants at a reference validation boundary."""
+
+    if not isinstance(value, schema):
+        raise ValueError(
+            "Unexpected reference boundary object."
+        )
+
+    # Rebuild from field data instead of validating the
+    # existing instance, which Pydantic may trust.
+    schema.model_validate(
+        value.model_dump(
+            mode="python",
+            warnings=False,
+        )
+    )

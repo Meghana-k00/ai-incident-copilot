@@ -123,6 +123,18 @@ def _with_investigation_fallback(method):
     return wrapped
 
 
+
+from src.llm_client import (
+    StructuredRepairPolicy,
+    StructuredRepairController,
+    _structured_repair_scope,
+)
+from src.llm_client import (
+    _StructuredRepairLifetime,
+    _structured_repair_scope_is_closed,
+)
+
+
 class MultiAgentSupervisor:
     """Coordinate specialized agents using deterministic routing."""
 
@@ -384,6 +396,16 @@ class MultiAgentSupervisor:
                     resource_failure=resource_failure,
                 )
             def validate_configuration() -> None:
+                if repair_scope is not None:
+                    if (
+                        (_structured_repair_scope.get() is not repair_scope or _structured_repair_scope_is_closed(repair_scope))
+                        or self.fallback_policy.enabled
+                    ):
+                        reject(
+                            "configuration_changed",
+                            "Structured repair scope changed.",
+                        )
+
                 if (
                     guarded_client.model != expected_model
                     or guarded_client.base_url
@@ -456,6 +478,15 @@ class MultiAgentSupervisor:
                 started_at,
             )
 
+        repair_scope = _structured_repair_scope.get()
+
+        if repair_scope is not None:
+            if (
+                repair_scope[0] is not self
+                or self.fallback_policy.enabled
+            ):
+                repair_scope = None
+
         effective_guard = admission_guard
 
         if (
@@ -477,6 +508,13 @@ class MultiAgentSupervisor:
             num_ctx=expected_context,
             admission_guard=effective_guard,
         )
+
+        if repair_scope is not None:
+            guarded_client._repair_scope_binding = repair_scope
+            if repair_scope is not None:
+                guarded_client._repair_guard_binding = (
+                    guarded_client.admission_guard
+                )
 
         return guarded_client
 
@@ -1030,6 +1068,7 @@ class MultiAgentSupervisor:
         request_id: str | None = None,
         *,
         working_memory: WorkingMemory | None = None,
+        repair_policy: StructuredRepairPolicy | None = None,
     ) -> MultiAgentState:
         """Run a new isolated multi-agent investigation."""
 
@@ -1077,10 +1116,49 @@ class MultiAgentSupervisor:
             request_id,
         )
 
-        result = self.graph.invoke(
-            initial_state,
-            config={"recursion_limit": 10},
+        if repair_policy is not None:
+            if type(repair_policy) is not StructuredRepairPolicy:
+                raise TypeError("Invalid investigation repair policy.")
+
+        repair_controller = None
+
+        if repair_policy is not None and repair_policy.enabled:
+            if self.fallback_policy.enabled:
+                raise ValueError(
+                    "Structured repair and model fallback "
+                    "cannot be enabled together."
+                )
+
+            repair_controller = StructuredRepairController(
+                repair_policy
+            )
+
+        repair_scope = (
+            _StructuredRepairLifetime(self, repair_controller)
+            if repair_controller is not None
+            else None
         )
+
+        repair_token = _structured_repair_scope.set(
+            repair_scope
+        )
+
+        try:
+            result = self.graph.invoke(
+                initial_state,
+                config={"recursion_limit": 10},
+            )
+
+        finally:
+
+            closing_scope = _structured_repair_scope.get()
+
+            if isinstance(
+                closing_scope,
+                _StructuredRepairLifetime,
+            ):
+                closing_scope.close()
+            _structured_repair_scope.reset(repair_token)
 
         logger.info(
             "Multi-agent investigation finished | "

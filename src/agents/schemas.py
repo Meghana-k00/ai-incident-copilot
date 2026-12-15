@@ -66,6 +66,44 @@ class EvidenceAgentOutput(AgentSchema):
         return self
 
 
+from typing import Annotated as _ReferenceAnnotated
+from pydantic import StringConstraints as _ReferenceConstraints
+
+
+EvidenceReferenceId = _ReferenceAnnotated[
+    str,
+    _ReferenceConstraints(
+        strict=True,
+        pattern=r"^E[1-9][0-9]*$",
+    ),
+]
+
+
+from pydantic import AfterValidator as _ReferenceAfterValidator
+
+
+def validate_unique_evidence_references(
+    references: list[EvidenceReferenceId],
+) -> list[EvidenceReferenceId]:
+    """Reject repeated evidence IDs without changing their order."""
+
+    if len(references) != len(set(references)):
+        raise ValueError(
+            "Duplicate evidence references are not allowed."
+        )
+
+    return references
+
+
+UniqueEvidenceReferences = _ReferenceAnnotated[
+    list[EvidenceReferenceId],
+    _ReferenceAfterValidator(
+        validate_unique_evidence_references
+    ),
+]
+
+
+
 class RootCauseHypothesis(AgentSchema):
     """An unverified hypothesis linked to incident evidence."""
 
@@ -76,7 +114,7 @@ class RootCauseHypothesis(AgentSchema):
 
     hypothesis: str = Field(min_length=1)
 
-    supporting_evidence_ids: list[str] = Field(
+    supporting_evidence_ids: UniqueEvidenceReferences = Field(
         min_length=1
     )
 
@@ -90,7 +128,7 @@ class DiagnosticCheck(AgentSchema):
 
     purpose: str = Field(min_length=1)
 
-    supporting_evidence_ids: list[str] = Field(
+    supporting_evidence_ids: UniqueEvidenceReferences = Field(
         default_factory=list
     )
 
@@ -128,7 +166,7 @@ class RemediationSuggestion(AgentSchema):
 
     required_condition: str = Field(min_length=1)
 
-    supporting_evidence_ids: list[str] = Field(
+    supporting_evidence_ids: UniqueEvidenceReferences = Field(
         min_length=1
     )
 
@@ -152,9 +190,7 @@ class RemediationSuggestion(AgentSchema):
 class RemediationAgentOutput(AgentSchema):
     """Structured output produced by the remediation agent."""
 
-    suggestions: list[RemediationSuggestion] = Field(
-        default_factory=list
-    )
+    suggestions: list[RemediationSuggestion] = Field(default_factory=list, max_length=2)
 class KnowledgeReference(AgentSchema):
     """Historical knowledge used only as background."""
 

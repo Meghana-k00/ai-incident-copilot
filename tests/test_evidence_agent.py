@@ -611,3 +611,167 @@ def test_routed_evidence_preserves_grounding_validation(
 
     assert len(admissions) == 1
     assert len(requests) == 1
+
+
+import pytest as _grounding_reliability_pytest
+from src.agents import schemas as _grounding_schemas
+from src.agents.validation import (
+    validate_evidence_grounding as _grounding_validator,
+)
+
+
+def make_grounding_reliability_incident():
+    return _grounding_schemas.EvidenceAgentInput(
+        incident_title="Database connection incident",
+        incident_description=(
+            "Connection pool reached capacity. "
+            "Connection requests timed out. "
+            "Database returned error 503. "
+            "Active connections: 100."
+        ),
+    )
+
+
+def make_grounding_reliability_output(excerpt):
+    return _grounding_schemas.EvidenceAgentOutput(
+        observations=[
+            _grounding_schemas.EvidenceObservation(
+                evidence_id="E1",
+                observation=excerpt,
+                source_excerpt=excerpt,
+            )
+        ],
+        evidence_gaps=[
+            "Additional connection metrics required."
+        ],
+    )
+
+
+@_grounding_reliability_pytest.mark.parametrize(
+    "excerpt",
+    [
+        "Connection pool reached capacity.",
+        "Connection requests timed out.",
+        "Database returned error 503.",
+        "Active connections: 100.",
+        "Connection pool",
+        "error 503",
+        "Active connections",
+        "Connection pool reached capacity. Connection requests timed out.",
+    ],
+)
+def test_grounding_reliability_contract_valid(excerpt):
+    incident = make_grounding_reliability_incident()
+    output = make_grounding_reliability_output(excerpt)
+
+    _grounding_validator(incident, output)
+
+    assert output.observations[0].source_excerpt == excerpt
+
+
+@_grounding_reliability_pytest.mark.parametrize(
+    "excerpt",
+    [
+        "Database server crashed.",
+        "Connection pool reached capacity because of a memory leak.",
+        "Database returned error 401.",
+        "Database returned error 500.",
+        "Active connections: 1000.",
+        "Active connections: 200.",
+        "Connection requests succeeded.",
+        "Connection pool did not reach capacity.",
+        "Connection pool reached capacity. Active connections: 100.",
+        "Database returned error 503. Connection requests timed out.",
+        "The database was restarted.",
+        "Credentials were invalid.",
+    ],
+)
+def test_grounding_reliability_contract_invalid(excerpt):
+    incident = make_grounding_reliability_incident()
+    output = make_grounding_reliability_output(excerpt)
+
+    with _grounding_reliability_pytest.raises(ValueError):
+        _grounding_validator(incident, output)
+
+
+def test_grounding_reliability_contract_empty():
+    incident = make_grounding_reliability_incident()
+
+    output = _grounding_schemas.EvidenceAgentOutput(
+        observations=[],
+        evidence_gaps=["Additional evidence required."],
+    )
+
+    _grounding_validator(incident, output)
+
+    assert output.observations == []
+
+
+def test_grounding_reliability_contract_multiple_valid():
+    incident = make_grounding_reliability_incident()
+
+    first = make_grounding_reliability_output(
+        "Connection pool reached capacity."
+    ).observations[0]
+
+    second = make_grounding_reliability_output(
+        "Database returned error 503."
+    ).observations[0].model_copy(
+        update={"evidence_id": "E2"}
+    )
+
+    output = _grounding_schemas.EvidenceAgentOutput(
+        observations=[first, second],
+        evidence_gaps=["Additional metrics required."],
+    )
+
+    _grounding_validator(incident, output)
+
+    assert len(output.observations) == 2
+
+
+@_grounding_reliability_pytest.mark.parametrize(
+    "reverse",
+    [False, True],
+)
+def test_grounding_reliability_contract_mixed(reverse):
+    incident = make_grounding_reliability_incident()
+
+    valid = make_grounding_reliability_output(
+        "Connection pool reached capacity."
+    ).observations[0]
+
+    invalid = make_grounding_reliability_output(
+        "Database credentials were invalid."
+    ).observations[0].model_copy(
+        update={"evidence_id": "E2"}
+    )
+
+    observations = [valid, invalid]
+
+    if reverse:
+        observations.reverse()
+
+    output = _grounding_schemas.EvidenceAgentOutput(
+        observations=observations,
+        evidence_gaps=["Additional metrics required."],
+    )
+
+    with _grounding_reliability_pytest.raises(ValueError):
+        _grounding_validator(incident, output)
+
+
+def test_grounding_reliability_contract_no_mutation():
+    incident = make_grounding_reliability_incident()
+
+    output = make_grounding_reliability_output(
+        "Database returned error 503."
+    )
+
+    before_incident = incident.model_dump_json()
+    before_output = output.model_dump_json()
+
+    _grounding_validator(incident, output)
+
+    assert incident.model_dump_json() == before_incident
+    assert output.model_dump_json() == before_output

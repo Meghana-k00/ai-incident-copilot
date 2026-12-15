@@ -18,7 +18,16 @@ from src.llm_client import (
     OllamaClient,
     LLMResponseError,
 )
+from src.llm_client import (
+    StructuredFailureReason,
+    StructuredResponseError,
+)
 logger = logging.getLogger(__name__)
+
+from src.agents.semantic_validation import (
+    observe_agent_semantics,
+)
+
 
 class RemediationAgent:
     """Generate evidence-linked remediation recommendations."""
@@ -223,10 +232,7 @@ END OF INPUT DATA.
             )
 
         except ValueError as exc:
-            raise LLMResponseError(
-                "Remediation agent received invalid "
-                "upstream evidence references."
-            ) from exc
+            raise StructuredResponseError('Remediation agent received invalid upstream evidence references.', reason=StructuredFailureReason.UPSTREAM_VALIDATION_FAILED) from exc
 
         # Avoid unnecessary model calls when no
         # evidence-supported hypotheses are available.
@@ -246,10 +252,7 @@ END OF INPUT DATA.
         )
 
         if len(result.suggestions) > 2:
-            raise LLMResponseError(
-                "Remediation agent exceeded the "
-                "maximum recommendation limit."
-            )
+            raise StructuredResponseError('Remediation agent exceeded the maximum recommendation limit.', reason=StructuredFailureReason.OUTPUT_LIMIT_EXCEEDED)
 
         try:
             validate_remediation_references(
@@ -259,10 +262,9 @@ END OF INPUT DATA.
             )
 
         except ValueError as exc:
-            raise LLMResponseError(
-                "Remediation agent returned unsupported "
-                "evidence or hypothesis references."
-            ) from exc
+            raise StructuredResponseError('Remediation agent returned unsupported evidence or hypothesis references.', reason=StructuredFailureReason.REFERENCE_VALIDATION_FAILED) from exc
+
+        observe_agent_semantics(result)
 
         filtered_result = filter_remediation_suggestions(
             result

@@ -17,8 +17,18 @@ from src.llm_client import (
     OllamaClient,
     LLMResponseError,
 )
+from src.llm_client import (
+    StructuredFailureReason,
+    StructuredResponseError,
+)
 import logging
 logger = logging.getLogger(__name__)
+from src.agents.semantic_validation import (
+    observe_agent_semantics,
+    validate_generated_instruction_safety,
+)
+
+
 class DiagnosisAgent:
     """Generate cautious hypotheses and diagnostic checks."""
 
@@ -287,9 +297,9 @@ END OF INPUT DATA.
             )
 
         except ValueError as exc:
-            raise LLMResponseError(
-                "Diagnosis agent returned unsupported "
-                "evidence references."
-            ) from exc
+            raise StructuredResponseError('Diagnosis agent returned unsupported evidence references.', reason=StructuredFailureReason.REFERENCE_VALIDATION_FAILED) from exc
+
+        validate_generated_instruction_safety(result)
+        observe_agent_semantics(result)
 
         return result

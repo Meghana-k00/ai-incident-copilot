@@ -17,9 +17,19 @@ from src.llm_client import (
     OllamaClient,
     LLMResponseError,
 )
+from src.llm_client import (
+    StructuredFailureReason,
+    StructuredResponseError,
+)
 import logging
 
 logger = logging.getLogger(__name__)
+
+from src.agents.semantic_validation import (
+    observe_agent_semantics,
+    validate_generated_instruction_safety,
+)
+
 
 class EvidenceAgent:
     """Extract grounded observations from incident reports."""
@@ -176,10 +186,10 @@ END INCIDENT.
             )
 
         except ValueError as exc:
-            raise LLMResponseError(
-                "Evidence agent returned unsupported "
-                "source excerpts."
-            ) from exc
+            raise StructuredResponseError('Evidence agent returned unsupported source excerpts.', reason=StructuredFailureReason.EVIDENCE_GROUNDING_FAILED) from exc
+
+        validate_generated_instruction_safety(result)
+        observe_agent_semantics(result)
 
         # Combine deterministic and model-generated security flags.
         result = result.model_copy(
@@ -218,10 +228,10 @@ END INCIDENT.
             )
 
         except ValueError as exc:
-            raise LLMResponseError(
-                "Evidence recovery returned unsupported "
-                "source excerpts."
-            ) from exc
+            raise StructuredResponseError('Evidence recovery returned unsupported source excerpts.', reason=StructuredFailureReason.EVIDENCE_GROUNDING_FAILED) from exc
+
+        validate_generated_instruction_safety(recovered)
+        observe_agent_semantics(recovered)
 
         # Preserve a security warning from either extraction.
         recovered = recovered.model_copy(
