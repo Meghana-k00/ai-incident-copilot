@@ -55,6 +55,11 @@ from src.model_router import (
     RoutingRequest,
     RoutingStatus,
 )
+from src.model_router import (
+    FallbackPolicy,
+    RoutingMode,
+    PrimaryFailureProvenance,
+)
 
 logger = logging.getLogger(__name__)
 
@@ -80,6 +85,44 @@ class MultiAgentState(TypedDict, total=False):
     error: str | None
 
 
+
+
+from contextvars import ContextVar
+from functools import wraps
+from src.model_router import FallbackAttemptController
+
+
+_investigation_fallback_controller = ContextVar(
+    "investigation_fallback_controller",
+    default=None,
+)
+
+
+def _with_investigation_fallback(method):
+    """Create and release one controller per investigation."""
+
+    @wraps(method)
+    def wrapped(self, *args, **kwargs):
+        policy = self.fallback_policy
+
+        controller = (
+            FallbackAttemptController(policy)
+            if policy.enabled
+            else None
+        )
+
+        token = _investigation_fallback_controller.set(
+            (self, controller)
+        )
+
+        try:
+            return method(self, *args, **kwargs)
+        finally:
+            _investigation_fallback_controller.reset(token)
+
+    return wrapped
+
+
 class MultiAgentSupervisor:
     """Coordinate specialized agents using deterministic routing."""
 
@@ -90,9 +133,30 @@ class MultiAgentSupervisor:
         diagnosis_agent: DiagnosisAgent | None = None,
         remediation_agent: RemediationAgent | None = None,
         *,
+        fallback_policy: FallbackPolicy | None = None,
         routing_policy: RoutingPolicy | None = None,
         runtime_snapshot_provider: Callable[[], RuntimeSnapshot] | None = None,
     ):
+        if fallback_policy is not None and type(
+            fallback_policy
+        ) is not FallbackPolicy:
+            raise TypeError("Invalid supervisor fallback policy.")
+
+        self._fallback_policy = (
+            fallback_policy
+            if fallback_policy is not None
+            else FallbackPolicy()
+        )
+
+        if self._fallback_policy.enabled:
+            if (
+                routing_policy is None
+                or routing_policy.mode is not RoutingMode.EXPERIMENTAL
+            ):
+                raise ValueError(
+                    "Enabled fallback requires experimental routing."
+                )
+
         if (
             routing_policy is not None
             and not isinstance(routing_policy, RoutingPolicy)
@@ -303,6 +367,8 @@ class MultiAgentSupervisor:
             def reject(
                 reason: str,
                 message: str,
+                *,
+                resource_failure: str | None = None,
             ) -> None:
                 log_decision(
                     "runtime_admission",
@@ -312,8 +378,11 @@ class MultiAgentSupervisor:
                     started_at,
                 )
 
-                raise LLMAdmissionError(message)
-
+                raise LLMAdmissionError(
+                    message,
+                    reason=reason,
+                    resource_failure=resource_failure,
+                )
             def validate_configuration() -> None:
                 if (
                     guarded_client.model != expected_model
@@ -348,9 +417,9 @@ class MultiAgentSupervisor:
                 )
 
                 raise LLMAdmissionError(
-                    "Runtime discovery unavailable."
+                    "Runtime discovery unavailable.",
+                    reason="runtime_discovery_unavailable",
                 ) from exc
-
             validate_configuration()
 
             decision = router.select_eligible(
@@ -365,8 +434,12 @@ class MultiAgentSupervisor:
                 reject(
                     decision.reason.value,
                     f"Routing admission rejected: {decision.reason.value}.",
+                    resource_failure=(
+                        decision.resource_failure.value
+                        if decision.resource_failure is not None
+                        else None
+                    ),
                 )
-
             if decision.selected_model != expected_model:
                 reject(
                     "routing_candidate_changed",
@@ -383,6 +456,18 @@ class MultiAgentSupervisor:
                 started_at,
             )
 
+        effective_guard = admission_guard
+
+        if (
+            self.fallback_policy.enabled
+            and agent is AgentType.DIAGNOSIS
+            and expected_model == "qwen2.5:1.5b"
+        ):
+            provenance = PrimaryFailureProvenance(
+                admission_guard
+            )
+            effective_guard = provenance.admission_guard
+
         guarded_client = OllamaClient(
             model=expected_model,
             base_url=candidate.base_url,
@@ -390,7 +475,7 @@ class MultiAgentSupervisor:
             max_retries=candidate.max_retries,
             num_predict=expected_output,
             num_ctx=expected_context,
-            admission_guard=admission_guard,
+            admission_guard=effective_guard,
         )
 
         return guarded_client
@@ -565,9 +650,29 @@ class MultiAgentSupervisor:
             )
 
             diagnosis_agent = self.get_diagnosis_agent()
+
+
+            recovery_arguments = {}
+
+            controller = (
+                self.get_investigation_fallback_controller()
+            )
+
+            if controller is not None:
+                from functools import partial
+
+                recovery_arguments["structured_generator"] = (
+                    partial(
+                        self.execute_diagnosis_with_recovery,
+                        diagnosis_agent.client,
+                        controller,
+                    )
+                )
+
             result = diagnosis_agent.run(
                 agent_input,
                 request_id=state.get("request_id"),
+                **recovery_arguments,
             )
 
             validate_diagnosis_references(
@@ -917,6 +1022,7 @@ class MultiAgentSupervisor:
         return graph.compile()
 
 
+    @_with_investigation_fallback
     def run(
         self,
         incident: EvidenceAgentInput,
@@ -985,3 +1091,157 @@ class MultiAgentSupervisor:
         )
 
         return result
+
+
+    @property
+    def fallback_policy(self) -> FallbackPolicy:
+        """Read-only experimental recovery configuration."""
+        return self._fallback_policy
+
+
+    def get_primary_failure_provenance(
+        self,
+        client: OllamaClient,
+    ) -> PrimaryFailureProvenance | None:
+        """Retrieve provenance from an eligible guarded client."""
+
+        if not self.fallback_policy.enabled:
+            return None
+
+        if type(client) is not OllamaClient:
+            return None
+
+        if (
+            client.model != "qwen2.5:1.5b"
+            or client.base_url != "http://localhost:11434"
+        ):
+            return None
+
+        guard = client.admission_guard
+
+        if guard is None:
+            return None
+
+        owner = getattr(guard, "__self__", None)
+
+        if type(owner) is not PrimaryFailureProvenance:
+            return None
+
+        if guard != owner.admission_guard:
+            return None
+
+        return owner
+
+
+    def execute_diagnosis_with_recovery(
+        self,
+        primary_client: OllamaClient,
+        controller,
+        prompt: str,
+        response_schema,
+        agent_name: str = "diagnosis",
+        request_id: str | None = None,
+    ):
+        """Execute diagnosis with verified pre-inference recovery."""
+
+        from src.model_router import (
+            FallbackAttemptController,
+            FallbackExecutionError,
+            execute_verified_recovery,
+        )
+        from src.execution_budget import remaining_budget
+
+        if type(primary_client) is not OllamaClient:
+            raise TypeError("Invalid diagnosis client.")
+
+        if type(controller) is not FallbackAttemptController:
+            raise TypeError("Invalid fallback controller.")
+
+        provenance = self.get_primary_failure_provenance(
+            primary_client
+        )
+
+        router = self.model_router
+        policy = self.fallback_policy
+
+        def generate_primary():
+            return primary_client.generate_structured(
+                prompt,
+                response_schema,
+                agent_name=agent_name,
+                request_id=request_id,
+            )
+
+        if (
+            provenance is None
+            or router is None
+            or not policy.enabled
+        ):
+            return generate_primary()
+
+        if controller._policy is not policy:
+            raise FallbackExecutionError(
+                "Diagnosis fallback policy mismatch."
+            )
+
+        try:
+            if remaining_budget() is None:
+                return generate_primary()
+
+            try:
+                return generate_primary()
+
+            except LLMAdmissionError as primary_error:
+                if (
+                    self.model_router is not router
+                    or self.fallback_policy is not policy
+                ):
+                    raise
+
+                try:
+                    return execute_verified_recovery(
+                        provenance=provenance,
+                        request=RoutingRequest(
+                            agent=AgentType.DIAGNOSIS
+                        ),
+                        mode=RoutingMode.EXPERIMENTAL,
+                        policy=policy,
+                        primary_client=primary_client,
+                        snapshot_provider=self.get_runtime_snapshot,
+                        controller=controller,
+                        error=primary_error,
+                        prompt=prompt,
+                        response_schema=response_schema,
+                        agent_name=agent_name,
+                        request_id=request_id,
+                    )
+
+                except FallbackExecutionError:
+                    raise primary_error from None
+
+        finally:
+            provenance.invalidate()
+
+
+    def get_investigation_fallback_controller(
+        self,
+    ) -> FallbackAttemptController | None:
+        """Return recovery state owned by this investigation."""
+
+        scope = _investigation_fallback_controller.get()
+
+        if scope is None:
+            return None
+
+        owner, controller = scope
+
+        if owner is not self:
+            return None
+
+        if controller is None:
+            return None
+
+        if controller._policy is not self.fallback_policy:
+            return None
+
+        return controller

@@ -236,8 +236,20 @@ END OF INPUT DATA.
         self,
         agent_input: DiagnosisAgentInput,
         request_id: str | None = None,
+        *,
+        structured_generator=None,
     ) -> DiagnosisAgentOutput:
         """Generate evidence-linked diagnosis or safely abstain."""
+
+        generate_structured = (
+            self.client.generate_structured
+            if structured_generator is None
+            else structured_generator
+        )
+
+        if not callable(generate_structured):
+            raise TypeError("Invalid diagnosis generator.")
+
         eligible_ids = get_diagnosis_eligible_ids(
             agent_input.evidence
         )
@@ -261,7 +273,7 @@ END OF INPUT DATA.
 
         prompt = self.build_prompt(agent_input)
 
-        result = self.client.generate_structured(
+        result = generate_structured(
             prompt=prompt,
             response_schema=DiagnosisAgentOutput,
             agent_name="diagnosis_agent",

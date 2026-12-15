@@ -4675,3 +4675,1556 @@ def test_routing_observability_transport_configuration(
         "reason=request_configuration_changed"
         in caplog.text
     )
+# ============================================================
+# Structured supervisor admission metadata
+# ============================================================
+
+@pytest.mark.parametrize(
+    "memory_percent, expected_failure",
+    [
+        (65, "incompatible_resident_model"),
+        (24, "insufficient_free_memory"),
+        (None, "memory_information_unavailable"),
+    ],
+)
+def test_admission_metadata_supervisor_resource_rejection(
+    memory_percent,
+    expected_failure,
+):
+    from src.model_router import (
+        LoadedModel,
+        get_model_capability,
+    )
+    from src.llm_client import LLMAdmissionError
+
+    capability = get_model_capability("qwen2.5:3b")
+    size = capability.storage_mb * 1_000_000
+
+    resident = LoadedModel(
+        model="qwen2.5:3b",
+        digest=capability.expected_digest,
+        size_bytes=size,
+        size_vram_bytes=size,
+        context_length=8192,
+    )
+
+    def provider():
+        return make_gateway_snapshot(
+            memory_percent=memory_percent,
+            loaded_models=(resident,),
+        )
+
+    supervisor = make_gateway_supervisor(
+        mode=RoutingMode.EXPERIMENTAL,
+        provider=provider,
+    )
+
+    client = supervisor.build_guarded_model_client(
+        AgentType.DIAGNOSIS,
+    )
+
+    with pytest.raises(LLMAdmissionError) as captured:
+        client.admission_guard(
+            "Investigate database connection timeout."
+        )
+
+    assert captured.value.reason == "resource_constraint"
+    assert captured.value.resource_failure == expected_failure
+
+
+def test_admission_metadata_supervisor_discovery_failure():
+    from src.model_router import RuntimeDiscoveryError
+    from src.llm_client import LLMAdmissionError
+
+    def provider():
+        raise RuntimeDiscoveryError(
+            "Synthetic discovery failure."
+        )
+
+    supervisor = make_gateway_supervisor(
+        mode=RoutingMode.EXPERIMENTAL,
+        provider=provider,
+    )
+
+    client = supervisor.build_guarded_model_client(
+        AgentType.DIAGNOSIS,
+    )
+
+    with pytest.raises(LLMAdmissionError) as captured:
+        client.admission_guard(
+            "Investigate database connection timeout."
+        )
+
+    assert (
+        captured.value.reason
+        == "runtime_discovery_unavailable"
+    )
+    assert captured.value.resource_failure is None
+
+    assert "Synthetic discovery failure" not in str(
+        captured.value
+    )
+
+
+def test_admission_metadata_supervisor_configuration_change():
+    from src.llm_client import LLMAdmissionError
+
+    supervisor = make_gateway_supervisor(
+        mode=RoutingMode.EXPERIMENTAL,
+    )
+
+    client = supervisor.build_guarded_model_client(
+        AgentType.DIAGNOSIS,
+    )
+
+    client.model = "qwen2.5:3b"
+
+    with pytest.raises(LLMAdmissionError) as captured:
+        client.admission_guard(
+            "Investigate database connection timeout."
+        )
+
+    assert captured.value.reason == "configuration_changed"
+    assert captured.value.resource_failure is None
+
+
+def test_admission_metadata_supervisor_model_unavailable():
+    from src.llm_client import LLMAdmissionError
+
+    def provider():
+        return make_gateway_snapshot(
+            installed_models=(),
+        )
+
+    supervisor = make_gateway_supervisor(
+        mode=RoutingMode.EXPERIMENTAL,
+        provider=provider,
+    )
+
+    client = supervisor.build_guarded_model_client(
+        AgentType.DIAGNOSIS,
+    )
+
+    with pytest.raises(LLMAdmissionError) as captured:
+        client.admission_guard(
+            "Investigate database connection timeout."
+        )
+
+    assert captured.value.reason == "model_unavailable"
+    assert captured.value.resource_failure is None
+
+# Supervisor fallback policy configuration tests
+
+from src.model_router import FallbackPolicy
+
+
+def make_policy_test_supervisor(
+    *,
+    mode=None,
+    fallback_policy=None,
+):
+    from src.llm_client import OllamaClient
+    from src.model_router import RoutingPolicy
+
+    arguments = {
+        "client": OllamaClient(),
+        "fallback_policy": fallback_policy,
+    }
+
+    if mode is not None:
+        arguments["routing_policy"] = RoutingPolicy(mode=mode)
+        arguments["runtime_snapshot_provider"] = (
+            make_gateway_snapshot
+        )
+
+    return MultiAgentSupervisor(**arguments)
+
+
+def test_supervisor_fallback_policy_default():
+    supervisor = make_policy_test_supervisor()
+
+    assert supervisor.fallback_policy.enabled is False
+    assert supervisor.fallback_policy.max_fallback_attempts == 1
+    assert supervisor.fallback_policy.production_approved is False
+
+
+@pytest.mark.parametrize(
+    "mode",
+    [RoutingMode.STATIC, RoutingMode.EXPERIMENTAL],
+)
+def test_supervisor_fallback_policy_routed_default(mode):
+    supervisor = make_policy_test_supervisor(mode=mode)
+    assert supervisor.fallback_policy.enabled is False
+
+
+def test_supervisor_fallback_policy_experimental_enabled():
+    policy = FallbackPolicy(enabled=True)
+
+    supervisor = make_policy_test_supervisor(
+        mode=RoutingMode.EXPERIMENTAL,
+        fallback_policy=policy,
+    )
+
+    assert supervisor.fallback_policy is policy
+    assert supervisor.fallback_policy.enabled is True
+
+
+@pytest.mark.parametrize(
+    "mode",
+    [None, RoutingMode.STATIC],
+)
+def test_supervisor_fallback_policy_incompatible_mode(mode):
+    with pytest.raises(
+        ValueError,
+        match="requires experimental routing",
+    ):
+        make_policy_test_supervisor(
+            mode=mode,
+            fallback_policy=FallbackPolicy(enabled=True),
+        )
+
+
+@pytest.mark.parametrize(
+    "mode",
+    [None, RoutingMode.STATIC, RoutingMode.EXPERIMENTAL],
+)
+def test_supervisor_fallback_policy_explicit_disabled(mode):
+    policy = FallbackPolicy(enabled=False)
+
+    supervisor = make_policy_test_supervisor(
+        mode=mode,
+        fallback_policy=policy,
+    )
+
+    assert supervisor.fallback_policy is policy
+    assert supervisor.fallback_policy.enabled is False
+
+
+@pytest.mark.parametrize(
+    "policy",
+    [True, False, {}, "enabled", 1],
+)
+def test_supervisor_fallback_policy_invalid_type(policy):
+    with pytest.raises(TypeError):
+        make_policy_test_supervisor(
+            fallback_policy=policy,
+        )
+
+
+def test_supervisor_fallback_policy_read_only():
+    supervisor = make_policy_test_supervisor()
+
+    with pytest.raises(AttributeError):
+        supervisor.fallback_policy = FallbackPolicy(
+            enabled=True
+        )
+
+
+def test_supervisor_fallback_policy_instance_isolation():
+    first = make_policy_test_supervisor(
+        mode=RoutingMode.EXPERIMENTAL,
+        fallback_policy=FallbackPolicy(enabled=True),
+    )
+
+    second = make_policy_test_supervisor(
+        mode=RoutingMode.EXPERIMENTAL,
+    )
+
+    assert first.fallback_policy.enabled is True
+    assert second.fallback_policy.enabled is False
+
+
+def test_supervisor_fallback_policy_no_inference(monkeypatch):
+    import urllib.request
+    from src.llm_client import OllamaClient
+
+    def prohibited(*args, **kwargs):
+        pytest.fail("Policy configuration attempted inference.")
+
+    monkeypatch.setattr(
+        OllamaClient,
+        "generate_structured",
+        prohibited,
+    )
+
+    monkeypatch.setattr(
+        urllib.request,
+        "urlopen",
+        prohibited,
+    )
+
+    monkeypatch.setattr(
+        urllib.request,
+        "build_opener",
+        prohibited,
+    )
+
+    supervisor = make_policy_test_supervisor(
+        mode=RoutingMode.EXPERIMENTAL,
+        fallback_policy=FallbackPolicy(enabled=True),
+    )
+
+    assert supervisor.fallback_policy.enabled is True
+
+# Supervisor primary admission provenance binding tests
+
+from src.model_router import PrimaryFailureProvenance
+
+
+def make_provenance_test_supervisor(
+    *,
+    enabled=True,
+    provider=make_gateway_snapshot,
+):
+    from src.llm_client import OllamaClient
+    from src.model_router import RoutingPolicy
+
+    return MultiAgentSupervisor(
+        client=OllamaClient(),
+        routing_policy=RoutingPolicy(
+            mode=RoutingMode.EXPERIMENTAL
+        ),
+        runtime_snapshot_provider=provider,
+        fallback_policy=FallbackPolicy(enabled=enabled),
+    )
+
+
+def test_supervisor_primary_provenance_binding():
+    supervisor = make_provenance_test_supervisor()
+
+    client = supervisor.build_guarded_model_client(
+        AgentType.DIAGNOSIS
+    )
+
+    tracker = supervisor.get_primary_failure_provenance(
+        client
+    )
+
+    assert type(tracker) is PrimaryFailureProvenance
+    assert client.admission_guard == tracker.admission_guard
+    assert client.model == "qwen2.5:1.5b"
+
+
+def test_supervisor_primary_provenance_disabled():
+    supervisor = make_provenance_test_supervisor(
+        enabled=False
+    )
+
+    client = supervisor.build_guarded_model_client(
+        AgentType.DIAGNOSIS
+    )
+
+    assert supervisor.get_primary_failure_provenance(
+        client
+    ) is None
+
+    assert not isinstance(
+        getattr(client.admission_guard, "__self__", None),
+        PrimaryFailureProvenance,
+    )
+
+
+@pytest.mark.parametrize(
+    "agent",
+    [AgentType.EVIDENCE, AgentType.REMEDIATION],
+)
+def test_supervisor_primary_provenance_other_agents(agent):
+    supervisor = make_provenance_test_supervisor()
+
+    client = supervisor.build_guarded_model_client(agent)
+
+    assert supervisor.get_primary_failure_provenance(
+        client
+    ) is None
+
+    assert not isinstance(
+        getattr(client.admission_guard, "__self__", None),
+        PrimaryFailureProvenance,
+    )
+
+
+def test_supervisor_primary_provenance_client_isolation():
+    supervisor = make_provenance_test_supervisor()
+
+    first = supervisor.build_guarded_model_client(
+        AgentType.DIAGNOSIS
+    )
+
+    second = supervisor.build_guarded_model_client(
+        AgentType.DIAGNOSIS
+    )
+
+    first_tracker = supervisor.get_primary_failure_provenance(
+        first
+    )
+
+    second_tracker = supervisor.get_primary_failure_provenance(
+        second
+    )
+
+    assert first_tracker is not None
+    assert second_tracker is not None
+    assert first_tracker is not second_tracker
+
+
+def test_supervisor_primary_provenance_genuine_failure():
+    from src.model_router import LoadedModel, get_model_capability
+    from src.llm_client import LLMAdmissionError
+
+    capability = get_model_capability("qwen2.5:3b")
+
+    resident = LoadedModel(
+        model="qwen2.5:3b",
+        digest=capability.expected_digest,
+        size_bytes=capability.storage_mb * 1000000,
+        size_vram_bytes=capability.storage_mb * 1000000,
+        context_length=8192,
+    )
+
+    supervisor = make_provenance_test_supervisor(
+        provider=lambda: make_gateway_snapshot(
+            loaded_models=(resident,),
+        ),
+    )
+
+    client = supervisor.build_guarded_model_client(
+        AgentType.DIAGNOSIS
+    )
+
+    tracker = supervisor.get_primary_failure_provenance(
+        client
+    )
+
+    prompt = "Investigate database timeout."
+
+    with pytest.raises(LLMAdmissionError) as caught:
+        client.admission_guard(prompt)
+
+    assert caught.value.reason == "resource_constraint"
+    assert caught.value.resource_failure == (
+        "incompatible_resident_model"
+    )
+
+    assert tracker.consume(caught.value, prompt) is True
+    assert tracker.consume(caught.value, prompt) is False
+
+
+def test_supervisor_primary_provenance_nonrecoverable():
+    from src.llm_client import LLMAdmissionError
+
+    supervisor = make_provenance_test_supervisor(
+        provider=lambda: make_gateway_snapshot(
+            memory_percent=24
+        ),
+    )
+
+    client = supervisor.build_guarded_model_client(
+        AgentType.DIAGNOSIS
+    )
+
+    tracker = supervisor.get_primary_failure_provenance(
+        client
+    )
+
+    prompt = "Investigate database timeout."
+
+    with pytest.raises(LLMAdmissionError) as caught:
+        client.admission_guard(prompt)
+
+    assert caught.value.resource_failure == (
+        "insufficient_free_memory"
+    )
+
+    assert tracker.consume(caught.value, prompt) is False
+
+
+def test_supervisor_primary_provenance_unguarded_client():
+    from src.llm_client import OllamaClient
+
+    supervisor = make_provenance_test_supervisor()
+
+    client = OllamaClient(model="qwen2.5:1.5b")
+
+    assert supervisor.get_primary_failure_provenance(
+        client
+    ) is None
+
+
+def test_supervisor_primary_provenance_nonlocal_client():
+    supervisor = make_provenance_test_supervisor()
+
+    client = supervisor.build_guarded_model_client(
+        AgentType.DIAGNOSIS
+    )
+
+    client.base_url = "http://example.com"
+
+    assert supervisor.get_primary_failure_provenance(
+        client
+    ) is None
+
+
+def test_supervisor_primary_provenance_model_mutation():
+    supervisor = make_provenance_test_supervisor()
+
+    client = supervisor.build_guarded_model_client(
+        AgentType.DIAGNOSIS
+    )
+
+    client.model = "qwen2.5:3b"
+
+    assert supervisor.get_primary_failure_provenance(
+        client
+    ) is None
+
+
+def test_supervisor_primary_provenance_no_inference(monkeypatch):
+    import urllib.request
+    from src.llm_client import OllamaClient
+
+    def prohibited(*args, **kwargs):
+        pytest.fail("Provenance binding attempted inference.")
+
+    monkeypatch.setattr(
+        OllamaClient,
+        "generate_structured",
+        prohibited,
+    )
+
+    monkeypatch.setattr(
+        urllib.request,
+        "urlopen",
+        prohibited,
+    )
+
+    monkeypatch.setattr(
+        urllib.request,
+        "build_opener",
+        prohibited,
+    )
+
+    supervisor = make_provenance_test_supervisor()
+
+    client = supervisor.build_guarded_model_client(
+        AgentType.DIAGNOSIS
+    )
+
+    assert supervisor.get_primary_failure_provenance(
+        client
+    ) is not None
+
+# Diagnosis structured recovery integration tests
+
+from pydantic import BaseModel as DiagnosisRecoveryBaseModel
+
+
+class DiagnosisRecoveryTestResponse(DiagnosisRecoveryBaseModel):
+    answer: str
+
+
+def make_diagnosis_recovery_test_context(
+    *,
+    enabled=True,
+    provider=make_gateway_snapshot,
+):
+    from src.model_router import FallbackAttemptController
+
+    supervisor = make_provenance_test_supervisor(
+        enabled=enabled,
+        provider=provider,
+    )
+
+    client = supervisor.build_guarded_model_client(
+        AgentType.DIAGNOSIS
+    )
+
+    controller = FallbackAttemptController(
+        supervisor.fallback_policy
+    )
+
+    return supervisor, client, controller
+
+
+def make_diagnosis_recovery_resident_snapshot():
+    from src.model_router import (
+        LoadedModel,
+        get_model_capability,
+    )
+
+    capability = get_model_capability("qwen2.5:3b")
+
+    resident = LoadedModel(
+        model="qwen2.5:3b",
+        digest=capability.expected_digest,
+        size_bytes=capability.storage_mb * 1000000,
+        size_vram_bytes=capability.storage_mb * 1000000,
+        context_length=8192,
+    )
+
+    return make_gateway_snapshot(
+        loaded_models=(resident,),
+    )
+
+
+def mock_diagnosis_recovery_transport(
+    monkeypatch,
+    *,
+    error=None,
+    answer="Validated diagnosis.",
+):
+    import io
+    import json
+    import urllib.request
+
+    requests = []
+
+    class MockOpener:
+        def open(self, request, timeout=None):
+            requests.append(json.loads(request.data))
+
+            if error is not None:
+                raise error
+
+            return io.BytesIO(
+                json.dumps({
+                    "done": True,
+                    "done_reason": "stop",
+                    "response": json.dumps({
+                        "answer": answer
+                    }),
+                }).encode("utf-8")
+            )
+
+    monkeypatch.setattr(
+        urllib.request,
+        "build_opener",
+        lambda *args: MockOpener(),
+    )
+
+    def prohibited(*args, **kwargs):
+        pytest.fail("Unguarded inference attempted.")
+
+    monkeypatch.setattr(
+        urllib.request,
+        "urlopen",
+        prohibited,
+    )
+
+    return requests
+
+
+def run_diagnosis_recovery_test(
+    supervisor,
+    client,
+    controller,
+    *,
+    deadline=True,
+):
+    import time
+    from src.execution_budget import execution_deadline
+
+    token = execution_deadline.set(
+        time.monotonic() + 60 if deadline else None
+    )
+
+    try:
+        return supervisor.execute_diagnosis_with_recovery(
+            client,
+            controller,
+            "Investigate database timeout.",
+            DiagnosisRecoveryTestResponse,
+        )
+    finally:
+        execution_deadline.reset(token)
+
+
+def test_diagnosis_recovery_integration_success(monkeypatch):
+    supervisor, client, controller = (
+        make_diagnosis_recovery_test_context(
+            provider=make_diagnosis_recovery_resident_snapshot,
+        )
+    )
+
+    requests = mock_diagnosis_recovery_transport(monkeypatch)
+
+    result = run_diagnosis_recovery_test(
+        supervisor, client, controller
+    )
+
+    assert result.answer == "Validated diagnosis."
+    assert len(requests) == 1
+    assert requests[0]["model"] == "qwen2.5:3b"
+    assert controller.attempts_used == 1
+    assert controller.status.value == "succeeded"
+
+
+def test_diagnosis_recovery_integration_primary_success(
+    monkeypatch,
+):
+    supervisor, client, controller = (
+        make_diagnosis_recovery_test_context()
+    )
+
+    requests = mock_diagnosis_recovery_transport(monkeypatch)
+
+    result = run_diagnosis_recovery_test(
+        supervisor, client, controller
+    )
+
+    assert result.answer == "Validated diagnosis."
+    assert len(requests) == 1
+    assert requests[0]["model"] == "qwen2.5:1.5b"
+    assert controller.attempts_used == 0
+
+
+def test_diagnosis_recovery_integration_disabled(monkeypatch):
+    from src.llm_client import LLMAdmissionError
+
+    supervisor, client, controller = (
+        make_diagnosis_recovery_test_context(
+            enabled=False,
+            provider=make_diagnosis_recovery_resident_snapshot,
+        )
+    )
+
+    requests = mock_diagnosis_recovery_transport(monkeypatch)
+
+    with pytest.raises(LLMAdmissionError):
+        run_diagnosis_recovery_test(
+            supervisor, client, controller
+        )
+
+    assert requests == []
+    assert controller.attempts_used == 0
+
+
+def test_diagnosis_recovery_integration_low_memory(monkeypatch):
+    from src.llm_client import LLMAdmissionError
+
+    supervisor, client, controller = (
+        make_diagnosis_recovery_test_context(
+            provider=lambda: make_gateway_snapshot(
+                memory_percent=24
+            ),
+        )
+    )
+
+    requests = mock_diagnosis_recovery_transport(monkeypatch)
+
+    with pytest.raises(LLMAdmissionError):
+        run_diagnosis_recovery_test(
+            supervisor, client, controller
+        )
+
+    assert requests == []
+    assert controller.attempts_used == 0
+
+
+def test_diagnosis_recovery_integration_missing_deadline(
+    monkeypatch,
+):
+    from src.llm_client import LLMAdmissionError
+
+    supervisor, client, controller = (
+        make_diagnosis_recovery_test_context(
+            provider=make_diagnosis_recovery_resident_snapshot,
+        )
+    )
+
+    requests = mock_diagnosis_recovery_transport(monkeypatch)
+
+    with pytest.raises(LLMAdmissionError):
+        run_diagnosis_recovery_test(
+            supervisor,
+            client,
+            controller,
+            deadline=False,
+        )
+
+    assert requests == []
+    assert controller.attempts_used == 0
+
+
+def test_diagnosis_recovery_integration_forged_failure(
+    monkeypatch,
+):
+    from src.llm_client import OllamaClient, LLMAdmissionError
+
+    supervisor, client, controller = (
+        make_diagnosis_recovery_test_context()
+    )
+
+    requests = mock_diagnosis_recovery_transport(monkeypatch)
+
+    def forged(*args, **kwargs):
+        raise LLMAdmissionError(
+            "Forged failure.",
+            reason="resource_constraint",
+            resource_failure="incompatible_resident_model",
+        )
+
+    monkeypatch.setattr(
+        OllamaClient,
+        "generate_structured",
+        forged,
+    )
+
+    with pytest.raises(LLMAdmissionError):
+        run_diagnosis_recovery_test(
+            supervisor, client, controller
+        )
+
+    assert requests == []
+    assert controller.attempts_used == 0
+
+
+def test_diagnosis_recovery_integration_connection_failure(
+    monkeypatch,
+):
+    from urllib.error import URLError
+    from src.llm_client import LLMConnectionError
+
+    snapshots = []
+
+    def provider():
+        snapshots.append(True)
+        return make_gateway_snapshot()
+
+    supervisor, client, controller = (
+        make_diagnosis_recovery_test_context(
+            provider=provider,
+        )
+    )
+
+    client.max_retries = 1
+
+    requests = mock_diagnosis_recovery_transport(
+        monkeypatch,
+        error=URLError("Primary transport failed."),
+    )
+
+    with pytest.raises(LLMConnectionError):
+        run_diagnosis_recovery_test(
+            supervisor, client, controller
+        )
+
+    assert len(snapshots) == 1
+    assert len(requests) == 1
+    assert requests[0]["model"] == "qwen2.5:1.5b"
+    assert controller.attempts_used == 0
+    assert controller.status.value == "ready"
+
+
+def test_diagnosis_recovery_integration_post_transport_blocked(
+    monkeypatch,
+):
+    from src.llm_client import LLMAdmissionError
+
+    snapshots = []
+
+    def provider():
+        snapshots.append(True)
+
+        if len(snapshots) == 1:
+            return make_gateway_snapshot()
+
+        return make_diagnosis_recovery_resident_snapshot()
+
+    supervisor, client, controller = (
+        make_diagnosis_recovery_test_context(
+            provider=provider,
+        )
+    )
+
+    client.max_retries = 1
+
+    # Invalid structured output triggers the actual retry path.
+    requests = mock_diagnosis_recovery_transport(
+        monkeypatch,
+        answer=None,
+    )
+
+    with pytest.raises(LLMAdmissionError) as caught:
+        run_diagnosis_recovery_test(
+            supervisor, client, controller
+        )
+
+    assert caught.value.resource_failure == (
+        "incompatible_resident_model"
+    )
+
+    assert len(snapshots) == 2
+    assert len(requests) == 1
+    assert requests[0]["model"] == "qwen2.5:1.5b"
+    assert controller.attempts_used == 0
+    assert controller.status.value == "ready"
+
+
+def test_diagnosis_recovery_integration_fallback_failure(
+    monkeypatch,
+):
+    from urllib.error import URLError
+    from src.llm_client import LLMConnectionError
+
+    supervisor, client, controller = (
+        make_diagnosis_recovery_test_context(
+            provider=make_diagnosis_recovery_resident_snapshot,
+        )
+    )
+
+    requests = mock_diagnosis_recovery_transport(
+        monkeypatch,
+        error=URLError("Fallback transport failed."),
+    )
+
+    with pytest.raises(LLMConnectionError):
+        run_diagnosis_recovery_test(
+            supervisor, client, controller
+        )
+
+    assert len(requests) == 1
+    assert requests[0]["model"] == "qwen2.5:3b"
+    assert controller.attempts_used == 1
+    assert controller.status.value == "failed"
+
+
+def test_diagnosis_recovery_integration_metadata_preserved(
+    monkeypatch,
+):
+    from src.llm_client import OllamaClient
+
+    supervisor, client, controller = (
+        make_diagnosis_recovery_test_context()
+    )
+
+    captured = {}
+
+    def generate(
+        self,
+        prompt,
+        response_schema,
+        agent_name="unknown",
+        request_id=None,
+    ):
+        captured.update({
+            "agent_name": agent_name,
+            "request_id": request_id,
+        })
+
+        return response_schema(answer="Validated diagnosis.")
+
+    monkeypatch.setattr(
+        OllamaClient,
+        "generate_structured",
+        generate,
+    )
+
+    result = supervisor.execute_diagnosis_with_recovery(
+        client,
+        controller,
+        "Investigate database timeout.",
+        DiagnosisRecoveryTestResponse,
+        agent_name="diagnosis",
+        request_id="test-request-001",
+    )
+
+    assert result.answer == "Validated diagnosis."
+    assert captured == {
+        "agent_name": "diagnosis",
+        "request_id": "test-request-001",
+    }
+    assert controller.attempts_used == 0
+
+# Investigation-scoped fallback ownership tests
+
+from src.agents.supervisor import (
+    _with_investigation_fallback,
+    _investigation_fallback_controller,
+)
+
+
+def test_investigation_fallback_scope_default():
+    supervisor = make_provenance_test_supervisor()
+
+    assert (
+        supervisor.get_investigation_fallback_controller()
+        is None
+    )
+
+
+def test_investigation_fallback_scope_enabled():
+    supervisor = make_provenance_test_supervisor()
+
+    @_with_investigation_fallback
+    def investigation(self):
+        controller = (
+            self.get_investigation_fallback_controller()
+        )
+
+        assert controller is not None
+        assert controller.attempts_used == 0
+        assert controller.status.value == "ready"
+
+        return controller
+
+    controller = investigation(supervisor)
+
+    assert controller is not None
+
+    assert (
+        supervisor.get_investigation_fallback_controller()
+        is None
+    )
+
+
+def test_investigation_fallback_scope_disabled():
+    supervisor = make_provenance_test_supervisor(
+        enabled=False
+    )
+
+    @_with_investigation_fallback
+    def investigation(self):
+        return self.get_investigation_fallback_controller()
+
+    assert investigation(supervisor) is None
+
+
+def test_investigation_fallback_scope_sequential_isolation():
+    supervisor = make_provenance_test_supervisor()
+
+    @_with_investigation_fallback
+    def investigation(self):
+        return self.get_investigation_fallback_controller()
+
+    first = investigation(supervisor)
+    second = investigation(supervisor)
+
+    assert first is not None
+    assert second is not None
+    assert first is not second
+
+
+def test_investigation_fallback_scope_owner_isolation():
+    first = make_provenance_test_supervisor()
+    second = make_provenance_test_supervisor()
+
+    @_with_investigation_fallback
+    def investigation(self):
+        assert (
+            self.get_investigation_fallback_controller()
+            is not None
+        )
+
+        assert (
+            second.get_investigation_fallback_controller()
+            is None
+        )
+
+    investigation(first)
+
+
+def test_investigation_fallback_scope_exception_cleanup():
+    supervisor = make_provenance_test_supervisor()
+
+    @_with_investigation_fallback
+    def investigation(self):
+        assert (
+            self.get_investigation_fallback_controller()
+            is not None
+        )
+
+        raise RuntimeError("Investigation failed.")
+
+    with pytest.raises(RuntimeError):
+        investigation(supervisor)
+
+    assert (
+        supervisor.get_investigation_fallback_controller()
+        is None
+    )
+
+
+def test_investigation_fallback_scope_nested_restoration():
+    supervisor = make_provenance_test_supervisor()
+
+    @_with_investigation_fallback
+    def inner(self):
+        return self.get_investigation_fallback_controller()
+
+    @_with_investigation_fallback
+    def outer(self):
+        before = (
+            self.get_investigation_fallback_controller()
+        )
+
+        nested = inner(self)
+
+        after = (
+            self.get_investigation_fallback_controller()
+        )
+
+        assert before is after
+        assert nested is not before
+
+    outer(supervisor)
+
+    assert (
+        supervisor.get_investigation_fallback_controller()
+        is None
+    )
+
+
+def test_investigation_fallback_scope_concurrent_isolation():
+    from concurrent.futures import ThreadPoolExecutor
+    from threading import Barrier
+
+    supervisor = make_provenance_test_supervisor()
+    barrier = Barrier(4)
+
+    @_with_investigation_fallback
+    def investigation(self):
+        before = (
+            self.get_investigation_fallback_controller()
+        )
+
+        barrier.wait(timeout=10)
+
+        after = (
+            self.get_investigation_fallback_controller()
+        )
+
+        assert before is after
+        return before
+
+    with ThreadPoolExecutor(max_workers=4) as executor:
+        controllers = list(
+            executor.map(
+                lambda _: investigation(supervisor),
+                range(4),
+            )
+        )
+
+    assert all(
+        controller is not None
+        for controller in controllers
+    )
+
+    assert len({
+        id(controller)
+        for controller in controllers
+    }) == 4
+
+
+def test_investigation_fallback_scope_run_decorated():
+    supervisor = make_provenance_test_supervisor()
+
+    assert hasattr(supervisor.run, "__wrapped__")
+
+
+def test_investigation_fallback_scope_generator_available():
+    import inspect
+    from src.agents.diagnosis_agent import DiagnosisAgent
+
+    signature = inspect.signature(DiagnosisAgent.run)
+
+    assert "structured_generator" in signature.parameters
+
+    assert (
+        signature.parameters["structured_generator"].default
+        is None
+    )
+
+# End-to-end supervisor fallback validation
+
+def mock_graph_fallback_transport(
+    monkeypatch,
+    *,
+    invalid_diagnosis=False,
+    fail_diagnosis=False,
+):
+    import io
+    import json
+    import urllib.request
+    from copy import deepcopy
+    from urllib.error import URLError
+
+    requests = []
+
+    responses = deepcopy({'diagnosis': {'diagnostic_checks': [{'check': 'Inspect connection '
+                                               'release metrics.',
+                                      'purpose': 'Identify possible '
+                                                 'connection leaks.',
+                                      'supporting_evidence_ids': ['E1']}],
+               'hypotheses': [{'hypothesis': 'Possible connection pool '
+                                             'exhaustion.',
+                               'hypothesis_id': 'H1',
+                               'supporting_evidence_ids': ['E1', 'E2'],
+                               'verification_required': 'Confirm '
+                                                        'whether '
+                                                        'connections '
+                                                        'are '
+                                                        'unreleased.'}]},
+ 'evidence': {'evidence_gaps': ['Connection release metrics '
+                                'unavailable.'],
+              'observations': [{'evidence_id': 'E1',
+                                'observation': 'Connection pool '
+                                               'reached capacity.',
+                                'source_excerpt': 'Connection pool '
+                                                  'reached capacity.'},
+                               {'evidence_id': 'E2',
+                                'observation': 'Connection requests '
+                                               'timed out.',
+                                'source_excerpt': 'Connection requests '
+                                                  'timed out.'}],
+              'suspicious_instruction_detected': False},
+ 'remediation': {'suggestions': [{'recommendation': 'Correct '
+                                                    'connection '
+                                                    'lifecycle '
+                                                    'management.',
+                                  'related_hypothesis_id': 'H1',
+                                  'required_condition': 'Confirm that '
+                                                        'connection '
+                                                        'leaks are '
+                                                        'causing pool '
+                                                        'exhaustion.',
+                                  'requires_human_approval': True,
+                                  'supporting_evidence_ids': ['E1',
+                                                              'E2']}]}})
+
+    if invalid_diagnosis:
+        hypotheses = responses["diagnosis"]["hypotheses"]
+
+        assert hypotheses
+
+        hypothesis = hypotheses[0]
+
+        reference_keys = [
+            key for key, value in hypothesis.items()
+            if "evidence" in key
+            and isinstance(value, list)
+        ]
+
+        assert reference_keys
+
+        hypothesis[reference_keys[0]] = ["E999"]
+
+    class MockOpener:
+        def open(self, request, timeout=None):
+            payload = json.loads(request.data)
+
+            properties = payload.get(
+                "format", {}
+            ).get("properties", {})
+
+            if "observations" in properties:
+                agent = "evidence"
+            elif "hypotheses" in properties:
+                agent = "diagnosis"
+            elif "suggestions" in properties:
+                agent = "remediation"
+            else:
+                pytest.fail("Unexpected response schema.")
+
+            requests.append({
+                "agent": agent,
+                "model": payload["model"],
+                "timeout": timeout,
+            })
+
+            if agent == "diagnosis" and fail_diagnosis:
+                raise URLError("Mock fallback transport failure.")
+
+            return io.BytesIO(
+                json.dumps({
+                    "done": True,
+                    "done_reason": "stop",
+                    "response": json.dumps(responses[agent]),
+                }).encode("utf-8")
+            )
+
+    monkeypatch.setattr(
+        urllib.request,
+        "build_opener",
+        lambda *args: MockOpener(),
+    )
+
+    def prohibited(*args, **kwargs):
+        pytest.fail("Unexpected unguarded inference.")
+
+    monkeypatch.setattr(
+        urllib.request,
+        "urlopen",
+        prohibited,
+    )
+
+    return requests
+
+
+def make_graph_fallback_e2e_supervisor(
+    *,
+    enabled=True,
+    low_memory=False,
+):
+    snapshots = []
+
+    def provider():
+        snapshots.append(True)
+
+        if low_memory and len(snapshots) > 1:
+            return make_gateway_snapshot(memory_percent=24)
+
+        return make_diagnosis_recovery_resident_snapshot()
+
+    supervisor = make_provenance_test_supervisor(
+        enabled=enabled,
+        provider=provider,
+    )
+
+    return supervisor, snapshots
+
+
+def run_graph_fallback_e2e(
+    supervisor,
+    incident,
+    *,
+    deadline=True,
+):
+    import time
+    from src.execution_budget import execution_deadline
+
+    previous = execution_deadline.get()
+
+    token = execution_deadline.set(
+        time.monotonic() + 60 if deadline else None
+    )
+
+    try:
+        result = supervisor.run(incident)
+    finally:
+        execution_deadline.reset(token)
+
+    assert execution_deadline.get() == previous
+
+    assert (
+        supervisor.get_investigation_fallback_controller()
+        is None
+    )
+
+    return result
+
+
+def assert_graph_fallback_diagnosis_failed(result):
+    assert result["status"] == "failed"
+    assert result["failed_agent"] == "diagnosis_agent"
+
+    assert "remediation_agent" in result["skipped_agents"]
+
+    assert result["evidence"].observations
+
+    assert not result["remediation"].suggestions
+
+
+def test_graph_fallback_e2e_success(
+    monkeypatch,
+    incident,
+):
+    supervisor, snapshots = (
+        make_graph_fallback_e2e_supervisor()
+    )
+
+    requests = mock_graph_fallback_transport(monkeypatch)
+
+    result = run_graph_fallback_e2e(
+        supervisor, incident
+    )
+
+    assert result["status"] == "completed", result
+
+    assert [
+        (request["agent"], request["model"])
+        for request in requests
+    ] == [
+        ("evidence", "qwen2.5:3b"),
+        ("diagnosis", "qwen2.5:3b"),
+        ("remediation", "qwen2.5:3b"),
+    ]
+
+    assert len(snapshots) >= 5
+
+    assert result["evidence"].observations
+    assert result["diagnosis"].hypotheses
+
+    assert "remediation_agent" in result["executed_agents"]
+
+    assert all(
+        suggestion.requires_human_approval
+        for suggestion in result["remediation"].suggestions
+    )
+
+
+def test_graph_fallback_e2e_disabled(
+    monkeypatch,
+    incident,
+):
+    supervisor, snapshots = (
+        make_graph_fallback_e2e_supervisor(
+            enabled=False,
+        )
+    )
+
+    requests = mock_graph_fallback_transport(monkeypatch)
+
+    result = run_graph_fallback_e2e(
+        supervisor, incident
+    )
+
+    assert_graph_fallback_diagnosis_failed(result)
+
+    assert [
+        request["agent"]
+        for request in requests
+    ] == ["evidence"]
+
+
+def test_graph_fallback_e2e_missing_deadline(
+    monkeypatch,
+    incident,
+):
+    supervisor, snapshots = (
+        make_graph_fallback_e2e_supervisor()
+    )
+
+    requests = mock_graph_fallback_transport(monkeypatch)
+
+    result = run_graph_fallback_e2e(
+        supervisor,
+        incident,
+        deadline=False,
+    )
+
+    assert_graph_fallback_diagnosis_failed(result)
+
+    assert [
+        request["agent"]
+        for request in requests
+    ] == ["evidence"]
+
+    assert len(snapshots) == 2
+
+
+def test_graph_fallback_e2e_low_memory(
+    monkeypatch,
+    incident,
+):
+    supervisor, snapshots = (
+        make_graph_fallback_e2e_supervisor(
+            low_memory=True,
+        )
+    )
+
+    requests = mock_graph_fallback_transport(monkeypatch)
+
+    result = run_graph_fallback_e2e(
+        supervisor, incident
+    )
+
+    assert_graph_fallback_diagnosis_failed(result)
+
+    assert [
+        request["agent"]
+        for request in requests
+    ] == ["evidence"]
+
+
+def test_graph_fallback_e2e_transport_failure(
+    monkeypatch,
+    incident,
+):
+    supervisor, snapshots = (
+        make_graph_fallback_e2e_supervisor()
+    )
+
+    requests = mock_graph_fallback_transport(
+        monkeypatch,
+        fail_diagnosis=True,
+    )
+
+    result = run_graph_fallback_e2e(
+        supervisor, incident
+    )
+
+    assert_graph_fallback_diagnosis_failed(result)
+
+    assert [
+        (request["agent"], request["model"])
+        for request in requests
+    ] == [
+        ("evidence", "qwen2.5:3b"),
+        ("diagnosis", "qwen2.5:3b"),
+    ]
+
+
+def test_graph_fallback_e2e_invalid_diagnosis(
+    monkeypatch,
+    incident,
+):
+    supervisor, snapshots = (
+        make_graph_fallback_e2e_supervisor()
+    )
+
+    requests = mock_graph_fallback_transport(
+        monkeypatch,
+        invalid_diagnosis=True,
+    )
+
+    result = run_graph_fallback_e2e(
+        supervisor, incident
+    )
+
+    assert_graph_fallback_diagnosis_failed(result)
+
+    diagnosis_requests = [
+        request for request in requests
+        if request["agent"] == "diagnosis"
+    ]
+
+    assert len(diagnosis_requests) == 1
+
+    assert not any(
+        request["agent"] == "remediation"
+        for request in requests
+    )
+
+
+def test_graph_fallback_e2e_sequential_investigations(
+    monkeypatch,
+    incident,
+):
+    supervisor, snapshots = (
+        make_graph_fallback_e2e_supervisor()
+    )
+
+    requests = mock_graph_fallback_transport(monkeypatch)
+
+    first = run_graph_fallback_e2e(
+        supervisor, incident
+    )
+
+    second = run_graph_fallback_e2e(
+        supervisor, incident
+    )
+
+    assert first["status"] == "completed", first
+    assert second["status"] == "completed", second
+
+    diagnosis_requests = [
+        request for request in requests
+        if request["agent"] == "diagnosis"
+    ]
+
+    assert len(diagnosis_requests) == 2
+
+    assert all(
+        request["model"] == "qwen2.5:3b"
+        for request in diagnosis_requests
+    )

@@ -1851,6 +1851,151 @@ engineering stages.
 
 Production approval remains deferred.
 
+## Advanced Model Engineering — Model Fallback and Recovery
+
+The experimental model-routing architecture supports bounded,
+resource-aware recovery from verified primary model admission failures.
+
+Fallback is disabled by default and is not approved for production use.
+
+### Recovery Architecture
+
+- Typed resource failure classification separates recoverable model
+  residency conflicts from non-recoverable admission failures.
+- An immutable fallback policy restricts recovery to registered candidates.
+- Primary failure provenance binds recovery to the original admission
+  exception and prompt fingerprint.
+- Replay protection prevents reuse of consumed recovery evidence.
+- Preliminary and final runtime admission checks validate model identity,
+  residency, available memory and context compatibility.
+- Context-budget validation and shared execution deadlines constrain recovery.
+- A thread-safe attempt controller permits at most one fallback attempt.
+- The guarded fallback client disables automatic retries.
+- Investigation-scoped recovery integrates with the multi-agent supervisor
+  and diagnosis agent.
+- Existing evidence grounding, diagnosis reference validation and remediation
+  approval requirements remain active.
+
+### Experimental Recovery Configuration
+
+| Parameter | Configuration |
+|---|---|
+| Routing mode | Experimental |
+| Eligible agent | Diagnosis |
+| Primary model | qwen2.5:1.5b |
+| Registered fallback model | qwen2.5:3b |
+| Recoverable resource failure | Incompatible resident model |
+| Minimum free memory | 25% |
+| Reference context window | 8192 |
+| Reference output budget | 768 tokens |
+| Maximum fallback attempts | 1 |
+| Fallback retries | 0 |
+| Default fallback enabled | False |
+| Production approved | False |
+
+### Recovery Execution Flow
+
+1. Select the registered primary diagnosis model.
+2. Validate runtime admission before inference.
+3. Capture genuine recoverable primary admission failure provenance.
+4. Verify the original exception and prompt fingerprint.
+5. Select the registered fallback candidate.
+6. Validate resource eligibility, model identity and execution budget.
+7. Reserve the single permitted fallback attempt.
+8. Revalidate runtime admission immediately before inference.
+9. Generate and validate the structured diagnosis response.
+10. Continue remediation only when diagnosis validation succeeds.
+
+Non-recoverable failures terminate recovery without bypassing safety checks.
+
+### Recovery Observability
+
+Structured recovery events record the execution outcome, attempt count,
+duration, agent, request correlation identifier and registered model names.
+
+Process-local recovery metrics track:
+
+- Execution requests and active executions.
+- Successful, failed and blocked executions.
+- Deadline-exceeded outcomes.
+- Success rate and execution duration.
+
+Telemetry failure isolation prevents ordinary monitoring exceptions from
+interrupting recovery or replacing the original execution exception.
+
+Recovery metrics describe guarded execution requests rather than every
+upstream recovery rejection or actual model inference.
+
+### Automated Validation
+
+| Validation | Result |
+|---|---:|
+| Full project regression | 3584 passed |
+| Expected failures | 2 |
+| Combined regression | 1475 passed |
+| New fallback tests | 643 |
+
+Coverage includes failure classification, policy validation, resource
+eligibility, context budgets, attempt limits, provenance verification,
+replay protection, supervisor integration, telemetry failure isolation
+and adversarial validation.
+
+### Live Ollama Evaluation
+
+Evaluation environment: Apple ARM64, 8 GiB RAM, six CPU cores,
+Ollama 0.40.22 and Q4_K_M quantized Qwen models.
+
+| Measurement | Disabled baseline | Enabled evaluation | Diagnostic evaluation |
+|---|---:|---:|---:|
+| Investigations | 2 | 2 | 2 |
+| Completed investigations | 0 | 0 | 1 |
+| Failed investigations | 2 | 2 | 1 |
+| Fallback attempts | 0 | 1 | 1 |
+| Successful fallback executions | 0 | 0 | 1 |
+| Failed fallback executions | 0 | 1 | 0 |
+| Median duration (seconds) | 6.473 | 2.267 | 16.388 |
+
+The successful diagnostic investigation completed in 28.014 seconds.
+The primary diagnosis admission was rejected because an incompatible
+3B model was already resident.
+
+Verified recovery reused the resident 3B model and successfully
+generated a structured diagnosis using one fallback attempt.
+The fallback execution duration was approximately 12.599 seconds.
+
+The remediation agent subsequently completed, with its guardrail
+rejecting one suggestion and accepting none.
+
+A separate diagnostic investigation correctly rejected diagnosis
+admission when free memory fell to 24%, below the configured 25%
+minimum. No fallback attempt was consumed and remediation was skipped.
+
+Diagnostic runs used temporary instrumentation and are reported
+separately from the original evaluation.
+
+Evaluation evidence:
+[`fallback_live_evaluation.json`](evaluation/reports/fallback_live_evaluation.json).
+
+### Limitations and Adoption Decision
+
+- Successful live end-to-end recovery has been demonstrated.
+- Consistent live recovery reliability has not been established.
+- The original failed fallback execution cause remains unconfirmed.
+- Evaluation used a small sample and one synthetic incident.
+- Initial memory and model residency conditions were not identical.
+- Independent semantic quality validation remains outstanding.
+- Successful recovery did not produce accepted remediation suggestions.
+- Runtime admission checks do not provide atomic resource reservation.
+- Concurrent inference capacity and per-execution outcome attribution
+  require further validation.
+- API deadline propagation and investigation ownership hardening
+  remain outstanding.
+
+Fallback remains experimental and disabled by default.
+Existing memory thresholds and the single-attempt limit are retained.
+Production adoption is deferred pending broader reliability,
+resource monitoring and comparative evaluation.
+
 ## Security and Data Handling
 
 - Keep environment files, credentials, tokens, and secrets outside version control.

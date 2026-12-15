@@ -34,6 +34,48 @@ class LLMContextBudgetError(LLMClientError):
 class LLMAdmissionError(LLMClientError):
     """Inference rejected by the admission policy."""
 
+    def __init__(
+        self,
+        message: str,
+        *,
+        reason: str | None = None,
+        resource_failure: str | None = None,
+    ) -> None:
+
+        if reason is not None and (
+            type(reason) is not str
+            or not reason.strip()
+        ):
+            raise ValueError("Invalid admission reason.")
+
+        if resource_failure is not None and (
+            type(resource_failure) is not str
+            or not resource_failure.strip()
+        ):
+            raise ValueError("Invalid resource failure reason.")
+
+        if resource_failure is not None and reason not in {
+            "resource_constraint",
+            "model_identity_mismatch",
+        }:
+            raise ValueError(
+                "Resource failure requires a compatible admission reason."
+            )
+
+        super().__init__(message)
+
+        self._reason = reason
+        self._resource_failure = resource_failure
+
+    @property
+    def reason(self) -> str | None:
+        """Return the structured admission reason."""
+        return self._reason
+
+    @property
+    def resource_failure(self) -> str | None:
+        """Return the detailed resource failure classification."""
+        return self._resource_failure
 
 class OllamaClient:
     """Generate validated structured responses using Ollama."""

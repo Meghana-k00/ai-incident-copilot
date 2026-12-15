@@ -1414,3 +1414,133 @@ def test_guarded_transport_never_uses_default_urlopen(
     )
 
     assert result.answer == "success"
+
+# ============================================================
+# Structured admission exception metadata
+# ============================================================
+
+from src.llm_client import LLMAdmissionError, LLMClientError
+
+
+def test_structured_admission_legacy_exception():
+    error = LLMAdmissionError("Admission rejected.")
+
+    assert str(error) == "Admission rejected."
+    assert error.reason is None
+    assert error.resource_failure is None
+    assert isinstance(error, LLMClientError)
+
+
+def test_structured_admission_reason():
+    error = LLMAdmissionError(
+        "Admission rejected.",
+        reason="configuration_changed",
+    )
+
+    assert error.reason == "configuration_changed"
+    assert error.resource_failure is None
+
+
+def test_structured_admission_resource_failure():
+    error = LLMAdmissionError(
+        "Admission rejected.",
+        reason="resource_constraint",
+        resource_failure="incompatible_resident_model",
+    )
+
+    assert error.reason == "resource_constraint"
+    assert (
+        error.resource_failure
+        == "incompatible_resident_model"
+    )
+    assert str(error) == "Admission rejected."
+
+
+def test_structured_admission_identity_failure():
+    error = LLMAdmissionError(
+        "Admission rejected.",
+        reason="model_identity_mismatch",
+        resource_failure="embedding_identity_mismatch",
+    )
+
+    assert error.reason == "model_identity_mismatch"
+    assert (
+        error.resource_failure
+        == "embedding_identity_mismatch"
+    )
+
+
+@pytest.mark.parametrize(
+    "reason",
+    ["", " ", 123, True, [], {}],
+)
+def test_structured_admission_invalid_reason(reason):
+    with pytest.raises(ValueError):
+        LLMAdmissionError(
+            "Admission rejected.",
+            reason=reason,
+        )
+
+
+@pytest.mark.parametrize(
+    "resource_failure",
+    ["", " ", 123, True, [], {}],
+)
+def test_structured_admission_invalid_resource_failure(
+    resource_failure,
+):
+    with pytest.raises(ValueError):
+        LLMAdmissionError(
+            "Admission rejected.",
+            reason="resource_constraint",
+            resource_failure=resource_failure,
+        )
+
+
+@pytest.mark.parametrize(
+    "reason",
+    [
+        None,
+        "configuration_changed",
+        "runtime_discovery_unavailable",
+        "model_unavailable",
+    ],
+)
+def test_structured_admission_incompatible_reason(reason):
+    with pytest.raises(ValueError):
+        LLMAdmissionError(
+            "Admission rejected.",
+            reason=reason,
+            resource_failure="incompatible_resident_model",
+        )
+
+
+@pytest.mark.parametrize(
+    "attribute",
+    ["reason", "resource_failure"],
+)
+def test_structured_admission_read_only_property(attribute):
+    error = LLMAdmissionError(
+        "Admission rejected.",
+        reason="resource_constraint",
+        resource_failure="incompatible_resident_model",
+    )
+
+    with pytest.raises(AttributeError):
+        setattr(error, attribute, "changed")
+
+
+def test_structured_admission_exception_propagation():
+    with pytest.raises(LLMClientError) as captured:
+        raise LLMAdmissionError(
+            "Admission rejected.",
+            reason="resource_constraint",
+            resource_failure="insufficient_free_memory",
+        )
+
+    assert isinstance(captured.value, LLMAdmissionError)
+    assert captured.value.reason == "resource_constraint"
+    assert (
+        captured.value.resource_failure
+        == "insufficient_free_memory"
+    )
