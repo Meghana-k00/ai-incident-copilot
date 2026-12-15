@@ -2306,3 +2306,165 @@ Structured repair remains experimental,
 opt-in only, and not production approved.
 
 <!-- structured-reliability:end -->
+
+<!-- PERFORMANCE_MONITORING_START -->
+
+## Runtime Performance and Resource Monitoring
+
+The AI Incident Copilot supports opt-in investigation-level
+performance monitoring without changing the existing
+supervisor execution contract.
+
+### Architecture
+
+- Immutable, bounded request performance records.
+- Ollama token counts, model loading, prefill and generation timings.
+- Application request timing and investigation wall-clock timing.
+- Paired token throughput calculations.
+- Host memory observations and loaded model allocation metadata.
+- Python process CPU measurements.
+- Agent, configured model and execution-attempt attribution.
+- Primary, retry, recovery, repair and fallback classification.
+- Context-isolated collection with dropped-record accounting.
+- Investigation, agent, model and combined agent-model aggregation.
+- Configurable deterministic bottleneck detection.
+- Evidence-linked advisory optimization recommendations.
+
+### Usage
+
+```python
+from src.llm_client import (
+    localize_performance_bottlenecks,
+    recommend_performance_optimizations,
+)
+
+result, performance = supervisor.run_with_performance(
+    incident,
+    request_id="performance_example",
+    max_performance_records=256,
+)
+
+diagnostics = localize_performance_bottlenecks(
+    performance
+)
+
+advice = recommend_performance_optimizations(
+    performance
+)
+```
+
+The existing `supervisor.run()` method remains unchanged.
+Monitoring is opt-in unless an external collection context
+is already active.
+
+Performance collection does not automatically change models,
+routing, resource admission policies or safety instructions.
+
+### Default Diagnostic Thresholds
+
+| Diagnostic | Threshold |
+|---|---:|
+| Investigation latency | >= 60 seconds |
+| Observed free memory | <= 25% |
+| Generation throughput | < 15 tokens/second |
+| Model loading fraction | >= 30% |
+| Investigation input tokens | >= 10,000 |
+| Request failure fraction | >= 25% |
+| Additional execution attempts | >= 2 |
+
+These are configurable diagnostic thresholds, not validated
+production service-level objectives.
+
+### Live Performance Validation
+
+Three sequential investigations were evaluated using
+real local Ollama inference with the configured
+`qwen2.5:3b` model and static guarded routing.
+
+| Measurement | Observed result |
+|---|---:|
+| Live executions | 3 |
+| Available performance reports | 3 |
+| Complete collections | 3 |
+| Recorded requests | 7 |
+| Completed requests | 6 |
+| Failed requests | 1 |
+| Request completion rate | 85.71% |
+| Resource snapshot coverage | 7/7 |
+| Process CPU coverage | 7/7 |
+| Paired generation measurements | 6/7 |
+| Paired token measurements | 6/7 |
+| Dropped records | 0 |
+| Invalid records | 0 |
+| Median investigation duration | 19.502 seconds |
+| Global bottleneck findings | 3 |
+| Optimization recommendations | 7 |
+
+Live evaluation report:
+[`performance_live_evaluation.json`](evaluation/reports/performance_live_evaluation.json).
+
+### Monitoring Overhead Evaluation
+
+Six live executions were performed across three alternating
+baseline and monitored pairs.
+
+| Measurement | Observed result |
+|---|---:|
+| Baseline executions | 3 |
+| Monitored executions | 3 |
+| Available monitored reports | 3 |
+| Complete monitored collections | 3 |
+| Eligible comparison pairs | 0 |
+| Excluded comparison pairs | 3 |
+| Median localization time | 0.070 ms |
+| Median recommendation time | 0.054 ms |
+
+Recorded comparison exclusion reasons:
+
+- `missing_generation_evidence`: 3 pair(s).
+- `monitored_request_failure_or_unknown`: 3 pair(s).
+- `non_success_result_status`: 3 pair(s).
+
+The diagnostic timings describe local post-processing only.
+Recommendation timing includes localization work.
+
+End-to-end monitoring overhead remains inconclusive.
+No causal latency improvement or overhead estimate has
+been established.
+
+Overhead evaluation report:
+[`performance_overhead_evaluation.json`](evaluation/reports/performance_overhead_evaluation.json).
+
+### Reliability and Measurement Limitations
+
+- A normal supervisor return does not prove investigation success.
+- A completed model request does not establish schema or semantic validity.
+- Model attribution identifies configured models, not independently
+  verified execution identities.
+- Resource snapshots are not continuous peak memory measurements.
+- Python process CPU measurements exclude the separate Ollama process.
+- Summed request CPU observations may overlap and must not be
+  interpreted as total investigation CPU consumption.
+- Missing measurements and incomplete collections limit conclusions.
+- Threshold crossings identify potential bottlenecks, not proven causes.
+- Recommendations are advisory and require controlled validation.
+- Combined agent-model advice can omit aggregate-only findings;
+  the localization API retains the independent aggregate views.
+- The monitored entry point preserves propagated exceptions but cannot
+  return its report when an exception escapes.
+- Independent semantic quality and concurrent workload performance
+  have not been established.
+- Production approval has not been established.
+
+### Validation
+
+The performance monitoring phase adds 1,048 regression tests
+relative to the previous 4,680-test baseline.
+
+Final reported regression baseline:
+**5,728 passed, 2 expected failures**.
+
+No additional runtime dependencies or paid model services
+are required by this monitoring implementation.
+
+<!-- PERFORMANCE_MONITORING_END -->

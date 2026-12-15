@@ -428,6 +428,8 @@ class MultiAgentSupervisor:
 
             try:
                 snapshot = self.get_runtime_snapshot()
+                from src.llm_client import observe_runtime_resource_snapshot
+                observe_runtime_resource_snapshot(snapshot)
 
             except RuntimeDiscoveryError as exc:
                 log_decision(
@@ -1323,3 +1325,27 @@ class MultiAgentSupervisor:
             return None
 
         return controller
+
+
+    def run_with_performance(
+        self,
+        *args,
+        max_performance_records=256,
+        **kwargs,
+    ):
+        """Run an investigation with isolated performance monitoring."""
+
+        from src.llm_client import (
+            monitor_investigation_performance,
+        )
+
+        with monitor_investigation_performance(
+            max_records=max_performance_records,
+        ) as session:
+
+            result = self.run(
+                *args,
+                **kwargs,
+            )
+
+        return result, session.report

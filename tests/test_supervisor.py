@@ -9219,3 +9219,1670 @@ def test_graph_repair_admission_closure_concurrent(
     )
 
     assert not active_request
+
+
+from src.llm_client import (
+    collect_runtime_performance as _PerfGraphCollect,
+    RuntimePerformanceRecord as _PerfGraphRecord,
+    _runtime_performance_collector as _PerfGraphScope,
+)
+
+
+def install_performance_graph_transport(
+    monkeypatch,
+    *,
+    invalid=(),
+    failed_repair=(),
+    transport_failure=None,
+    missing_metadata=False,
+):
+    """Exercise the real guarded request method."""
+
+    events = []
+
+    def open_request(request, timeout):
+
+        payload = _GRjson.loads(
+            request.data.decode("utf-8")
+        )
+
+        properties = payload["format"]["properties"]
+
+        if "observations" in properties:
+            agent = "evidence"
+
+        elif "hypotheses" in properties:
+            agent = "diagnosis"
+
+        elif "suggestions" in properties:
+            agent = "remediation"
+
+        else:
+            raise AssertionError(
+                "Unexpected agent schema."
+            )
+
+        repaired = (
+            _GRmarker in payload["prompt"]
+        )
+
+        events.append({
+            "agent": agent,
+            "repaired": repaired,
+            "model": payload["model"],
+        })
+
+        if agent == transport_failure:
+
+            raise _GRllm.urllib.error.URLError(
+                "Controlled transport failure."
+            )
+
+        output = _GRcopy.deepcopy(
+            _GR_PAYLOADS[agent]
+        )
+
+        if repaired:
+
+            if agent in failed_repair:
+                answer = "invalid JSON"
+
+            else:
+                answer = _GRjson.dumps(output)
+
+        elif agent in invalid:
+
+            answer = "invalid JSON"
+
+        else:
+
+            answer = _GRjson.dumps(output)
+
+        envelope = {
+            "done": True,
+            "done_reason": "stop",
+            "response": answer,
+        }
+
+        if not missing_metadata:
+
+            envelope.update({
+                "total_duration": 8000000000,
+                "load_duration": 1000000000,
+                "prompt_eval_count": 400,
+                "prompt_eval_duration": 2000000000,
+                "eval_count": 200,
+                "eval_duration": 4000000000,
+            })
+
+        return _GRio.BytesIO(
+            _GRjson.dumps(envelope).encode("utf-8")
+        )
+
+    monkeypatch.setattr(
+        _GRllm.urllib.request,
+        "build_opener",
+        lambda *args: _GRnamespace(
+            open=open_request,
+        ),
+    )
+
+    def reject_unguarded(*args, **kwargs):
+
+        raise AssertionError(
+            "Unguarded transport prohibited."
+        )
+
+    monkeypatch.setattr(
+        _GRllm.urllib.request,
+        "urlopen",
+        reject_unguarded,
+    )
+
+    return events
+
+
+def assert_performance_graph_record(record):
+
+    assert type(record) is _PerfGraphRecord
+
+    assert record.metadata.prompt_eval_count == 400
+    assert record.metadata.eval_count == 200
+
+    assert record.inference.total_seconds == 8.0
+    assert record.inference.load_seconds == 1.0
+    assert record.inference.prefill_seconds == 2.0
+    assert record.inference.generation_seconds == 4.0
+
+    assert record.inference.unattributed_seconds == 1.0
+    assert record.inference.timing_consistent is True
+
+    assert record.throughput.total_tokens == 600
+
+    assert (
+        record.throughput.prefill_tokens_per_second
+        == 200.0
+    )
+
+    assert (
+        record.throughput.generation_tokens_per_second
+        == 50.0
+    )
+
+    assert record.application.elapsed_ns is not None
+
+    assert record.application.elapsed_ns >= 0
+
+    assert not hasattr(record, "prompt")
+    assert not hasattr(record, "response")
+
+    assert "Connection pool" not in repr(record)
+
+
+def test_perf_graph_normal_investigation(
+    monkeypatch,
+):
+
+    supervisor = make_graph_repair_supervisor()
+
+    events = install_performance_graph_transport(
+        monkeypatch,
+    )
+
+    previous = _PerfGraphScope.get()
+
+    with _PerfGraphCollect() as collector:
+
+        run_graph_repair(supervisor)
+
+    records = collector.snapshot()
+
+    assert len(events) == 3
+    assert len(records) == 3
+
+    assert [
+        event["agent"] for event in events
+    ] == [
+        "evidence",
+        "diagnosis",
+        "remediation",
+    ]
+
+    for record in records:
+
+        assert record.outcome == "completed"
+
+        assert_performance_graph_record(record)
+
+    assert collector.closed
+    assert collector.dropped_records == 0
+    assert _PerfGraphScope.get() is previous
+
+
+@_GRpytest.mark.parametrize(
+    "target",
+    ["evidence", "diagnosis", "remediation"],
+)
+def test_perf_graph_repair_measurements(
+    monkeypatch,
+    target,
+):
+
+    supervisor = make_graph_repair_supervisor()
+
+    events = install_performance_graph_transport(
+        monkeypatch,
+        invalid=(target,),
+    )
+
+    with _PerfGraphCollect() as collector:
+
+        run_graph_repair(supervisor)
+
+    records = collector.snapshot()
+
+    assert len(events) == 4
+    assert len(records) == 4
+
+    repairs = [
+        event for event in events
+        if event["repaired"]
+    ]
+
+    assert len(repairs) == 1
+    assert repairs[0]["agent"] == target
+
+    for record in records:
+
+        assert record.outcome == "completed"
+
+        assert_performance_graph_record(record)
+
+
+@_GRpytest.mark.parametrize(
+    "target,expected",
+    [
+        ("evidence", 2),
+        ("diagnosis", 3),
+        ("remediation", 4),
+    ],
+)
+def test_perf_graph_failed_repair_measurements(
+    monkeypatch,
+    target,
+    expected,
+):
+
+    supervisor = make_graph_repair_supervisor()
+
+    events = install_performance_graph_transport(
+        monkeypatch,
+        invalid=(target,),
+        failed_repair=(target,),
+    )
+
+    with _PerfGraphCollect() as collector:
+
+        run_graph_repair(supervisor)
+
+    records = collector.snapshot()
+
+    assert len(events) == expected
+    assert len(records) == expected
+
+    assert events[-1]["repaired"] is True
+
+    assert events[-1]["agent"] == target
+
+    for record in records:
+
+        # HTTP response completed, even though
+        # subsequent schema validation failed.
+        assert record.outcome == "completed"
+
+        assert_performance_graph_record(record)
+
+    assert collector.closed
+
+
+@_GRpytest.mark.parametrize(
+    "target,expected",
+    [
+        ("evidence", 1),
+        ("diagnosis", 2),
+        ("remediation", 3),
+    ],
+)
+def test_perf_graph_transport_failure(
+    monkeypatch,
+    target,
+    expected,
+):
+
+    supervisor = make_graph_repair_supervisor()
+
+    events = install_performance_graph_transport(
+        monkeypatch,
+        transport_failure=target,
+    )
+
+    with _PerfGraphCollect() as collector:
+
+        run_graph_repair(supervisor)
+
+    records = collector.snapshot()
+
+    assert len(events) == expected
+    assert len(records) == expected
+
+    assert records[-1].outcome == "failed"
+
+    assert (
+        records[-1].application.elapsed_ns
+        is not None
+    )
+
+    assert records[-1].metadata.eval_count is None
+
+    assert (
+        records[-1].inference.total_seconds
+        is None
+    )
+
+    assert (
+        records[-1].throughput.output_tokens
+        is None
+    )
+
+    for record in records[:-1]:
+
+        assert record.outcome == "completed"
+
+        assert_performance_graph_record(record)
+
+
+def test_perf_graph_missing_metadata(
+    monkeypatch,
+):
+
+    supervisor = make_graph_repair_supervisor()
+
+    events = install_performance_graph_transport(
+        monkeypatch,
+        missing_metadata=True,
+    )
+
+    with _PerfGraphCollect() as collector:
+
+        run_graph_repair(supervisor)
+
+    records = collector.snapshot()
+
+    assert len(events) == 3
+    assert len(records) == 3
+
+    for record in records:
+
+        assert record.outcome == "completed"
+
+        assert record.application.elapsed_ns is not None
+
+        assert record.metadata.eval_count is None
+
+        assert record.inference.total_seconds is None
+
+        assert record.throughput.total_tokens is None
+
+
+def test_perf_graph_monitoring_disabled(
+    monkeypatch,
+):
+
+    supervisor = make_graph_repair_supervisor()
+
+    events = install_performance_graph_transport(
+        monkeypatch,
+    )
+
+    assert _PerfGraphScope.get() is None
+
+    run_graph_repair(supervisor)
+
+    assert len(events) == 3
+
+    assert _PerfGraphScope.get() is None
+
+
+def test_perf_graph_bounded_collection(
+    monkeypatch,
+):
+
+    supervisor = make_graph_repair_supervisor()
+
+    events = install_performance_graph_transport(
+        monkeypatch,
+    )
+
+    with _PerfGraphCollect(max_records=1) as collector:
+
+        run_graph_repair(supervisor)
+
+    assert len(events) == 3
+    assert len(collector.snapshot()) == 1
+    assert collector.dropped_records == 2
+
+
+def test_perf_graph_monitoring_failure_isolation(
+    monkeypatch,
+):
+
+    supervisor = make_graph_repair_supervisor()
+
+    events = install_performance_graph_transport(
+        monkeypatch,
+    )
+
+    def broken_normalizer(*args, **kwargs):
+
+        raise RuntimeError(
+            "Controlled monitoring failure."
+        )
+
+    monkeypatch.setattr(
+        _GRllm,
+        "normalize_ollama_performance",
+        broken_normalizer,
+    )
+
+    with _PerfGraphCollect() as collector:
+
+        run_graph_repair(supervisor)
+
+    assert len(events) == 3
+    assert collector.snapshot() == ()
+
+
+def test_perf_graph_independent_investigations(
+    monkeypatch,
+):
+
+    supervisor = make_graph_repair_supervisor()
+
+    events = install_performance_graph_transport(
+        monkeypatch,
+    )
+
+    with _PerfGraphCollect() as first:
+
+        run_graph_repair(supervisor)
+
+    with _PerfGraphCollect() as second:
+
+        run_graph_repair(supervisor)
+
+    assert len(events) == 6
+
+    assert len(first.snapshot()) == 3
+    assert len(second.snapshot()) == 3
+
+    assert first is not second
+
+    assert first.closed
+    assert second.closed
+
+    assert all(
+        left is not right
+        for left, right in zip(
+            first.snapshot(),
+            second.snapshot(),
+        )
+    )
+
+
+from src.llm_client import (
+    RuntimeResourceMetrics as _PerfGraphResources,
+    normalize_runtime_resource_snapshot as _PerfGraphNormalize,
+)
+
+
+def assert_guarded_resource_record(
+    record,
+    expected,
+):
+
+    assert type(record.resources) is _PerfGraphResources
+
+    assert record.resources == expected
+
+    assert record.cpu is not None
+
+    assert record.cpu.cpu_duration_ns is not None
+
+    assert record.cpu.cpu_duration_ns >= 0
+
+    assert record.application.elapsed_ns is not None
+
+    assert not hasattr(record.resources, "model")
+
+    assert not hasattr(record.resources, "digest")
+
+
+@_GRpytest.mark.parametrize(
+    "memory_percent",
+    [40, 65, 90],
+)
+def test_perf_guarded_resource_normal(
+    monkeypatch,
+    memory_percent,
+):
+
+    snapshot = make_gateway_snapshot(
+        memory_percent=memory_percent,
+    )
+
+    expected = _PerfGraphNormalize(snapshot)
+
+    supervisor = make_graph_repair_supervisor(
+        provider=lambda: snapshot,
+    )
+
+    events = install_performance_graph_transport(
+        monkeypatch,
+    )
+
+    with _PerfGraphCollect() as collector:
+
+        run_graph_repair(supervisor)
+
+    records = collector.snapshot()
+
+    assert len(events) == 3
+    assert len(records) == 3
+
+    assert expected.memory_free_percent == memory_percent
+
+    assert expected.physical_memory_bytes > 0
+
+    for record in records:
+
+        assert record.outcome == "completed"
+
+        assert_guarded_resource_record(
+            record,
+            expected,
+        )
+
+
+@_GRpytest.mark.parametrize(
+    "target",
+    ["evidence", "diagnosis", "remediation"],
+)
+def test_perf_guarded_resource_repair(
+    monkeypatch,
+    target,
+):
+
+    snapshot = make_gateway_snapshot(
+        memory_percent=65,
+    )
+
+    expected = _PerfGraphNormalize(snapshot)
+
+    supervisor = make_graph_repair_supervisor(
+        provider=lambda: snapshot,
+    )
+
+    events = install_performance_graph_transport(
+        monkeypatch,
+        invalid=(target,),
+    )
+
+    with _PerfGraphCollect() as collector:
+
+        run_graph_repair(supervisor)
+
+    records = collector.snapshot()
+
+    assert len(events) == 4
+    assert len(records) == 4
+
+    assert sum(
+        event["repaired"]
+        for event in events
+    ) == 1
+
+    for record in records:
+
+        assert_guarded_resource_record(
+            record,
+            expected,
+        )
+
+
+@_GRpytest.mark.parametrize(
+    "target,expected_count",
+    [
+        ("evidence", 1),
+        ("diagnosis", 2),
+        ("remediation", 3),
+    ],
+)
+def test_perf_guarded_resource_transport_failure(
+    monkeypatch,
+    target,
+    expected_count,
+):
+
+    snapshot = make_gateway_snapshot(
+        memory_percent=65,
+    )
+
+    expected = _PerfGraphNormalize(snapshot)
+
+    supervisor = make_graph_repair_supervisor(
+        provider=lambda: snapshot,
+    )
+
+    events = install_performance_graph_transport(
+        monkeypatch,
+        transport_failure=target,
+    )
+
+    with _PerfGraphCollect() as collector:
+
+        run_graph_repair(supervisor)
+
+    records = collector.snapshot()
+
+    assert len(events) == expected_count
+    assert len(records) == expected_count
+
+    assert records[-1].outcome == "failed"
+
+    assert records[-1].metadata.eval_count is None
+
+    for record in records:
+
+        assert_guarded_resource_record(
+            record,
+            expected,
+        )
+
+
+def test_perf_guarded_resource_admission_rejection(
+    monkeypatch,
+):
+
+    supervisor = make_graph_repair_supervisor()
+
+    events = install_performance_graph_transport(
+        monkeypatch,
+    )
+
+    original_snapshot = supervisor.get_runtime_snapshot
+
+    rejected_snapshot = make_gateway_snapshot(
+        memory_percent=10,
+    )
+
+    def snapshot_provider():
+
+        from src.llm_client import (
+            _request_resource_metrics,
+        )
+
+        if _request_resource_metrics.get() is not None:
+
+            return rejected_snapshot
+
+        return original_snapshot()
+
+    monkeypatch.setattr(
+        supervisor,
+        "get_runtime_snapshot",
+        snapshot_provider,
+    )
+
+    with _PerfGraphCollect() as collector:
+
+        run_graph_repair(supervisor)
+
+    records = collector.snapshot()
+
+    assert events == []
+
+    assert len(records) == 1
+
+    record = records[0]
+
+    assert record.outcome == "failed"
+
+    assert record.resources is not None
+
+    assert record.resources.memory_free_percent == 10
+
+    assert record.metadata.eval_count is None
+
+    assert record.inference.total_seconds is None
+
+
+def test_perf_guarded_resource_no_duplicate_discovery(
+    monkeypatch,
+):
+
+    snapshot = make_gateway_snapshot(
+        memory_percent=65,
+    )
+
+    calls = []
+
+    def provider():
+
+        calls.append(True)
+
+        return snapshot
+
+    supervisor = make_graph_repair_supervisor(
+        provider=provider,
+    )
+
+    events = install_performance_graph_transport(
+        monkeypatch,
+    )
+
+    calls.clear()
+
+    run_graph_repair(supervisor)
+
+    baseline_calls = len(calls)
+
+    assert len(events) == 3
+    assert baseline_calls > 0
+
+    calls.clear()
+    events.clear()
+
+    with _PerfGraphCollect() as collector:
+
+        run_graph_repair(supervisor)
+
+    assert len(events) == 3
+
+    assert len(collector.snapshot()) == 3
+
+    assert len(calls) == baseline_calls
+
+
+def test_perf_guarded_resource_normalization_failure(
+    monkeypatch,
+):
+
+    supervisor = make_graph_repair_supervisor()
+
+    events = install_performance_graph_transport(
+        monkeypatch,
+    )
+
+    def unavailable(snapshot):
+
+        raise RuntimeError(
+            "Controlled normalization failure."
+        )
+
+    monkeypatch.setattr(
+        _GRllm,
+        "normalize_runtime_resource_snapshot",
+        unavailable,
+    )
+
+    with _PerfGraphCollect() as collector:
+
+        run_graph_repair(supervisor)
+
+    records = collector.snapshot()
+
+    assert len(events) == 3
+    assert len(records) == 3
+
+    for record in records:
+
+        assert record.outcome == "completed"
+
+        assert record.resources is None
+
+        assert record.cpu is not None
+
+        assert record.metadata.eval_count == 200
+
+
+def test_perf_guarded_resource_missing_model_metadata(
+    monkeypatch,
+):
+
+    snapshot = make_gateway_snapshot(
+        memory_percent=65,
+    )
+
+    expected = _PerfGraphNormalize(snapshot)
+
+    supervisor = make_graph_repair_supervisor(
+        provider=lambda: snapshot,
+    )
+
+    events = install_performance_graph_transport(
+        monkeypatch,
+        missing_metadata=True,
+    )
+
+    with _PerfGraphCollect() as collector:
+
+        run_graph_repair(supervisor)
+
+    records = collector.snapshot()
+
+    assert len(events) == 3
+    assert len(records) == 3
+
+    for record in records:
+
+        assert record.metadata.eval_count is None
+
+        assert record.inference.total_seconds is None
+
+        assert_guarded_resource_record(
+            record,
+            expected,
+        )
+
+
+@_GRpytest.mark.parametrize(
+    "target",
+    ["evidence", "diagnosis", "remediation"],
+)
+def test_perf_verified_repair_attribution(
+    monkeypatch,
+    target,
+):
+
+    supervisor = make_graph_repair_supervisor()
+
+    events = install_performance_graph_transport(
+        monkeypatch,
+        invalid=(target,),
+    )
+
+    with _PerfGraphCollect() as collector:
+
+        run_graph_repair(supervisor)
+
+    records = collector.snapshot()
+
+    assert len(events) == 4
+    assert len(records) == 4
+
+    repairs = [
+        (event, record)
+        for event, record in zip(events, records)
+        if record.attribution.attempt == "repair"
+    ]
+
+    assert len(repairs) == 1
+
+    event, repair = repairs[0]
+
+    assert event["repaired"] is True
+    assert repair.attribution.agent == target
+    assert repair.attribution.model == event["model"]
+    assert repair.resources is not None
+
+    for event, record in zip(events, records):
+
+        assert record.attribution.attempt == (
+            "repair"
+            if event["repaired"]
+            else "primary"
+        )
+
+        assert (
+            record.attribution.agent
+            == event["agent"]
+        )
+
+        assert (
+            record.attribution.model
+            == event["model"]
+        )
+
+        assert (
+            record.attribution.failure_category
+            is None
+        )
+
+
+def test_perf_verified_primary_attribution(
+    monkeypatch,
+):
+
+    supervisor = make_graph_repair_supervisor()
+
+    events = install_performance_graph_transport(
+        monkeypatch,
+    )
+
+    with _PerfGraphCollect() as collector:
+
+        run_graph_repair(supervisor)
+
+    records = collector.snapshot()
+
+    assert len(events) == 3
+    assert len(records) == 3
+
+    assert [
+        record.attribution.agent
+        for record in records
+    ] == [
+        "evidence",
+        "diagnosis",
+        "remediation",
+    ]
+
+    for event, record in zip(events, records):
+
+        assert record.attribution.attempt == "primary"
+
+        assert (
+            record.attribution.model
+            == event["model"]
+        )
+
+        assert record.attribution.model in (
+            "qwen2.5:1.5b",
+            "qwen2.5:3b",
+        )
+
+        assert record.resources is not None
+
+        assert (
+            record.attribution.failure_category
+            is None
+        )
+
+
+@_GRpytest.mark.parametrize(
+    "target",
+    ["evidence", "diagnosis", "remediation"],
+)
+def test_perf_verified_failed_repair_attribution(
+    monkeypatch,
+    target,
+):
+
+    supervisor = make_graph_repair_supervisor()
+
+    events = install_performance_graph_transport(
+        monkeypatch,
+        invalid=(target,),
+        failed_repair=(target,),
+    )
+
+    with _PerfGraphCollect() as collector:
+
+        run_graph_repair(supervisor)
+
+    records = collector.snapshot()
+
+    assert len(events) == len(records)
+
+    assert sum(
+        record.attribution.attempt == "repair"
+        for record in records
+    ) == 1
+
+    last = records[-1]
+
+    assert last.attribution.agent == target
+    assert last.attribution.attempt == "repair"
+
+    assert (
+        last.attribution.model
+        == events[-1]["model"]
+    )
+
+    # The HTTP request completed, but subsequent
+    # schema validation failed.
+    assert last.outcome == "completed"
+    assert last.resources is not None
+
+
+@_GRpytest.mark.parametrize(
+    "target",
+    ["evidence", "diagnosis", "remediation"],
+)
+def test_perf_verified_connection_attribution(
+    monkeypatch,
+    target,
+):
+
+    supervisor = make_graph_repair_supervisor()
+
+    events = install_performance_graph_transport(
+        monkeypatch,
+        transport_failure=target,
+    )
+
+    with _PerfGraphCollect() as collector:
+
+        run_graph_repair(supervisor)
+
+    records = collector.snapshot()
+
+    assert len(events) == len(records)
+
+    last = records[-1]
+
+    assert last.outcome == "failed"
+
+    assert last.attribution.agent == target
+    assert last.attribution.attempt == "primary"
+
+    assert (
+        last.attribution.model
+        == events[-1]["model"]
+    )
+
+    assert (
+        last.attribution.failure_category
+        == "connection"
+    )
+
+    assert last.resources is not None
+
+
+def test_perf_verified_attempt_context_cleanup(
+    monkeypatch,
+):
+
+    from src.llm_client import (
+        _performance_attempt_scope,
+        _performance_agent_scope,
+        _performance_model_scope,
+    )
+
+    scopes = (
+        _performance_attempt_scope,
+        _performance_agent_scope,
+        _performance_model_scope,
+    )
+
+    previous = tuple(
+        scope.get()
+        for scope in scopes
+    )
+
+    supervisor = make_graph_repair_supervisor()
+
+    install_performance_graph_transport(
+        monkeypatch,
+        invalid=("diagnosis",),
+    )
+
+    with _PerfGraphCollect():
+
+        run_graph_repair(supervisor)
+
+    assert tuple(
+        scope.get()
+        for scope in scopes
+    ) == previous
+
+
+def test_perf_verified_fallback_source_boundary():
+
+    import ast
+    import inspect
+    import textwrap
+
+    from src.model_router import (
+        execute_guarded_fallback,
+        build_guarded_fallback_client,
+    )
+
+    execution = ast.parse(
+        textwrap.dedent(
+            inspect.getsource(
+                inspect.unwrap(
+                    execute_guarded_fallback
+                )
+            )
+        )
+    )
+
+    scopes = [
+        node
+        for node in ast.walk(execution)
+        if isinstance(node, ast.With)
+        and any(
+            ast.unparse(item.context_expr)
+            == "performance_attempt_scope('fallback')"
+            for item in node.items
+        )
+    ]
+
+    assert len(scopes) == 1
+
+    assert any(
+        isinstance(node, ast.Call)
+        and isinstance(node.func, ast.Attribute)
+        and node.func.attr == "generate_structured"
+        for node in ast.walk(scopes[0])
+    )
+
+    builder = ast.parse(
+        textwrap.dedent(
+            inspect.getsource(
+                build_guarded_fallback_client
+            )
+        )
+    )
+
+    guards = [
+        node
+        for node in ast.walk(builder)
+        if isinstance(node, ast.FunctionDef)
+        and node.name == "admission_guard"
+    ]
+
+    assert len(guards) == 1
+
+    snapshots = [
+        node
+        for node in ast.walk(guards[0])
+        if isinstance(node, ast.Assign)
+        and ast.unparse(node)
+        == "snapshot = snapshot_provider()"
+    ]
+
+    observations = [
+        node
+        for node in ast.walk(guards[0])
+        if isinstance(node, ast.Call)
+        and isinstance(node.func, ast.Name)
+        and node.func.id
+        == "observe_runtime_resource_snapshot"
+    ]
+
+    assert len(snapshots) == 1
+    assert len(observations) == 1
+
+    assert observations[0].lineno > (
+        snapshots[0].end_lineno
+    )
+
+    assert ast.unparse(
+        observations[0].args[0]
+    ) == "snapshot"
+
+
+from src.llm_client import (
+    InvestigationPerformanceReport as _PerfSupervisorReport,
+    _runtime_performance_collector as _PerfSupervisorScope,
+)
+
+from unittest.mock import patch as _PerfSupervisorPatch
+
+
+def _perf_run_monitored_supervisor(
+    supervisor,
+    *,
+    repair_enabled=False,
+    max_records=256,
+):
+
+    token = _GRdeadline.set(
+        _GRtime.monotonic() + 120
+    )
+
+    try:
+
+        return supervisor.run_with_performance(
+            _GRincident.model_validate(
+                _GR_INCIDENT
+            ),
+            request_id="performance_supervisor_test",
+            repair_policy=_GRpolicy(
+                enabled=repair_enabled,
+            ),
+            max_performance_records=max_records,
+        )
+
+    finally:
+
+        _GRdeadline.reset(token)
+
+
+def test_perf_supervisor_normal_workflow(
+    monkeypatch,
+):
+
+    supervisor = make_graph_repair_supervisor()
+
+    events = install_performance_graph_transport(
+        monkeypatch,
+    )
+
+    result, report = _perf_run_monitored_supervisor(
+        supervisor
+    )
+
+    assert result is not None
+
+    assert type(report) is _PerfSupervisorReport
+
+    assert report.outcome == "completed"
+
+    assert report.elapsed_ns >= 0
+
+    summary = report.summary
+
+    assert len(events) == 3
+
+    assert summary.total_requests == 3
+
+    assert summary.completed_requests == 3
+
+    assert summary.primary_requests == 3
+
+    assert summary.failed_requests == 0
+
+    assert summary.collection_complete
+
+    assert summary.token_timing.input_tokens.total == 1200
+
+    assert summary.token_timing.output_tokens.total == 600
+
+    assert summary.token_timing.total_tokens.total == 1800
+
+    assert summary.resources.resource_snapshot_requests == 3
+
+    assert summary.resources.cpu_measurement_requests == 3
+
+    assert len(summary.breakdown.by_agent) == 3
+
+    assert _PerfSupervisorScope.get() is None
+
+
+@_GRpytest.mark.parametrize(
+    "target",
+    ["evidence", "diagnosis", "remediation"],
+)
+def test_perf_supervisor_repair_workflow(
+    monkeypatch,
+    target,
+):
+
+    supervisor = make_graph_repair_supervisor()
+
+    events = install_performance_graph_transport(
+        monkeypatch,
+        invalid=(target,),
+    )
+
+    result, report = _perf_run_monitored_supervisor(
+        supervisor,
+        repair_enabled=True,
+    )
+
+    assert result is not None
+
+    summary = report.summary
+
+    assert len(events) == 4
+
+    assert summary.total_requests == 4
+
+    assert summary.primary_requests == 3
+
+    assert summary.repair_requests == 1
+
+    assert summary.completed_requests == 4
+
+    assert summary.token_timing.total_tokens.total == 2400
+
+    assert summary.resources.resource_snapshot_requests == 4
+
+    group, = [
+        group
+        for group in summary.breakdown.by_agent
+        if group.agent == target
+    ]
+
+    assert group.summary.repair_requests == 1
+
+    assert group.summary.total_requests == 2
+
+    assert summary.collection_complete
+
+    assert _PerfSupervisorScope.get() is None
+
+
+@_GRpytest.mark.parametrize(
+    "target,expected_requests",
+    [
+        ("evidence", 1),
+        ("diagnosis", 2),
+        ("remediation", 3),
+    ],
+)
+def test_perf_supervisor_transport_failure(
+    monkeypatch,
+    target,
+    expected_requests,
+):
+
+    supervisor = make_graph_repair_supervisor()
+
+    events = install_performance_graph_transport(
+        monkeypatch,
+        transport_failure=target,
+    )
+
+    result, report = _perf_run_monitored_supervisor(
+        supervisor
+    )
+
+    summary = report.summary
+
+    assert len(events) == expected_requests
+
+    assert summary.total_requests == expected_requests
+
+    assert summary.failed_requests == 1
+
+    assert summary.connection_failures == 1
+
+    assert summary.completed_requests == (
+        expected_requests - 1
+    )
+
+    assert summary.token_timing.total_tokens.missing_requests == 1
+
+    assert summary.resources.resource_snapshot_requests == (
+        expected_requests
+    )
+
+    assert summary.collection_complete
+
+    # The supervisor can return a failure result
+    # without propagating an exception.
+    assert report.outcome == "completed"
+
+    assert _PerfSupervisorScope.get() is None
+
+
+def test_perf_supervisor_missing_metadata(
+    monkeypatch,
+):
+
+    supervisor = make_graph_repair_supervisor()
+
+    events = install_performance_graph_transport(
+        monkeypatch,
+        missing_metadata=True,
+    )
+
+    result, report = _perf_run_monitored_supervisor(
+        supervisor
+    )
+
+    summary = report.summary
+
+    assert len(events) == 3
+
+    assert summary.total_requests == 3
+
+    assert summary.token_timing.total_tokens.total is None
+
+    assert summary.token_timing.total_tokens.missing_requests == 3
+
+    assert summary.resources.resource_snapshot_requests == 3
+
+    assert summary.resources.cpu_measurement_requests == 3
+
+    assert summary.collection_complete
+
+
+def test_perf_supervisor_bounded_report(
+    monkeypatch,
+):
+
+    supervisor = make_graph_repair_supervisor()
+
+    events = install_performance_graph_transport(
+        monkeypatch,
+    )
+
+    result, report = _perf_run_monitored_supervisor(
+        supervisor,
+        max_records=1,
+    )
+
+    assert len(events) == 3
+
+    assert report.summary.total_requests == 1
+
+    assert report.summary.dropped_records == 2
+
+    assert not report.summary.collection_complete
+
+
+def test_perf_supervisor_independent_runs(
+    monkeypatch,
+):
+
+    supervisor = make_graph_repair_supervisor()
+
+    events = install_performance_graph_transport(
+        monkeypatch,
+    )
+
+    first_result, first_report = (
+        _perf_run_monitored_supervisor(supervisor)
+    )
+
+    second_result, second_report = (
+        _perf_run_monitored_supervisor(supervisor)
+    )
+
+    assert len(events) == 6
+
+    assert first_report is not second_report
+
+    assert first_report.summary.total_requests == 3
+
+    assert second_report.summary.total_requests == 3
+
+    assert first_report.summary.collection_complete
+
+    assert second_report.summary.collection_complete
+
+    assert _PerfSupervisorScope.get() is None
+
+
+def test_perf_supervisor_original_result_identity():
+
+    supervisor = make_graph_repair_supervisor()
+
+    expected = object()
+
+    with _PerfSupervisorPatch.object(
+        type(supervisor),
+        "run",
+        return_value=expected,
+    ) as run:
+
+        result, report = supervisor.run_with_performance(
+            "example",
+            request_id="test_request",
+        )
+
+    assert result is expected
+
+    run.assert_called_once_with(
+        "example",
+        request_id="test_request",
+    )
+
+    assert report.summary.total_requests == 0
+
+
+def test_perf_supervisor_exception_preservation():
+
+    supervisor = make_graph_repair_supervisor()
+
+    error = RuntimeError(
+        "PRIVATE_SUPERVISOR_ERROR"
+    )
+
+    previous = _PerfSupervisorScope.get()
+
+    with _PerfSupervisorPatch.object(
+        type(supervisor),
+        "run",
+        side_effect=error,
+    ):
+
+        with _GRpytest.raises(RuntimeError) as caught:
+
+            supervisor.run_with_performance(
+                "example",
+            )
+
+    assert caught.value is error
+
+    assert _PerfSupervisorScope.get() is previous
+
+
+@_GRpytest.mark.parametrize(
+    "limit",
+    [None, True, False, 0, -1, 4097, "10", 1.5],
+)
+def test_perf_supervisor_invalid_limit(limit):
+
+    supervisor = make_graph_repair_supervisor()
+
+    with _PerfSupervisorPatch.object(
+        type(supervisor),
+        "run",
+    ) as run:
+
+        with _GRpytest.raises(ValueError):
+
+            supervisor.run_with_performance(
+                "example",
+                max_performance_records=limit,
+            )
+
+        run.assert_not_called()
+
+
+def test_perf_supervisor_aggregation_failure(
+    monkeypatch,
+):
+
+    supervisor = make_graph_repair_supervisor()
+
+    events = install_performance_graph_transport(
+        monkeypatch,
+    )
+
+    def fail(*args, **kwargs):
+
+        raise RuntimeError(
+            "PRIVATE_AGGREGATION_ERROR"
+        )
+
+    monkeypatch.setattr(
+        _GRllm,
+        "summarize_investigation_performance",
+        fail,
+    )
+
+    result, report = _perf_run_monitored_supervisor(
+        supervisor
+    )
+
+    assert result is not None
+
+    assert len(events) == 3
+
+    assert report.outcome == "completed"
+
+    assert report.summary is None
+
+    assert "PRIVATE_AGGREGATION_ERROR" not in repr(
+        report
+    )
+
+    assert _PerfSupervisorScope.get() is None
+
+
+def test_perf_supervisor_existing_collector(
+    monkeypatch,
+):
+
+    supervisor = make_graph_repair_supervisor()
+
+    install_performance_graph_transport(
+        monkeypatch,
+    )
+
+    with _PerfGraphCollect() as outer:
+
+        result, report = (
+            _perf_run_monitored_supervisor(
+                supervisor
+            )
+        )
+
+        assert _PerfSupervisorScope.get() is outer
+
+        assert not outer.closed
+
+        assert len(outer.snapshot()) == 0
+
+    assert report.summary.total_requests == 3
+
+    assert outer.closed
+
+
+def test_perf_supervisor_no_extra_discovery(
+    monkeypatch,
+):
+
+    calls = []
+
+    snapshot = make_gateway_snapshot()
+
+    def provider():
+
+        calls.append(1)
+
+        return snapshot
+
+    supervisor = make_graph_repair_supervisor(
+        provider=provider,
+    )
+
+    events = install_performance_graph_transport(
+        monkeypatch,
+    )
+
+    run_graph_repair(
+        supervisor,
+        enabled=False,
+    )
+
+    normal_calls = len(calls)
+
+    assert len(events) == 3
+
+    calls.clear()
+    events.clear()
+
+    result, report = _perf_run_monitored_supervisor(
+        supervisor
+    )
+
+    assert len(events) == 3
+
+    assert len(calls) == normal_calls
+
+    assert report.summary.total_requests == 3
+
+
+def test_perf_supervisor_sensitive_content_exclusion(
+    monkeypatch,
+):
+
+    supervisor = make_graph_repair_supervisor()
+
+    install_performance_graph_transport(
+        monkeypatch,
+    )
+
+    result, report = _perf_run_monitored_supervisor(
+        supervisor
+    )
+
+    rendered = repr(report)
+
+    assert "performance_supervisor_test" not in rendered
+
+    assert "Connection pool reached capacity" not in rendered
+
+    assert "Connection requests timed out" not in rendered
+
+    assert "PRIVATE_ERROR_CANARY" not in rendered
+
+    assert report.summary.total_requests == 3

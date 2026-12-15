@@ -2160,6 +2160,8 @@ def build_guarded_fallback_client(
 
         try:
             snapshot = snapshot_provider()
+            from src.llm_client import observe_runtime_resource_snapshot
+            observe_runtime_resource_snapshot(snapshot)
         except RuntimeDiscoveryError as exc:
             raise LLMAdmissionError(
                 "Fallback runtime discovery unavailable.",
@@ -2681,9 +2683,11 @@ def execute_guarded_fallback(
 
         remaining_budget()
 
-        result = client.generate_structured(
-            prompt,
-            response_schema, agent_name=agent_name, request_id=request_id)
+        from src.llm_client import performance_attempt_scope
+        with performance_attempt_scope('fallback'):
+            result = client.generate_structured(
+                prompt,
+                response_schema, agent_name=agent_name, request_id=request_id)
 
         if not isinstance(result, response_schema):
             raise FallbackExecutionError(

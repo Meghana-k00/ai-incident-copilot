@@ -1,0 +1,3085 @@
+{
+  "report_version": 1,
+  "evaluation_type": "live_performance_validation",
+  "environment": {
+    "platform": "Darwin",
+    "architecture": "arm64",
+    "physical_memory_bytes": 8589934592
+  },
+  "configuration": {
+    "model": "qwen2.5:3b",
+    "routing": "static",
+    "max_retries": 0,
+    "repair_enabled": false,
+    "fallback_enabled": false,
+    "deadline_seconds": 120,
+    "requested_runs": 3,
+    "sequential": true,
+    "mocked_transport": false,
+    "thresholds": {
+      "investigation_seconds": 60.0,
+      "minimum_free_memory_percent": 25,
+      "minimum_generation_tokens_per_second": 15.0,
+      "model_loading_fraction": 0.3,
+      "input_tokens": 10000,
+      "request_failure_fraction": 0.25,
+      "additional_attempts": 2
+    }
+  },
+  "summary": {
+    "executed_runs": 3,
+    "normal_method_returns": 3,
+    "available_reports": 3,
+    "available_summaries": 3,
+    "complete_collections": 3,
+    "recorded_requests": 7,
+    "completed_requests": 6,
+    "failed_requests": 1,
+    "dropped_records": 0,
+    "invalid_records": 0,
+    "resource_snapshot_requests": 7,
+    "cpu_measurement_requests": 7,
+    "generation_paired_requests": 6,
+    "paired_token_requests": 6,
+    "median_investigation_seconds": 19.50178,
+    "global_bottleneck_findings": 3,
+    "optimization_recommendations": 7,
+    "semantic_quality_independently_verified": false,
+    "monitoring_overhead_measured": false,
+    "production_approved": false
+  },
+  "runs": [
+    {
+      "run": 1,
+      "configured_model": "qwen2.5:3b",
+      "method_returned": true,
+      "report_available": true,
+      "report": {
+        "outcome": "completed",
+        "elapsed_ns": 37832165500,
+        "summary": {
+          "total_requests": 3,
+          "completed_requests": 3,
+          "failed_requests": 0,
+          "unclassified_outcomes": 0,
+          "primary_requests": 3,
+          "retry_requests": 0,
+          "recovery_requests": 0,
+          "repair_requests": 0,
+          "fallback_requests": 0,
+          "unclassified_attempts": 0,
+          "admission_failures": 0,
+          "connection_failures": 0,
+          "structured_response_failures": 0,
+          "timeout_failures": 0,
+          "other_failures": 0,
+          "unclassified_failures": 0,
+          "dropped_records": 0,
+          "invalid_records": 0,
+          "collection_complete": true,
+          "token_timing": {
+            "input_tokens": {
+              "total": 2592,
+              "measured_requests": 3,
+              "missing_requests": 0
+            },
+            "output_tokens": {
+              "total": 393,
+              "measured_requests": 3,
+              "missing_requests": 0
+            },
+            "total_tokens": {
+              "total": 2985,
+              "measured_requests": 3,
+              "missing_requests": 0
+            },
+            "model_duration_ns": {
+              "total": 37605657250,
+              "measured_requests": 3,
+              "missing_requests": 0
+            },
+            "load_duration_ns": {
+              "total": 3923751375,
+              "measured_requests": 3,
+              "missing_requests": 0
+            },
+            "prefill_duration_ns": {
+              "total": 15293246000,
+              "measured_requests": 3,
+              "missing_requests": 0
+            },
+            "generation_duration_ns": {
+              "total": 18307186000,
+              "measured_requests": 3,
+              "missing_requests": 0
+            },
+            "application_duration_ns": {
+              "total": 37780396584,
+              "measured_requests": 3,
+              "missing_requests": 0
+            },
+            "generation_tokens_per_second": 21.46698023388193,
+            "generation_paired_requests": 3,
+            "prefill_tokens_per_second": 169.48658250838312,
+            "prefill_paired_requests": 3
+          },
+          "breakdown": {
+            "by_agent": [
+              {
+                "agent": "diagnosis",
+                "model": null,
+                "summary": {
+                  "total_requests": 1,
+                  "completed_requests": 1,
+                  "failed_requests": 0,
+                  "unclassified_outcomes": 0,
+                  "primary_requests": 1,
+                  "retry_requests": 0,
+                  "recovery_requests": 0,
+                  "repair_requests": 0,
+                  "fallback_requests": 0,
+                  "unclassified_attempts": 0,
+                  "admission_failures": 0,
+                  "connection_failures": 0,
+                  "structured_response_failures": 0,
+                  "timeout_failures": 0,
+                  "other_failures": 0,
+                  "unclassified_failures": 0,
+                  "dropped_records": 0,
+                  "invalid_records": 0,
+                  "collection_complete": false,
+                  "token_timing": {
+                    "input_tokens": {
+                      "total": 1030,
+                      "measured_requests": 1,
+                      "missing_requests": 0
+                    },
+                    "output_tokens": {
+                      "total": 173,
+                      "measured_requests": 1,
+                      "missing_requests": 0
+                    },
+                    "total_tokens": {
+                      "total": 1203,
+                      "measured_requests": 1,
+                      "missing_requests": 0
+                    },
+                    "model_duration_ns": {
+                      "total": 14036674458,
+                      "measured_requests": 1,
+                      "missing_requests": 0
+                    },
+                    "load_duration_ns": {
+                      "total": 5444916,
+                      "measured_requests": 1,
+                      "missing_requests": 0
+                    },
+                    "prefill_duration_ns": {
+                      "total": 6133704000,
+                      "measured_requests": 1,
+                      "missing_requests": 0
+                    },
+                    "generation_duration_ns": {
+                      "total": 7882681000,
+                      "measured_requests": 1,
+                      "missing_requests": 0
+                    },
+                    "application_duration_ns": {
+                      "total": 14104665542,
+                      "measured_requests": 1,
+                      "missing_requests": 0
+                    },
+                    "generation_tokens_per_second": 21.94684777932787,
+                    "generation_paired_requests": 1,
+                    "prefill_tokens_per_second": 167.92463411993796,
+                    "prefill_paired_requests": 1
+                  },
+                  "breakdown": null,
+                  "resources": {
+                    "physical_memory_bytes": {
+                      "minimum": 8589934592,
+                      "maximum": 8589934592,
+                      "mean": 8589934592.0,
+                      "measured_requests": 1,
+                      "missing_requests": 0
+                    },
+                    "memory_free_percent": {
+                      "minimum": 27,
+                      "maximum": 27,
+                      "mean": 27.0,
+                      "measured_requests": 1,
+                      "missing_requests": 0
+                    },
+                    "loaded_model_count": {
+                      "minimum": 1,
+                      "maximum": 1,
+                      "mean": 1.0,
+                      "measured_requests": 1,
+                      "missing_requests": 0
+                    },
+                    "reported_model_size_bytes": {
+                      "minimum": 2318747565,
+                      "maximum": 2318747565,
+                      "mean": 2318747565.0,
+                      "measured_requests": 1,
+                      "missing_requests": 0
+                    },
+                    "reported_model_vram_bytes": {
+                      "minimum": 2318747565,
+                      "maximum": 2318747565,
+                      "mean": 2318747565.0,
+                      "measured_requests": 1,
+                      "missing_requests": 0
+                    },
+                    "logical_cpu_count": {
+                      "minimum": 6,
+                      "maximum": 6,
+                      "mean": 6.0,
+                      "measured_requests": 1,
+                      "missing_requests": 0
+                    },
+                    "process_cpu_duration_ns": {
+                      "total": 17660000,
+                      "measured_requests": 1,
+                      "missing_requests": 0
+                    },
+                    "resource_snapshot_requests": 1,
+                    "cpu_measurement_requests": 1
+                  }
+                }
+              },
+              {
+                "agent": "evidence",
+                "model": null,
+                "summary": {
+                  "total_requests": 1,
+                  "completed_requests": 1,
+                  "failed_requests": 0,
+                  "unclassified_outcomes": 0,
+                  "primary_requests": 1,
+                  "retry_requests": 0,
+                  "recovery_requests": 0,
+                  "repair_requests": 0,
+                  "fallback_requests": 0,
+                  "unclassified_attempts": 0,
+                  "admission_failures": 0,
+                  "connection_failures": 0,
+                  "structured_response_failures": 0,
+                  "timeout_failures": 0,
+                  "other_failures": 0,
+                  "unclassified_failures": 0,
+                  "dropped_records": 0,
+                  "invalid_records": 0,
+                  "collection_complete": false,
+                  "token_timing": {
+                    "input_tokens": {
+                      "total": 411,
+                      "measured_requests": 1,
+                      "missing_requests": 0
+                    },
+                    "output_tokens": {
+                      "total": 110,
+                      "measured_requests": 1,
+                      "missing_requests": 0
+                    },
+                    "total_tokens": {
+                      "total": 521,
+                      "measured_requests": 1,
+                      "missing_requests": 0
+                    },
+                    "model_duration_ns": {
+                      "total": 11458964334,
+                      "measured_requests": 1,
+                      "missing_requests": 0
+                    },
+                    "load_duration_ns": {
+                      "total": 3916254834,
+                      "measured_requests": 1,
+                      "missing_requests": 0
+                    },
+                    "prefill_duration_ns": {
+                      "total": 2083117000,
+                      "measured_requests": 1,
+                      "missing_requests": 0
+                    },
+                    "generation_duration_ns": {
+                      "total": 5404676000,
+                      "measured_requests": 1,
+                      "missing_requests": 0
+                    },
+                    "application_duration_ns": {
+                      "total": 11528274292,
+                      "measured_requests": 1,
+                      "missing_requests": 0
+                    },
+                    "generation_tokens_per_second": 20.352746399599162,
+                    "generation_paired_requests": 1,
+                    "prefill_tokens_per_second": 197.30048768264098,
+                    "prefill_paired_requests": 1
+                  },
+                  "breakdown": null,
+                  "resources": {
+                    "physical_memory_bytes": {
+                      "minimum": 8589934592,
+                      "maximum": 8589934592,
+                      "mean": 8589934592.0,
+                      "measured_requests": 1,
+                      "missing_requests": 0
+                    },
+                    "memory_free_percent": {
+                      "minimum": 44,
+                      "maximum": 44,
+                      "mean": 44.0,
+                      "measured_requests": 1,
+                      "missing_requests": 0
+                    },
+                    "loaded_model_count": {
+                      "minimum": 0,
+                      "maximum": 0,
+                      "mean": 0.0,
+                      "measured_requests": 1,
+                      "missing_requests": 0
+                    },
+                    "reported_model_size_bytes": {
+                      "minimum": 0,
+                      "maximum": 0,
+                      "mean": 0.0,
+                      "measured_requests": 1,
+                      "missing_requests": 0
+                    },
+                    "reported_model_vram_bytes": {
+                      "minimum": 0,
+                      "maximum": 0,
+                      "mean": 0.0,
+                      "measured_requests": 1,
+                      "missing_requests": 0
+                    },
+                    "logical_cpu_count": {
+                      "minimum": 6,
+                      "maximum": 6,
+                      "mean": 6.0,
+                      "measured_requests": 1,
+                      "missing_requests": 0
+                    },
+                    "process_cpu_duration_ns": {
+                      "total": 18010000,
+                      "measured_requests": 1,
+                      "missing_requests": 0
+                    },
+                    "resource_snapshot_requests": 1,
+                    "cpu_measurement_requests": 1
+                  }
+                }
+              },
+              {
+                "agent": "remediation",
+                "model": null,
+                "summary": {
+                  "total_requests": 1,
+                  "completed_requests": 1,
+                  "failed_requests": 0,
+                  "unclassified_outcomes": 0,
+                  "primary_requests": 1,
+                  "retry_requests": 0,
+                  "recovery_requests": 0,
+                  "repair_requests": 0,
+                  "fallback_requests": 0,
+                  "unclassified_attempts": 0,
+                  "admission_failures": 0,
+                  "connection_failures": 0,
+                  "structured_response_failures": 0,
+                  "timeout_failures": 0,
+                  "other_failures": 0,
+                  "unclassified_failures": 0,
+                  "dropped_records": 0,
+                  "invalid_records": 0,
+                  "collection_complete": false,
+                  "token_timing": {
+                    "input_tokens": {
+                      "total": 1151,
+                      "measured_requests": 1,
+                      "missing_requests": 0
+                    },
+                    "output_tokens": {
+                      "total": 110,
+                      "measured_requests": 1,
+                      "missing_requests": 0
+                    },
+                    "total_tokens": {
+                      "total": 1261,
+                      "measured_requests": 1,
+                      "missing_requests": 0
+                    },
+                    "model_duration_ns": {
+                      "total": 12110018458,
+                      "measured_requests": 1,
+                      "missing_requests": 0
+                    },
+                    "load_duration_ns": {
+                      "total": 2051625,
+                      "measured_requests": 1,
+                      "missing_requests": 0
+                    },
+                    "prefill_duration_ns": {
+                      "total": 7076425000,
+                      "measured_requests": 1,
+                      "missing_requests": 0
+                    },
+                    "generation_duration_ns": {
+                      "total": 5019829000,
+                      "measured_requests": 1,
+                      "missing_requests": 0
+                    },
+                    "application_duration_ns": {
+                      "total": 12147456750,
+                      "measured_requests": 1,
+                      "missing_requests": 0
+                    },
+                    "generation_tokens_per_second": 21.91309703975972,
+                    "generation_paired_requests": 1,
+                    "prefill_tokens_per_second": 162.65275191922476,
+                    "prefill_paired_requests": 1
+                  },
+                  "breakdown": null,
+                  "resources": {
+                    "physical_memory_bytes": {
+                      "minimum": 8589934592,
+                      "maximum": 8589934592,
+                      "mean": 8589934592.0,
+                      "measured_requests": 1,
+                      "missing_requests": 0
+                    },
+                    "memory_free_percent": {
+                      "minimum": 29,
+                      "maximum": 29,
+                      "mean": 29.0,
+                      "measured_requests": 1,
+                      "missing_requests": 0
+                    },
+                    "loaded_model_count": {
+                      "minimum": 1,
+                      "maximum": 1,
+                      "mean": 1.0,
+                      "measured_requests": 1,
+                      "missing_requests": 0
+                    },
+                    "reported_model_size_bytes": {
+                      "minimum": 2318747565,
+                      "maximum": 2318747565,
+                      "mean": 2318747565.0,
+                      "measured_requests": 1,
+                      "missing_requests": 0
+                    },
+                    "reported_model_vram_bytes": {
+                      "minimum": 2318747565,
+                      "maximum": 2318747565,
+                      "mean": 2318747565.0,
+                      "measured_requests": 1,
+                      "missing_requests": 0
+                    },
+                    "logical_cpu_count": {
+                      "minimum": 6,
+                      "maximum": 6,
+                      "mean": 6.0,
+                      "measured_requests": 1,
+                      "missing_requests": 0
+                    },
+                    "process_cpu_duration_ns": {
+                      "total": 14843000,
+                      "measured_requests": 1,
+                      "missing_requests": 0
+                    },
+                    "resource_snapshot_requests": 1,
+                    "cpu_measurement_requests": 1
+                  }
+                }
+              }
+            ],
+            "by_model": [
+              {
+                "agent": null,
+                "model": "qwen2.5:3b",
+                "summary": {
+                  "total_requests": 3,
+                  "completed_requests": 3,
+                  "failed_requests": 0,
+                  "unclassified_outcomes": 0,
+                  "primary_requests": 3,
+                  "retry_requests": 0,
+                  "recovery_requests": 0,
+                  "repair_requests": 0,
+                  "fallback_requests": 0,
+                  "unclassified_attempts": 0,
+                  "admission_failures": 0,
+                  "connection_failures": 0,
+                  "structured_response_failures": 0,
+                  "timeout_failures": 0,
+                  "other_failures": 0,
+                  "unclassified_failures": 0,
+                  "dropped_records": 0,
+                  "invalid_records": 0,
+                  "collection_complete": false,
+                  "token_timing": {
+                    "input_tokens": {
+                      "total": 2592,
+                      "measured_requests": 3,
+                      "missing_requests": 0
+                    },
+                    "output_tokens": {
+                      "total": 393,
+                      "measured_requests": 3,
+                      "missing_requests": 0
+                    },
+                    "total_tokens": {
+                      "total": 2985,
+                      "measured_requests": 3,
+                      "missing_requests": 0
+                    },
+                    "model_duration_ns": {
+                      "total": 37605657250,
+                      "measured_requests": 3,
+                      "missing_requests": 0
+                    },
+                    "load_duration_ns": {
+                      "total": 3923751375,
+                      "measured_requests": 3,
+                      "missing_requests": 0
+                    },
+                    "prefill_duration_ns": {
+                      "total": 15293246000,
+                      "measured_requests": 3,
+                      "missing_requests": 0
+                    },
+                    "generation_duration_ns": {
+                      "total": 18307186000,
+                      "measured_requests": 3,
+                      "missing_requests": 0
+                    },
+                    "application_duration_ns": {
+                      "total": 37780396584,
+                      "measured_requests": 3,
+                      "missing_requests": 0
+                    },
+                    "generation_tokens_per_second": 21.46698023388193,
+                    "generation_paired_requests": 3,
+                    "prefill_tokens_per_second": 169.48658250838312,
+                    "prefill_paired_requests": 3
+                  },
+                  "breakdown": null,
+                  "resources": {
+                    "physical_memory_bytes": {
+                      "minimum": 8589934592,
+                      "maximum": 8589934592,
+                      "mean": 8589934592.0,
+                      "measured_requests": 3,
+                      "missing_requests": 0
+                    },
+                    "memory_free_percent": {
+                      "minimum": 27,
+                      "maximum": 44,
+                      "mean": 33.333333333333336,
+                      "measured_requests": 3,
+                      "missing_requests": 0
+                    },
+                    "loaded_model_count": {
+                      "minimum": 0,
+                      "maximum": 1,
+                      "mean": 0.6666666666666666,
+                      "measured_requests": 3,
+                      "missing_requests": 0
+                    },
+                    "reported_model_size_bytes": {
+                      "minimum": 0,
+                      "maximum": 2318747565,
+                      "mean": 1545831710.0,
+                      "measured_requests": 3,
+                      "missing_requests": 0
+                    },
+                    "reported_model_vram_bytes": {
+                      "minimum": 0,
+                      "maximum": 2318747565,
+                      "mean": 1545831710.0,
+                      "measured_requests": 3,
+                      "missing_requests": 0
+                    },
+                    "logical_cpu_count": {
+                      "minimum": 6,
+                      "maximum": 6,
+                      "mean": 6.0,
+                      "measured_requests": 3,
+                      "missing_requests": 0
+                    },
+                    "process_cpu_duration_ns": {
+                      "total": 50513000,
+                      "measured_requests": 3,
+                      "missing_requests": 0
+                    },
+                    "resource_snapshot_requests": 3,
+                    "cpu_measurement_requests": 3
+                  }
+                }
+              }
+            ],
+            "by_agent_model": [
+              {
+                "agent": "diagnosis",
+                "model": "qwen2.5:3b",
+                "summary": {
+                  "total_requests": 1,
+                  "completed_requests": 1,
+                  "failed_requests": 0,
+                  "unclassified_outcomes": 0,
+                  "primary_requests": 1,
+                  "retry_requests": 0,
+                  "recovery_requests": 0,
+                  "repair_requests": 0,
+                  "fallback_requests": 0,
+                  "unclassified_attempts": 0,
+                  "admission_failures": 0,
+                  "connection_failures": 0,
+                  "structured_response_failures": 0,
+                  "timeout_failures": 0,
+                  "other_failures": 0,
+                  "unclassified_failures": 0,
+                  "dropped_records": 0,
+                  "invalid_records": 0,
+                  "collection_complete": false,
+                  "token_timing": {
+                    "input_tokens": {
+                      "total": 1030,
+                      "measured_requests": 1,
+                      "missing_requests": 0
+                    },
+                    "output_tokens": {
+                      "total": 173,
+                      "measured_requests": 1,
+                      "missing_requests": 0
+                    },
+                    "total_tokens": {
+                      "total": 1203,
+                      "measured_requests": 1,
+                      "missing_requests": 0
+                    },
+                    "model_duration_ns": {
+                      "total": 14036674458,
+                      "measured_requests": 1,
+                      "missing_requests": 0
+                    },
+                    "load_duration_ns": {
+                      "total": 5444916,
+                      "measured_requests": 1,
+                      "missing_requests": 0
+                    },
+                    "prefill_duration_ns": {
+                      "total": 6133704000,
+                      "measured_requests": 1,
+                      "missing_requests": 0
+                    },
+                    "generation_duration_ns": {
+                      "total": 7882681000,
+                      "measured_requests": 1,
+                      "missing_requests": 0
+                    },
+                    "application_duration_ns": {
+                      "total": 14104665542,
+                      "measured_requests": 1,
+                      "missing_requests": 0
+                    },
+                    "generation_tokens_per_second": 21.94684777932787,
+                    "generation_paired_requests": 1,
+                    "prefill_tokens_per_second": 167.92463411993796,
+                    "prefill_paired_requests": 1
+                  },
+                  "breakdown": null,
+                  "resources": {
+                    "physical_memory_bytes": {
+                      "minimum": 8589934592,
+                      "maximum": 8589934592,
+                      "mean": 8589934592.0,
+                      "measured_requests": 1,
+                      "missing_requests": 0
+                    },
+                    "memory_free_percent": {
+                      "minimum": 27,
+                      "maximum": 27,
+                      "mean": 27.0,
+                      "measured_requests": 1,
+                      "missing_requests": 0
+                    },
+                    "loaded_model_count": {
+                      "minimum": 1,
+                      "maximum": 1,
+                      "mean": 1.0,
+                      "measured_requests": 1,
+                      "missing_requests": 0
+                    },
+                    "reported_model_size_bytes": {
+                      "minimum": 2318747565,
+                      "maximum": 2318747565,
+                      "mean": 2318747565.0,
+                      "measured_requests": 1,
+                      "missing_requests": 0
+                    },
+                    "reported_model_vram_bytes": {
+                      "minimum": 2318747565,
+                      "maximum": 2318747565,
+                      "mean": 2318747565.0,
+                      "measured_requests": 1,
+                      "missing_requests": 0
+                    },
+                    "logical_cpu_count": {
+                      "minimum": 6,
+                      "maximum": 6,
+                      "mean": 6.0,
+                      "measured_requests": 1,
+                      "missing_requests": 0
+                    },
+                    "process_cpu_duration_ns": {
+                      "total": 17660000,
+                      "measured_requests": 1,
+                      "missing_requests": 0
+                    },
+                    "resource_snapshot_requests": 1,
+                    "cpu_measurement_requests": 1
+                  }
+                }
+              },
+              {
+                "agent": "evidence",
+                "model": "qwen2.5:3b",
+                "summary": {
+                  "total_requests": 1,
+                  "completed_requests": 1,
+                  "failed_requests": 0,
+                  "unclassified_outcomes": 0,
+                  "primary_requests": 1,
+                  "retry_requests": 0,
+                  "recovery_requests": 0,
+                  "repair_requests": 0,
+                  "fallback_requests": 0,
+                  "unclassified_attempts": 0,
+                  "admission_failures": 0,
+                  "connection_failures": 0,
+                  "structured_response_failures": 0,
+                  "timeout_failures": 0,
+                  "other_failures": 0,
+                  "unclassified_failures": 0,
+                  "dropped_records": 0,
+                  "invalid_records": 0,
+                  "collection_complete": false,
+                  "token_timing": {
+                    "input_tokens": {
+                      "total": 411,
+                      "measured_requests": 1,
+                      "missing_requests": 0
+                    },
+                    "output_tokens": {
+                      "total": 110,
+                      "measured_requests": 1,
+                      "missing_requests": 0
+                    },
+                    "total_tokens": {
+                      "total": 521,
+                      "measured_requests": 1,
+                      "missing_requests": 0
+                    },
+                    "model_duration_ns": {
+                      "total": 11458964334,
+                      "measured_requests": 1,
+                      "missing_requests": 0
+                    },
+                    "load_duration_ns": {
+                      "total": 3916254834,
+                      "measured_requests": 1,
+                      "missing_requests": 0
+                    },
+                    "prefill_duration_ns": {
+                      "total": 2083117000,
+                      "measured_requests": 1,
+                      "missing_requests": 0
+                    },
+                    "generation_duration_ns": {
+                      "total": 5404676000,
+                      "measured_requests": 1,
+                      "missing_requests": 0
+                    },
+                    "application_duration_ns": {
+                      "total": 11528274292,
+                      "measured_requests": 1,
+                      "missing_requests": 0
+                    },
+                    "generation_tokens_per_second": 20.352746399599162,
+                    "generation_paired_requests": 1,
+                    "prefill_tokens_per_second": 197.30048768264098,
+                    "prefill_paired_requests": 1
+                  },
+                  "breakdown": null,
+                  "resources": {
+                    "physical_memory_bytes": {
+                      "minimum": 8589934592,
+                      "maximum": 8589934592,
+                      "mean": 8589934592.0,
+                      "measured_requests": 1,
+                      "missing_requests": 0
+                    },
+                    "memory_free_percent": {
+                      "minimum": 44,
+                      "maximum": 44,
+                      "mean": 44.0,
+                      "measured_requests": 1,
+                      "missing_requests": 0
+                    },
+                    "loaded_model_count": {
+                      "minimum": 0,
+                      "maximum": 0,
+                      "mean": 0.0,
+                      "measured_requests": 1,
+                      "missing_requests": 0
+                    },
+                    "reported_model_size_bytes": {
+                      "minimum": 0,
+                      "maximum": 0,
+                      "mean": 0.0,
+                      "measured_requests": 1,
+                      "missing_requests": 0
+                    },
+                    "reported_model_vram_bytes": {
+                      "minimum": 0,
+                      "maximum": 0,
+                      "mean": 0.0,
+                      "measured_requests": 1,
+                      "missing_requests": 0
+                    },
+                    "logical_cpu_count": {
+                      "minimum": 6,
+                      "maximum": 6,
+                      "mean": 6.0,
+                      "measured_requests": 1,
+                      "missing_requests": 0
+                    },
+                    "process_cpu_duration_ns": {
+                      "total": 18010000,
+                      "measured_requests": 1,
+                      "missing_requests": 0
+                    },
+                    "resource_snapshot_requests": 1,
+                    "cpu_measurement_requests": 1
+                  }
+                }
+              },
+              {
+                "agent": "remediation",
+                "model": "qwen2.5:3b",
+                "summary": {
+                  "total_requests": 1,
+                  "completed_requests": 1,
+                  "failed_requests": 0,
+                  "unclassified_outcomes": 0,
+                  "primary_requests": 1,
+                  "retry_requests": 0,
+                  "recovery_requests": 0,
+                  "repair_requests": 0,
+                  "fallback_requests": 0,
+                  "unclassified_attempts": 0,
+                  "admission_failures": 0,
+                  "connection_failures": 0,
+                  "structured_response_failures": 0,
+                  "timeout_failures": 0,
+                  "other_failures": 0,
+                  "unclassified_failures": 0,
+                  "dropped_records": 0,
+                  "invalid_records": 0,
+                  "collection_complete": false,
+                  "token_timing": {
+                    "input_tokens": {
+                      "total": 1151,
+                      "measured_requests": 1,
+                      "missing_requests": 0
+                    },
+                    "output_tokens": {
+                      "total": 110,
+                      "measured_requests": 1,
+                      "missing_requests": 0
+                    },
+                    "total_tokens": {
+                      "total": 1261,
+                      "measured_requests": 1,
+                      "missing_requests": 0
+                    },
+                    "model_duration_ns": {
+                      "total": 12110018458,
+                      "measured_requests": 1,
+                      "missing_requests": 0
+                    },
+                    "load_duration_ns": {
+                      "total": 2051625,
+                      "measured_requests": 1,
+                      "missing_requests": 0
+                    },
+                    "prefill_duration_ns": {
+                      "total": 7076425000,
+                      "measured_requests": 1,
+                      "missing_requests": 0
+                    },
+                    "generation_duration_ns": {
+                      "total": 5019829000,
+                      "measured_requests": 1,
+                      "missing_requests": 0
+                    },
+                    "application_duration_ns": {
+                      "total": 12147456750,
+                      "measured_requests": 1,
+                      "missing_requests": 0
+                    },
+                    "generation_tokens_per_second": 21.91309703975972,
+                    "generation_paired_requests": 1,
+                    "prefill_tokens_per_second": 162.65275191922476,
+                    "prefill_paired_requests": 1
+                  },
+                  "breakdown": null,
+                  "resources": {
+                    "physical_memory_bytes": {
+                      "minimum": 8589934592,
+                      "maximum": 8589934592,
+                      "mean": 8589934592.0,
+                      "measured_requests": 1,
+                      "missing_requests": 0
+                    },
+                    "memory_free_percent": {
+                      "minimum": 29,
+                      "maximum": 29,
+                      "mean": 29.0,
+                      "measured_requests": 1,
+                      "missing_requests": 0
+                    },
+                    "loaded_model_count": {
+                      "minimum": 1,
+                      "maximum": 1,
+                      "mean": 1.0,
+                      "measured_requests": 1,
+                      "missing_requests": 0
+                    },
+                    "reported_model_size_bytes": {
+                      "minimum": 2318747565,
+                      "maximum": 2318747565,
+                      "mean": 2318747565.0,
+                      "measured_requests": 1,
+                      "missing_requests": 0
+                    },
+                    "reported_model_vram_bytes": {
+                      "minimum": 2318747565,
+                      "maximum": 2318747565,
+                      "mean": 2318747565.0,
+                      "measured_requests": 1,
+                      "missing_requests": 0
+                    },
+                    "logical_cpu_count": {
+                      "minimum": 6,
+                      "maximum": 6,
+                      "mean": 6.0,
+                      "measured_requests": 1,
+                      "missing_requests": 0
+                    },
+                    "process_cpu_duration_ns": {
+                      "total": 14843000,
+                      "measured_requests": 1,
+                      "missing_requests": 0
+                    },
+                    "resource_snapshot_requests": 1,
+                    "cpu_measurement_requests": 1
+                  }
+                }
+              }
+            ]
+          },
+          "resources": {
+            "physical_memory_bytes": {
+              "minimum": 8589934592,
+              "maximum": 8589934592,
+              "mean": 8589934592.0,
+              "measured_requests": 3,
+              "missing_requests": 0
+            },
+            "memory_free_percent": {
+              "minimum": 27,
+              "maximum": 44,
+              "mean": 33.333333333333336,
+              "measured_requests": 3,
+              "missing_requests": 0
+            },
+            "loaded_model_count": {
+              "minimum": 0,
+              "maximum": 1,
+              "mean": 0.6666666666666666,
+              "measured_requests": 3,
+              "missing_requests": 0
+            },
+            "reported_model_size_bytes": {
+              "minimum": 0,
+              "maximum": 2318747565,
+              "mean": 1545831710.0,
+              "measured_requests": 3,
+              "missing_requests": 0
+            },
+            "reported_model_vram_bytes": {
+              "minimum": 0,
+              "maximum": 2318747565,
+              "mean": 1545831710.0,
+              "measured_requests": 3,
+              "missing_requests": 0
+            },
+            "logical_cpu_count": {
+              "minimum": 6,
+              "maximum": 6,
+              "mean": 6.0,
+              "measured_requests": 3,
+              "missing_requests": 0
+            },
+            "process_cpu_duration_ns": {
+              "total": 50513000,
+              "measured_requests": 3,
+              "missing_requests": 0
+            },
+            "resource_snapshot_requests": 3,
+            "cpu_measurement_requests": 3
+          }
+        }
+      },
+      "localization": {
+        "investigation": {
+          "findings": [],
+          "unavailable_checks": [],
+          "collection_complete": true
+        },
+        "by_agent": [
+          {
+            "dimension": "agent",
+            "agent": "diagnosis",
+            "model": null,
+            "analysis": {
+              "findings": [],
+              "unavailable_checks": [],
+              "collection_complete": true
+            }
+          },
+          {
+            "dimension": "agent",
+            "agent": "evidence",
+            "model": null,
+            "analysis": {
+              "findings": [
+                {
+                  "code": "high_model_loading_fraction",
+                  "observed": 0.341763419437483,
+                  "threshold": 0.3,
+                  "unit": "fraction",
+                  "measured_requests": 1,
+                  "total_requests": 1,
+                  "partial_coverage": false
+                }
+              ],
+              "unavailable_checks": [],
+              "collection_complete": true
+            }
+          },
+          {
+            "dimension": "agent",
+            "agent": "remediation",
+            "model": null,
+            "analysis": {
+              "findings": [],
+              "unavailable_checks": [],
+              "collection_complete": true
+            }
+          }
+        ],
+        "by_model": [
+          {
+            "dimension": "model",
+            "agent": null,
+            "model": "qwen2.5:3b",
+            "analysis": {
+              "findings": [],
+              "unavailable_checks": [],
+              "collection_complete": true
+            }
+          }
+        ],
+        "by_agent_model": [
+          {
+            "dimension": "agent_model",
+            "agent": "diagnosis",
+            "model": "qwen2.5:3b",
+            "analysis": {
+              "findings": [],
+              "unavailable_checks": [],
+              "collection_complete": true
+            }
+          },
+          {
+            "dimension": "agent_model",
+            "agent": "evidence",
+            "model": "qwen2.5:3b",
+            "analysis": {
+              "findings": [
+                {
+                  "code": "high_model_loading_fraction",
+                  "observed": 0.341763419437483,
+                  "threshold": 0.3,
+                  "unit": "fraction",
+                  "measured_requests": 1,
+                  "total_requests": 1,
+                  "partial_coverage": false
+                }
+              ],
+              "unavailable_checks": [],
+              "collection_complete": true
+            }
+          },
+          {
+            "dimension": "agent_model",
+            "agent": "remediation",
+            "model": "qwen2.5:3b",
+            "analysis": {
+              "findings": [],
+              "unavailable_checks": [],
+              "collection_complete": true
+            }
+          }
+        ],
+        "breakdown_available": true
+      },
+      "recommendations": {
+        "recommendations": [
+          {
+            "code": "review_model_residency",
+            "dimension": "agent_model",
+            "agent": "evidence",
+            "model": "qwen2.5:3b",
+            "finding": {
+              "code": "high_model_loading_fraction",
+              "observed": 0.341763419437483,
+              "threshold": 0.3,
+              "unit": "fraction",
+              "measured_requests": 1,
+              "total_requests": 1,
+              "partial_coverage": false
+            },
+            "action": "Investigate model loading frequency and residency without bypassing resource admission checks.",
+            "verification": "Compare loading fractions under controlled cold and warm model conditions.",
+            "evidence_limitation": "Observed threshold crossing is not proof of root cause or future performance. Model identity refers to the configured model, not independently verified execution."
+          }
+        ],
+        "collection_complete": true,
+        "breakdown_available": true,
+        "unavailable_checks": []
+      },
+      "error_type": null,
+      "external_elapsed_seconds": 37.832804
+    },
+    {
+      "run": 2,
+      "configured_model": "qwen2.5:3b",
+      "method_returned": true,
+      "report_available": true,
+      "report": {
+        "outcome": "completed",
+        "elapsed_ns": 19501780000,
+        "summary": {
+          "total_requests": 3,
+          "completed_requests": 3,
+          "failed_requests": 0,
+          "unclassified_outcomes": 0,
+          "primary_requests": 3,
+          "retry_requests": 0,
+          "recovery_requests": 0,
+          "repair_requests": 0,
+          "fallback_requests": 0,
+          "unclassified_attempts": 0,
+          "admission_failures": 0,
+          "connection_failures": 0,
+          "structured_response_failures": 0,
+          "timeout_failures": 0,
+          "other_failures": 0,
+          "unclassified_failures": 0,
+          "dropped_records": 0,
+          "invalid_records": 0,
+          "collection_complete": true,
+          "token_timing": {
+            "input_tokens": {
+              "total": 2592,
+              "measured_requests": 3,
+              "missing_requests": 0
+            },
+            "output_tokens": {
+              "total": 393,
+              "measured_requests": 3,
+              "missing_requests": 0
+            },
+            "total_tokens": {
+              "total": 2985,
+              "measured_requests": 3,
+              "missing_requests": 0
+            },
+            "model_duration_ns": {
+              "total": 19374621459,
+              "measured_requests": 3,
+              "missing_requests": 0
+            },
+            "load_duration_ns": {
+              "total": 2941167,
+              "measured_requests": 3,
+              "missing_requests": 0
+            },
+            "prefill_duration_ns": {
+              "total": 175862000,
+              "measured_requests": 3,
+              "missing_requests": 0
+            },
+            "generation_duration_ns": {
+              "total": 19112592999,
+              "measured_requests": 3,
+              "missing_requests": 0
+            },
+            "application_duration_ns": {
+              "total": 19473685999,
+              "measured_requests": 3,
+              "missing_requests": 0
+            },
+            "generation_tokens_per_second": 20.562359069779927,
+            "generation_paired_requests": 3,
+            "prefill_tokens_per_second": 14738.829309344826,
+            "prefill_paired_requests": 3
+          },
+          "breakdown": {
+            "by_agent": [
+              {
+                "agent": "diagnosis",
+                "model": null,
+                "summary": {
+                  "total_requests": 1,
+                  "completed_requests": 1,
+                  "failed_requests": 0,
+                  "unclassified_outcomes": 0,
+                  "primary_requests": 1,
+                  "retry_requests": 0,
+                  "recovery_requests": 0,
+                  "repair_requests": 0,
+                  "fallback_requests": 0,
+                  "unclassified_attempts": 0,
+                  "admission_failures": 0,
+                  "connection_failures": 0,
+                  "structured_response_failures": 0,
+                  "timeout_failures": 0,
+                  "other_failures": 0,
+                  "unclassified_failures": 0,
+                  "dropped_records": 0,
+                  "invalid_records": 0,
+                  "collection_complete": false,
+                  "token_timing": {
+                    "input_tokens": {
+                      "total": 1030,
+                      "measured_requests": 1,
+                      "missing_requests": 0
+                    },
+                    "output_tokens": {
+                      "total": 173,
+                      "measured_requests": 1,
+                      "missing_requests": 0
+                    },
+                    "total_tokens": {
+                      "total": 1203,
+                      "measured_requests": 1,
+                      "missing_requests": 0
+                    },
+                    "model_duration_ns": {
+                      "total": 8496525667,
+                      "measured_requests": 1,
+                      "missing_requests": 0
+                    },
+                    "load_duration_ns": {
+                      "total": 1873750,
+                      "measured_requests": 1,
+                      "missing_requests": 0
+                    },
+                    "prefill_duration_ns": {
+                      "total": 52773000,
+                      "measured_requests": 1,
+                      "missing_requests": 0
+                    },
+                    "generation_duration_ns": {
+                      "total": 8412630999,
+                      "measured_requests": 1,
+                      "missing_requests": 0
+                    },
+                    "application_duration_ns": {
+                      "total": 8528133041,
+                      "measured_requests": 1,
+                      "missing_requests": 0
+                    },
+                    "generation_tokens_per_second": 20.56431573197069,
+                    "generation_paired_requests": 1,
+                    "prefill_tokens_per_second": 19517.55632615163,
+                    "prefill_paired_requests": 1
+                  },
+                  "breakdown": null,
+                  "resources": {
+                    "physical_memory_bytes": {
+                      "minimum": 8589934592,
+                      "maximum": 8589934592,
+                      "mean": 8589934592.0,
+                      "measured_requests": 1,
+                      "missing_requests": 0
+                    },
+                    "memory_free_percent": {
+                      "minimum": 27,
+                      "maximum": 27,
+                      "mean": 27.0,
+                      "measured_requests": 1,
+                      "missing_requests": 0
+                    },
+                    "loaded_model_count": {
+                      "minimum": 1,
+                      "maximum": 1,
+                      "mean": 1.0,
+                      "measured_requests": 1,
+                      "missing_requests": 0
+                    },
+                    "reported_model_size_bytes": {
+                      "minimum": 2318747565,
+                      "maximum": 2318747565,
+                      "mean": 2318747565.0,
+                      "measured_requests": 1,
+                      "missing_requests": 0
+                    },
+                    "reported_model_vram_bytes": {
+                      "minimum": 2318747565,
+                      "maximum": 2318747565,
+                      "mean": 2318747565.0,
+                      "measured_requests": 1,
+                      "missing_requests": 0
+                    },
+                    "logical_cpu_count": {
+                      "minimum": 6,
+                      "maximum": 6,
+                      "mean": 6.0,
+                      "measured_requests": 1,
+                      "missing_requests": 0
+                    },
+                    "process_cpu_duration_ns": {
+                      "total": 15270000,
+                      "measured_requests": 1,
+                      "missing_requests": 0
+                    },
+                    "resource_snapshot_requests": 1,
+                    "cpu_measurement_requests": 1
+                  }
+                }
+              },
+              {
+                "agent": "evidence",
+                "model": null,
+                "summary": {
+                  "total_requests": 1,
+                  "completed_requests": 1,
+                  "failed_requests": 0,
+                  "unclassified_outcomes": 0,
+                  "primary_requests": 1,
+                  "retry_requests": 0,
+                  "recovery_requests": 0,
+                  "repair_requests": 0,
+                  "fallback_requests": 0,
+                  "unclassified_attempts": 0,
+                  "admission_failures": 0,
+                  "connection_failures": 0,
+                  "structured_response_failures": 0,
+                  "timeout_failures": 0,
+                  "other_failures": 0,
+                  "unclassified_failures": 0,
+                  "dropped_records": 0,
+                  "invalid_records": 0,
+                  "collection_complete": false,
+                  "token_timing": {
+                    "input_tokens": {
+                      "total": 411,
+                      "measured_requests": 1,
+                      "missing_requests": 0
+                    },
+                    "output_tokens": {
+                      "total": 110,
+                      "measured_requests": 1,
+                      "missing_requests": 0
+                    },
+                    "total_tokens": {
+                      "total": 521,
+                      "measured_requests": 1,
+                      "missing_requests": 0
+                    },
+                    "model_duration_ns": {
+                      "total": 5395232208,
+                      "measured_requests": 1,
+                      "missing_requests": 0
+                    },
+                    "load_duration_ns": {
+                      "total": 606000,
+                      "measured_requests": 1,
+                      "missing_requests": 0
+                    },
+                    "prefill_duration_ns": {
+                      "total": 69950000,
+                      "measured_requests": 1,
+                      "missing_requests": 0
+                    },
+                    "generation_duration_ns": {
+                      "total": 5303793000,
+                      "measured_requests": 1,
+                      "missing_requests": 0
+                    },
+                    "application_duration_ns": {
+                      "total": 5434788583,
+                      "measured_requests": 1,
+                      "missing_requests": 0
+                    },
+                    "generation_tokens_per_second": 20.739874274882144,
+                    "generation_paired_requests": 1,
+                    "prefill_tokens_per_second": 5875.6254467476765,
+                    "prefill_paired_requests": 1
+                  },
+                  "breakdown": null,
+                  "resources": {
+                    "physical_memory_bytes": {
+                      "minimum": 8589934592,
+                      "maximum": 8589934592,
+                      "mean": 8589934592.0,
+                      "measured_requests": 1,
+                      "missing_requests": 0
+                    },
+                    "memory_free_percent": {
+                      "minimum": 27,
+                      "maximum": 27,
+                      "mean": 27.0,
+                      "measured_requests": 1,
+                      "missing_requests": 0
+                    },
+                    "loaded_model_count": {
+                      "minimum": 1,
+                      "maximum": 1,
+                      "mean": 1.0,
+                      "measured_requests": 1,
+                      "missing_requests": 0
+                    },
+                    "reported_model_size_bytes": {
+                      "minimum": 2318747565,
+                      "maximum": 2318747565,
+                      "mean": 2318747565.0,
+                      "measured_requests": 1,
+                      "missing_requests": 0
+                    },
+                    "reported_model_vram_bytes": {
+                      "minimum": 2318747565,
+                      "maximum": 2318747565,
+                      "mean": 2318747565.0,
+                      "measured_requests": 1,
+                      "missing_requests": 0
+                    },
+                    "logical_cpu_count": {
+                      "minimum": 6,
+                      "maximum": 6,
+                      "mean": 6.0,
+                      "measured_requests": 1,
+                      "missing_requests": 0
+                    },
+                    "process_cpu_duration_ns": {
+                      "total": 13288000,
+                      "measured_requests": 1,
+                      "missing_requests": 0
+                    },
+                    "resource_snapshot_requests": 1,
+                    "cpu_measurement_requests": 1
+                  }
+                }
+              },
+              {
+                "agent": "remediation",
+                "model": null,
+                "summary": {
+                  "total_requests": 1,
+                  "completed_requests": 1,
+                  "failed_requests": 0,
+                  "unclassified_outcomes": 0,
+                  "primary_requests": 1,
+                  "retry_requests": 0,
+                  "recovery_requests": 0,
+                  "repair_requests": 0,
+                  "fallback_requests": 0,
+                  "unclassified_attempts": 0,
+                  "admission_failures": 0,
+                  "connection_failures": 0,
+                  "structured_response_failures": 0,
+                  "timeout_failures": 0,
+                  "other_failures": 0,
+                  "unclassified_failures": 0,
+                  "dropped_records": 0,
+                  "invalid_records": 0,
+                  "collection_complete": false,
+                  "token_timing": {
+                    "input_tokens": {
+                      "total": 1151,
+                      "measured_requests": 1,
+                      "missing_requests": 0
+                    },
+                    "output_tokens": {
+                      "total": 110,
+                      "measured_requests": 1,
+                      "missing_requests": 0
+                    },
+                    "total_tokens": {
+                      "total": 1261,
+                      "measured_requests": 1,
+                      "missing_requests": 0
+                    },
+                    "model_duration_ns": {
+                      "total": 5482863584,
+                      "measured_requests": 1,
+                      "missing_requests": 0
+                    },
+                    "load_duration_ns": {
+                      "total": 461417,
+                      "measured_requests": 1,
+                      "missing_requests": 0
+                    },
+                    "prefill_duration_ns": {
+                      "total": 53139000,
+                      "measured_requests": 1,
+                      "missing_requests": 0
+                    },
+                    "generation_duration_ns": {
+                      "total": 5396169000,
+                      "measured_requests": 1,
+                      "missing_requests": 0
+                    },
+                    "application_duration_ns": {
+                      "total": 5510764375,
+                      "measured_requests": 1,
+                      "missing_requests": 0
+                    },
+                    "generation_tokens_per_second": 20.38483227637978,
+                    "generation_paired_requests": 1,
+                    "prefill_tokens_per_second": 21660.174259959727,
+                    "prefill_paired_requests": 1
+                  },
+                  "breakdown": null,
+                  "resources": {
+                    "physical_memory_bytes": {
+                      "minimum": 8589934592,
+                      "maximum": 8589934592,
+                      "mean": 8589934592.0,
+                      "measured_requests": 1,
+                      "missing_requests": 0
+                    },
+                    "memory_free_percent": {
+                      "minimum": 25,
+                      "maximum": 25,
+                      "mean": 25.0,
+                      "measured_requests": 1,
+                      "missing_requests": 0
+                    },
+                    "loaded_model_count": {
+                      "minimum": 1,
+                      "maximum": 1,
+                      "mean": 1.0,
+                      "measured_requests": 1,
+                      "missing_requests": 0
+                    },
+                    "reported_model_size_bytes": {
+                      "minimum": 2318747565,
+                      "maximum": 2318747565,
+                      "mean": 2318747565.0,
+                      "measured_requests": 1,
+                      "missing_requests": 0
+                    },
+                    "reported_model_vram_bytes": {
+                      "minimum": 2318747565,
+                      "maximum": 2318747565,
+                      "mean": 2318747565.0,
+                      "measured_requests": 1,
+                      "missing_requests": 0
+                    },
+                    "logical_cpu_count": {
+                      "minimum": 6,
+                      "maximum": 6,
+                      "mean": 6.0,
+                      "measured_requests": 1,
+                      "missing_requests": 0
+                    },
+                    "process_cpu_duration_ns": {
+                      "total": 13037000,
+                      "measured_requests": 1,
+                      "missing_requests": 0
+                    },
+                    "resource_snapshot_requests": 1,
+                    "cpu_measurement_requests": 1
+                  }
+                }
+              }
+            ],
+            "by_model": [
+              {
+                "agent": null,
+                "model": "qwen2.5:3b",
+                "summary": {
+                  "total_requests": 3,
+                  "completed_requests": 3,
+                  "failed_requests": 0,
+                  "unclassified_outcomes": 0,
+                  "primary_requests": 3,
+                  "retry_requests": 0,
+                  "recovery_requests": 0,
+                  "repair_requests": 0,
+                  "fallback_requests": 0,
+                  "unclassified_attempts": 0,
+                  "admission_failures": 0,
+                  "connection_failures": 0,
+                  "structured_response_failures": 0,
+                  "timeout_failures": 0,
+                  "other_failures": 0,
+                  "unclassified_failures": 0,
+                  "dropped_records": 0,
+                  "invalid_records": 0,
+                  "collection_complete": false,
+                  "token_timing": {
+                    "input_tokens": {
+                      "total": 2592,
+                      "measured_requests": 3,
+                      "missing_requests": 0
+                    },
+                    "output_tokens": {
+                      "total": 393,
+                      "measured_requests": 3,
+                      "missing_requests": 0
+                    },
+                    "total_tokens": {
+                      "total": 2985,
+                      "measured_requests": 3,
+                      "missing_requests": 0
+                    },
+                    "model_duration_ns": {
+                      "total": 19374621459,
+                      "measured_requests": 3,
+                      "missing_requests": 0
+                    },
+                    "load_duration_ns": {
+                      "total": 2941167,
+                      "measured_requests": 3,
+                      "missing_requests": 0
+                    },
+                    "prefill_duration_ns": {
+                      "total": 175862000,
+                      "measured_requests": 3,
+                      "missing_requests": 0
+                    },
+                    "generation_duration_ns": {
+                      "total": 19112592999,
+                      "measured_requests": 3,
+                      "missing_requests": 0
+                    },
+                    "application_duration_ns": {
+                      "total": 19473685999,
+                      "measured_requests": 3,
+                      "missing_requests": 0
+                    },
+                    "generation_tokens_per_second": 20.562359069779927,
+                    "generation_paired_requests": 3,
+                    "prefill_tokens_per_second": 14738.829309344826,
+                    "prefill_paired_requests": 3
+                  },
+                  "breakdown": null,
+                  "resources": {
+                    "physical_memory_bytes": {
+                      "minimum": 8589934592,
+                      "maximum": 8589934592,
+                      "mean": 8589934592.0,
+                      "measured_requests": 3,
+                      "missing_requests": 0
+                    },
+                    "memory_free_percent": {
+                      "minimum": 25,
+                      "maximum": 27,
+                      "mean": 26.333333333333332,
+                      "measured_requests": 3,
+                      "missing_requests": 0
+                    },
+                    "loaded_model_count": {
+                      "minimum": 1,
+                      "maximum": 1,
+                      "mean": 1.0,
+                      "measured_requests": 3,
+                      "missing_requests": 0
+                    },
+                    "reported_model_size_bytes": {
+                      "minimum": 2318747565,
+                      "maximum": 2318747565,
+                      "mean": 2318747565.0,
+                      "measured_requests": 3,
+                      "missing_requests": 0
+                    },
+                    "reported_model_vram_bytes": {
+                      "minimum": 2318747565,
+                      "maximum": 2318747565,
+                      "mean": 2318747565.0,
+                      "measured_requests": 3,
+                      "missing_requests": 0
+                    },
+                    "logical_cpu_count": {
+                      "minimum": 6,
+                      "maximum": 6,
+                      "mean": 6.0,
+                      "measured_requests": 3,
+                      "missing_requests": 0
+                    },
+                    "process_cpu_duration_ns": {
+                      "total": 41595000,
+                      "measured_requests": 3,
+                      "missing_requests": 0
+                    },
+                    "resource_snapshot_requests": 3,
+                    "cpu_measurement_requests": 3
+                  }
+                }
+              }
+            ],
+            "by_agent_model": [
+              {
+                "agent": "diagnosis",
+                "model": "qwen2.5:3b",
+                "summary": {
+                  "total_requests": 1,
+                  "completed_requests": 1,
+                  "failed_requests": 0,
+                  "unclassified_outcomes": 0,
+                  "primary_requests": 1,
+                  "retry_requests": 0,
+                  "recovery_requests": 0,
+                  "repair_requests": 0,
+                  "fallback_requests": 0,
+                  "unclassified_attempts": 0,
+                  "admission_failures": 0,
+                  "connection_failures": 0,
+                  "structured_response_failures": 0,
+                  "timeout_failures": 0,
+                  "other_failures": 0,
+                  "unclassified_failures": 0,
+                  "dropped_records": 0,
+                  "invalid_records": 0,
+                  "collection_complete": false,
+                  "token_timing": {
+                    "input_tokens": {
+                      "total": 1030,
+                      "measured_requests": 1,
+                      "missing_requests": 0
+                    },
+                    "output_tokens": {
+                      "total": 173,
+                      "measured_requests": 1,
+                      "missing_requests": 0
+                    },
+                    "total_tokens": {
+                      "total": 1203,
+                      "measured_requests": 1,
+                      "missing_requests": 0
+                    },
+                    "model_duration_ns": {
+                      "total": 8496525667,
+                      "measured_requests": 1,
+                      "missing_requests": 0
+                    },
+                    "load_duration_ns": {
+                      "total": 1873750,
+                      "measured_requests": 1,
+                      "missing_requests": 0
+                    },
+                    "prefill_duration_ns": {
+                      "total": 52773000,
+                      "measured_requests": 1,
+                      "missing_requests": 0
+                    },
+                    "generation_duration_ns": {
+                      "total": 8412630999,
+                      "measured_requests": 1,
+                      "missing_requests": 0
+                    },
+                    "application_duration_ns": {
+                      "total": 8528133041,
+                      "measured_requests": 1,
+                      "missing_requests": 0
+                    },
+                    "generation_tokens_per_second": 20.56431573197069,
+                    "generation_paired_requests": 1,
+                    "prefill_tokens_per_second": 19517.55632615163,
+                    "prefill_paired_requests": 1
+                  },
+                  "breakdown": null,
+                  "resources": {
+                    "physical_memory_bytes": {
+                      "minimum": 8589934592,
+                      "maximum": 8589934592,
+                      "mean": 8589934592.0,
+                      "measured_requests": 1,
+                      "missing_requests": 0
+                    },
+                    "memory_free_percent": {
+                      "minimum": 27,
+                      "maximum": 27,
+                      "mean": 27.0,
+                      "measured_requests": 1,
+                      "missing_requests": 0
+                    },
+                    "loaded_model_count": {
+                      "minimum": 1,
+                      "maximum": 1,
+                      "mean": 1.0,
+                      "measured_requests": 1,
+                      "missing_requests": 0
+                    },
+                    "reported_model_size_bytes": {
+                      "minimum": 2318747565,
+                      "maximum": 2318747565,
+                      "mean": 2318747565.0,
+                      "measured_requests": 1,
+                      "missing_requests": 0
+                    },
+                    "reported_model_vram_bytes": {
+                      "minimum": 2318747565,
+                      "maximum": 2318747565,
+                      "mean": 2318747565.0,
+                      "measured_requests": 1,
+                      "missing_requests": 0
+                    },
+                    "logical_cpu_count": {
+                      "minimum": 6,
+                      "maximum": 6,
+                      "mean": 6.0,
+                      "measured_requests": 1,
+                      "missing_requests": 0
+                    },
+                    "process_cpu_duration_ns": {
+                      "total": 15270000,
+                      "measured_requests": 1,
+                      "missing_requests": 0
+                    },
+                    "resource_snapshot_requests": 1,
+                    "cpu_measurement_requests": 1
+                  }
+                }
+              },
+              {
+                "agent": "evidence",
+                "model": "qwen2.5:3b",
+                "summary": {
+                  "total_requests": 1,
+                  "completed_requests": 1,
+                  "failed_requests": 0,
+                  "unclassified_outcomes": 0,
+                  "primary_requests": 1,
+                  "retry_requests": 0,
+                  "recovery_requests": 0,
+                  "repair_requests": 0,
+                  "fallback_requests": 0,
+                  "unclassified_attempts": 0,
+                  "admission_failures": 0,
+                  "connection_failures": 0,
+                  "structured_response_failures": 0,
+                  "timeout_failures": 0,
+                  "other_failures": 0,
+                  "unclassified_failures": 0,
+                  "dropped_records": 0,
+                  "invalid_records": 0,
+                  "collection_complete": false,
+                  "token_timing": {
+                    "input_tokens": {
+                      "total": 411,
+                      "measured_requests": 1,
+                      "missing_requests": 0
+                    },
+                    "output_tokens": {
+                      "total": 110,
+                      "measured_requests": 1,
+                      "missing_requests": 0
+                    },
+                    "total_tokens": {
+                      "total": 521,
+                      "measured_requests": 1,
+                      "missing_requests": 0
+                    },
+                    "model_duration_ns": {
+                      "total": 5395232208,
+                      "measured_requests": 1,
+                      "missing_requests": 0
+                    },
+                    "load_duration_ns": {
+                      "total": 606000,
+                      "measured_requests": 1,
+                      "missing_requests": 0
+                    },
+                    "prefill_duration_ns": {
+                      "total": 69950000,
+                      "measured_requests": 1,
+                      "missing_requests": 0
+                    },
+                    "generation_duration_ns": {
+                      "total": 5303793000,
+                      "measured_requests": 1,
+                      "missing_requests": 0
+                    },
+                    "application_duration_ns": {
+                      "total": 5434788583,
+                      "measured_requests": 1,
+                      "missing_requests": 0
+                    },
+                    "generation_tokens_per_second": 20.739874274882144,
+                    "generation_paired_requests": 1,
+                    "prefill_tokens_per_second": 5875.6254467476765,
+                    "prefill_paired_requests": 1
+                  },
+                  "breakdown": null,
+                  "resources": {
+                    "physical_memory_bytes": {
+                      "minimum": 8589934592,
+                      "maximum": 8589934592,
+                      "mean": 8589934592.0,
+                      "measured_requests": 1,
+                      "missing_requests": 0
+                    },
+                    "memory_free_percent": {
+                      "minimum": 27,
+                      "maximum": 27,
+                      "mean": 27.0,
+                      "measured_requests": 1,
+                      "missing_requests": 0
+                    },
+                    "loaded_model_count": {
+                      "minimum": 1,
+                      "maximum": 1,
+                      "mean": 1.0,
+                      "measured_requests": 1,
+                      "missing_requests": 0
+                    },
+                    "reported_model_size_bytes": {
+                      "minimum": 2318747565,
+                      "maximum": 2318747565,
+                      "mean": 2318747565.0,
+                      "measured_requests": 1,
+                      "missing_requests": 0
+                    },
+                    "reported_model_vram_bytes": {
+                      "minimum": 2318747565,
+                      "maximum": 2318747565,
+                      "mean": 2318747565.0,
+                      "measured_requests": 1,
+                      "missing_requests": 0
+                    },
+                    "logical_cpu_count": {
+                      "minimum": 6,
+                      "maximum": 6,
+                      "mean": 6.0,
+                      "measured_requests": 1,
+                      "missing_requests": 0
+                    },
+                    "process_cpu_duration_ns": {
+                      "total": 13288000,
+                      "measured_requests": 1,
+                      "missing_requests": 0
+                    },
+                    "resource_snapshot_requests": 1,
+                    "cpu_measurement_requests": 1
+                  }
+                }
+              },
+              {
+                "agent": "remediation",
+                "model": "qwen2.5:3b",
+                "summary": {
+                  "total_requests": 1,
+                  "completed_requests": 1,
+                  "failed_requests": 0,
+                  "unclassified_outcomes": 0,
+                  "primary_requests": 1,
+                  "retry_requests": 0,
+                  "recovery_requests": 0,
+                  "repair_requests": 0,
+                  "fallback_requests": 0,
+                  "unclassified_attempts": 0,
+                  "admission_failures": 0,
+                  "connection_failures": 0,
+                  "structured_response_failures": 0,
+                  "timeout_failures": 0,
+                  "other_failures": 0,
+                  "unclassified_failures": 0,
+                  "dropped_records": 0,
+                  "invalid_records": 0,
+                  "collection_complete": false,
+                  "token_timing": {
+                    "input_tokens": {
+                      "total": 1151,
+                      "measured_requests": 1,
+                      "missing_requests": 0
+                    },
+                    "output_tokens": {
+                      "total": 110,
+                      "measured_requests": 1,
+                      "missing_requests": 0
+                    },
+                    "total_tokens": {
+                      "total": 1261,
+                      "measured_requests": 1,
+                      "missing_requests": 0
+                    },
+                    "model_duration_ns": {
+                      "total": 5482863584,
+                      "measured_requests": 1,
+                      "missing_requests": 0
+                    },
+                    "load_duration_ns": {
+                      "total": 461417,
+                      "measured_requests": 1,
+                      "missing_requests": 0
+                    },
+                    "prefill_duration_ns": {
+                      "total": 53139000,
+                      "measured_requests": 1,
+                      "missing_requests": 0
+                    },
+                    "generation_duration_ns": {
+                      "total": 5396169000,
+                      "measured_requests": 1,
+                      "missing_requests": 0
+                    },
+                    "application_duration_ns": {
+                      "total": 5510764375,
+                      "measured_requests": 1,
+                      "missing_requests": 0
+                    },
+                    "generation_tokens_per_second": 20.38483227637978,
+                    "generation_paired_requests": 1,
+                    "prefill_tokens_per_second": 21660.174259959727,
+                    "prefill_paired_requests": 1
+                  },
+                  "breakdown": null,
+                  "resources": {
+                    "physical_memory_bytes": {
+                      "minimum": 8589934592,
+                      "maximum": 8589934592,
+                      "mean": 8589934592.0,
+                      "measured_requests": 1,
+                      "missing_requests": 0
+                    },
+                    "memory_free_percent": {
+                      "minimum": 25,
+                      "maximum": 25,
+                      "mean": 25.0,
+                      "measured_requests": 1,
+                      "missing_requests": 0
+                    },
+                    "loaded_model_count": {
+                      "minimum": 1,
+                      "maximum": 1,
+                      "mean": 1.0,
+                      "measured_requests": 1,
+                      "missing_requests": 0
+                    },
+                    "reported_model_size_bytes": {
+                      "minimum": 2318747565,
+                      "maximum": 2318747565,
+                      "mean": 2318747565.0,
+                      "measured_requests": 1,
+                      "missing_requests": 0
+                    },
+                    "reported_model_vram_bytes": {
+                      "minimum": 2318747565,
+                      "maximum": 2318747565,
+                      "mean": 2318747565.0,
+                      "measured_requests": 1,
+                      "missing_requests": 0
+                    },
+                    "logical_cpu_count": {
+                      "minimum": 6,
+                      "maximum": 6,
+                      "mean": 6.0,
+                      "measured_requests": 1,
+                      "missing_requests": 0
+                    },
+                    "process_cpu_duration_ns": {
+                      "total": 13037000,
+                      "measured_requests": 1,
+                      "missing_requests": 0
+                    },
+                    "resource_snapshot_requests": 1,
+                    "cpu_measurement_requests": 1
+                  }
+                }
+              }
+            ]
+          },
+          "resources": {
+            "physical_memory_bytes": {
+              "minimum": 8589934592,
+              "maximum": 8589934592,
+              "mean": 8589934592.0,
+              "measured_requests": 3,
+              "missing_requests": 0
+            },
+            "memory_free_percent": {
+              "minimum": 25,
+              "maximum": 27,
+              "mean": 26.333333333333332,
+              "measured_requests": 3,
+              "missing_requests": 0
+            },
+            "loaded_model_count": {
+              "minimum": 1,
+              "maximum": 1,
+              "mean": 1.0,
+              "measured_requests": 3,
+              "missing_requests": 0
+            },
+            "reported_model_size_bytes": {
+              "minimum": 2318747565,
+              "maximum": 2318747565,
+              "mean": 2318747565.0,
+              "measured_requests": 3,
+              "missing_requests": 0
+            },
+            "reported_model_vram_bytes": {
+              "minimum": 2318747565,
+              "maximum": 2318747565,
+              "mean": 2318747565.0,
+              "measured_requests": 3,
+              "missing_requests": 0
+            },
+            "logical_cpu_count": {
+              "minimum": 6,
+              "maximum": 6,
+              "mean": 6.0,
+              "measured_requests": 3,
+              "missing_requests": 0
+            },
+            "process_cpu_duration_ns": {
+              "total": 41595000,
+              "measured_requests": 3,
+              "missing_requests": 0
+            },
+            "resource_snapshot_requests": 3,
+            "cpu_measurement_requests": 3
+          }
+        }
+      },
+      "localization": {
+        "investigation": {
+          "findings": [
+            {
+              "code": "low_observed_free_memory",
+              "observed": 25,
+              "threshold": 25,
+              "unit": "percent",
+              "measured_requests": 3,
+              "total_requests": 3,
+              "partial_coverage": false
+            }
+          ],
+          "unavailable_checks": [],
+          "collection_complete": true
+        },
+        "by_agent": [
+          {
+            "dimension": "agent",
+            "agent": "diagnosis",
+            "model": null,
+            "analysis": {
+              "findings": [],
+              "unavailable_checks": [],
+              "collection_complete": true
+            }
+          },
+          {
+            "dimension": "agent",
+            "agent": "evidence",
+            "model": null,
+            "analysis": {
+              "findings": [],
+              "unavailable_checks": [],
+              "collection_complete": true
+            }
+          },
+          {
+            "dimension": "agent",
+            "agent": "remediation",
+            "model": null,
+            "analysis": {
+              "findings": [
+                {
+                  "code": "low_observed_free_memory",
+                  "observed": 25,
+                  "threshold": 25,
+                  "unit": "percent",
+                  "measured_requests": 1,
+                  "total_requests": 1,
+                  "partial_coverage": false
+                }
+              ],
+              "unavailable_checks": [],
+              "collection_complete": true
+            }
+          }
+        ],
+        "by_model": [
+          {
+            "dimension": "model",
+            "agent": null,
+            "model": "qwen2.5:3b",
+            "analysis": {
+              "findings": [
+                {
+                  "code": "low_observed_free_memory",
+                  "observed": 25,
+                  "threshold": 25,
+                  "unit": "percent",
+                  "measured_requests": 3,
+                  "total_requests": 3,
+                  "partial_coverage": false
+                }
+              ],
+              "unavailable_checks": [],
+              "collection_complete": true
+            }
+          }
+        ],
+        "by_agent_model": [
+          {
+            "dimension": "agent_model",
+            "agent": "diagnosis",
+            "model": "qwen2.5:3b",
+            "analysis": {
+              "findings": [],
+              "unavailable_checks": [],
+              "collection_complete": true
+            }
+          },
+          {
+            "dimension": "agent_model",
+            "agent": "evidence",
+            "model": "qwen2.5:3b",
+            "analysis": {
+              "findings": [],
+              "unavailable_checks": [],
+              "collection_complete": true
+            }
+          },
+          {
+            "dimension": "agent_model",
+            "agent": "remediation",
+            "model": "qwen2.5:3b",
+            "analysis": {
+              "findings": [
+                {
+                  "code": "low_observed_free_memory",
+                  "observed": 25,
+                  "threshold": 25,
+                  "unit": "percent",
+                  "measured_requests": 1,
+                  "total_requests": 1,
+                  "partial_coverage": false
+                }
+              ],
+              "unavailable_checks": [],
+              "collection_complete": true
+            }
+          }
+        ],
+        "breakdown_available": true
+      },
+      "recommendations": {
+        "recommendations": [
+          {
+            "code": "review_memory_pressure",
+            "dimension": "investigation",
+            "agent": null,
+            "model": null,
+            "finding": {
+              "code": "low_observed_free_memory",
+              "observed": 25,
+              "threshold": 25,
+              "unit": "percent",
+              "measured_requests": 3,
+              "total_requests": 3,
+              "partial_coverage": false
+            },
+            "action": "Inspect resident models and host memory pressure before considering resource changes.",
+            "verification": "Repeat guarded requests and compare observed free memory and admission outcomes.",
+            "evidence_limitation": "Observed threshold crossing is not proof of root cause or future performance. Memory measurements are observations, not continuous peak memory measurements."
+          },
+          {
+            "code": "review_memory_pressure",
+            "dimension": "agent_model",
+            "agent": "remediation",
+            "model": "qwen2.5:3b",
+            "finding": {
+              "code": "low_observed_free_memory",
+              "observed": 25,
+              "threshold": 25,
+              "unit": "percent",
+              "measured_requests": 1,
+              "total_requests": 1,
+              "partial_coverage": false
+            },
+            "action": "Inspect resident models and host memory pressure before considering resource changes.",
+            "verification": "Repeat guarded requests and compare observed free memory and admission outcomes.",
+            "evidence_limitation": "Observed threshold crossing is not proof of root cause or future performance. Memory measurements are observations, not continuous peak memory measurements. Model identity refers to the configured model, not independently verified execution."
+          }
+        ],
+        "collection_complete": true,
+        "breakdown_available": true,
+        "unavailable_checks": []
+      },
+      "error_type": null,
+      "external_elapsed_seconds": 19.502772
+    },
+    {
+      "run": 3,
+      "configured_model": "qwen2.5:3b",
+      "method_returned": true,
+      "report_available": true,
+      "report": {
+        "outcome": "completed",
+        "elapsed_ns": 70730583,
+        "summary": {
+          "total_requests": 1,
+          "completed_requests": 0,
+          "failed_requests": 1,
+          "unclassified_outcomes": 0,
+          "primary_requests": 1,
+          "retry_requests": 0,
+          "recovery_requests": 0,
+          "repair_requests": 0,
+          "fallback_requests": 0,
+          "unclassified_attempts": 0,
+          "admission_failures": 1,
+          "connection_failures": 0,
+          "structured_response_failures": 0,
+          "timeout_failures": 0,
+          "other_failures": 0,
+          "unclassified_failures": 0,
+          "dropped_records": 0,
+          "invalid_records": 0,
+          "collection_complete": true,
+          "token_timing": {
+            "input_tokens": {
+              "total": null,
+              "measured_requests": 0,
+              "missing_requests": 1
+            },
+            "output_tokens": {
+              "total": null,
+              "measured_requests": 0,
+              "missing_requests": 1
+            },
+            "total_tokens": {
+              "total": null,
+              "measured_requests": 0,
+              "missing_requests": 1
+            },
+            "model_duration_ns": {
+              "total": null,
+              "measured_requests": 0,
+              "missing_requests": 1
+            },
+            "load_duration_ns": {
+              "total": null,
+              "measured_requests": 0,
+              "missing_requests": 1
+            },
+            "prefill_duration_ns": {
+              "total": null,
+              "measured_requests": 0,
+              "missing_requests": 1
+            },
+            "generation_duration_ns": {
+              "total": null,
+              "measured_requests": 0,
+              "missing_requests": 1
+            },
+            "application_duration_ns": {
+              "total": 67186083,
+              "measured_requests": 1,
+              "missing_requests": 0
+            },
+            "generation_tokens_per_second": null,
+            "generation_paired_requests": 0,
+            "prefill_tokens_per_second": null,
+            "prefill_paired_requests": 0
+          },
+          "breakdown": {
+            "by_agent": [
+              {
+                "agent": "evidence",
+                "model": null,
+                "summary": {
+                  "total_requests": 1,
+                  "completed_requests": 0,
+                  "failed_requests": 1,
+                  "unclassified_outcomes": 0,
+                  "primary_requests": 1,
+                  "retry_requests": 0,
+                  "recovery_requests": 0,
+                  "repair_requests": 0,
+                  "fallback_requests": 0,
+                  "unclassified_attempts": 0,
+                  "admission_failures": 1,
+                  "connection_failures": 0,
+                  "structured_response_failures": 0,
+                  "timeout_failures": 0,
+                  "other_failures": 0,
+                  "unclassified_failures": 0,
+                  "dropped_records": 0,
+                  "invalid_records": 0,
+                  "collection_complete": false,
+                  "token_timing": {
+                    "input_tokens": {
+                      "total": null,
+                      "measured_requests": 0,
+                      "missing_requests": 1
+                    },
+                    "output_tokens": {
+                      "total": null,
+                      "measured_requests": 0,
+                      "missing_requests": 1
+                    },
+                    "total_tokens": {
+                      "total": null,
+                      "measured_requests": 0,
+                      "missing_requests": 1
+                    },
+                    "model_duration_ns": {
+                      "total": null,
+                      "measured_requests": 0,
+                      "missing_requests": 1
+                    },
+                    "load_duration_ns": {
+                      "total": null,
+                      "measured_requests": 0,
+                      "missing_requests": 1
+                    },
+                    "prefill_duration_ns": {
+                      "total": null,
+                      "measured_requests": 0,
+                      "missing_requests": 1
+                    },
+                    "generation_duration_ns": {
+                      "total": null,
+                      "measured_requests": 0,
+                      "missing_requests": 1
+                    },
+                    "application_duration_ns": {
+                      "total": 67186083,
+                      "measured_requests": 1,
+                      "missing_requests": 0
+                    },
+                    "generation_tokens_per_second": null,
+                    "generation_paired_requests": 0,
+                    "prefill_tokens_per_second": null,
+                    "prefill_paired_requests": 0
+                  },
+                  "breakdown": null,
+                  "resources": {
+                    "physical_memory_bytes": {
+                      "minimum": 8589934592,
+                      "maximum": 8589934592,
+                      "mean": 8589934592.0,
+                      "measured_requests": 1,
+                      "missing_requests": 0
+                    },
+                    "memory_free_percent": {
+                      "minimum": 20,
+                      "maximum": 20,
+                      "mean": 20.0,
+                      "measured_requests": 1,
+                      "missing_requests": 0
+                    },
+                    "loaded_model_count": {
+                      "minimum": 1,
+                      "maximum": 1,
+                      "mean": 1.0,
+                      "measured_requests": 1,
+                      "missing_requests": 0
+                    },
+                    "reported_model_size_bytes": {
+                      "minimum": 2318747565,
+                      "maximum": 2318747565,
+                      "mean": 2318747565.0,
+                      "measured_requests": 1,
+                      "missing_requests": 0
+                    },
+                    "reported_model_vram_bytes": {
+                      "minimum": 2318747565,
+                      "maximum": 2318747565,
+                      "mean": 2318747565.0,
+                      "measured_requests": 1,
+                      "missing_requests": 0
+                    },
+                    "logical_cpu_count": {
+                      "minimum": 6,
+                      "maximum": 6,
+                      "mean": 6.0,
+                      "measured_requests": 1,
+                      "missing_requests": 0
+                    },
+                    "process_cpu_duration_ns": {
+                      "total": 23681000,
+                      "measured_requests": 1,
+                      "missing_requests": 0
+                    },
+                    "resource_snapshot_requests": 1,
+                    "cpu_measurement_requests": 1
+                  }
+                }
+              }
+            ],
+            "by_model": [
+              {
+                "agent": null,
+                "model": "qwen2.5:3b",
+                "summary": {
+                  "total_requests": 1,
+                  "completed_requests": 0,
+                  "failed_requests": 1,
+                  "unclassified_outcomes": 0,
+                  "primary_requests": 1,
+                  "retry_requests": 0,
+                  "recovery_requests": 0,
+                  "repair_requests": 0,
+                  "fallback_requests": 0,
+                  "unclassified_attempts": 0,
+                  "admission_failures": 1,
+                  "connection_failures": 0,
+                  "structured_response_failures": 0,
+                  "timeout_failures": 0,
+                  "other_failures": 0,
+                  "unclassified_failures": 0,
+                  "dropped_records": 0,
+                  "invalid_records": 0,
+                  "collection_complete": false,
+                  "token_timing": {
+                    "input_tokens": {
+                      "total": null,
+                      "measured_requests": 0,
+                      "missing_requests": 1
+                    },
+                    "output_tokens": {
+                      "total": null,
+                      "measured_requests": 0,
+                      "missing_requests": 1
+                    },
+                    "total_tokens": {
+                      "total": null,
+                      "measured_requests": 0,
+                      "missing_requests": 1
+                    },
+                    "model_duration_ns": {
+                      "total": null,
+                      "measured_requests": 0,
+                      "missing_requests": 1
+                    },
+                    "load_duration_ns": {
+                      "total": null,
+                      "measured_requests": 0,
+                      "missing_requests": 1
+                    },
+                    "prefill_duration_ns": {
+                      "total": null,
+                      "measured_requests": 0,
+                      "missing_requests": 1
+                    },
+                    "generation_duration_ns": {
+                      "total": null,
+                      "measured_requests": 0,
+                      "missing_requests": 1
+                    },
+                    "application_duration_ns": {
+                      "total": 67186083,
+                      "measured_requests": 1,
+                      "missing_requests": 0
+                    },
+                    "generation_tokens_per_second": null,
+                    "generation_paired_requests": 0,
+                    "prefill_tokens_per_second": null,
+                    "prefill_paired_requests": 0
+                  },
+                  "breakdown": null,
+                  "resources": {
+                    "physical_memory_bytes": {
+                      "minimum": 8589934592,
+                      "maximum": 8589934592,
+                      "mean": 8589934592.0,
+                      "measured_requests": 1,
+                      "missing_requests": 0
+                    },
+                    "memory_free_percent": {
+                      "minimum": 20,
+                      "maximum": 20,
+                      "mean": 20.0,
+                      "measured_requests": 1,
+                      "missing_requests": 0
+                    },
+                    "loaded_model_count": {
+                      "minimum": 1,
+                      "maximum": 1,
+                      "mean": 1.0,
+                      "measured_requests": 1,
+                      "missing_requests": 0
+                    },
+                    "reported_model_size_bytes": {
+                      "minimum": 2318747565,
+                      "maximum": 2318747565,
+                      "mean": 2318747565.0,
+                      "measured_requests": 1,
+                      "missing_requests": 0
+                    },
+                    "reported_model_vram_bytes": {
+                      "minimum": 2318747565,
+                      "maximum": 2318747565,
+                      "mean": 2318747565.0,
+                      "measured_requests": 1,
+                      "missing_requests": 0
+                    },
+                    "logical_cpu_count": {
+                      "minimum": 6,
+                      "maximum": 6,
+                      "mean": 6.0,
+                      "measured_requests": 1,
+                      "missing_requests": 0
+                    },
+                    "process_cpu_duration_ns": {
+                      "total": 23681000,
+                      "measured_requests": 1,
+                      "missing_requests": 0
+                    },
+                    "resource_snapshot_requests": 1,
+                    "cpu_measurement_requests": 1
+                  }
+                }
+              }
+            ],
+            "by_agent_model": [
+              {
+                "agent": "evidence",
+                "model": "qwen2.5:3b",
+                "summary": {
+                  "total_requests": 1,
+                  "completed_requests": 0,
+                  "failed_requests": 1,
+                  "unclassified_outcomes": 0,
+                  "primary_requests": 1,
+                  "retry_requests": 0,
+                  "recovery_requests": 0,
+                  "repair_requests": 0,
+                  "fallback_requests": 0,
+                  "unclassified_attempts": 0,
+                  "admission_failures": 1,
+                  "connection_failures": 0,
+                  "structured_response_failures": 0,
+                  "timeout_failures": 0,
+                  "other_failures": 0,
+                  "unclassified_failures": 0,
+                  "dropped_records": 0,
+                  "invalid_records": 0,
+                  "collection_complete": false,
+                  "token_timing": {
+                    "input_tokens": {
+                      "total": null,
+                      "measured_requests": 0,
+                      "missing_requests": 1
+                    },
+                    "output_tokens": {
+                      "total": null,
+                      "measured_requests": 0,
+                      "missing_requests": 1
+                    },
+                    "total_tokens": {
+                      "total": null,
+                      "measured_requests": 0,
+                      "missing_requests": 1
+                    },
+                    "model_duration_ns": {
+                      "total": null,
+                      "measured_requests": 0,
+                      "missing_requests": 1
+                    },
+                    "load_duration_ns": {
+                      "total": null,
+                      "measured_requests": 0,
+                      "missing_requests": 1
+                    },
+                    "prefill_duration_ns": {
+                      "total": null,
+                      "measured_requests": 0,
+                      "missing_requests": 1
+                    },
+                    "generation_duration_ns": {
+                      "total": null,
+                      "measured_requests": 0,
+                      "missing_requests": 1
+                    },
+                    "application_duration_ns": {
+                      "total": 67186083,
+                      "measured_requests": 1,
+                      "missing_requests": 0
+                    },
+                    "generation_tokens_per_second": null,
+                    "generation_paired_requests": 0,
+                    "prefill_tokens_per_second": null,
+                    "prefill_paired_requests": 0
+                  },
+                  "breakdown": null,
+                  "resources": {
+                    "physical_memory_bytes": {
+                      "minimum": 8589934592,
+                      "maximum": 8589934592,
+                      "mean": 8589934592.0,
+                      "measured_requests": 1,
+                      "missing_requests": 0
+                    },
+                    "memory_free_percent": {
+                      "minimum": 20,
+                      "maximum": 20,
+                      "mean": 20.0,
+                      "measured_requests": 1,
+                      "missing_requests": 0
+                    },
+                    "loaded_model_count": {
+                      "minimum": 1,
+                      "maximum": 1,
+                      "mean": 1.0,
+                      "measured_requests": 1,
+                      "missing_requests": 0
+                    },
+                    "reported_model_size_bytes": {
+                      "minimum": 2318747565,
+                      "maximum": 2318747565,
+                      "mean": 2318747565.0,
+                      "measured_requests": 1,
+                      "missing_requests": 0
+                    },
+                    "reported_model_vram_bytes": {
+                      "minimum": 2318747565,
+                      "maximum": 2318747565,
+                      "mean": 2318747565.0,
+                      "measured_requests": 1,
+                      "missing_requests": 0
+                    },
+                    "logical_cpu_count": {
+                      "minimum": 6,
+                      "maximum": 6,
+                      "mean": 6.0,
+                      "measured_requests": 1,
+                      "missing_requests": 0
+                    },
+                    "process_cpu_duration_ns": {
+                      "total": 23681000,
+                      "measured_requests": 1,
+                      "missing_requests": 0
+                    },
+                    "resource_snapshot_requests": 1,
+                    "cpu_measurement_requests": 1
+                  }
+                }
+              }
+            ]
+          },
+          "resources": {
+            "physical_memory_bytes": {
+              "minimum": 8589934592,
+              "maximum": 8589934592,
+              "mean": 8589934592.0,
+              "measured_requests": 1,
+              "missing_requests": 0
+            },
+            "memory_free_percent": {
+              "minimum": 20,
+              "maximum": 20,
+              "mean": 20.0,
+              "measured_requests": 1,
+              "missing_requests": 0
+            },
+            "loaded_model_count": {
+              "minimum": 1,
+              "maximum": 1,
+              "mean": 1.0,
+              "measured_requests": 1,
+              "missing_requests": 0
+            },
+            "reported_model_size_bytes": {
+              "minimum": 2318747565,
+              "maximum": 2318747565,
+              "mean": 2318747565.0,
+              "measured_requests": 1,
+              "missing_requests": 0
+            },
+            "reported_model_vram_bytes": {
+              "minimum": 2318747565,
+              "maximum": 2318747565,
+              "mean": 2318747565.0,
+              "measured_requests": 1,
+              "missing_requests": 0
+            },
+            "logical_cpu_count": {
+              "minimum": 6,
+              "maximum": 6,
+              "mean": 6.0,
+              "measured_requests": 1,
+              "missing_requests": 0
+            },
+            "process_cpu_duration_ns": {
+              "total": 23681000,
+              "measured_requests": 1,
+              "missing_requests": 0
+            },
+            "resource_snapshot_requests": 1,
+            "cpu_measurement_requests": 1
+          }
+        }
+      },
+      "localization": {
+        "investigation": {
+          "findings": [
+            {
+              "code": "low_observed_free_memory",
+              "observed": 20,
+              "threshold": 25,
+              "unit": "percent",
+              "measured_requests": 1,
+              "total_requests": 1,
+              "partial_coverage": false
+            },
+            {
+              "code": "high_request_failure_fraction",
+              "observed": 1.0,
+              "threshold": 0.25,
+              "unit": "fraction",
+              "measured_requests": 1,
+              "total_requests": 1,
+              "partial_coverage": false
+            }
+          ],
+          "unavailable_checks": [
+            "slow_token_generation",
+            "high_input_token_consumption",
+            "high_model_loading_fraction"
+          ],
+          "collection_complete": true
+        },
+        "by_agent": [
+          {
+            "dimension": "agent",
+            "agent": "evidence",
+            "model": null,
+            "analysis": {
+              "findings": [
+                {
+                  "code": "low_observed_free_memory",
+                  "observed": 20,
+                  "threshold": 25,
+                  "unit": "percent",
+                  "measured_requests": 1,
+                  "total_requests": 1,
+                  "partial_coverage": false
+                },
+                {
+                  "code": "high_request_failure_fraction",
+                  "observed": 1.0,
+                  "threshold": 0.25,
+                  "unit": "fraction",
+                  "measured_requests": 1,
+                  "total_requests": 1,
+                  "partial_coverage": false
+                }
+              ],
+              "unavailable_checks": [
+                "slow_token_generation",
+                "high_input_token_consumption",
+                "high_model_loading_fraction"
+              ],
+              "collection_complete": true
+            }
+          }
+        ],
+        "by_model": [
+          {
+            "dimension": "model",
+            "agent": null,
+            "model": "qwen2.5:3b",
+            "analysis": {
+              "findings": [
+                {
+                  "code": "low_observed_free_memory",
+                  "observed": 20,
+                  "threshold": 25,
+                  "unit": "percent",
+                  "measured_requests": 1,
+                  "total_requests": 1,
+                  "partial_coverage": false
+                },
+                {
+                  "code": "high_request_failure_fraction",
+                  "observed": 1.0,
+                  "threshold": 0.25,
+                  "unit": "fraction",
+                  "measured_requests": 1,
+                  "total_requests": 1,
+                  "partial_coverage": false
+                }
+              ],
+              "unavailable_checks": [
+                "slow_token_generation",
+                "high_input_token_consumption",
+                "high_model_loading_fraction"
+              ],
+              "collection_complete": true
+            }
+          }
+        ],
+        "by_agent_model": [
+          {
+            "dimension": "agent_model",
+            "agent": "evidence",
+            "model": "qwen2.5:3b",
+            "analysis": {
+              "findings": [
+                {
+                  "code": "low_observed_free_memory",
+                  "observed": 20,
+                  "threshold": 25,
+                  "unit": "percent",
+                  "measured_requests": 1,
+                  "total_requests": 1,
+                  "partial_coverage": false
+                },
+                {
+                  "code": "high_request_failure_fraction",
+                  "observed": 1.0,
+                  "threshold": 0.25,
+                  "unit": "fraction",
+                  "measured_requests": 1,
+                  "total_requests": 1,
+                  "partial_coverage": false
+                }
+              ],
+              "unavailable_checks": [
+                "slow_token_generation",
+                "high_input_token_consumption",
+                "high_model_loading_fraction"
+              ],
+              "collection_complete": true
+            }
+          }
+        ],
+        "breakdown_available": true
+      },
+      "recommendations": {
+        "recommendations": [
+          {
+            "code": "review_memory_pressure",
+            "dimension": "investigation",
+            "agent": null,
+            "model": null,
+            "finding": {
+              "code": "low_observed_free_memory",
+              "observed": 20,
+              "threshold": 25,
+              "unit": "percent",
+              "measured_requests": 1,
+              "total_requests": 1,
+              "partial_coverage": false
+            },
+            "action": "Inspect resident models and host memory pressure before considering resource changes.",
+            "verification": "Repeat guarded requests and compare observed free memory and admission outcomes.",
+            "evidence_limitation": "Observed threshold crossing is not proof of root cause or future performance. Memory measurements are observations, not continuous peak memory measurements."
+          },
+          {
+            "code": "review_request_failures",
+            "dimension": "investigation",
+            "agent": null,
+            "model": null,
+            "finding": {
+              "code": "high_request_failure_fraction",
+              "observed": 1.0,
+              "threshold": 0.25,
+              "unit": "fraction",
+              "measured_requests": 1,
+              "total_requests": 1,
+              "partial_coverage": false
+            },
+            "action": "Inspect classified request failures before considering any retry or routing changes.",
+            "verification": "Repeat comparable requests and verify failure categories, completion and safety behaviour.",
+            "evidence_limitation": "Observed threshold crossing is not proof of root cause or future performance."
+          },
+          {
+            "code": "review_memory_pressure",
+            "dimension": "agent_model",
+            "agent": "evidence",
+            "model": "qwen2.5:3b",
+            "finding": {
+              "code": "low_observed_free_memory",
+              "observed": 20,
+              "threshold": 25,
+              "unit": "percent",
+              "measured_requests": 1,
+              "total_requests": 1,
+              "partial_coverage": false
+            },
+            "action": "Inspect resident models and host memory pressure before considering resource changes.",
+            "verification": "Repeat guarded requests and compare observed free memory and admission outcomes.",
+            "evidence_limitation": "Observed threshold crossing is not proof of root cause or future performance. Memory measurements are observations, not continuous peak memory measurements. Model identity refers to the configured model, not independently verified execution."
+          },
+          {
+            "code": "review_request_failures",
+            "dimension": "agent_model",
+            "agent": "evidence",
+            "model": "qwen2.5:3b",
+            "finding": {
+              "code": "high_request_failure_fraction",
+              "observed": 1.0,
+              "threshold": 0.25,
+              "unit": "fraction",
+              "measured_requests": 1,
+              "total_requests": 1,
+              "partial_coverage": false
+            },
+            "action": "Inspect classified request failures before considering any retry or routing changes.",
+            "verification": "Repeat comparable requests and verify failure categories, completion and safety behaviour.",
+            "evidence_limitation": "Observed threshold crossing is not proof of root cause or future performance. Model identity refers to the configured model, not independently verified execution."
+          }
+        ],
+        "collection_complete": true,
+        "breakdown_available": true,
+        "unavailable_checks": [
+          "slow_token_generation",
+          "high_input_token_consumption",
+          "high_model_loading_fraction"
+        ]
+      },
+      "error_type": null,
+      "external_elapsed_seconds": 0.070944
+    }
+  ],
+  "limitations": [
+    "One synthetic incident with three sequential executions.",
+    "Normal method return does not prove investigation success.",
+    "Completed request does not prove schema or semantic validity.",
+    "Model identities represent configured models.",
+    "Memory observations are not continuous peak measurements.",
+    "Process CPU excludes the separate Ollama process.",
+    "Cumulative request CPU can overlap.",
+    "Cold and warm model states are not experimentally controlled.",
+    "Threshold crossings do not establish root causes.",
+    "No causal performance improvement has been established."
+  ]
+}
