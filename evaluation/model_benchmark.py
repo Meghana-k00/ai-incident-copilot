@@ -617,8 +617,16 @@ def ollama_lifecycle_request(
     keep_alive,
     prompt: str = "",
     base_url: str = "http://localhost:11434",
+    *,
+    num_ctx: int | None = None,
 ) -> dict[str, Any]:
     """Execute an Ollama model lifecycle request."""
+
+    if num_ctx is None:
+        num_ctx = BENCHMARK_CONFIG["num_ctx"]
+
+    if type(num_ctx) is not int or not 1024 <= num_ctx <= 8192:
+        raise ValueError("Invalid lifecycle context size.")
 
     payload = {
         "model": model,
@@ -626,7 +634,7 @@ def ollama_lifecycle_request(
         "stream": False,
         "keep_alive": keep_alive,
         "options": {
-            "num_ctx": BENCHMARK_CONFIG["num_ctx"],
+            "num_ctx": num_ctx,
             "num_predict": 16,
             "temperature": 0,
             "seed": 42,
@@ -688,13 +696,18 @@ def unload_model(model: str) -> dict[str, Any]:
     )
 
 
-def warm_up_model(model: str) -> dict[str, Any]:
+def warm_up_model(
+    model: str,
+    *,
+    num_ctx: int | None = None,
+) -> dict[str, Any]:
     """Load and warm up a model before measured execution."""
 
     return ollama_lifecycle_request(
         model=model,
         keep_alive="30m",
         prompt="Reply with the word READY.",
+        **({"num_ctx": num_ctx} if num_ctx is not None else {}),
     )
 
 

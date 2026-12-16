@@ -2468,3 +2468,101 @@ No additional runtime dependencies or paid model services
 are required by this monitoring implementation.
 
 <!-- PERFORMANCE_MONITORING_END -->
+
+<!-- COMPARATIVE_MODEL_EVALUATION_START -->
+
+## Comparative Model Evaluation
+
+The project includes a controlled comparative evaluation framework for local language models across evidence, diagnosis and remediation agents.
+
+### Evaluation capabilities
+
+- Validated evaluation configuration and result contracts.
+- Evidence grounding and automated safety checks.
+- Reliability and performance aggregation.
+- Paired model comparison using identical case identities.
+- Sequential execution with resource admission controls.
+- Context-aware model warm-up and verified model cleanup.
+- Experimental recommendations without automatic model switching.
+
+### Benchmark configuration
+
+| Parameter | Configuration |
+|---|---|
+| Models | Qwen 2.5 1.5B and 3B |
+| Hardware | Apple Silicon, 8 GB RAM |
+| Dataset | 18 synthetic cases |
+| Repetitions | 3 |
+| Output token budget | 768 |
+| Temperature | 0 |
+| Seed | 42 |
+| Minimum observed free memory | 25% |
+| Retries, repair and fallback | Disabled |
+| Execution | Sequential |
+
+### Benchmark results
+
+| Metric | Result |
+|---|---:|
+| Planned records | 108 |
+| Recorded results | 80 |
+| Completed executions | 58 |
+| Failed executions | 16 |
+| Deterministic skips | 6 |
+| Missing records | 28 |
+| Recording coverage | 74.07% |
+| Structured response failures | 15 |
+| Resource admission failures | 1 |
+| Fully recorded pairs | 40 |
+| Jointly completed pairs | 24 |
+
+### Agent-specific model comparison
+
+| Agent | Model | Context | Completed | Failed | Median latency (s) | Median tokens/s |
+|---|---|---:|---:|---:|---:|---:|
+| evidence | qwen2.5:1.5b | 4096 | 15 | 3 | 4.4921 | 44.6205 |
+| evidence | qwen2.5:3b | 4096 | 12 | 6 | 7.3515 | 23.1045 |
+| diagnosis | qwen2.5:1.5b | 7168 | 15 | 3 | 5.3153 | 43.5098 |
+| diagnosis | qwen2.5:3b | 7168 | 15 | 3 | 10.9247 | 22.5418 |
+| remediation | qwen2.5:1.5b | 8192 | 1 | 0 | 4.6295 | 44.2388 |
+| remediation | qwen2.5:3b | 8192 | 0 | 1 | N/A | N/A |
+
+Performance measurements above describe completed executions only.
+
+### Experimental recommendations
+
+| Agent | Candidate | Status |
+|---|---|---|
+| evidence | qwen2.5:1.5b | experimental_candidate |
+| diagnosis | qwen2.5:1.5b | experimental_candidate |
+| remediation | Undecided | insufficient_coverage |
+
+The smaller model is an experimental candidate for evidence and diagnosis based on observed paired completion, latency and free-memory measurements.
+
+Remediation comparison remains incomplete. The benchmark stopped when the 3B model at an 8192-token context had 23% observed free memory, below the required 25% threshold.
+
+### Evaluation limitations
+
+- Incomplete remediation comparison.
+- Synthetic dataset and repeated case executions.
+- Repeated executions are not independent cases.
+- Independent semantic correctness not verified.
+- Automated checks do not establish usefulness.
+- Resource availability varies between executions.
+- Observed free memory is not peak memory usage.
+- Performance comparisons include jointly completed pairs only.
+- Admission failures excluded from paired model completion comparison.
+- Results apply to the tested hardware and configuration.
+- The benchmark is incomplete and is not production approval.
+- Automated grounding and safety checks are not independent semantic correctness assessments.
+- Production model configuration remains unchanged.
+
+### Evaluation artifacts
+
+- `evaluation/model_comparison.py`
+- `evaluation/model_benchmark.py`
+- `tests/test_model_comparison.py`
+- `evaluation/reports/agent_profile_comparative_evaluation.json`
+- `evaluation/reports/comparative_model_recommendations.json`
+
+<!-- COMPARATIVE_MODEL_EVALUATION_END -->

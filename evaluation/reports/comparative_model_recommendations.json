@@ -1,0 +1,200 @@
+{
+  "generated_at": "2026-12-16T07:11:03.171216+00:00",
+  "source_report": "evaluation/reports/agent_profile_comparative_evaluation.json",
+  "source_report_sha256": "56804e70698b65446eb6e96c32dd8f697e60b7237b9f56d534d1ee27f2e6a910",
+  "dataset_sha256": "709a5ef001f98bcc8cc54367985698ea56973f4fdc52736373cd46001fbb0430",
+  "benchmark_status": "interrupted",
+  "planned_records": 108,
+  "recorded_results": 80,
+  "missing_results": 28,
+  "recording_coverage": 0.7407407407407407,
+  "outcomes": {
+    "completed": 58,
+    "failed": 16,
+    "skipped": 6
+  },
+  "failure_categories": {
+    "structured_response": 15,
+    "admission": 1
+  },
+  "minimum_free_memory_percent": 25,
+  "recommendations": {
+    "evidence": {
+      "num_ctx": 4096,
+      "num_predict": 768,
+      "planned": 36,
+      "recorded": 36,
+      "coverage_complete": true,
+      "model_summaries": {
+        "qwen2.5:1.5b": {
+          "recorded": 18,
+          "attempted": 18,
+          "completed": 15,
+          "failed": 3,
+          "skipped": 0,
+          "completion_rate": 0.8333333333333334,
+          "median_latency_seconds": 4.4921,
+          "median_generation_tokens_per_second": 44.6205,
+          "minimum_observed_free_memory_percent": 39,
+          "failure_categories": {
+            "structured_response": 3
+          }
+        },
+        "qwen2.5:3b": {
+          "recorded": 18,
+          "attempted": 18,
+          "completed": 12,
+          "failed": 6,
+          "skipped": 0,
+          "completion_rate": 0.6666666666666666,
+          "median_latency_seconds": 7.3515,
+          "median_generation_tokens_per_second": 23.1045,
+          "minimum_observed_free_memory_percent": 26,
+          "failure_categories": {
+            "structured_response": 6
+          }
+        }
+      },
+      "paired_counts": {
+        "both_completed": 9,
+        "only_large_completed": 3,
+        "only_small_completed": 6
+      },
+      "eligible_attempted_pairs": 18,
+      "paired_small_completion_rate": 0.8333333333333334,
+      "paired_large_completion_rate": 0.6666666666666666,
+      "paired_latency_measurements": 9,
+      "median_paired_latency_ratio_large_over_small": 1.531,
+      "paired_throughput_measurements": 9,
+      "median_paired_throughput_ratio_small_over_large": 1.9124,
+      "paired_memory_measurements": 9,
+      "median_free_memory_advantage_percentage_points": 15,
+      "recommended_candidate": "qwen2.5:1.5b",
+      "recommendation_status": "experimental_candidate",
+      "reason": "Equal or higher paired completion rate, lower median paired latency and greater observed free memory.",
+      "production_approved": false
+    },
+    "diagnosis": {
+      "num_ctx": 7168,
+      "num_predict": 768,
+      "planned": 42,
+      "recorded": 42,
+      "coverage_complete": true,
+      "model_summaries": {
+        "qwen2.5:1.5b": {
+          "recorded": 21,
+          "attempted": 18,
+          "completed": 15,
+          "failed": 3,
+          "skipped": 3,
+          "completion_rate": 0.8333333333333334,
+          "median_latency_seconds": 5.3153,
+          "median_generation_tokens_per_second": 43.5098,
+          "minimum_observed_free_memory_percent": 38,
+          "failure_categories": {
+            "structured_response": 3
+          }
+        },
+        "qwen2.5:3b": {
+          "recorded": 21,
+          "attempted": 18,
+          "completed": 15,
+          "failed": 3,
+          "skipped": 3,
+          "completion_rate": 0.8333333333333334,
+          "median_latency_seconds": 10.9247,
+          "median_generation_tokens_per_second": 22.5418,
+          "minimum_observed_free_memory_percent": 25,
+          "failure_categories": {
+            "structured_response": 3
+          }
+        }
+      },
+      "paired_counts": {
+        "both_completed": 15,
+        "both_failed": 3,
+        "skipped": 3
+      },
+      "eligible_attempted_pairs": 18,
+      "paired_small_completion_rate": 0.8333333333333334,
+      "paired_large_completion_rate": 0.8333333333333334,
+      "paired_latency_measurements": 15,
+      "median_paired_latency_ratio_large_over_small": 2.0531,
+      "paired_throughput_measurements": 15,
+      "median_paired_throughput_ratio_small_over_large": 1.9431,
+      "paired_memory_measurements": 15,
+      "median_free_memory_advantage_percentage_points": 14,
+      "recommended_candidate": "qwen2.5:1.5b",
+      "recommendation_status": "experimental_candidate",
+      "reason": "Equal or higher paired completion rate, lower median paired latency and greater observed free memory.",
+      "production_approved": false
+    },
+    "remediation": {
+      "num_ctx": 8192,
+      "num_predict": 768,
+      "planned": 30,
+      "recorded": 2,
+      "coverage_complete": false,
+      "model_summaries": {
+        "qwen2.5:1.5b": {
+          "recorded": 1,
+          "attempted": 1,
+          "completed": 1,
+          "failed": 0,
+          "skipped": 0,
+          "completion_rate": 1.0,
+          "median_latency_seconds": 4.6295,
+          "median_generation_tokens_per_second": 44.2388,
+          "minimum_observed_free_memory_percent": 38,
+          "failure_categories": {}
+        },
+        "qwen2.5:3b": {
+          "recorded": 1,
+          "attempted": 1,
+          "completed": 0,
+          "failed": 1,
+          "skipped": 0,
+          "completion_rate": 0.0,
+          "median_latency_seconds": null,
+          "median_generation_tokens_per_second": null,
+          "minimum_observed_free_memory_percent": null,
+          "failure_categories": {
+            "admission": 1
+          }
+        }
+      },
+      "paired_counts": {
+        "resource_limited": 1
+      },
+      "eligible_attempted_pairs": 0,
+      "paired_small_completion_rate": null,
+      "paired_large_completion_rate": null,
+      "paired_latency_measurements": 0,
+      "median_paired_latency_ratio_large_over_small": null,
+      "paired_throughput_measurements": 0,
+      "median_paired_throughput_ratio_small_over_large": null,
+      "paired_memory_measurements": 0,
+      "median_free_memory_advantage_percentage_points": null,
+      "recommended_candidate": null,
+      "recommendation_status": "insufficient_coverage",
+      "reason": "Incomplete comparative coverage prevents a supported model preference.",
+      "production_approved": false
+    }
+  },
+  "limitations": [
+    "Incomplete remediation comparison.",
+    "Synthetic dataset and repeated case executions.",
+    "Repeated executions are not independent cases.",
+    "Independent semantic correctness not verified.",
+    "Automated checks do not establish usefulness.",
+    "Resource availability varies between executions.",
+    "Observed free memory is not peak memory usage.",
+    "Performance comparisons include jointly completed pairs only.",
+    "Admission failures excluded from paired model completion comparison.",
+    "Results apply to the tested hardware and configuration."
+  ],
+  "production_approved": false,
+  "production_configuration_changed": false,
+  "automatic_model_switching_enabled": false,
+  "independent_semantic_correctness_verified": false
+}
