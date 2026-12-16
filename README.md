@@ -2566,3 +2566,139 @@ Remediation comparison remains incomplete. The benchmark stopped when the 3B mod
 - `evaluation/reports/comparative_model_recommendations.json`
 
 <!-- COMPARATIVE_MODEL_EVALUATION_END -->
+
+<!-- ADVANCED_MODEL_ENGINEERING_START -->
+
+## Advanced Model Engineering — Final Integration
+
+The project integrates local LLM execution with
+resource-aware routing, bounded execution, structured
+response validation and performance monitoring.
+
+### Architecture capabilities
+
+- Local Ollama model execution.
+- Input token estimation and context budget validation.
+- Model capability and identity validation.
+- Static and experimental model routing policies.
+- Resource-aware inference admission.
+- Bounded and explicitly authorized model fallback.
+- Controlled structured response repair.
+- Agent memory and historical context integration.
+- Request-level performance and resource monitoring.
+- Comparative model evaluation and experimental recommendations.
+- Execution deadline and context isolation.
+
+### Final integration validation
+
+| Validation | Result |
+|---|---|
+| Architecture components inspected | 8 |
+| Integration entry points verified | 20/20 |
+| Configuration compatibility checks | 45/45 |
+| Agent profiles validated | 3/3 |
+| Targeted integration regression | 253 passed |
+| Component groups with candidate coverage | 9/9 |
+| Cross-component pairs with candidate coverage | 12/12 |
+| Failure and security test functions selected | 377 |
+| Failure and security regression batches | 3/3 passed |
+| Protective boundary groups with candidate coverage | 10/10 |
+| Last full regression baseline | 6719 passed, 2 xfailed |
+
+Static test discovery identifies candidate coverage
+and does not establish exhaustive integration or
+security assurance.
+
+### Final live validation
+
+Two bounded live validation attempts were performed
+using local Ollama models on Apple Silicon with 8 GB RAM.
+
+| Validation | Qwen 2.5 3B | Qwen 2.5 1.5B |
+|---|---|---|
+| Context budget | 8192 | 8192 |
+| Output budget | 768 | 768 |
+| Initial resource admission | Passed | Passed |
+| Post-warm-up admission | Blocked | Passed |
+| Investigation attempted | No | Yes |
+| Supervisor returned result | Not reached | Yes |
+| Completed inference requests | 0 | 0 |
+| Failed inference attempts | 0 | 1 |
+| Performance collection | Not reached | Complete |
+| Deadline restoration | Passed | Passed |
+| Model cleanup | Passed | Passed |
+
+The 3B validation stopped after model warm-up because
+the resource admission policy was not satisfied.
+
+The 1.5B validation returned a supervisor result
+after one inference admission failure. The observed
+free memory was 39 percent, but the precise rejection
+reason was not captured.
+
+The recorded request count represents an attempted
+request and does not independently establish that
+an HTTP request reached Ollama.
+
+The smaller-model run recorded no dropped or invalid
+performance records and no retry, repair, recovery
+or fallback requests.
+
+Performance report serialization, execution deadline
+restoration and model cleanup passed.
+
+Final live integration status: PARTIAL.
+
+Successful inference through the final integrated
+configuration was not demonstrated by these two runs.
+
+### Comparative evaluation conclusions
+
+- Planned benchmark records: 108.
+- Recorded benchmark results: 80.
+- Missing benchmark records: 28.
+- Recording coverage: 74.07 percent.
+- Completed executions: 58.
+- Failed executions: 16.
+- Deterministic skips: 6.
+- Fully recorded model pairs: 40.
+- Jointly completed model pairs: 24.
+
+Qwen 2.5 1.5B remains an experimental candidate
+for evidence and diagnosis agents.
+
+Remediation model selection remains unresolved
+because comparative coverage is incomplete.
+
+### Operational safeguards
+
+- Minimum free-memory threshold remains 25 percent.
+- Production model configuration remains unchanged.
+- Experimental recommendations are not automatically applied.
+- Structured repair and fallback require explicit authorization.
+- Resource admission failures must not bypass safety controls.
+- Successful supervisor return does not establish successful inference.
+
+### Known limitations
+
+- Final live inference validation remains incomplete.
+- The precise smaller-model admission failure requires diagnosis.
+- Comparative remediation coverage remains incomplete.
+- Independent semantic correctness has not been verified.
+- Automated grounding and schema checks do not establish usefulness.
+- Synthetic repeated cases are not independent observations.
+- Observed free memory is not peak memory consumption.
+- Concurrent execution and production-scale behaviour
+  have not been established by these final validation runs.
+- Production approval has not been granted.
+
+### Engineering status
+
+Advanced Model Engineering implementation and
+regression validation are complete subject to final
+regression confirmation.
+
+Live validation limitations remain explicitly open.
+No production deployment readiness claim is made.
+
+<!-- ADVANCED_MODEL_ENGINEERING_END -->
