@@ -3449,3 +3449,172 @@ comprehensive penetration testing or production
 deployment approval.
 
 <!-- PERSISTENT_STORAGE_NETWORKING_END -->
+
+<!-- CI_CD_PIPELINE_START -->
+
+## Continuous Integration and Delivery Readiness
+
+The project uses GitHub Actions to automatically
+validate Python application behavior and containerized
+deployment readiness.
+
+Workflow: `.github/workflows/tests.yml`
+
+### Pipeline Architecture
+
+    Repository push / pull request / manual trigger
+                         |
+                  GitHub Actions
+                         |
+              +----------+----------+
+              |                     |
+         Python CI              Docker CI
+              |                     |
+       Install dependencies    Compose validation
+       Dependency checks       Native image build
+       Syntax validation       Application startup
+       Full pytest suite       Runtime security
+       JUnit XML report        Database integrity
+       Artifact upload         Resource cleanup
+
+Both jobs run independently on GitHub-hosted Ubuntu
+runners. The pipeline validates deployment readiness;
+it does not automatically deploy to production.
+
+### Python Regression Job
+
+- Python 3.13 environment.
+- Dependency caching and integrity validation.
+- Python syntax validation.
+- Full pytest regression execution.
+- JUnit XML report generation.
+- Downloadable test report artifact.
+- Seven-day artifact retention.
+- Fifteen-minute job timeout.
+
+### Docker Deployment Validation Job
+
+- Native Linux architecture selection.
+- Validation of base, storage, secrets and combined
+  Docker Compose configurations.
+- Application image build and inspection.
+- Isolated application startup.
+- API readiness and runtime security validation.
+- Database integrity checks.
+- Failure diagnostics.
+- Temporary deployment cleanup.
+- Twenty-minute job timeout.
+
+The CI-specific architecture override preserves the
+existing local ARM64 deployment configuration.
+
+### CI Security Controls
+
+- Repository permissions restricted to contents: read.
+- Checkout credential persistence disabled.
+- Official GitHub Actions pinned to full commit SHAs.
+- Concurrency cancellation for superseded runs.
+- Explicit job execution timeouts.
+- Synthetic reviewer credentials for CI validation.
+- No repository secret references in the workflow.
+- No deliberate test failure suppression.
+- Existing application network isolation preserved.
+- No live Ollama inference required by CI.
+
+### Pinned GitHub Actions
+
+| Action | Version | Runtime |
+| --- | --- | --- |
+| actions/checkout | v7.0.1 | Node.js 24 |
+| actions/setup-python | v7.1.0 | Node.js 24 |
+| actions/upload-artifact | v7.0.2 | Node.js 24 |
+
+Three official actions are used across four immutable
+action references.
+
+Action release references and declared input
+compatibility were validated before upgrading.
+
+### Regression Validation Evidence
+
+| Environment | Passed | Expected failures | Duration |
+| --- | ---: | ---: | ---: |
+| Native macOS | 6762 | 2 | 36.87s |
+| Local Linux ARM64 container | 6762 | 2 | 63.36s |
+| GitHub-hosted Ubuntu, run 26 | 6762 | 2 | 68.02s |
+
+The downloaded JUnit artifact from run 26 contained:
+
+- 6764 total test cases.
+- 6762 passing test cases.
+- Two expected failures classified as pytest.xfail.
+- Zero unexpected failures.
+- Zero execution errors.
+
+Execution durations are observational and are not
+controlled hardware performance comparisons.
+
+### Local Docker CI Evidence
+
+- Seven executable Docker validation steps passed.
+- All four Compose configurations validated.
+- Native ARM64 CI image build succeeded.
+- Application startup and runtime validation passed.
+- Existing application image preserved.
+- All tracked project files preserved.
+- Targeted cleanup found no remaining temporary
+  CI containers, volumes, networks or image tags.
+
+An initial global Docker inventory comparison
+reported a mismatch. Its cause was not established.
+Subsequent targeted cleanup verification passed.
+
+### Remote GitHub Actions Evidence
+
+Initial secure workflow:
+
+- Run: 26.
+- Commit: 88ec54a32143a4e6be07fc5154d4078d93ad35a7.
+- Both CI jobs successful.
+- Total workflow duration: 112 seconds.
+- JUnit artifact uploaded and contents validated.
+- Two Node.js 20 deprecation warnings observed.
+
+Upgraded Node.js 24 workflow:
+
+- Run: 27.
+- Commit: 79ecc4904415fb22af77406f0f44ca396582bacf.
+- Both CI jobs successful.
+- Total workflow duration: 79 seconds.
+- JUnit artifact uploaded successfully.
+- No deprecation warnings visible in the run summary.
+- Existing workflow commands and security controls
+  preserved during the action upgrade.
+
+Exact JUnit test counts were independently checked
+for the downloaded run 26 artifact. The run 27
+artifact upload and successful jobs were confirmed
+from the GitHub Actions summary; its downloaded
+XML contents were not separately revalidated.
+
+### Operational Limitations
+
+- CI success does not constitute production approval.
+- Automatic production deployment is not configured.
+- Connected container-to-Ollama inference is deferred.
+- Comprehensive supply chain vulnerability auditing
+  has not been established.
+- Transitive dependency locking and base-image digest
+  pinning remain future hardening opportunities.
+- Branch protection and mandatory merge checks have
+  not been independently verified.
+- Remote artifact provenance was not cryptographically
+  authenticated by the local XML validation script.
+
+### GitHub Actions
+
+Workflow execution history:
+
+https://github.com/Meghana-k00/ai-incident-copilot/actions
+
+<!-- CI_CD_PIPELINE_END -->
