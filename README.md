@@ -2832,3 +2832,181 @@ Existing AI admission, routing, approval and safety
 controls were not modified during containerization.
 
 <!-- APPLICATION_CONTAINERIZATION_END -->
+
+<!-- DOCKER_COMPOSE_START -->
+
+## Docker Compose and Service Orchestration
+
+The application supports declarative local service
+orchestration through compose.yaml.
+
+The initial architecture uses one application service
+with embedded SQLite and ChromaDB storage. Native macOS
+Ollama integration remains a separate deployment concern.
+
+### Service configuration
+
+| Setting | Configuration |
+| --- | --- |
+| Service | api |
+| Image | ai-incident-copilot:local-dev |
+| Platform | linux/arm64 |
+| Pull policy | never |
+| Runtime user | 10001:10001 |
+| Container init | Enabled |
+| Network mode | none |
+| Memory limit | 1 GiB |
+| CPU limit | 1 core |
+| Process limit | 128 |
+| Linux capabilities | ALL dropped |
+| No new privileges | Enabled |
+| Restart policy | no |
+| Shutdown grace period | 15 seconds |
+| Published ports | None |
+| External storage mounts | None |
+
+### Service management
+
+Build the application image if it is not available:
+
+    docker build --platform linux/arm64 -t ai-incident-copilot:local-dev .
+
+Validate the Compose configuration:
+
+    docker compose config --quiet
+
+Start the application:
+
+    docker compose up -d --no-build --pull never
+
+Inspect service status:
+
+    docker compose ps
+
+Inspect application logs:
+
+    docker compose logs api
+
+Validate the internal API:
+
+    docker compose exec -T api python -c "import urllib.request; print(urllib.request.urlopen('http://127.0.0.1:8000/openapi.json').status)"
+
+Stop the existing service:
+
+    docker compose stop
+
+Start the existing container:
+
+    docker compose start
+
+Restart the existing container:
+
+    docker compose restart
+
+Recreate the application container:
+
+    docker compose up -d --force-recreate --no-build --pull never
+
+Remove the application container:
+
+    docker compose down
+
+Container recreation and removal discard temporary
+application data. Persistent storage is not configured.
+
+### Orchestration validation results
+
+| Validation stage | Checks passed |
+| --- | ---: |
+| Environment preflight | 14/14 |
+| Compose implementation | 28/28 |
+| Security configuration | 36/36 |
+| Service startup | 32/32 |
+| Lifecycle and resources | 41/41 |
+| Cumulative validation checks | 151/151 |
+
+These are cumulative validation checks rather than
+151 independent security or reliability tests.
+
+### Validated environment
+
+- Docker Compose version: 5.6.0.
+- Docker Engine version: 29.8.2.
+- Linux ARM64 container architecture.
+- Docker VM memory: 3.82 GiB.
+- Existing validated application image reused.
+
+### Service startup validation
+
+- FastAPI application lifespan completion.
+- OpenAPI schema availability.
+- Incidents read endpoint availability.
+- Swagger documentation endpoint availability.
+- Non-root runtime identity.
+- Linux capability restrictions.
+- Kernel no-new-privileges enforcement.
+- Active seccomp filtering.
+- Application storage access.
+- Graceful shutdown and project cleanup.
+
+Observed Compose startup readiness: 2.67 seconds.
+Total startup validation duration: 3.67 seconds.
+
+### Lifecycle validation
+
+| Operation | Result | Readiness time |
+| --- | --- | ---: |
+| Initial startup | PASS | 2.44 seconds |
+| Stop | PASS | Not measured |
+| Start | PASS | 2.17 seconds |
+| Restart | PASS | 1.59 seconds |
+| Recreate | PASS | 2.39 seconds |
+
+Container identity was preserved during start and
+restart. Recreation produced a new container and
+removed the previous container.
+
+API readiness, configured resource limits and security
+configuration were validated across startup scenarios.
+
+Total lifecycle validation duration: 10.83 seconds.
+
+### Observed resource consumption
+
+| Resource | Observed snapshot |
+| --- | --- |
+| CPU usage | 0.21% |
+| Memory usage | 101.1 MiB |
+| Memory limit | 1 GiB |
+| Memory utilization | 9.88% |
+| Process count | 16 |
+| Process limit | 128 |
+
+These measurements represent a lightweight local API
+workload snapshot. They do not establish peak resource
+consumption, inference performance or production capacity.
+
+### Security and deployment boundaries
+
+- No external network access is configured.
+- No host ports or external storage mounts are configured.
+- The service uses a non-root runtime user.
+- Linux capabilities and privilege escalation are restricted.
+- Temporary validation projects were removed.
+- Existing AI safety controls remain unchanged.
+- No fresh model inference was performed.
+
+### Known limitations
+
+- Persistent application storage remains unverified.
+- The application root filesystem remains writable.
+- Hardened read-only application startup remains pending.
+- Native host Ollama connectivity remains unverified.
+- Linux-compatible guarded runtime discovery remains pending.
+- Previous live model admission limitations remain open.
+- Automated health checks and recovery remain pending.
+- Environment and secret management remain pending.
+- Comprehensive vulnerability and secret scanning remain pending.
+- Production deployment and security approval are not established.
+
+<!-- DOCKER_COMPOSE_END -->
