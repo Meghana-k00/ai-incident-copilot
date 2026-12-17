@@ -3010,3 +3010,202 @@ consumption, inference performance or production capacity.
 - Production deployment and security approval are not established.
 
 <!-- DOCKER_COMPOSE_END -->
+
+<!-- ENVIRONMENT_SECRETS_START -->
+
+## Environment Configuration and Secrets Management
+
+The application separates deployment configuration from
+application logic and supports file-based reviewer authentication
+without embedding credentials in source code or container images.
+
+### Configuration inventory
+
+| Setting | Purpose |
+|---|---|
+| APPROVAL_API_TOKEN | Legacy environment-based bearer token |
+| APPROVAL_API_TOKEN_FILE | Alternative token file path |
+| APPROVAL_REVIEWER_ID | Configured reviewer identity |
+| APPROVAL_REVIEWER_ROLE | Configured authorization role |
+| APPROVAL_CHECKPOINT_DB | Optional approval checkpoint database path |
+| APPROVAL_SECRET_FILE | Host secret path used by Compose interpolation |
+
+The `.env.example` file provides an unpopulated configuration
+template. It is documentation for configuration, not an automatic
+environment loader.
+
+The existing checkpoint database default remains unchanged.
+
+### Secure secret resolution
+
+Reviewer authentication supports either the legacy environment
+token or a configured secret file.
+
+The implementation includes:
+
+- Rejection of conflicting token sources.
+- Bounded secret file reading.
+- Rejection of invalid secret content.
+- Rejection of missing and unreadable files.
+- Rejection of non-regular files.
+- Rejection of final-component symbolic links.
+- Constant-time bearer token comparison.
+- Existing reviewer authorization checks.
+- Redacted authentication configuration errors.
+- Secret resolution on subsequent requests without token caching.
+
+File-based token updates were validated at the application level.
+Atomic replacement of a host file may require container recreation
+because a file-backed mount can retain the original file reference.
+
+### Sensitive file protection
+
+Git ignore rules protect environment files, secret directories
+and selected private key and certificate file extensions.
+
+Docker build-context exclusions prevent selected sensitive files
+from being copied into the application image.
+
+Eight synthetic sensitive-file probes were excluded successfully
+during the validated application image rebuild.
+
+The safe environment template remains trackable.
+Real credentials must never be committed or embedded in images.
+
+### Optional Docker Compose secret integration
+
+The default isolated deployment remains unchanged.
+
+The optional `compose.secrets.yaml` override configures a
+file-backed Compose secret at:
+
+    /run/secrets/approval_api_token
+
+The application receives the secret file path rather than the
+raw bearer token through its container environment.
+
+For a local secret-enabled deployment, first provision a protected
+secret file outside version control. Configure the following
+non-secret settings using the actual file path and reviewer identity:
+
+    export APPROVAL_SECRET_FILE=/absolute/path/to/protected/token.txt
+    export APPROVAL_REVIEWER_ID=local-reviewer
+    export APPROVAL_REVIEWER_ROLE=reviewer
+
+The secret file must be readable by the intended container user.
+Restrictive host permissions of 0600 were validated on the
+development MacBook with Docker Desktop.
+
+Validate the merged configuration:
+
+    docker compose --env-file /dev/null -f compose.yaml -f compose.secrets.yaml config --quiet
+
+Start the isolated secret-enabled deployment:
+
+    docker compose --env-file /dev/null -f compose.yaml -f compose.secrets.yaml up -d --no-build --pull never
+
+Remove the deployment when finished:
+
+    docker compose --env-file /dev/null -f compose.yaml -f compose.secrets.yaml down
+
+These commands assume the validated local application image
+has already been built and the required settings are configured.
+
+### Preserved container security controls
+
+- Non-root application user and group: 10001.
+- Network mode: none.
+- No published host ports.
+- Memory limit: 1 GiB.
+- CPU limit: 1.
+- Process limit: 128.
+- All Linux capabilities dropped.
+- No-new-privileges enabled.
+- Read-only secret mount.
+
+The runtime secret mount was readable by UID 10001 and
+had observed permissions of 0600.
+
+The mounted secret could not be opened for writing.
+
+### HTTP authentication behavior
+
+The read-only pending approvals endpoint was validated through
+the running FastAPI application.
+
+| Scenario | Expected HTTP status |
+|---|---:|
+| Valid reviewer credentials | 200 |
+| Missing or invalid bearer token | 401 |
+| Valid token with unauthorized role | 403 |
+| Missing authentication configuration | 503 |
+
+Three sequential isolated deployment configurations were tested:
+reviewer, unauthorized role and unconfigured authentication.
+
+Twelve HTTP requests were validated successfully.
+No synthetic token was observed in the checked authenticated
+HTTP response bodies or application logs.
+
+No approval decisions were executed.
+
+### Validation evidence
+
+| Validation stage | Passed checks or cases |
+|---|---:|
+| Configuration inventory audit | 7 |
+| Environment configuration implementation | 32 |
+| Targeted secret management test cases | 43 |
+| Compose secret configuration | 55 |
+| Secure application image build | 37 |
+| Runtime secret mount validation | 49 |
+| HTTP authentication integration | 89 |
+| Consolidated configuration security regression | 50 |
+| Cumulative validation total | 362 |
+
+The cumulative count includes overlapping checks and test cases.
+It is not a count of independent security tests.
+
+Additional observed results:
+
+- Full regression: 6762 passed, 2 expected failures.
+- New passing test cases: 43.
+- New test functions: 19.
+- Validated image architecture: Linux ARM64.
+- Reported application image size: 898.22 MB.
+- Observed image rebuild duration: 3.56 seconds.
+- Mean HTTP integration startup duration: 2.18 seconds.
+- Runtime secret mount validation duration: 3.28 seconds.
+- HTTP authentication integration duration: 9.18 seconds.
+- Consolidated security regression duration: 36.65 seconds.
+- New application dependencies: none.
+- Existing AI safety controls: unchanged.
+
+### Deployment limitations
+
+This is a validated local development configuration,
+not a production deployment approval.
+
+Local Docker Compose secrets use file-backed mounts.
+They are not an encrypted secret vault or a managed
+enterprise secrets service.
+
+Filename protection and synthetic exclusion probes do not
+constitute comprehensive credential or image-layer scanning.
+
+Secret access by privileged host administrators is outside
+the protection established by these tests.
+
+Observed file ownership mapping is specific to the tested
+Docker Desktop environment and requires validation on other hosts.
+
+The deployment remains network-isolated and does not expose
+a host HTTP port. Live Ollama inference inside this deployment
+has not been established.
+
+Persistent storage, deployment networking, CI/CD and additional
+infrastructure hardening are addressed in subsequent stages.
+
+No production security approval has been established.
+
+<!-- ENVIRONMENT_SECRETS_END -->

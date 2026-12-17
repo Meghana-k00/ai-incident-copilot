@@ -30,3 +30,12 @@
 **/*.sqlite3-*
 **/*.log
 **/.DS_Store
+
+# Additional secret file protection
+**/secrets/
+**/.env
+**/.env.*
+**/*.pem
+**/*.key
+**/*.p12
+**/*.pfx
