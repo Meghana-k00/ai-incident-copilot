@@ -1,0 +1,32 @@
+# Deny files by default.
+**
+
+# Explicit application build inputs.
+!Dockerfile
+!.dockerignore
+!requirements.txt
+!src/
+!src/**
+!docs/
+!docs/**
+
+# Exclude sensitive and generated files inside allowed directories.
+**/__pycache__/
+**/*.pyc
+**/*.pyo
+**/.pytest_cache/
+**/.env
+**/.env.*
+**/.git/
+**/*.pem
+**/*.key
+**/*.p12
+**/*.pfx
+**/*.db
+**/*.db-*
+**/*.sqlite
+**/*.sqlite-*
+**/*.sqlite3
+**/*.sqlite3-*
+**/*.log
+**/.DS_Store

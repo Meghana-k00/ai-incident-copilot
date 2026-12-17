@@ -2702,3 +2702,133 @@ Live validation limitations remain explicitly open.
 No production deployment readiness claim is made.
 
 <!-- ADVANCED_MODEL_ENGINEERING_END -->
+
+<!-- APPLICATION_CONTAINERIZATION_START -->
+
+## AI Application Containerization
+
+AI Incident Copilot supports initial local Docker
+deployment on Linux ARM64.
+
+### Deployment architecture
+
+- Docker Desktop on Apple Silicon macOS.
+- Debian-based Python 3.13 slim image.
+- FastAPI and Uvicorn inside the container.
+- SQLite and ChromaDB application storage.
+- Non-root application user: UID/GID 10001.
+- Native macOS Ollama integration planned separately.
+
+### Build the application image
+
+    docker build --platform linux/arm64 -t ai-incident-copilot:local-dev .
+
+The Dockerfile installs pinned requirements and runs
+pip check to validate dependency consistency.
+
+The default-deny .dockerignore excludes selected
+sensitive files and generated artifacts.
+
+### Isolated application startup
+
+    docker run --rm --name incident-copilot-local --network none --memory 1024m --cpus 1 --cap-drop ALL --security-opt no-new-privileges:true ai-incident-copilot:local-dev
+
+Validate the internal API from another terminal:
+
+    docker exec incident-copilot-local python -c "import urllib.request; print(urllib.request.urlopen('http://127.0.0.1:8000/openapi.json').status)"
+
+Stop the temporary container:
+
+    docker stop incident-copilot-local
+
+This example uses temporary container storage and
+does not retain incident records after removal.
+
+### Containerization validation results
+
+| Validation stage | Checks passed |
+| --- | ---: |
+| Dockerfile static configuration | 17/17 |
+| Application image build | 17/17 |
+| Application startup and API | 24/24 |
+| Container security validation | 34/34 |
+| Cumulative validation checks | 92/92 |
+
+These are cumulative validation checks, not independent
+security tests.
+
+### Observed local measurements
+
+- Architecture: Linux ARM64.
+- Python runtime: 3.13.18.
+- Pinned dependencies verified: 10/10.
+- Application source files packaged: 36.
+- Image size: 898.22 MB.
+- Image build time: 55.19 seconds.
+- Application startup time: 3.14 seconds.
+- Total startup validation: 3.90 seconds.
+- Security validation: 0.69 seconds.
+
+These are local development measurements, not
+production performance guarantees.
+
+### Application startup verification
+
+- FastAPI lifespan initialization.
+- SQLite database initialization.
+- Advanced incident retriever initialization.
+- Approval workflow initialization.
+- OpenAPI schema availability.
+- Incidents read endpoint.
+- Swagger documentation endpoint.
+- Graceful shutdown.
+- Temporary container cleanup.
+
+### Container security verification
+
+A separate lightweight runtime probe verified:
+
+- Non-root user and group identity.
+- Read-only root filesystem.
+- Protected application filesystem writes.
+- Authorized temporary storage writes.
+- Dropped Linux capabilities.
+- Kernel no-new-privileges enforcement.
+- Active seccomp filtering.
+- CPU, memory and process count limits.
+- No published host ports or host bind mounts.
+- Docker socket not exposed.
+- Selected sensitive file patterns absent.
+- Network interface and routing restrictions.
+
+Network isolation was validated using actual
+interface state, routing tables and socket behavior.
+
+All nine additional tunnel interfaces were down.
+Only the loopback interface was active.
+External IPv4 and IPv6 connection probes returned
+network-unreachable errors.
+
+### Known limitations
+
+- Host Ollama connectivity remains unverified.
+- macOS-specific resource discovery requires a
+  compatible deployment architecture.
+- Previous live model admission limitations remain open.
+- No fresh Ollama inference was performed.
+- Application database persistence remains unverified.
+- Hardened FastAPI startup with a read-only root
+  filesystem remains unverified.
+- Dependency vulnerability scanning remains pending.
+- Comprehensive secret scanning remains pending.
+- Image layer inspection remains pending.
+- The Python base image is not digest-pinned.
+- Transitive dependencies are not fully locked.
+- Docker Compose orchestration remains pending.
+- Production deployment and security approval
+  are not established.
+
+Existing AI admission, routing, approval and safety
+controls were not modified during containerization.
+
+<!-- APPLICATION_CONTAINERIZATION_END -->
