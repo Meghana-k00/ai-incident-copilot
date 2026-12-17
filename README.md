@@ -3209,3 +3209,243 @@ infrastructure hardening are addressed in subsequent stages.
 No production security approval has been established.
 
 <!-- ENVIRONMENT_SECRETS_END -->
+
+<!-- PERSISTENT_STORAGE_NETWORKING_START -->
+
+## Persistent Storage and Network Isolation
+
+The Docker deployment supports optional persistent
+application storage while retaining its default
+network-isolated configuration.
+
+### Storage architecture
+
+The optional `compose.storage.yaml` override mounts
+a project-scoped Docker named volume at `/app/data`.
+
+| Component | Persistent location |
+|---|---|
+| Incident records | `/app/data/incidents.db` |
+| Approval checkpoints | `/app/data/approval_checkpoints.sqlite` |
+| ChromaDB knowledge | `/app/data/chroma_db` |
+
+The volume uses the local Docker volume driver.
+The application continues to run as UID/GID 10001.
+
+The storage override does not change the application
+image, resource limits, network isolation, or
+existing AI safety controls.
+
+### Starting the persistent deployment
+
+    docker compose --env-file /dev/null -p incident-local \
+      -f compose.yaml -f compose.storage.yaml \
+      up -d --no-build --pull never
+
+Inspect the application internally:
+
+    docker compose --env-file /dev/null -p incident-local \
+      -f compose.yaml -f compose.storage.yaml \
+      exec api python -c "import urllib.request; print(urllib.request.urlopen('http://127.0.0.1:8000/incidents').read().decode())"
+
+Stop and remove the application container while
+retaining its named volume:
+
+    docker compose --env-file /dev/null -p incident-local \
+      -f compose.yaml -f compose.storage.yaml down
+
+Use the same Compose project name when recreating
+the application to retain the same named volume.
+
+Do not add `--volumes` to the down command unless
+permanent deletion of the project's stored data
+is intended.
+
+### Storage and secrets interoperability
+
+The storage override is compatible with
+`compose.secrets.yaml`.
+
+The combined deployment uses two distinct mounts:
+
+- A read-write named volume at `/app/data`.
+- A read-only reviewer token file at
+  `/run/secrets/approval_api_token`.
+
+Configure the required reviewer environment
+variables and secret file path as described in
+the environment and secrets documentation before
+enabling the secrets override.
+
+The base, storage-only, secrets-only, and combined
+Compose configurations were validated.
+
+### Persistence and recovery validation
+
+| Validation | Checks passed |
+|---|---:|
+| Incident persistence | 57 |
+| Approval checkpoint persistence | 60 |
+| ChromaDB persistence | 71 |
+| Integrated persistence | 92 |
+| Offline backup and restore | 55 |
+| Total | 335 |
+
+Synthetic incident records, pending LangGraph
+checkpoints, and ChromaDB documents with explicit
+test vectors were preserved across graceful
+container replacement.
+
+The backup and restore experiment used a stopped
+source deployment, a compressed archive, and an
+independent target volume.
+
+Observed backup results:
+
+| Measurement | Result |
+|---|---:|
+| Files archived | 7 |
+| Original file bytes | 277844 |
+| Compressed archive bytes | 14670 |
+| Size reduction | 94.72% |
+| Backup duration | 0.63 seconds |
+| Restore duration | 0.51 seconds |
+
+Restored files were checked against the source
+manifest, including file hashes and metadata.
+Database integrity and restored application
+state were verified.
+
+These experiments used disposable synthetic data.
+They did not migrate existing host databases,
+establish cross-database transactional consistency,
+or validate crash recovery, offsite backup,
+encrypted backup storage, or disaster recovery.
+
+ChromaDB persistence was validated using explicit
+synthetic vectors rather than live embedding calls.
+Pending checkpoint persistence does not establish
+end-to-end approval execution or resume reliability.
+
+### Networking architecture decision
+
+The default Compose configuration retains:
+
+    network_mode: none
+
+No application host ports are published.
+
+Native Ollama remains on macOS. Connected
+container inference is deliberately deferred.
+
+| Connectivity experiment | Result |
+|---|---|
+| Standard bridge | Synthetic host gateway reachable |
+| Internal bridge | Host gateway unreachable |
+| Unix domain socket | Host socket unavailable in container |
+
+A standard bridge established synthetic
+host connectivity but did not establish
+destination-level egress enforcement.
+
+The internal bridge had no observed external
+IPv4 or IPv6 route, but also blocked the
+required host gateway connection.
+
+The Unix socket experiment succeeded natively
+on macOS but did not provide a usable socket
+through the tested Docker Desktop shared
+filesystem configuration.
+
+These findings describe the tested local
+environment, not every Docker configuration.
+
+### Runtime admission compatibility
+
+The application runs inside a Linux ARM64
+container, while the existing runtime snapshot
+provider requires native macOS.
+
+The containerized provider rejected Linux with:
+
+    RuntimeDiscoveryError:
+    macOS runtime provider requires Darwin.
+
+No external operation was attempted during
+that provider validation.
+
+Existing localhost restrictions, model identity
+validation, runtime admission, context budgets,
+and execution safety controls remain unchanged.
+
+A future connected deployment requires a verified
+host-side resource admission mechanism and a
+restricted, authenticated communication channel.
+
+### Integrated security validation
+
+The isolated application was validated with
+persistent storage enabled.
+
+Observed controls included:
+
+- Non-root execution as UID/GID 10001.
+- Zero effective, permitted, and bounding capabilities.
+- Active no-new-privileges and seccomp filtering.
+- Only the loopback network interface active.
+- No default IPv4 route.
+- No route to the tested external IPv4/IPv6 addresses.
+- No published host ports or Docker socket.
+- Writable persistent data and protected source files.
+- Graceful application shutdown.
+
+The combined storage and secrets deployment
+also passed synthetic authentication and
+database integrity checks.
+
+### Final validation evidence
+
+| Validation stage | Successful checks |
+|---|---:|
+| Storage and networking audit | 12 |
+| Persistent volume implementation | 95 |
+| Persistence and recovery | 335 |
+| Networking compatibility audit | 23 |
+| Network safety boundary inspection | 9 |
+| Connectivity feasibility | 114 |
+| Runtime admission compatibility | 16 |
+| Integrated network security | 47 |
+| Consolidated integration | 85 |
+| Cumulative successful checks | 736 |
+
+The cumulative count includes overlapping
+validation checks. It is not a count of
+independent automated Python tests.
+
+Final consolidated integration results:
+
+- Python regression: 6762 passed, 2 xfailed.
+- Regression duration: 33.11 seconds.
+- Compose configurations: 4 of 4 validated.
+- Combined application startup: 2.2 seconds.
+- HTTP status checks: 4 of 4 passed.
+- Database integrity: 3 of 3 passed.
+- No new Python dependencies or tests required.
+- No fresh model inference during container validation.
+- No changes to existing AI safety controls.
+
+### Deployment limitations
+
+The current deployment supports isolated API,
+storage, checkpoint, and authentication workflows.
+
+Connected container inference, native host
+resource admission integration, and destination-level
+egress enforcement have not been established.
+
+The earlier live model admission issue remains
+unresolved. The validation does not constitute
+comprehensive penetration testing or production
+deployment approval.
+
+<!-- PERSISTENT_STORAGE_NETWORKING_END -->

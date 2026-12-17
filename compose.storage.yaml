@@ -1,0 +1,8 @@
+services:
+  api:
+    volumes:
+      - incident_data:/app/data
+
+volumes:
+  incident_data:
+    driver: local
