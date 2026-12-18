@@ -209,7 +209,7 @@ jobs:
             --cap-drop ALL \
             --security-opt no-new-privileges:true \
             --entrypoint python \
-            "$CI_IMAGE" -m pip check
+            "$CI_IMAGE" -c "import importlib.util; assert importlib.util.find_spec('pip') is None, 'pip must not be installed in the hardened runtime'; print('Runtime pip absence validated')"
 
       - name: Start isolated application
         shell: bash
