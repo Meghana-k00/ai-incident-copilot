@@ -3954,3 +3954,104 @@ Final verified regression coverage:
 The documented reliability limitations remain applicable.
 
 <!-- HEALTH_RELIABILITY_END -->
+
+## Container Security and Release Engineering
+
+The AI Incident Copilot implements a hardened Docker runtime,
+secure dependency management, automated CI validation and
+controlled local image promotion.
+
+### Container Security
+
+- SHA-256 digest-pinned Python base image.
+- Targeted OS security updates with minimum version enforcement.
+- Multi-stage Docker build separating dependency installation
+  from application execution.
+- Hash-verified Python dependency locking.
+- Binary-only dependency installation.
+- Builder-stage dependency compatibility validation.
+- Pip-free runtime image to reduce the attack surface.
+- Non-root execution using UID and GID 10001.
+- Optional read-only root filesystem.
+- Restricted temporary filesystem with noexec, nosuid and nodev.
+- File-based approval authentication secrets.
+- Persistent application storage separated from the root filesystem.
+
+### Security Validation
+
+| Validation | Result |
+|---|---|
+| Security recovery | 26/26 checks passed |
+| Integrated security | 41/41 checks passed |
+| Security regression | 22/22 checks passed |
+| Python regression | 6,825 passed, 2 expected failures |
+| Unexpected test failures | 0 |
+| Remote GitHub Actions CI | 2/2 jobs passed |
+| Promotion readiness | 11/11 checks passed |
+| Candidate source verification | 44/44 files matched |
+| Post-promotion runtime validation | 16/16 checks passed |
+
+### Secure Deployment Configuration
+
+The security-hardened deployment combines:
+
+- `compose.yaml` — base application configuration.
+- `compose.storage.yaml` — persistent storage configuration.
+- `compose.secrets.yaml` — file-based secret configuration.
+- `compose.security.yaml` — filesystem hardening.
+
+Required environment variables:
+
+- `APPROVAL_SECRET_FILE`
+- `APPROVAL_REVIEWER_ID`
+- `APPROVAL_REVIEWER_ROLE`
+
+Supply authorized reviewer values and a securely managed
+secret file before starting the application.
+
+Validate the combined configuration:
+
+```bash
+docker compose \
+  -f compose.yaml \
+  -f compose.storage.yaml \
+  -f compose.secrets.yaml \
+  -f compose.security.yaml \
+  config --quiet
+```
+
+### Controlled Image Promotion
+
+The validated security candidate was promoted to the local
+stable image without rebuilding or deleting existing images.
+
+| Image | Local image ID |
+|---|---|
+| Promoted stable image | `4a764319d20e` |
+| Previous stable image | `e31f9a389b0b` |
+
+The previous stable image is preserved under:
+
+`ai-incident-copilot:pre-security-e31f9a389b0b`
+
+### Rollback Procedure
+
+If rollback is required, stop the affected deployment safely,
+verify the rollback image and restore the previous stable tag:
+
+```bash
+docker tag \
+  ai-incident-copilot:pre-security-e31f9a389b0b \
+  ai-incident-copilot:local-dev
+```
+
+Review configuration compatibility before restarting.
+Retagging alone does not replace running containers.
+
+### Validation Scope
+
+The security milestone covers local container hardening,
+automated CI validation, isolated runtime testing and controlled
+local image promotion. It does not represent an independent
+security certification, complete build provenance verification
+or live production deployment.
