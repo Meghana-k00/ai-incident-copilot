@@ -1,4 +1,41 @@
-FROM python:3.13-slim
+FROM python:3.13-slim@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7 AS secure-base
+
+# Targeted OS security updates with minimum version checks.
+RUN set -eu; \
+    apt-get update; \
+    apt-get install -y --no-install-recommends --only-upgrade libc-bin libc6 libssl3t64 login.defs openssl openssl-provider-legacy passwd; \
+    installed="$(dpkg-query -W -f='${Version}' libc-bin)"; \
+    dpkg --compare-versions "$installed" ge '2.41-12+deb13u6'; \
+    installed="$(dpkg-query -W -f='${Version}' libc6)"; \
+    dpkg --compare-versions "$installed" ge '2.41-12+deb13u6'; \
+    installed="$(dpkg-query -W -f='${Version}' libssl3t64)"; \
+    dpkg --compare-versions "$installed" ge '3.5.10-1~deb13u1'; \
+    installed="$(dpkg-query -W -f='${Version}' login.defs)"; \
+    dpkg --compare-versions "$installed" ge '1:4.17.5-0+deb13u1'; \
+    installed="$(dpkg-query -W -f='${Version}' openssl)"; \
+    dpkg --compare-versions "$installed" ge '3.5.10-1~deb13u1'; \
+    installed="$(dpkg-query -W -f='${Version}' openssl-provider-legacy)"; \
+    dpkg --compare-versions "$installed" ge '3.5.10-1~deb13u1'; \
+    installed="$(dpkg-query -W -f='${Version}' passwd)"; \
+    dpkg --compare-versions "$installed" ge '1:4.17.5-0+deb13u1'; \
+    rm -rf /var/lib/apt/lists/*
+
+FROM secure-base AS builder
+
+WORKDIR /build
+
+COPY requirements.lock.txt /build/requirements.lock.txt
+
+RUN python -m venv --without-pip /opt/venv \
+    && python -m pip --python /opt/venv/bin/python install \
+        --no-cache-dir \
+        --index-url https://pypi.org/simple \
+        --require-hashes \
+        --only-binary=:all: \
+        -r /build/requirements.lock.txt \
+    && python -m pip --python /opt/venv/bin/python check
+
+FROM secure-base AS runtime
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
@@ -12,8 +49,13 @@ RUN groupadd --gid 10001 app \
 
 COPY requirements.txt /app/requirements.txt
 
-RUN python -m pip install -r /app/requirements.txt \
-    && python -m pip check
+COPY requirements.lock.txt /app/requirements.lock.txt
+
+RUN python -m pip uninstall -y pip
+
+COPY --from=builder /opt/venv /opt/venv
+
+ENV PATH="/opt/venv/bin:${PATH}"
 
 COPY src/ /app/src/
 COPY docs/ /app/docs/
