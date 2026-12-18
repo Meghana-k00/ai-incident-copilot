@@ -152,6 +152,42 @@ jobs:
 
           test "$(docker image inspect "$CI_IMAGE" --format '{{.Config.User}}')" = "10001:10001"
 
+
+          docker image inspect "$CI_IMAGE" | python3 -c '
+          import ast, json, sys
+          from pathlib import Path
+
+          config = json.load(sys.stdin)[0]["Config"]
+          health = config["Healthcheck"]
+
+          assert health["Interval"] == 30000000000
+          assert health["Timeout"] == 5000000000
+          assert health["StartPeriod"] == 15000000000
+          assert health["Retries"] == 3
+
+          instruction = next(
+              line for line in Path("Dockerfile").read_text().splitlines()
+              if line.startswith("HEALTHCHECK ")
+          )
+
+          expected = json.loads(
+              instruction.split(" CMD ", 1)[1]
+          )
+
+          assert health["Test"] == ["CMD"] + expected
+
+          probe = expected[2]
+          ast.parse(probe)
+
+          assert "RejectRedirect" in probe
+          assert "ProxyHandler({})" in probe
+          assert "read(1025)" in probe
+          assert "len(payload) <= 1024" in probe
+          assert "http://127.0.0.1:8000/health/live" in probe
+
+          print("Hardened image healthcheck validated")
+          '
+
           docker run --rm \
             --pull never \
             --network none \
@@ -236,6 +272,40 @@ jobs:
 
           test "$ready" = "1"
 
+
+          healthy=0
+
+          for attempt in $(seq 1 60); do
+            health="$(docker inspect "$container" --format '{{.State.Health.Status}}')"
+            running="$(docker inspect "$container" --format '{{.State.Running}}')"
+
+            test "$running" = "true"
+
+            if [ "$health" = "healthy" ]; then
+              healthy=1
+              break
+            fi
+
+            sleep 1
+          done
+
+          test "$healthy" = "1"
+
+          docker inspect "$container" | python3 -c '
+          import json, sys
+
+          state = json.load(sys.stdin)[0]["State"]
+          health = state["Health"]
+
+          assert state["Running"]
+          assert health["Status"] == "healthy"
+          assert health["FailingStreak"] == 0
+          assert health["Log"]
+          assert health["Log"][-1]["ExitCode"] == 0
+
+          print("Automatic Docker healthcheck validated")
+          '
+
           docker exec -i "$container" python - <<'PYCODE'
           import json
           import os
@@ -266,6 +336,37 @@ jobs:
           opener = urllib.request.build_opener(
               urllib.request.ProxyHandler({})
           )
+
+
+          expected_health = {
+              "/health": "healthy",
+              "/health/live": "alive",
+              "/health/ready": "ready",
+          }
+
+          for cycle in range(3):
+              for path, expected_status in expected_health.items():
+                  with opener.open(
+                      "http://127.0.0.1:8000" + path,
+                      timeout=5,
+                  ) as response:
+                      assert response.status == 200
+                      assert response.headers.get_content_type() == "application/json"
+
+                      payload = response.read(1025)
+                      assert len(payload) <= 1024
+
+                      assert json.loads(payload) == {
+                          "status": expected_status,
+                          "service": "ai-incident-copilot",
+                      }
+
+                      if path == "/health/ready":
+                          assert response.headers.get(
+                              "Cache-Control"
+                          ) == "no-store"
+
+          print("All health endpoints validated across three cycles")
 
           for path in ("/openapi.json", "/incidents", "/docs"):
               with opener.open(
@@ -305,6 +406,12 @@ jobs:
           PYCODE
 
           test "$(docker inspect "$container" --format '{{.State.OOMKilled}}')" = "false"
+
+          test "$(docker inspect "$container" --format '{{.State.Health.Status}}')" = "healthy"
+          test "$(docker inspect "$container" --format '{{.State.Health.FailingStreak}}')" = "0"
+          test "$(docker inspect "$container" --format '{{.RestartCount}}')" = "0"
+
+          echo "Final container health validated"
 
       - name: Collect application logs on failure
         if: ${{ failure() }}

@@ -59,6 +59,8 @@ logger = logging.getLogger(__name__)
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
+    app.state.startup_complete = False
+    app.state.checkpoint_db_path = None
     logger.info("Starting AI Incident Copilot")
 
     database.init_db()
@@ -78,7 +80,13 @@ async def lifespan(app: FastAPI):
 
         logger.info("Approval workflow initialized")
 
-        yield
+        app.state.checkpoint_db_path = checkpoint_db
+        app.state.startup_complete = True
+        try:
+            yield
+        finally:
+            app.state.startup_complete = False
+            app.state.checkpoint_db_path = None
 
     logger.info("Shutting down AI Incident Copilot")
 
@@ -143,6 +151,119 @@ def health_check():
         "status": "healthy",
         "service": "ai-incident-copilot",
     }
+
+
+@app.get("/health/live")
+def liveness_check():
+    """Report application responsiveness without dependency checks."""
+    return {
+        "status": "alive",
+        "service": "ai-incident-copilot",
+    }
+
+
+@app.get(
+    "/health/ready",
+    responses={
+        503: {
+            "description": "Application not ready"
+        }
+    },
+)
+def readiness_check():
+    """Report local application and storage readiness."""
+    from fastapi.responses import JSONResponse
+
+    ready = False
+
+    try:
+        ready = (
+            getattr(
+                app.state,
+                "startup_complete",
+                False,
+            ) is True
+            and _check_incident_database() is True
+            and _check_checkpoint_database(app) is True
+            and _check_retrieval_storage(app) is True
+        )
+
+    except Exception:
+        ready = False
+
+    return JSONResponse(
+        status_code=200 if ready else 503,
+        content={
+            "status": "ready" if ready else "not_ready",
+            "service": "ai-incident-copilot",
+        },
+        headers={"Cache-Control": "no-store"},
+    )
+
+
+def _check_sqlite_tables(
+    database_path,
+    required_tables: frozenset[str],
+) -> bool:
+    """Check existing SQLite tables without logical writes."""
+    import sqlite3
+    from contextlib import closing
+    from pathlib import Path
+
+    try:
+        path = Path(database_path).resolve()
+
+        if not path.is_file():
+            return False
+
+        database_uri = path.as_uri() + "?mode=ro"
+
+        with closing(
+            sqlite3.connect(
+                database_uri,
+                uri=True,
+                timeout=0.25,
+            )
+        ) as connection:
+
+            connection.execute(
+                "PRAGMA query_only = ON"
+            )
+
+            available_tables = {
+                row[0]
+                for row in connection.execute(
+                    "SELECT name FROM sqlite_master "
+                    "WHERE type = 'table'"
+                )
+            }
+
+            return required_tables.issubset(
+                available_tables
+            )
+
+    except (
+        sqlite3.Error,
+        OSError,
+        ValueError,
+        TypeError,
+        RuntimeError,
+    ):
+        return False
+
+
+def _check_incident_database() -> bool:
+    """Check availability of the required incident schema."""
+    return _check_sqlite_tables(
+        database.DATABASE_PATH,
+        frozenset({
+            "incidents",
+            "approval_requests",
+            "approval_audit_log",
+            "approval_decision_claims",
+            "incident_memories",
+        }),
+    )
 
 
 @app.post("/incidents", response_model=IncidentResponse, status_code=201)
@@ -523,3 +644,54 @@ def create_incident_approval_request(
         "status": "pending",
         "message": "Approval request created and is waiting for human review.",
     }
+
+def _check_checkpoint_database(application) -> bool:
+    """Check initialized approval checkpoint availability."""
+    state = application.state
+
+    if getattr(state, "startup_complete", False) is not True:
+        return False
+
+    if getattr(state, "approval_graph", None) is None:
+        return False
+
+    path = getattr(state, "checkpoint_db_path", None)
+
+    if path is None:
+        return False
+
+    return _check_sqlite_tables(
+        path,
+        frozenset(['checkpoints', 'writes']),
+    )
+
+
+def _check_retrieval_storage(application) -> bool:
+    """Check accessibility of the initialized retrieval collection."""
+    state = application.state
+
+    if getattr(state, "startup_complete", False) is not True:
+        return False
+
+    try:
+        advanced = getattr(state, "retriever", None)
+
+        if advanced is None:
+            return False
+
+        retriever = getattr(advanced, "retriever", None)
+
+        if retriever is None:
+            return False
+
+        collection = getattr(retriever, "collection", None)
+
+        if collection is None:
+            return False
+
+        count = collection.count()
+
+        return type(count) is int and count >= 0
+
+    except Exception:
+        return False
