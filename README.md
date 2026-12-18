@@ -3618,3 +3618,339 @@ Workflow execution history:
 https://github.com/Meghana-k00/ai-incident-copilot/actions
 
 <!-- CI_CD_PIPELINE_END -->
+
+<!-- HEALTH_RELIABILITY_START -->
+
+## Deployment Health Checks and Reliability
+
+The application separates process liveness from local dependency
+readiness while preserving its original health endpoint.
+
+### Health endpoint contracts
+
+| Endpoint | Successful status | Purpose |
+| --- | --- | --- |
+| GET /health | 200, healthy | Backward-compatible health endpoint |
+| GET /health/live | 200, alive | Application responsiveness |
+| GET /health/ready | 200, ready | Startup and local storage readiness |
+| GET /health/ready | 503, not_ready | Local dependency unavailable |
+
+Responses identify the service as `ai-incident-copilot`.
+
+Readiness responses include `Cache-Control: no-store`.
+Dependency failures produce a minimal response without exposing
+internal exception messages, database paths or credentials.
+
+### Application lifecycle
+
+The FastAPI lifespan manages an explicit startup completion flag.
+
+- Startup begins with readiness disabled.
+- Incident database initialization completes.
+- Retrieval storage is initialized.
+- LangGraph checkpoint storage and the approval graph are initialized.
+- Readiness becomes available after successful initialization.
+- Shutdown clears readiness before checkpoint resources are closed.
+
+Failed startup does not mark the application as ready.
+
+### Local dependency readiness
+
+Readiness checks the following conditions:
+
+1. Application startup completed successfully.
+2. Required incident database tables are available.
+3. Approval checkpoint database and required tables are available.
+4. The initialized ChromaDB collection is accessible.
+
+Incident database checks require the following tables:
+
+- incidents
+- approval_requests
+- approval_audit_log
+- approval_decision_claims
+- incident_memories
+
+Checkpoint database checks require `checkpoints` and `writes`.
+
+SQLite connections use read-only URI mode, query-only mode,
+a 0.25-second lock timeout and explicit connection cleanup.
+
+ChromaDB readiness uses the existing initialized collection and
+its count operation. Empty accessible collections are permitted.
+
+Health probes do not execute inference, generate embeddings,
+perform retrieval searches or initiate approval workflows.
+
+### Automatic Docker health monitoring
+
+The Docker image includes a hardened exec-form HEALTHCHECK
+targeting the internal liveness endpoint.
+
+| Setting | Value |
+| --- | --- |
+| Endpoint | http://127.0.0.1:8000/health/live |
+| Interval | 30 seconds |
+| Docker probe timeout | 5 seconds |
+| Startup grace period | 15 seconds |
+| Consecutive failure threshold | 3 |
+| HTTP operation timeout | 2 seconds |
+| Maximum accepted response body | 1024 bytes |
+
+The probe requires HTTP 200 and the expected JSON service identity
+and liveness status.
+
+Security protections include:
+
+- Disabled environment proxy handling.
+- Rejected HTTP redirects.
+- Bounded response reading.
+- Rejection of oversized response bodies.
+- Rejection of malformed JSON and unexpected response content.
+- Nonzero exit status when validation fails.
+
+Docker health monitoring intentionally targets liveness rather
+than readiness. Dependency failures do not automatically imply
+that the application process has stopped responding.
+
+Docker health status alone does not restart an unhealthy container.
+The existing Compose restart policy remains unchanged.
+
+### Failure simulation and recovery
+
+Controlled failure experiments were performed in disposable,
+network-isolated containers.
+
+| Failure scenario | Detection | Recovery |
+| --- | --- | --- |
+| Incident database temporarily unavailable | Readiness HTTP 503 | Restore database |
+| Checkpoint table temporarily unavailable | Readiness HTTP 503 | Restore table |
+| ChromaDB collection removed | Readiness HTTP 503 | Recreate collection and restart |
+| Application process suspended | Docker unhealthy | Resume process |
+
+Liveness and legacy health remained available during the tested
+storage dependency failures.
+
+Incident database and checkpoint schema recovery did not require
+an application restart in the tested scenarios.
+
+ChromaDB recovery required a controlled restart because the
+existing collection handle remained unavailable after recreation.
+
+The Docker process suspension experiment used accelerated
+healthcheck timing and manual process recovery.
+
+These experiments do not establish automatic recovery from
+every possible failure or production storage corruption.
+
+### Resource efficiency measurements
+
+The hardened image was tested locally on native Linux ARM64
+using Docker Desktop with a 1 GiB container memory limit,
+one CPU and a 128-process limit.
+
+The initial benchmark completed 450 measured requests with
+zero failures, excluding 15 warmup requests.
+
+| Workload | Average latency | P95 latency |
+| --- | ---: | ---: |
+| Legacy health | 0.427 ms | 0.496 ms |
+| Liveness | 0.441 ms | 0.458 ms |
+| Readiness | 0.981 ms | 1.066 ms |
+| Concurrent mixed health requests | 19.423 ms | 85.249 ms |
+
+All four selected latency targets passed.
+
+The initial benchmark reported approximately 103.191 MiB of
+container memory growth. Its retained-memory growth target was
+not met. The benchmark client was still active during sampling.
+
+A separate investigation measured settled memory after the
+benchmark client exited between workload rounds.
+
+| Memory investigation metric | Result |
+| --- | ---: |
+| Workload rounds | 5 |
+| Successful requests | 2250 |
+| Failed requests | 0 |
+| Initial container memory | 109.199 MiB |
+| Final settled container memory | 111.520 MiB |
+| Total retained container memory growth | 2.321 MiB |
+| Growth after first workload round | -0.078 MiB |
+| Maximum observed post-warmup RSS growth | 0.328 MiB |
+| Maximum observed post-warmup anonymous growth | 0.266 MiB |
+| Container restarts | 0 |
+| OOM terminations | 0 |
+| Investigation duration | 59.62 seconds |
+
+The follow-up investigation met its settled-memory and
+post-warmup trend targets.
+
+The original large growth measurement was not reproduced.
+Its exact cause was not established.
+
+These results support acceptable short-term behavior under
+the tested workload, not proof of long-term memory leak absence.
+
+Performance measurements are environment-specific and are not
+enforced as timing-based CI requirements.
+
+### Automated regression coverage
+
+The existing health test suite expanded from 4 to 67 tests.
+
+Coverage includes:
+
+- Liveness and legacy endpoint compatibility.
+- Startup and shutdown lifecycle behavior.
+- SQLite availability and read-only access.
+- Missing, corrupt and locked database scenarios.
+- Approval checkpoint storage readiness.
+- ChromaDB collection accessibility.
+- Dependency failure isolation and recovery.
+- Sanitized readiness responses.
+- Hardened Docker probe response validation.
+
+| Regression metric | Local macOS | Downloaded remote report |
+| --- | ---: | ---: |
+| Total test cases | 6827 | 6827 |
+| Passed | 6825 | 6825 |
+| Expected failures | 2 | 2 |
+| Unexpected failures | 0 | 0 |
+| Errors | 0 | 0 |
+| Unexpected skips | 0 | 0 |
+| Health tests passed | 67 | 67 |
+
+Local full regression execution completed in 35.442 seconds.
+
+### CI/CD health integration
+
+The existing GitHub Actions workflow was extended without
+introducing additional workflow jobs or dependencies.
+
+The Docker validation job verifies:
+
+- Exact embedded healthcheck command and timing.
+- Automatic Docker healthy status.
+- Successful automatic probe exit code.
+- Three validation cycles across all three health endpoints.
+- Expected HTTP status and JSON response content.
+- Readiness cache protection.
+- Existing runtime security restrictions.
+- Integrity of all three SQLite storage databases.
+- Final healthy status, zero failed probe streak and zero restarts.
+
+The existing Python regression job remains unchanged and
+automatically includes the expanded health test suite.
+
+Remote verification:
+
+| Evidence | Result |
+| --- | --- |
+| GitHub Actions run | Tests #29 |
+| Implementation commit | b15912b3619227505670b2dc7444bd031e5bea01 |
+| Python regression job | Success |
+| Docker deployment validation job | Success |
+| Total workflow duration | 1 minute 51 seconds |
+| Regression artifact | python-regression-results |
+| Displayed artifact size | 62.2 KB |
+| Downloaded JUnit XML size | 2879196 bytes |
+| Downloaded report validation | Passed |
+
+The downloaded JUnit report matched local regression counts.
+Report contents were validated; cryptographic provenance was
+not independently authenticated.
+
+### Local health inspection
+
+For an existing isolated Compose deployment, inspect health
+from inside the container without publishing a host port.
+
+    docker compose --env-file /dev/null -p incident-local \
+      -f compose.yaml -f compose.storage.yaml ps
+
+    docker compose --env-file /dev/null -p incident-local \
+      -f compose.yaml -f compose.storage.yaml exec -T api \
+      python -c "import urllib.request; print(urllib.request.urlopen('http://127.0.0.1:8000/health/live', timeout=2).read().decode())"
+
+    docker compose --env-file /dev/null -p incident-local \
+      -f compose.yaml -f compose.storage.yaml exec -T api \
+      python -c "import urllib.request; print(urllib.request.urlopen('http://127.0.0.1:8000/health/ready', timeout=2).read().decode())"
+
+These commands require a running deployment using an image
+that contains the health implementation.
+
+### Validation boundaries and remaining limitations
+
+- SQLite lock timeout is not a hard total operation deadline.
+- ChromaDB count operations do not have an enforced hard deadline.
+- Readiness does not guarantee storage write availability,
+  full schema correctness or approval checkpoint resumability.
+- Collection accessibility does not establish retrieval quality.
+- Readiness does not verify Ollama or live model inference.
+- Long-term memory leak absence has not been established.
+- Local CI rehearsal passed runtime validation, but the final
+  global Docker resource inventory comparison failed.
+- Targeted follow-up confirmed removal of the disposable project
+  and preservation of all three expected image identities.
+  The global inventory mismatch cause remains unknown.
+- Production deployment and production availability guarantees
+  have not been established.
+
+### Stable image promotion and rollback
+
+The validated hardened Linux ARM64 image was promoted to
+the local stable image tag after successful CI verification.
+
+| Image reference | Image ID prefix |
+| --- | --- |
+| ai-incident-copilot:local-dev | e31f9a389b0b |
+| ai-incident-copilot:health-hardened | e31f9a389b0b |
+| ai-incident-copilot:health-candidate | ac353b9c0f98 |
+| ai-incident-copilot:pre-health-45bf5cc5542c | 45bf5cc5542c |
+
+The previous stable image remains available for rollback.
+
+The initial promotion attempt failed its global Docker resource
+inventory comparison and automatically restored the previous
+stable tag. The exact inventory mismatch cause was not established.
+
+The corrected promotion completed 25 validation checks,
+including stable inventory comparisons before promotion,
+after tagging and after Compose configuration validation.
+
+No images were rebuilt or deleted, and no containers were
+started or restarted during promotion.
+
+To restore the previous local stable image if required:
+
+    docker tag ai-incident-copilot:pre-health-45bf5cc5542c ai-incident-copilot:local-dev
+
+To restore the validated health-enabled image:
+
+    docker tag ai-incident-copilot:health-hardened ai-incident-copilot:local-dev
+
+Retagging does not replace existing containers or restore
+persistent storage. Container recreation and data compatibility
+must be considered separately when performing a runtime rollback.
+
+This promotion is local only. No production deployment
+or remote container registry publication was performed.
+
+### Health reliability milestone
+
+The deployment health and reliability implementation completed
+local regression testing, controlled failure recovery experiments,
+security hardening, short-term resource measurements, local CI
+rehearsal, remote CI verification and local image promotion.
+
+Final verified regression coverage:
+
+- 6825 passing tests.
+- 2 expected failures.
+- 67 passing health tests, including 63 newly added tests.
+- Zero unexpected failures, errors or unexpected skips.
+
+The documented reliability limitations remain applicable.
+
+<!-- HEALTH_RELIABILITY_END -->
