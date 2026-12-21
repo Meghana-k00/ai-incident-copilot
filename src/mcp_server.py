@@ -18,6 +18,11 @@ from mcp.server.fastmcp import FastMCP
 from time import monotonic
 from src.execution_budget import execution_deadline
 
+from src.concurrency import (
+    InferenceCapacityError,
+    InferenceQueueTimeoutError,
+)
+
 
 logger = logging.getLogger(__name__)
 
@@ -584,6 +589,24 @@ def search_incident_knowledge(
 
         return protected_response
 
+    except InferenceQueueTimeoutError:
+        logger.warning(
+            "MCP knowledge search queue wait expired"
+        )
+
+        raise ToolError(
+            "Inference queue wait expired. Please retry later."
+        ) from None
+
+    except InferenceCapacityError:
+        logger.warning(
+            "MCP knowledge search capacity exhausted"
+        )
+
+        raise ToolError(
+            "Inference capacity exhausted. Please retry later."
+        ) from None
+
     except TimeoutError:
         logger.warning(
             "MCP knowledge search timed out"
@@ -839,6 +862,9 @@ def investigate_incident(
 
                 _remaining_execution_time(deadline)
 
+            except InferenceCapacityError:
+                raise
+
             except TimeoutError:
                 raise
 
@@ -869,6 +895,30 @@ def investigate_incident(
 
         finally:
             execution_deadline.reset(budget_token)
+
+    except InferenceQueueTimeoutError:
+        logger.warning(
+            "MCP investigation queue wait expired | "
+            "incident_id=%s | architecture=%s",
+            incident_id,
+            architecture,
+        )
+
+        raise ToolError(
+            "Inference queue wait expired. Please retry later."
+        ) from None
+
+    except InferenceCapacityError:
+        logger.warning(
+            "MCP investigation capacity exhausted | "
+            "incident_id=%s | architecture=%s",
+            incident_id,
+            architecture,
+        )
+
+        raise ToolError(
+            "Inference capacity exhausted. Please retry later."
+        ) from None
 
     except TimeoutError:
         logger.warning(

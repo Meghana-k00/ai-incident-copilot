@@ -9,6 +9,18 @@ from typing import Any
 
 import chromadb
 from src.execution_budget import bounded_timeout, remaining_budget
+from src.concurrency import inference_controller
+from src.resource_limits import read_bounded_response
+
+MAX_RETRIEVAL_TOP_K = 20
+MAX_RETRIEVAL_QUERY_LENGTH = 30_000
+MAX_DOCUMENT_BATCH_SIZE = 50
+MAX_DOCUMENT_ID_LENGTH = 500
+MAX_DOCUMENT_TEXT_LENGTH = 20_000
+MAX_DOCUMENT_METADATA_ENTRIES = 20
+MAX_METADATA_KEY_LENGTH = 100
+MAX_METADATA_VALUE_LENGTH = 2_000
+
 
 
 logger = logging.getLogger(__name__)
@@ -67,15 +79,16 @@ class IncidentRetriever:
 
 
         try:
-            with urllib.request.urlopen(
-                request,
-                timeout=bounded_timeout(120),
-            ) as response:
-                result = json.loads(
-                    response.read().decode("utf-8")
-                )
+            with inference_controller.acquire():
+                with urllib.request.urlopen(
+                    request,
+                    timeout=bounded_timeout(120),
+                ) as response:
+                    result = json.loads(
+                        read_bounded_response(response).decode("utf-8")
+                    )
 
-            remaining_budget()
+                remaining_budget()
 
         except TimeoutError:
             raise
@@ -158,6 +171,11 @@ class IncidentRetriever:
         if not documents:
             return 0
 
+        if len(documents) > MAX_DOCUMENT_BATCH_SIZE:
+            raise ValueError(
+                "Document batch exceeds the permitted size."
+            )
+
         ids = []
         texts = []
         metadatas = []
@@ -184,6 +202,16 @@ class IncidentRetriever:
                     "Document text must be a non-empty string."
                 )
 
+            if len(doc_id) > MAX_DOCUMENT_ID_LENGTH:
+                raise ValueError(
+                    "Document ID exceeds the permitted length."
+                )
+
+            if len(text) > MAX_DOCUMENT_TEXT_LENGTH:
+                raise ValueError(
+                    "Document text exceeds the permitted length."
+                )
+
             doc_id = doc_id.strip()
             text = text.strip()
 
@@ -201,10 +229,28 @@ class IncidentRetriever:
                     "Metadata must be a dictionary."
                 )
 
+            if len(metadata) > MAX_DOCUMENT_METADATA_ENTRIES:
+                raise ValueError(
+                    "Document metadata exceeds the permitted entry count."
+                )
+
             for key, value in metadata.items():
                 if not isinstance(key, str) or not key.strip():
                     raise ValueError(
                         "Metadata keys must be non-empty strings."
+                    )
+
+                if len(key) > MAX_METADATA_KEY_LENGTH:
+                    raise ValueError(
+                        "Metadata key exceeds the permitted length."
+                    )
+
+                if (
+                    isinstance(value, str)
+                    and len(value) > MAX_METADATA_VALUE_LENGTH
+                ):
+                    raise ValueError(
+                        "Metadata value exceeds the permitted length."
                     )
 
                 if not isinstance(
@@ -251,6 +297,11 @@ class IncidentRetriever:
                 "Search query cannot be empty."
             )
 
+        if len(query) > MAX_RETRIEVAL_QUERY_LENGTH:
+            raise ValueError(
+                "Search query exceeds the permitted length."
+            )
+
         if (
             not isinstance(top_k, int)
             or isinstance(top_k, bool)
@@ -258,6 +309,11 @@ class IncidentRetriever:
         ):
             raise ValueError(
                 "top_k must be a positive integer."
+            )
+
+        if top_k > MAX_RETRIEVAL_TOP_K:
+            raise ValueError(
+                "top_k exceeds the permitted maximum."
             )
 
         if max_distance is not None:

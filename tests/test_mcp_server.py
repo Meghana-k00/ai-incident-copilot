@@ -4519,7 +4519,7 @@ def test_mcp_dependency_embedding_late_response(
 
     response = MagicMock()
 
-    def read_response():
+    def read_response(size=-1):
         clock[0] = 131.0
 
         return json.dumps({
@@ -4786,7 +4786,7 @@ def test_mcp_dependency_llm_timeout_propagation(
 
     elif failure_mode == "late_response":
 
-        def read_response():
+        def read_response(size=-1):
             clock[0] = 131.0
 
             return json.dumps({
@@ -4855,7 +4855,7 @@ def test_mcp_dependency_llm_retry_uses_remaining_budget(
         lambda: clock[0],
     )
 
-    def read_response():
+    def read_response(size=-1):
         read_count[0] += 1
 
         if read_count[0] == 1:
@@ -5803,3 +5803,197 @@ def test_mcp_transport_concurrent_requests(
                     ) == 2
 
     transport_asyncio.run(verify())
+
+@pytest.mark.parametrize(
+    "error_name,expected_message",
+    [
+        (
+            "InferenceCapacityError",
+            "Inference capacity exhausted. Please retry later.",
+        ),
+        (
+            "InferenceQueueTimeoutError",
+            "Inference queue wait expired. Please retry later.",
+        ),
+    ],
+)
+def test_mcp_knowledge_overload_recovery(
+    monkeypatch,
+    error_name,
+    expected_message,
+):
+    from src import concurrency
+
+    error_type = getattr(concurrency, error_name)
+    sensitive_marker = "internal-sensitive-overload-marker"
+
+    original_context = (
+        execution_budget_module.execution_deadline.get()
+    )
+
+    retriever = Mock()
+
+    retriever.search.side_effect = [
+        error_type(sensitive_marker),
+        [],
+    ]
+
+    monkeypatch.setattr(
+        concurrency_server,
+        "_get_retriever",
+        lambda: retriever,
+    )
+
+    with pytest.raises(ToolError) as captured:
+        concurrency_server.search_incident_knowledge(
+            "Database timeout"
+        )
+
+    assert str(captured.value) == expected_message
+    assert sensitive_marker not in str(captured.value)
+
+    assert retriever.search.call_count == 1
+
+    assert (
+        execution_budget_module.execution_deadline.get()
+        == original_context
+    )
+
+    guard = concurrency_server._knowledge_search_slots
+
+    assert guard.acquire(blocking=False)
+    guard.release()
+
+    response = (
+        concurrency_server.search_incident_knowledge(
+            "Database timeout"
+        )
+    )
+
+    assert response["count"] == 0
+    assert retriever.search.call_count == 2
+
+    assert (
+        execution_budget_module.execution_deadline.get()
+        == original_context
+    )
+
+    assert guard.acquire(blocking=False)
+    guard.release()
+
+
+@pytest.mark.parametrize(
+    "architecture",
+    ["single_agent", "multi_agent"],
+)
+@pytest.mark.parametrize(
+    "error_name,expected_message",
+    [
+        (
+            "InferenceCapacityError",
+            "Inference capacity exhausted. Please retry later.",
+        ),
+        (
+            "InferenceQueueTimeoutError",
+            "Inference queue wait expired. Please retry later.",
+        ),
+    ],
+)
+def test_mcp_investigation_overload_recovery(
+    monkeypatch,
+    architecture,
+    error_name,
+    expected_message,
+):
+    from src import concurrency
+
+    error_type = getattr(concurrency, error_name)
+    sensitive_marker = "internal-sensitive-overload-marker"
+
+    original_context = (
+        execution_budget_module.execution_deadline.get()
+    )
+
+    incident = {
+        "id": 1,
+        "title": "Database timeout",
+        "description": "Database connection timeout reported.",
+        "severity": "medium",
+        "service_name": "database",
+        "status": "open",
+    }
+
+    result = {
+        "incident_id": 1,
+        "status": "completed",
+        "request_classification": None,
+        "investigation": "Synthetic investigation response.",
+        "retrieved_documents": [],
+    }
+
+    investigator = Mock(
+        side_effect=[
+            error_type(sensitive_marker),
+            result,
+        ]
+    )
+
+    monkeypatch.setattr(
+        concurrency_server.database,
+        "get_incident_by_id",
+        lambda incident_id: incident,
+    )
+
+    def select(selected_architecture):
+        assert selected_architecture == architecture
+        return investigator
+
+    monkeypatch.setattr(
+        concurrency_server,
+        "_get_investigator",
+        select,
+    )
+
+    monkeypatch.setattr(
+        concurrency_server,
+        "_get_retriever",
+        lambda: Mock(),
+    )
+
+    with pytest.raises(ToolError) as captured:
+        concurrency_server.investigate_incident(
+            1,
+            architecture=architecture,
+        )
+
+    assert str(captured.value) == expected_message
+    assert sensitive_marker not in str(captured.value)
+
+    assert investigator.call_count == 1
+
+    assert (
+        execution_budget_module.execution_deadline.get()
+        == original_context
+    )
+
+    guard = concurrency_server._investigation_slots
+
+    assert guard.acquire(blocking=False)
+    guard.release()
+
+    response = concurrency_server.investigate_incident(
+        1,
+        architecture=architecture,
+    )
+
+    assert response["status"] == "completed"
+    assert response["architecture"] == architecture
+    assert investigator.call_count == 2
+
+    assert (
+        execution_budget_module.execution_deadline.get()
+        == original_context
+    )
+
+    assert guard.acquire(blocking=False)
+    guard.release()

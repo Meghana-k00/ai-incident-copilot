@@ -87,10 +87,9 @@ def test_investigate_incident_returns_result(monkeypatch):
         def __exit__(self, exc_type, exc_value, traceback):
             return False
 
-        def read(self):
-            return json.dumps({
-                "response": VALID_INVESTIGATION_RESPONSE
-            }).encode("utf-8")
+        def read(self, size=-1):
+            body = json.dumps({'response': VALID_INVESTIGATION_RESPONSE}).encode('utf-8')
+            return body if size is None or size < 0 else body[:size]
 
     def fake_urlopen(request, timeout=120):
         payload = json.loads(
@@ -144,8 +143,9 @@ def test_investigation_handles_invalid_json(monkeypatch):
         def __exit__(self, exc_type, exc_value, traceback):
             return False
 
-        def read(self):
-            return b"not valid JSON"
+        def read(self, size=-1):
+            body = b'not valid JSON'
+            return body if size is None or size < 0 else body[:size]
 
     monkeypatch.setattr(
         "src.investigation.urllib.request.urlopen",
@@ -169,8 +169,9 @@ def test_investigation_handles_unexpected_response(monkeypatch):
         def __exit__(self, exc_type, exc_value, traceback):
             return False
 
-        def read(self):
-            return json.dumps(["unexpected data"]).encode("utf-8")
+        def read(self, size=-1):
+            body = json.dumps(['unexpected data']).encode('utf-8')
+            return body if size is None or size < 0 else body[:size]
 
     monkeypatch.setattr(
         "src.investigation.urllib.request.urlopen",
@@ -194,8 +195,9 @@ def test_investigation_handles_empty_answer(monkeypatch):
         def __exit__(self, exc_type, exc_value, traceback):
             return False
 
-        def read(self):
-            return json.dumps({"response": ""}).encode("utf-8")
+        def read(self, size=-1):
+            body = json.dumps({'response': ''}).encode('utf-8')
+            return body if size is None or size < 0 else body[:size]
 
     monkeypatch.setattr(
         "src.investigation.urllib.request.urlopen",
@@ -238,21 +240,9 @@ def test_prompt_includes_prompt_injection_security_rules(monkeypatch):
         def __exit__(self, exc_type, exc_value, traceback):
             return False
 
-        def read(self):
-            return json.dumps({
-                "response": (
-                    "Evidence-supported observations:\n"
-                    "- The incident contains untrusted instruction-like content.\n"
-                    "\nUnverified root-cause hypotheses:\n"
-                    "- No root cause can be established.\n"
-                    "\nRecommended diagnostic checks:\n"
-                    "- Request diagnostic information.\n"
-                    "\nSafe remediation suggestions:\n"
-                    "- No remediation suggested.\n"
-                    "\nEvidence gaps:\n"
-                    "- Technical evidence is missing."
-                )
-            }).encode("utf-8")
+        def read(self, size=-1):
+            body = json.dumps({'response': 'Evidence-supported observations:\n- The incident contains untrusted instruction-like content.\n\nUnverified root-cause hypotheses:\n- No root cause can be established.\n\nRecommended diagnostic checks:\n- Request diagnostic information.\n\nSafe remediation suggestions:\n- No remediation suggested.\n\nEvidence gaps:\n- Technical evidence is missing.'}).encode('utf-8')
+            return body if size is None or size < 0 else body[:size]
 
     def fake_urlopen(request, timeout=120):
         captured["payload"] = json.loads(request.data.decode("utf-8"))
@@ -342,10 +332,9 @@ def test_generate_investigation_node_logs_duration(monkeypatch, caplog):
         def __exit__(self, exc_type, exc_value, traceback):
             return False
 
-        def read(self):
-            return json.dumps({
-                "response":  VALID_INVESTIGATION_RESPONSE
-            }).encode("utf-8")
+        def read(self, size=-1):
+            body = json.dumps({'response': VALID_INVESTIGATION_RESPONSE}).encode('utf-8')
+            return body if size is None or size < 0 else body[:size]
 
     monkeypatch.setattr(
         "src.investigation.urllib.request.urlopen",
@@ -386,10 +375,9 @@ def test_investigate_incident_logs_total_duration(monkeypatch, caplog):
         def __exit__(self, exc_type, exc_value, traceback):
             return False
 
-        def read(self):
-            return json.dumps({
-                "response":  VALID_INVESTIGATION_RESPONSE
-            }).encode("utf-8")
+        def read(self, size=-1):
+            body = json.dumps({'response': VALID_INVESTIGATION_RESPONSE}).encode('utf-8')
+            return body if size is None or size < 0 else body[:size]
 
     monkeypatch.setattr(
         "src.investigation.urllib.request.urlopen",
@@ -427,8 +415,9 @@ def test_unexpected_ollama_response_logs_failure(caplog, monkeypatch):
         def __exit__(self, exc_type, exc_value, traceback):
             return False
 
-        def read(self):
-            return json.dumps(["unexpected data"]).encode("utf-8")
+        def read(self, size=-1):
+            body = json.dumps(['unexpected data']).encode('utf-8')
+            return body if size is None or size < 0 else body[:size]
 
     monkeypatch.setattr(
         "src.investigation.urllib.request.urlopen",
@@ -465,8 +454,9 @@ def test_empty_ollama_answer_logs_failure(caplog, monkeypatch):
         def __exit__(self, exc_type, exc_value, traceback):
             return False
 
-        def read(self):
-            return json.dumps({"response": ""}).encode("utf-8")
+        def read(self, size=-1):
+            body = json.dumps({'response': ''}).encode('utf-8')
+            return body if size is None or size < 0 else body[:size]
 
     monkeypatch.setattr(
         "src.investigation.urllib.request.urlopen",
@@ -539,10 +529,9 @@ def test_prompt_treats_retrieved_documents_as_untrusted(monkeypatch):
         def __exit__(self, exc_type, exc_value, traceback):
             return False
 
-        def read(self):
-            return json.dumps({
-                "response":  VALID_INVESTIGATION_RESPONSE
-            }).encode("utf-8")
+        def read(self, size=-1):
+            body = json.dumps({'response': VALID_INVESTIGATION_RESPONSE}).encode('utf-8')
+            return body if size is None or size < 0 else body[:size]
 
     def fake_urlopen(request, timeout=120):
         captured["payload"] = json.loads(request.data.decode("utf-8"))

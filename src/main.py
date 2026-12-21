@@ -23,6 +23,13 @@ from src.approval_workflow import resume_approval
 from src.approval_workflow import get_completed_approval_decision
 import json
 from contextvars import ContextVar
+
+from src.concurrency import (
+    InferenceCapacityError,
+    InferenceQueueTimeoutError,
+)
+from src.request_limits import RequestBodyLimitMiddleware
+from fastapi import Query
 request_id_context: ContextVar[str | None] = ContextVar(
     "request_id",
     default=None,
@@ -98,6 +105,9 @@ app = FastAPI(
     version="0.1.0",
     lifespan=lifespan,
 )
+app.add_middleware(RequestBodyLimitMiddleware)
+
+
 @app.middleware("http")
 async def log_requests(request, call_next):
     request_id = request.headers.get("X-Request-ID") or str(uuid.uuid4())
@@ -277,8 +287,14 @@ def create_incident(incident: IncidentCreate):
 
 
 @app.get("/incidents", response_model=list[IncidentResponse])
-def list_incidents():
-    return database.get_all_incidents()
+def list_incidents(
+    limit: int = Query(default=20, ge=1, le=100),
+    offset: int = Query(default=0, ge=0, le=1_000_000),
+):
+    return database.get_incidents_page(
+        limit=limit,
+        offset=offset,
+    )
 
 
 @app.get("/incidents/{incident_id}", response_model=IncidentResponse)
@@ -367,6 +383,36 @@ def investigate_incident_endpoint(
             status_code=422,
             detail=str(exc),
         ) from exc
+    except InferenceQueueTimeoutError:
+        logger.warning(
+            "Investigation queue wait expired | incident_id=%s",
+            incident_id,
+        )
+
+        raise HTTPException(
+            status_code=503,
+            detail=(
+                "Inference queue wait expired. "
+                "Please retry later."
+            ),
+            headers={"Retry-After": "10"},
+        ) from None
+
+    except InferenceCapacityError:
+        logger.warning(
+            "Investigation capacity exhausted | incident_id=%s",
+            incident_id,
+        )
+
+        raise HTTPException(
+            status_code=503,
+            detail=(
+                "Inference capacity exhausted. "
+                "Please retry later."
+            ),
+            headers={"Retry-After": "10"},
+        ) from None
+
     except RuntimeError as exc:
         raise HTTPException(
             status_code=503,
@@ -378,8 +424,13 @@ def investigate_incident_endpoint(
 @app.get("/approvals/pending")
 def read_pending_approvals(
     reviewer: dict = Depends(require_reviewer),
+    limit: int = Query(default=20, ge=1, le=100),
+    offset: int = Query(default=0, ge=0, le=1_000_000),
 ):
-    return database.list_pending_approvals()
+    return database.list_pending_approvals_page(
+        limit=limit,
+        offset=offset,
+    )
 
 
 

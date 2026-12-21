@@ -694,40 +694,43 @@ class OllamaClient:
             open_request = opener.open
 
             self.validate_context_budget(prompt)
-            remaining_budget()
-            self.admission_guard(prompt)
-            remaining_budget()
-
-            if (
-                request.full_url
-                != "http://localhost:11434/api/generate"
-                or self.base_url != "http://localhost:11434"
-                or payload["model"] != self.model
-                or payload["options"]["num_ctx"] != self.num_ctx
-                or payload["options"]["num_predict"]
-                != self.num_predict
-                or request.data
-                != json.dumps(payload).encode("utf-8")
-            ):
-                logger.warning(
-                    "Guarded inference rejected | "
-                    "reason=request_configuration_changed"
-                )
-
-                raise LLMAdmissionError(
-                    "Guarded request configuration changed."
-                )
 
         try:
-            with open_request(
-                request,
-                timeout=bounded_timeout(self.timeout),
-            ) as response:
-                result = json.loads(
-                    response.read().decode("utf-8")
-                )
+            with inference_controller.acquire():
+                if self.admission_guard is not None:
+                    remaining_budget()
+                    self.admission_guard(prompt)
+                    remaining_budget()
 
-            remaining_budget()
+                    if (
+                        request.full_url
+                        != "http://localhost:11434/api/generate"
+                        or self.base_url != "http://localhost:11434"
+                        or payload["model"] != self.model
+                        or payload["options"]["num_ctx"] != self.num_ctx
+                        or payload["options"]["num_predict"]
+                        != self.num_predict
+                        or request.data
+                        != json.dumps(payload).encode("utf-8")
+                    ):
+                        logger.warning(
+                            "Guarded inference rejected | "
+                            "reason=request_configuration_changed"
+                        )
+
+                        raise LLMAdmissionError(
+                            "Guarded request configuration changed."
+                        )
+
+                with open_request(
+                    request,
+                    timeout=bounded_timeout(self.timeout),
+                ) as response:
+                    result = json.loads(
+                        read_bounded_response(response).decode("utf-8")
+                    )
+
+                remaining_budget()
 
         except urllib.error.HTTPError as exc:
             raise LLMConnectionError(
@@ -3700,6 +3703,8 @@ def detect_performance_bottlenecks(
 
 
 from dataclasses import replace as _PerfLocalizationReplace
+from src.concurrency import inference_controller
+from src.resource_limits import read_bounded_response
 
 
 @_PerfDataclass(frozen=True)

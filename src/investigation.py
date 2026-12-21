@@ -28,6 +28,8 @@ from src.memory import (
     MAX_MEMORY_QUERY_LENGTH,
 )
 from src.memory_schemas import MAX_INCIDENT_ID
+from src.concurrency import inference_controller
+from src.resource_limits import read_bounded_response
 logger = logging.getLogger(__name__)
 
 REQUIRED_INVESTIGATION_SECTIONS = [
@@ -778,15 +780,16 @@ or additional sections.
 
 
     try:
-        with urllib.request.urlopen(
-            request,
-            timeout=bounded_timeout(120),
-        ) as response:
-            result = json.loads(
-                response.read().decode("utf-8")
-            )
+        with inference_controller.acquire():
+            with urllib.request.urlopen(
+                request,
+                timeout=bounded_timeout(120),
+            ) as response:
+                result = json.loads(
+                    read_bounded_response(response).decode("utf-8")
+                )
 
-        remaining_budget()
+            remaining_budget()
 
     except TimeoutError:
         raise

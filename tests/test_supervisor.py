@@ -7703,6 +7703,21 @@ def test_graph_repair_concurrent_investigations(
 def test_graph_repair_concurrent_scope_closure(
     monkeypatch,
 ):
+    from src.concurrency import InferenceConcurrencyController
+
+    # Isolate repair-scope security validation from
+    # application overload rejection. All eight replay
+    # requests must reach the original admission guard.
+    monkeypatch.setattr(
+        _GRllm,
+        "inference_controller",
+        InferenceConcurrencyController(
+            max_concurrent=1,
+            max_queue_size=7,
+            queue_timeout=10.0,
+        ),
+    )
+
     result, events, captured = (
         capture_graph_replay_clients(
             monkeypatch

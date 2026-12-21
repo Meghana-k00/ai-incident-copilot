@@ -5152,8 +5152,9 @@ def test_context_aware_warmup_payload(monkeypatch, context):
         def __exit__(self, *args):
             return False
 
-        def read(self):
-            return b'{"done": true}'
+        def read(self, size=-1):
+            body = b'{"done": true}'
+            return body if size is None or size < 0 else body[:size]
 
     def fake_urlopen(request, timeout):
         captured.append(json.loads(request.data))

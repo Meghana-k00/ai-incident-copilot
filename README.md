@@ -4055,3 +4055,336 @@ automated CI validation, isolated runtime testing and controlled
 local image promotion. It does not represent an independent
 security certification, complete build provenance verification
 or live production deployment.
+
+## AI System Scalability and Concurrency
+
+The AI Incident Copilot implements bounded, process-local
+inference concurrency, overload protection, execution-budget-aware
+queuing, and resource limits for deployment on constrained hardware.
+
+### Scalability Architecture
+
+```mermaid
+flowchart TD
+    REST[REST API]
+    MCP[MCP Tools]
+    REST --> RP[REST Request Protection]
+    MCP --> MP[MCP Input and Execution Controls]
+    RP --> LLM[Structured LLM Transport]
+    RP --> NAR[Narrative LLM Transport]
+    RP --> EMB[Embedding Transport]
+    MP --> LLM
+    MP --> NAR
+    MP --> EMB
+    LLM --> CTRL[Shared Inference Controller]
+    NAR --> CTRL
+    EMB --> CTRL
+    CTRL --> ACTIVE[Immediate Admission]
+    CTRL --> QUEUE[Bounded FIFO Queue]
+    QUEUE --> ACTIVE
+    ACTIVE --> OLLAMA[Local Ollama Runtime]
+    CTRL --> REJECT[Overload Rejection]
+    QUEUE --> TIMEOUT[Queue Timeout]
+```
+
+The diagram represents logical admission and transport relationships.
+Requests are admitted immediately when capacity is available.
+Queuing is required only when immediate admission is unavailable.
+
+### Shared Inference Concurrency Controller
+
+Implemented in `src/concurrency.py`.
+
+The structured LLM, narrative investigation, and embedding transports
+share a single inference controller within the application process.
+
+| Configuration | Value |
+|---|---:|
+| Maximum active inference operations | 1 |
+| Maximum waiting requests | 2 |
+| Queue timeout | 10 seconds |
+| Queue discipline | FIFO |
+| Maximum admitted plus waiting operations | 3 |
+
+The controller provides:
+
+- Thread-safe admission using a condition variable.
+- Bounded FIFO request queuing.
+- Immediate rejection when waiting capacity is exhausted.
+- Execution-deadline-aware queue waiting.
+- Automatic removal of expired queue tickets.
+- Automatic permit release after successful or failed operations.
+- Admission, completion, rejection, failure, and queue metrics.
+- Shared admission control across three inference transports.
+
+The configured capacity is intentionally conservative for local
+execution on an 8 GB ARM64 development machine.
+
+### Backpressure and Overload Protection
+
+REST investigation requests receive HTTP 503 responses when inference
+capacity is exhausted or the queue wait expires. These responses include
+a Retry-After header of 10 seconds.
+
+MCP investigation and knowledge-search tools return sanitized overload
+errors while preserving their existing tool-level admission controls.
+
+Capacity rejection and queue expiration are not treated as eligible
+model fallback failures.
+
+Execution deadlines remain applicable while requests wait for capacity.
+Structured model admission guards execute after inference admission,
+avoiding consumption of guarded recovery attempts before capacity
+becomes available.
+
+### Resource Exhaustion Protection
+
+| Resource | Configured limit |
+|---|---:|
+| REST request body | 256 KiB |
+| Ollama HTTP response body | 2,000,000 bytes |
+| Incident description | 20,000 characters |
+| Retrieval top-k | 20 |
+| Retrieval query length | 30,000 characters |
+| Document ingestion batch | 50 documents |
+| Document identifier | 500 characters |
+| Document text | 20,000 characters |
+| Metadata entries per document | 20 |
+| Metadata key length | 100 characters |
+| Metadata string value length | 2,000 characters |
+| REST default page size | 20 records |
+| REST maximum page size | 100 records |
+| REST maximum pagination offset | 1,000,000 |
+
+Oversized REST request bodies are rejected with HTTP 413.
+Invalid schema fields and pagination parameters are rejected with
+HTTP 422.
+
+The structured LLM, narrative investigation, and embedding transports
+use bounded HTTP response reads.
+
+Incident listing and pending approval listing use bounded database
+pagination. Existing internal database helpers are retained for
+compatibility.
+
+The REST incident and pending approval endpoints accept `limit` and
+`offset` query parameters. Clients requiring more than the default
+20 records must request additional pages.
+
+Container HTTP validation confirmed that the paginated incident
+response preserves legacy incident response fields.
+
+### Implementation Modules
+
+| Module | Responsibility |
+|---|---|
+| `src/concurrency.py` | Shared admission, bounded queue and metrics |
+| `src/resource_limits.py` | Bounded inference HTTP response reads |
+| `src/request_limits.py` | ASGI request body size enforcement |
+| `src/llm_client.py` | Structured inference admission and bounded reads |
+| `src/investigation.py` | Narrative inference admission and bounded reads |
+| `src/retrieval.py` | Embedding admission and retrieval resource limits |
+| `src/main.py` | REST overload handling and pagination |
+| `src/mcp_server.py` | MCP overload handling |
+| `src/database.py` | Bounded pending approval queries |
+| `src/models.py` | Incident description validation |
+
+### Local Performance Measurements
+
+Measurements were collected on an ARM64 development machine with
+6 CPU cores and 8 GB RAM using local Ollama inference.
+
+Structured inference measurements used `qwen2.5:1.5b` with a
+2,048-token context configuration and a 128-token generation limit.
+
+| Workload | Result |
+|---|---:|
+| Sequential baseline requests | 3/3 completed |
+| Sequential baseline mean latency | 1.1586 s |
+| Sequential baseline throughput | 0.8631 requests/s |
+| Concurrent burst submissions | 6 |
+| Concurrent burst completed | 3 |
+| Concurrent burst rejected | 3 |
+| Concurrent admitted mean latency | 2.5564 s |
+| Concurrent burst throughput | 0.7892 requests/s |
+| Sustained sequential requests | 30/30 completed |
+| Sustained sequential mean latency | 1.2393 s |
+| Sustained sequential P95 latency | 1.3244 s |
+| Sustained sequential throughput | 0.7997 requests/s |
+| Repeated burst submissions | 60 |
+| Repeated burst completed | 30 |
+| Repeated burst rejected | 30 |
+| Repeated burst P95 completed latency | 3.8729 s |
+| Repeated burst throughput | 0.7912 requests/s |
+
+The measurements demonstrate bounded admission and controlled
+overload behavior rather than increased parallel inference throughput.
+
+Rejected requests during overload exercises were expected outcomes.
+
+These results are local measurements from limited workloads and
+should not be interpreted as production capacity guarantees.
+
+### Failure Recovery and Container Validation
+
+Controlled failure exercises covered:
+
+- Queue overflow and queue timeout.
+- Execution deadline expiration while waiting.
+- Simulated transport failures.
+- Permit release following processing exceptions.
+- Successful inference after a simulated transport failure.
+- REST and MCP overload response handling.
+- Cross-transport contention using the shared controller.
+- Actual container HTTP request and SQLite pagination validation.
+- File-based reviewer authentication and authorization.
+- Container startup, health and resource configuration.
+- Controller contention inside the hardened Docker candidate.
+
+The container contention exercise confirmed:
+
+| Metric | Result |
+|---|---:|
+| Submitted operations | 8 |
+| Accepted operations | 6 |
+| Completed operations | 5 |
+| Intentional processing failures | 1 |
+| Expected overload rejections | 2 |
+| Maximum active operations | 1 |
+| Maximum waiting requests | 2 |
+| Queue timeout | 10.001 s |
+| Final active operations | 0 |
+| Final waiting requests | 0 |
+| Final available capacity | 1 |
+
+Container contention used simulated processing operations rather
+than live Ollama inference.
+
+### Validation Evidence
+
+| Validation milestone | Result |
+|---|---:|
+| Previous application regression baseline | 6,825 passed |
+| Scalability application regression | 7,047 passed |
+| Additional passing regression tests | 222 |
+| Expected failures | 2 |
+| Unexpected regression failures | 0 |
+| Load and stress validation assertions | 201/201 |
+| Integrated runtime validation assertions | 136/136 |
+| Consolidated Docker deployment assertions | 206/206 |
+| Docker deployment closure assertions | 15/15 |
+| Final integrated validation assertions | 25/25 |
+| Candidate application source hash matches | 39/39 |
+| Final change integrity checks | 15/15 |
+
+The assertion totals represent recorded validation exercises.
+Some supplemental assertions overlap with consolidated milestones.
+
+### Docker Deployment Compatibility
+
+The scalability candidate was built using the existing hardened
+ARM64 Docker configuration.
+
+Validated deployment characteristics include:
+
+- Non-root execution with UID and GID 10001.
+- Read-only root filesystem.
+- Restricted temporary filesystem.
+- Pip-free runtime.
+- Configured memory limit of 1 GiB.
+- Configured CPU limit of one CPU.
+- Configured process limit of 128.
+- File-based approval authentication.
+- Isolated persistent storage during validation.
+- Docker healthcheck integration.
+
+The validated candidate image size was approximately 906.28 MiB.
+The candidate remained separate from the stable image during
+integrated validation.
+
+### Operational Limitations
+
+- Inference admission control is process-local. Separate worker
+  processes and container replicas do not share the same controller.
+- Distributed inference coordination and horizontal scalability
+  have not been established.
+- The controller bounds admitted inference operations, not every
+  application thread or all aggregate memory consumption.
+- Container application resource limits do not automatically
+  constrain a separately hosted Ollama runtime.
+- Client timeout or permit release does not guarantee cancellation
+  of inference already executing in the Ollama server.
+- Bounded HTTP response reads limit response bytes, not total
+  process memory consumption or total transport duration.
+- Request body limits do not establish aggregate request memory
+  protection or comprehensive slow-client protection.
+- Pagination limits individual query results but does not bound
+  total database or vector collection growth.
+- Offset pagination can be affected by concurrent record changes.
+- Short-duration resource measurements do not establish the
+  absence of long-term memory leaks.
+- Container contention validation used simulated operations.
+  Full live inference under concurrent container HTTP and MCP
+  workloads has not been established.
+- Local validation does not constitute an independent security
+  audit or production deployment certification.
+
+### Scalability Release Promotion and Rollback
+
+The validated scalability candidate was promoted to the local stable
+Docker image without rebuilding or deleting images.
+
+| Release image | Image identifier |
+|---|---|
+| Stable image (`local-dev`) | `bd45cfa4c2e1` |
+| Scalability candidate (`scalability-candidate`) | `bd45cfa4c2e1` |
+| Previous stable rollback image | `4a764319d20e` |
+
+The previous stable image is preserved under:
+
+`ai-incident-copilot:pre-scalability-4a764319d20e`
+
+#### Release Validation Results
+
+| Validation milestone | Result |
+|---|---:|
+| Release promotion readiness | 15/15 |
+| Controlled release promotion | 12/12 |
+| Post-promotion runtime validation | 31/31 |
+| Recorded release assertions | 58/58 |
+| Post-promotion time to healthy | 5.82 s |
+| Post-promotion shutdown duration | 0.256 s |
+| Unexpected container restarts | 0 |
+| OOM termination | None |
+| Remaining validation containers | 0 |
+| Remaining validation volumes | 0 |
+| Remaining validation networks | 0 |
+
+The post-promotion smoke test used the hardened Compose configuration,
+isolated persistent storage, and a temporary file-based reviewer secret.
+
+The promoted image retained non-root execution, a pip-free runtime,
+read-only root filesystem, configured container resource limits,
+and the packaged scalability configuration.
+
+#### Local Rollback Procedure
+
+If rollback becomes necessary, stop affected application containers
+using the appropriate deployment configuration before restoring
+the previous stable image tag.
+
+```bash
+docker tag \
+  ai-incident-copilot:pre-scalability-4a764319d20e \
+  ai-incident-copilot:local-dev
+```
+
+Recreate the application container using the restored stable image
+and validate its health, authentication, and storage compatibility.
+
+Restoring the image tag does not automatically recreate running
+containers or roll back persistent application data.
+
+This release represents a validated local Docker image promotion,
+not a production deployment. Post-promotion validation did not
+execute live Ollama inference or repeat the full regression suite.

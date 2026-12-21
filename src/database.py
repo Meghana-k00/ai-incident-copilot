@@ -825,3 +825,15 @@ def list_pending_approvals() -> list[dict]:
         ).fetchall()
 
         return [dict(row) for row in rows]
+
+
+
+def list_pending_approvals_page(limit: int=20, offset: int=0) -> list[dict]:
+    """Return approval requests waiting for a decision."""
+    if type(limit) is not int or not 1 <= limit <= 100:
+        raise ValueError('Limit must be an integer between 1 and 100')
+    if type(offset) is not int or not 0 <= offset <= 1000000:
+        raise ValueError('Offset must be an integer between 0 and 1000000')
+    with get_connection() as connection:
+        rows = connection.execute("\n            SELECT * FROM approval_requests\n            WHERE status = 'pending'\n            ORDER BY created_at, id\n            LIMIT ? OFFSET ?\n            ", (limit, offset)).fetchall()
+        return [dict(row) for row in rows]
