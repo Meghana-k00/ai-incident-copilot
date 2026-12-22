@@ -1,6 +1,12 @@
 """Reusable Ollama client for structured agent generation."""
 
 import json
+from src.credential_protection import (
+    active_credential_protector,
+    protect_structured_answer,
+    CredentialScopeError,
+    structured_credential_replay_scope,
+)
 import logging
 import time
 import urllib.error
@@ -649,6 +655,17 @@ class OllamaClient:
             raise LLMResponseError(
                 "Structured repair admission guard changed."
             )
+        protector = active_credential_protector()
+
+        if (
+            protector is not None
+            and protector.redact_known_text(prompt) != prompt
+        ):
+            raise LLMAdmissionError(
+                "Credential protection rejected an unsafe prompt.",
+                reason="credential_protection",
+            )
+
         payload = {
             "model": self.model,
             "prompt": prompt,
@@ -795,6 +812,14 @@ class OllamaClient:
 
         remaining_budget()
 
+        if protector is not None and "response" in result:
+            result = dict(result)
+
+            result["response"] = protect_structured_answer(
+                result["response"],
+                protector,
+            )
+
         return result
 
 
@@ -808,6 +833,12 @@ class OllamaClient:
         provenance=None,
     ) -> T:
         """Validate model content and optionally bind local failures."""
+
+        answer = protect_structured_answer(
+            answer,
+            active_credential_protector(),
+        )
+
 
         try:
             if (
@@ -854,141 +885,149 @@ class OllamaClient:
     ) -> T:
         """Generate and validate an agent response."""
 
-        if not isinstance(prompt, str) or not prompt.strip():
-            raise ValueError("Prompt cannot be empty.")
+        try:
+            with structured_credential_replay_scope(prompt):
 
-        if (
-            not isinstance(response_schema, type)
-            or not issubclass(response_schema, BaseModel)
-        ):
-            raise ValueError(
-                "Response schema must be a Pydantic model."
-            )
-
-        self.validate_context_budget(prompt)
-
-        total_attempts = self.max_retries + 1
-
-        for attempt in range(1, total_attempts + 1):
-
-            remaining_budget()
-
-            repair_controller = (
-                _get_active_structured_repair_controller(
-                    self
-                )
-            )
-
-            repair_provenance = (
-                StructuredRepairProvenance()
-                if repair_controller is not None
-                else None
-            )
-
-            start_time = time.perf_counter()
-
-            logger.info(
-                "Agent generation started | "
-                "agent=%s | request_id=%s | "
-                "model=%s | attempt=%d",
-                agent_name,
-                request_id or "not_available",
-                self.model,
-                attempt,
-            )
-
-            try:
-                with _performance_generation_attempt(agent_name, attempt - 1):
-                    result = self._request(
-                        prompt,
-                        response_schema,
-                    )
-
-                remaining_budget()
-
-                validated = self._validate_structured_answer(
-                    result.get("response"),
-                    response_schema,
-                    original_prompt=prompt,
-                    provenance=repair_provenance,
-                )
-
-                duration = (
-                    time.perf_counter() - start_time
-                )
-
-                logger.info(
-                    "Agent generation completed | "
-                    "agent=%s | request_id=%s | "
-                    "model=%s | attempt=%d | "
-                    "prompt_tokens=%s | "
-                    "generation_tokens=%s | "
-                    "duration_seconds=%.3f",
-                    agent_name,
-                    request_id or "not_available",
-                    self.model,
-                    attempt,
-                    result.get("prompt_eval_count", 0),
-                    result.get("eval_count", 0),
-                    duration,
-                )
-
-                remaining_budget()
-
-                return validated
-
-            except TimeoutError:
-                raise
-
-            except LLMConnectionError:
-                logger.error(
-                    "Agent connection failure | "
-                    "agent=%s | request_id=%s",
-                    agent_name,
-                    request_id or "not_available",
-                )
-
-                raise
-
-            except LLMResponseError as exc:
-                remaining_budget()
-
-                logger.warning(
-                    "Agent response validation failed | "
-                    "agent=%s | request_id=%s | "
-                    "attempt=%d | error=%s",
-                    agent_name,
-                    request_id or "not_available",
-                    attempt,
-                    str(exc),
-                )
+                if not isinstance(prompt, str) or not prompt.strip():
+                    raise ValueError("Prompt cannot be empty.")
 
                 if (
-                    repair_provenance is not None
-                    and repair_provenance.has_failure
-                    and repair_controller is not None
-                    and _get_active_structured_repair_controller(
-                        self
-                    ) is repair_controller
+                    not isinstance(response_schema, type)
+                    or not issubclass(response_schema, BaseModel)
                 ):
-                    return _execute_verified_structured_repair(
-                        self,
-                        prompt,
-                        response_schema,
-                        exc,
-                        repair_provenance,
-                        repair_controller,
-                        fallback_attempts=0,
+                    raise ValueError(
+                        "Response schema must be a Pydantic model."
                     )
 
-                if attempt == total_attempts:
-                    raise
+                self.validate_context_budget(prompt)
 
-            finally:
-                if repair_provenance is not None:
-                    repair_provenance.invalidate()
+                total_attempts = self.max_retries + 1
 
-        raise StructuredResponseError('Agent generation attempts exhausted.', reason=StructuredFailureReason.UNCLASSIFIED)
+                for attempt in range(1, total_attempts + 1):
+
+                    remaining_budget()
+
+                    repair_controller = (
+                        _get_active_structured_repair_controller(
+                            self
+                        )
+                    )
+
+                    repair_provenance = (
+                        StructuredRepairProvenance()
+                        if repair_controller is not None
+                        else None
+                    )
+
+                    start_time = time.perf_counter()
+
+                    logger.info(
+                        "Agent generation started | "
+                        "agent=%s | request_id=%s | "
+                        "model=%s | attempt=%d",
+                        agent_name,
+                        request_id or "not_available",
+                        self.model,
+                        attempt,
+                    )
+
+                    try:
+                        with _performance_generation_attempt(agent_name, attempt - 1):
+                            result = self._request(
+                                prompt,
+                                response_schema,
+                            )
+
+                        remaining_budget()
+
+                        validated = self._validate_structured_answer(
+                            result.get("response"),
+                            response_schema,
+                            original_prompt=prompt,
+                            provenance=repair_provenance,
+                        )
+
+                        duration = (
+                            time.perf_counter() - start_time
+                        )
+
+                        logger.info(
+                            "Agent generation completed | "
+                            "agent=%s | request_id=%s | "
+                            "model=%s | attempt=%d | "
+                            "prompt_tokens=%s | "
+                            "generation_tokens=%s | "
+                            "duration_seconds=%.3f",
+                            agent_name,
+                            request_id or "not_available",
+                            self.model,
+                            attempt,
+                            result.get("prompt_eval_count", 0),
+                            result.get("eval_count", 0),
+                            duration,
+                        )
+
+                        remaining_budget()
+
+                        return validated
+
+                    except TimeoutError:
+                        raise
+
+                    except LLMConnectionError:
+                        logger.error(
+                            "Agent connection failure | "
+                            "agent=%s | request_id=%s",
+                            agent_name,
+                            request_id or "not_available",
+                        )
+
+                        raise
+
+                    except LLMResponseError as exc:
+                        remaining_budget()
+
+                        logger.warning(
+                            "Agent response validation failed | "
+                            "agent=%s | request_id=%s | "
+                            "attempt=%d | error=%s",
+                            agent_name,
+                            request_id or "not_available",
+                            attempt,
+                            str(exc),
+                        )
+
+                        if (
+                            repair_provenance is not None
+                            and repair_provenance.has_failure
+                            and repair_controller is not None
+                            and _get_active_structured_repair_controller(
+                                self
+                            ) is repair_controller
+                        ):
+                            return _execute_verified_structured_repair(
+                                self,
+                                prompt,
+                                response_schema,
+                                exc,
+                                repair_provenance,
+                                repair_controller,
+                                fallback_attempts=0,
+                            )
+
+                        if attempt == total_attempts:
+                            raise
+
+                    finally:
+                        if repair_provenance is not None:
+                            repair_provenance.invalidate()
+
+                raise StructuredResponseError('Agent generation attempts exhausted.', reason=StructuredFailureReason.UNCLASSIFIED)
+        except CredentialScopeError:
+            raise LLMAdmissionError(
+                "Credential protection rejected an expired or unsafe scope.",
+                reason="credential_protection",
+            ) from None
 
 
 from dataclasses import dataclass as _RepairDataclass

@@ -1,6 +1,10 @@
 
 """MCP interface for AI Incident Copilot."""
 from threading import BoundedSemaphore, Lock
+from src.credential_protection import (
+    CredentialProtector,
+    credential_protection_scope,
+)
 import logging
 import sqlite3
 import sys
@@ -159,6 +163,140 @@ def _enforce_response_size(
     return response
 
 
+
+def _protect_mcp_payload(payload, protector=None):
+    """Combine legacy credential recognition with shared protection."""
+
+    if protector is None:
+        protector = CredentialProtector()
+
+    def discover(value):
+
+        if isinstance(value, str):
+
+            for match in SENSITIVE_ASSIGNMENT_PATTERN.finditer(
+                value
+            ):
+                protector.remember_value(
+                    match.group(3)
+                )
+
+            for match in BEARER_TOKEN_PATTERN.finditer(value):
+
+                protector.remember_value(
+                    match.group(0)[len(match.group(1)):]
+                )
+
+        elif isinstance(value, dict):
+
+            for item in value.values():
+                discover(item)
+
+        elif isinstance(value, (list, tuple)):
+
+            for item in value:
+                discover(item)
+
+    discover(payload)
+
+    return protector.redact_payload(payload)
+
+
+def _protect_mcp_record(record, fields, protector=None):
+
+    if not isinstance(record, dict):
+        return record
+
+    textual_fields = {
+        key: record[key]
+        for key in fields
+        if key in record
+        and isinstance(record[key], str)
+    }
+
+    protected = _protect_mcp_payload(
+        textual_fields,
+        protector,
+    )
+
+    return {
+        **record,
+        **protected,
+    }
+
+
+def _protect_mcp_investigation(result, protector=None):
+
+    if not isinstance(result, dict):
+        return result
+
+    documents = result.get("retrieved_documents")
+
+    report_fields = {
+        key: result[key]
+        for key in (
+            "investigation",
+            "request_classification",
+        )
+        if key in result
+        and isinstance(result[key], str)
+    }
+
+    document_fields = []
+
+    if isinstance(documents, list):
+
+        document_fields = [
+            {
+                key: document[key]
+                for key in ("id", "text")
+                if key in document
+                and isinstance(document[key], str)
+            }
+            if isinstance(document, dict)
+            else {}
+            for document in documents
+        ]
+
+    protected = _protect_mcp_payload(
+        {
+            "report": report_fields,
+            "documents": document_fields,
+        },
+        protector,
+    )
+
+    output = {
+        **result,
+        **protected["report"],
+    }
+
+    if isinstance(documents, list):
+
+        output["retrieved_documents"] = [
+            {
+                **document,
+                **safe_document,
+            }
+            if isinstance(document, dict)
+            else document
+            for document, safe_document in zip(
+                documents,
+                protected["documents"],
+            )
+        ]
+
+    return output
+
+
+def _protect_mcp_documents(documents, protector=None):
+
+    return _protect_mcp_investigation(
+        {"retrieved_documents": documents},
+        protector,
+    )["retrieved_documents"]
+
+
 def _serialize_retrieved_document(
     document: dict,
 ) -> dict[str, str]:
@@ -188,13 +326,18 @@ def _serialize_retrieved_document(
             "Invalid retrieved document text"
         )
 
+    protected = _protect_mcp_payload({
+        "id": document_id,
+        "text": document_text,
+    })
+
     return {
         "id": _protect_response_text(
-            document_id,
+            protected["id"],
             MAX_DOCUMENT_ID_LENGTH,
         ),
         "text": _protect_response_text(
-            document_text,
+            protected["text"],
             MAX_DOCUMENT_TEXT_LENGTH,
         ),
     }
@@ -317,6 +460,18 @@ def _serialize_incident(
     incident: dict,
 ) -> dict[str, Any]:
     """Return a protected, allowlisted incident record."""
+
+    incident = _protect_mcp_record(
+        incident,
+        (
+            "title",
+            "description",
+            "severity",
+            "service_name",
+            "status",
+        ),
+    )
+
 
     return {
         "id": _validate_incident_id(
@@ -509,124 +664,139 @@ def search_incident_knowledge(
     current incident's root cause.
     """
 
-    if (
-        not isinstance(query, str)
-        or not query.strip()
-        or len(query) > 2000
-    ):
-        raise ToolError(
-            "Query must contain between 1 and 2000 characters"
-        )
+    with credential_protection_scope() as protector:
 
-    if type(top_k) is not int or not 1 <= top_k <= 6:
-        raise ToolError(
-            "top_k must be an integer between 1 and 6"
-        )
+        if (
+            not isinstance(query, str)
+            or not query.strip()
+            or len(query) > 2000
+        ):
+            raise ToolError(
+                "Query must contain between 1 and 2000 characters"
+            )
 
-    if not _knowledge_search_slots.acquire(
-        blocking=False
-    ):
-        raise ToolError(
-            "Knowledge search is busy. Please try again later."
-        )
+        if type(top_k) is not int or not 1 <= top_k <= 6:
+            raise ToolError(
+                "top_k must be an integer between 1 and 6"
+            )
 
-    try:
-        deadline = _create_execution_deadline(
-            KNOWLEDGE_SEARCH_TIMEOUT_SECONDS
-        )
-
-        budget_token = execution_deadline.set(deadline)
+        if not _knowledge_search_slots.acquire(
+            blocking=False
+        ):
+            raise ToolError(
+                "Knowledge search is busy. Please try again later."
+            )
 
         try:
-            retriever = _get_retriever()
+            deadline = _create_execution_deadline(
+                KNOWLEDGE_SEARCH_TIMEOUT_SECONDS
+            )
+
+            budget_token = execution_deadline.set(deadline)
+
+            try:
+                retriever = _get_retriever()
+
+                _remaining_execution_time(deadline)
+
+                protected_query = _protect_mcp_payload(
+                    query.strip(),
+                    protector,
+                )
+
+                if len(protected_query) > 2000:
+                    raise ValueError(
+                        "Protected query exceeds permitted length."
+                    )
+
+                documents = retriever.search(
+                    query=protected_query,
+                    top_k=top_k,
+                    candidate_k=6,
+                    max_distance=0.43,
+                    min_score_ratio=0.80,
+                )
+
+            finally:
+                execution_deadline.reset(budget_token)
 
             _remaining_execution_time(deadline)
 
-            documents = retriever.search(
-                query=query.strip(),
-                top_k=top_k,
-                candidate_k=6,
-                max_distance=0.43,
-                min_score_ratio=0.80,
+            if not isinstance(documents, list):
+                raise ValueError(
+                    "Invalid retrieval response"
+                )
+
+            if (
+                len(documents) > top_k
+                or len(documents) > MAX_RETRIEVED_DOCUMENTS
+            ):
+                raise ValueError(
+                    "Too many retrieved documents"
+                )
+
+            protected_documents = [
+                _serialize_retrieved_document(document)
+                for document in _protect_mcp_documents(
+                    documents,
+                    protector,
+                )
+            ]
+
+            response = {
+                "documents": protected_documents,
+                "count": len(protected_documents),
+                "top_k": top_k,
+                "knowledge_type": "historical_reference",
+                "verification_required": True,
+            }
+
+            protected_response = _enforce_response_size(
+                response
             )
+
+            _remaining_execution_time(deadline)
+
+            return protected_response
+
+        except InferenceQueueTimeoutError:
+            logger.warning(
+                "MCP knowledge search queue wait expired"
+            )
+
+            raise ToolError(
+                "Inference queue wait expired. Please retry later."
+            ) from None
+
+        except InferenceCapacityError:
+            logger.warning(
+                "MCP knowledge search capacity exhausted"
+            )
+
+            raise ToolError(
+                "Inference capacity exhausted. Please retry later."
+            ) from None
+
+        except TimeoutError:
+            logger.warning(
+                "MCP knowledge search timed out"
+            )
+
+            raise ToolError(
+                "Knowledge search timed out"
+            ) from None
+
+        except Exception:
+            logger.error(
+                "Unable to retrieve incident knowledge"
+            )
+
+            raise ToolError(
+                "Unable to retrieve incident knowledge"
+            ) from None
 
         finally:
-            execution_deadline.reset(budget_token)
-
-        _remaining_execution_time(deadline)
-
-        if not isinstance(documents, list):
-            raise ValueError(
-                "Invalid retrieval response"
-            )
-
-        if (
-            len(documents) > top_k
-            or len(documents) > MAX_RETRIEVED_DOCUMENTS
-        ):
-            raise ValueError(
-                "Too many retrieved documents"
-            )
-
-        protected_documents = [
-            _serialize_retrieved_document(document)
-            for document in documents
-        ]
-
-        response = {
-            "documents": protected_documents,
-            "count": len(protected_documents),
-            "top_k": top_k,
-            "knowledge_type": "historical_reference",
-            "verification_required": True,
-        }
-
-        protected_response = _enforce_response_size(
-            response
-        )
-
-        _remaining_execution_time(deadline)
-
-        return protected_response
-
-    except InferenceQueueTimeoutError:
-        logger.warning(
-            "MCP knowledge search queue wait expired"
-        )
-
-        raise ToolError(
-            "Inference queue wait expired. Please retry later."
-        ) from None
-
-    except InferenceCapacityError:
-        logger.warning(
-            "MCP knowledge search capacity exhausted"
-        )
-
-        raise ToolError(
-            "Inference capacity exhausted. Please retry later."
-        ) from None
-
-    except TimeoutError:
-        logger.warning(
-            "MCP knowledge search timed out"
-        )
-
-        raise ToolError(
-            "Knowledge search timed out"
-        ) from None
-
-    except Exception:
-        logger.error(
-            "Unable to retrieve incident knowledge"
-        )
-
-        raise ToolError(
-            "Unable to retrieve incident knowledge"
-        ) from None
-
-    finally:
-        _knowledge_search_slots.release()
+            _knowledge_search_slots.release()
 
 def _get_investigator(
     architecture: str,
@@ -660,6 +830,11 @@ def _serialize_investigation(
     request_id: str,
 ) -> dict[str, Any]:
     """Return a protected and validated investigation response."""
+
+    result = _protect_mcp_investigation(
+        result
+    )
+
 
     if not isinstance(result, dict):
         raise ValueError(
@@ -769,108 +944,66 @@ def investigate_incident(
     or make approval decisions.
     """
 
-    try:
-        incident_id = _validate_incident_id(
-            incident_id
-        )
-
-        architecture = _validate_architecture(
-            architecture
-        )
-
-    except ValueError as error:
-        raise ToolError(str(error)) from None
-
-    if not _investigation_slots.acquire(
-        blocking=False
-    ):
-        raise ToolError(
-            "Investigation is busy. Please try again later."
-        )
-
-    try:
-        request_id = str(uuid4())
-
-        deadline = _create_execution_deadline(
-            INVESTIGATION_TIMEOUT_SECONDS
-        )
-
-        budget_token = execution_deadline.set(
-            deadline
-        )
+    with credential_protection_scope() as protector:
 
         try:
-            try:
-                incident = database.get_incident_by_id(
-                    incident_id
-                )
+            incident_id = _validate_incident_id(
+                incident_id
+            )
 
-            except TimeoutError:
-                raise
+            architecture = _validate_architecture(
+                architecture
+            )
 
-            except Exception:
-                logger.error(
-                    "MCP incident lookup failed | request_id=%s",
-                    request_id,
-                )
+        except ValueError as error:
+            raise ToolError(str(error)) from None
 
-                raise ToolError(
-                    "Unable to retrieve incident record"
-                ) from None
+        if not _investigation_slots.acquire(
+            blocking=False
+        ):
+            raise ToolError(
+                "Investigation is busy. Please try again later."
+            )
 
-            _remaining_execution_time(deadline)
+        try:
+            request_id = str(uuid4())
 
-            if incident is None:
-                raise ToolError(
-                    "Incident not found"
-                )
+            deadline = _create_execution_deadline(
+                INVESTIGATION_TIMEOUT_SECONDS
+            )
 
-            logger.info(
-                "MCP investigation requested | "
-                "request_id=%s | incident_id=%s | "
-                "architecture=%s",
-                request_id,
-                incident_id,
-                architecture,
+            budget_token = execution_deadline.set(
+                deadline
             )
 
             try:
-                investigator = _get_investigator(
-                    architecture
-                )
+                try:
+                    incident = database.get_incident_by_id(
+                        incident_id
+                    )
+
+                except TimeoutError:
+                    raise
+
+                except Exception:
+                    logger.error(
+                        "MCP incident lookup failed | request_id=%s",
+                        request_id,
+                    )
+
+                    raise ToolError(
+                        "Unable to retrieve incident record"
+                    ) from None
 
                 _remaining_execution_time(deadline)
 
-                retriever = _get_retriever()
+                if incident is None:
+                    raise ToolError(
+                        "Incident not found"
+                    )
 
-                _remaining_execution_time(deadline)
-
-                result = investigator(
-                    incident,
-                    retriever=retriever,
-                    request_id=request_id,
-                )
-
-                _remaining_execution_time(deadline)
-
-                response = _serialize_investigation(
-                    result=result,
-                    incident_id=incident_id,
-                    architecture=architecture,
-                    request_id=request_id,
-                )
-
-                _remaining_execution_time(deadline)
-
-            except InferenceCapacityError:
-                raise
-
-            except TimeoutError:
-                raise
-
-            except Exception:
-                logger.error(
-                    "MCP investigation failed | "
+                logger.info(
+                    "MCP investigation requested | "
                     "request_id=%s | incident_id=%s | "
                     "architecture=%s",
                     request_id,
@@ -878,62 +1011,123 @@ def investigate_incident(
                     architecture,
                 )
 
-                raise ToolError(
-                    "Unable to complete incident investigation"
-                ) from None
+                try:
+                    _protect_mcp_record(
+                        incident,
+                        (
+                            "title",
+                            "description",
+                            "severity",
+                            "service_name",
+                            "status",
+                        ),
+                        protector,
+                    )
 
-            logger.info(
-                "MCP investigation completed | "
-                "request_id=%s | incident_id=%s | "
-                "architecture=%s",
-                request_id,
+                    investigator = _get_investigator(
+                        architecture
+                    )
+
+                    _remaining_execution_time(deadline)
+
+                    retriever = _get_retriever()
+
+                    _remaining_execution_time(deadline)
+
+                    result = investigator(
+                        incident,
+                        retriever=retriever,
+                        request_id=request_id,
+                    )
+
+                    _remaining_execution_time(deadline)
+
+                    result = _protect_mcp_investigation(
+                        result,
+                        protector,
+                    )
+
+                    response = _serialize_investigation(
+                        result=result,
+                        incident_id=incident_id,
+                        architecture=architecture,
+                        request_id=request_id,
+                    )
+
+                    _remaining_execution_time(deadline)
+
+                except InferenceCapacityError:
+                    raise
+
+                except TimeoutError:
+                    raise
+
+                except Exception:
+                    logger.error(
+                        "MCP investigation failed | "
+                        "request_id=%s | incident_id=%s | "
+                        "architecture=%s",
+                        request_id,
+                        incident_id,
+                        architecture,
+                    )
+
+                    raise ToolError(
+                        "Unable to complete incident investigation"
+                    ) from None
+
+                logger.info(
+                    "MCP investigation completed | "
+                    "request_id=%s | incident_id=%s | "
+                    "architecture=%s",
+                    request_id,
+                    incident_id,
+                    architecture,
+                )
+
+                return response
+
+            finally:
+                execution_deadline.reset(budget_token)
+
+        except InferenceQueueTimeoutError:
+            logger.warning(
+                "MCP investigation queue wait expired | "
+                "incident_id=%s | architecture=%s",
                 incident_id,
                 architecture,
             )
 
-            return response
+            raise ToolError(
+                "Inference queue wait expired. Please retry later."
+            ) from None
+
+        except InferenceCapacityError:
+            logger.warning(
+                "MCP investigation capacity exhausted | "
+                "incident_id=%s | architecture=%s",
+                incident_id,
+                architecture,
+            )
+
+            raise ToolError(
+                "Inference capacity exhausted. Please retry later."
+            ) from None
+
+        except TimeoutError:
+            logger.warning(
+                "MCP investigation timed out | "
+                "incident_id=%s | architecture=%s",
+                incident_id,
+                architecture,
+            )
+
+            raise ToolError(
+                "Investigation timed out"
+            ) from None
 
         finally:
-            execution_deadline.reset(budget_token)
-
-    except InferenceQueueTimeoutError:
-        logger.warning(
-            "MCP investigation queue wait expired | "
-            "incident_id=%s | architecture=%s",
-            incident_id,
-            architecture,
-        )
-
-        raise ToolError(
-            "Inference queue wait expired. Please retry later."
-        ) from None
-
-    except InferenceCapacityError:
-        logger.warning(
-            "MCP investigation capacity exhausted | "
-            "incident_id=%s | architecture=%s",
-            incident_id,
-            architecture,
-        )
-
-        raise ToolError(
-            "Inference capacity exhausted. Please retry later."
-        ) from None
-
-    except TimeoutError:
-        logger.warning(
-            "MCP investigation timed out | "
-            "incident_id=%s | architecture=%s",
-            incident_id,
-            architecture,
-        )
-
-        raise ToolError(
-            "Investigation timed out"
-        ) from None
-
-    finally:
-        _investigation_slots.release()
+            _investigation_slots.release()
 
 @mcp.resource(
     "incident://service/info",

@@ -1,4 +1,8 @@
 import logging
+from src.credential_protection import (
+    credential_protection_scope,
+    protect_external_payload,
+)
 import time
 from contextlib import asynccontextmanager
 from typing import Literal
@@ -352,74 +356,91 @@ def investigate_incident_endpoint(
     request: Request,
     architecture: Literal["single_agent", "multi_agent"] = "single_agent",
 ):
-    incident = database.get_incident_by_id(incident_id)
 
-    if incident is None:
-        raise HTTPException(
-            status_code=404,
-            detail="Incident not found",
+    with credential_protection_scope() as protector:
+        incident = database.get_incident_by_id(incident_id)
+
+        if incident is None:
+            raise HTTPException(
+                status_code=404,
+                detail="Incident not found",
+            )
+
+        # Preserve existing investigator error handling for
+        # non-dictionary test doubles and unexpected record types.
+        if isinstance(incident, dict):
+
+            protector.redact_payload({
+                key: value
+                for key, value in incident.items()
+                if isinstance(value, str)
+            })
+
+        investigator = (
+            investigate_incident_multi_agent
+            if architecture == "multi_agent"
+            else investigate_incident
         )
 
-    investigator = (
-        investigate_incident_multi_agent
-        if architecture == "multi_agent"
-        else investigate_incident
-    )
-
-    logger.info(
-        "Investigation architecture selected | incident_id=%s | architecture=%s",
-        incident_id,
-        architecture,
-    )
-
-    try:
-        result = investigator(
-            incident,
-            retriever=getattr(app.state, "retriever", None),
-            request_id=request.state.request_id,
-        )
-    except ValueError as exc:
-        raise HTTPException(
-            status_code=422,
-            detail=str(exc),
-        ) from exc
-    except InferenceQueueTimeoutError:
-        logger.warning(
-            "Investigation queue wait expired | incident_id=%s",
+        logger.info(
+            "Investigation architecture selected | incident_id=%s | architecture=%s",
             incident_id,
+            architecture,
         )
 
-        raise HTTPException(
-            status_code=503,
-            detail=(
-                "Inference queue wait expired. "
-                "Please retry later."
-            ),
-            headers={"Retry-After": "10"},
-        ) from None
+        try:
+            result = investigator(
+                incident,
+                retriever=getattr(app.state, "retriever", None),
+                request_id=request.state.request_id,
+            )
+            result = protect_external_payload(
+                result,
+                protector,
+            )
 
-    except InferenceCapacityError:
-        logger.warning(
-            "Investigation capacity exhausted | incident_id=%s",
-            incident_id,
-        )
+        except ValueError as exc:
+            raise HTTPException(
+                status_code=422,
+                detail=protector.redact_text(str(exc)),
+            ) from None
+        except InferenceQueueTimeoutError:
+            logger.warning(
+                "Investigation queue wait expired | incident_id=%s",
+                incident_id,
+            )
 
-        raise HTTPException(
-            status_code=503,
-            detail=(
-                "Inference capacity exhausted. "
-                "Please retry later."
-            ),
-            headers={"Retry-After": "10"},
-        ) from None
+            raise HTTPException(
+                status_code=503,
+                detail=(
+                    "Inference queue wait expired. "
+                    "Please retry later."
+                ),
+                headers={"Retry-After": "10"},
+            ) from None
 
-    except RuntimeError as exc:
-        raise HTTPException(
-            status_code=503,
-            detail=str(exc),
-        ) from exc
+        except InferenceCapacityError:
+            logger.warning(
+                "Investigation capacity exhausted | incident_id=%s",
+                incident_id,
+            )
 
-    return result
+            raise HTTPException(
+                status_code=503,
+                detail=(
+                    "Inference capacity exhausted. "
+                    "Please retry later."
+                ),
+                headers={"Retry-After": "10"},
+            ) from None
+
+        except RuntimeError as exc:
+            raise HTTPException(
+                status_code=503,
+                detail=protector.redact_text(str(exc)),
+            ) from None
+
+        return result
 
 @app.get("/approvals/pending")
 def read_pending_approvals(

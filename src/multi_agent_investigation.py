@@ -1,6 +1,7 @@
 """Multi-agent investigation pipeline using Advanced RAG."""
 
 import logging
+from src.credential_protection import credential_protection_scope
 import time
 
 from typing import Any
@@ -40,111 +41,136 @@ def generate_multi_agent_investigation_node(
 ) -> dict[str, Any]:
     """Generate an investigation using specialized agents."""
 
-    start_time = time.perf_counter()
+    with credential_protection_scope(reuse_existing=True) as protector:
 
-    context = state["context"]
-    request_id = state.get("request_id")
-    incident_id = context.get("incident_id", "unknown")
+        start_time = time.perf_counter()
 
-    logger.info(
-        "Multi-agent generation started | "
-        "request_id=%s | incident_id=%s",
-        request_id or "not_available",
-        incident_id,
-    )
+        context = state["context"]
+        request_id = state.get("request_id")
+        incident_id = context.get("incident_id", "unknown")
 
-    # Synthetic metadata must not be treated as
-    # evidence about the current incident.
-    incident_title = (
-        None
-        if context.get("metadata_is_synthetic")
-        else context["title"]
-    )
-
-    incident_input = EvidenceAgentInput(
-        incident_title=incident_title,
-        incident_description=context["description"],
-    )
-
-    # Convert retrieved documents into structured
-    # historical knowledge references.
-    historical_knowledge = [
-        KnowledgeReference(
-            document_id=document["id"],
-            text=document["text"],
-        )
-        for document in state.get(
-            "retrieved_documents", []
-        )
-    ]
-
-    client = OllamaClient(
-        model=state.get("model", "qwen2.5:3b")
-    )
-
-    supervisor = MultiAgentSupervisor(
-        client=client
-    )
-
-    working_memory = state.get("working_memory")
-
-    if (
-        working_memory is not None
-        and not context.get("metadata_is_synthetic")
-    ):
-        agent_result = supervisor.run(
-            incident=incident_input,
-            historical_knowledge=historical_knowledge,
-            request_id=request_id,
-            working_memory=working_memory,
-        )
-    else:
-        agent_result = supervisor.run(
-            incident=incident_input,
-            historical_knowledge=historical_knowledge,
-            request_id=request_id,
-        )
-    # Never finalize a failed agent workflow
-    # as a successful investigation.
-    if agent_result.get("status") != "completed":
-        logger.warning(
-            "Multi-agent investigation failed | "
-            "request_id=%s | incident_id=%s | "
-            "failed_agent=%s",
+        logger.info(
+            "Multi-agent generation started | "
+            "request_id=%s | incident_id=%s",
             request_id or "not_available",
             incident_id,
-            agent_result.get("failed_agent"),
         )
 
-        raise LLMResponseError(
-            "Multi-agent investigation could not "
-            "produce a validated response."
+        protected_input = protector.redact_payload({
+            "context": context,
+            "documents": state.get("retrieved_documents", []),
+        })
+
+        safe_context = protected_input["context"]
+
+        # Synthetic metadata must not be treated as
+        # evidence about the current incident.
+        incident_title = (
+            None
+            if context.get("metadata_is_synthetic")
+            else safe_context["title"]
         )
 
-    report = assemble_report(
-        evidence=agent_result["evidence"],
-        diagnosis=agent_result["diagnosis"],
-        remediation=agent_result["remediation"],
-    )
+        incident_input = EvidenceAgentInput(
+            incident_title=incident_title,
+            incident_description=safe_context["description"],
+        )
 
-    report = validate_investigation_output(report)
+        # Convert retrieved documents into structured
+        # historical knowledge references.
+        historical_knowledge = [
+            KnowledgeReference(
+                document_id=document["id"],
+                text=document["text"],
+            )
+            for document in protected_input["documents"]
+        ]
 
-    duration = time.perf_counter() - start_time
+        client = OllamaClient(
+            model=state.get("model", "qwen2.5:3b")
+        )
 
-    logger.info(
-        "Multi-agent generation completed | "
-        "request_id=%s | incident_id=%s | "
-        "executed_agents=%s | skipped_agents=%s | "
-        "agent_durations=%s | duration_seconds=%.3f",
-        request_id or "not_available",
-        incident_id,
-        agent_result["executed_agents"],
-        agent_result["skipped_agents"],
-        agent_result["agent_durations"],
-        duration,
-    )
+        supervisor = MultiAgentSupervisor(
+            client=client
+        )
 
-    return {"investigation": report}
+        working_memory = state.get("working_memory")
+
+        if (
+            working_memory is not None
+            and not context.get("metadata_is_synthetic")
+        ):
+            agent_result = supervisor.run(
+                incident=incident_input,
+                historical_knowledge=historical_knowledge,
+                request_id=request_id,
+                working_memory=working_memory,
+            )
+        else:
+            agent_result = supervisor.run(
+                incident=incident_input,
+                historical_knowledge=historical_knowledge,
+                request_id=request_id,
+            )
+        # Never finalize a failed agent workflow
+        # as a successful investigation.
+        if agent_result.get("status") != "completed":
+            logger.warning(
+                "Multi-agent investigation failed | "
+                "request_id=%s | incident_id=%s | "
+                "failed_agent=%s",
+                request_id or "not_available",
+                incident_id,
+                agent_result.get("failed_agent"),
+            )
+
+            raise LLMResponseError(
+                "Multi-agent investigation could not "
+                "produce a validated response."
+            )
+
+        report = assemble_report(
+            evidence=agent_result["evidence"],
+            diagnosis=agent_result["diagnosis"],
+            remediation=agent_result["remediation"],
+        )
+
+        protected_result = protector.redact_payload({
+            "investigation": report,
+            "retrieved_documents": state.get(
+                "retrieved_documents", []
+            ),
+        })
+
+        report = validate_investigation_output(
+            protected_result["investigation"]
+        )
+
+        duration = time.perf_counter() - start_time
+
+        logger.info(
+            "Multi-agent generation completed | "
+            "request_id=%s | incident_id=%s | "
+            "executed_agents=%s | skipped_agents=%s | "
+            "agent_durations=%s | duration_seconds=%.3f",
+            request_id or "not_available",
+            incident_id,
+            agent_result["executed_agents"],
+            agent_result["skipped_agents"],
+            agent_result["agent_durations"],
+            duration,
+        )
+
+        output = {"investigation": report}
+
+        if protected_result["retrieved_documents"] != state.get(
+            "retrieved_documents", []
+        ):
+            output["retrieved_documents"] = (
+                protected_result["retrieved_documents"]
+            )
+
+        return output
 
 
 

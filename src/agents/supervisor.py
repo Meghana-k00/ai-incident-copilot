@@ -1,6 +1,9 @@
 """Deterministic supervisor for multi-agent investigations."""
 
 import logging
+from src.credential_protection import (
+    credential_protection_scope,
+)
 import time
 import json
 
@@ -1074,103 +1077,143 @@ class MultiAgentSupervisor:
     ) -> MultiAgentState:
         """Run a new isolated multi-agent investigation."""
 
-        remaining_budget()
+        with credential_protection_scope(reuse_existing=True) as protector:
 
-        historical_memories = []
+            remaining_budget()
 
-        if working_memory is not None:
+            memory_records = []
 
-            formatted_memory = (
-                format_historical_memory_context(
-                    working_memory
+            if working_memory is not None:
+
+                formatted_memory = (
+                    format_historical_memory_context(
+                        working_memory
+                    )
                 )
+
+                memory_data = json.loads(formatted_memory)
+                memory_records = memory_data["memories"]
+
+            references = list(historical_knowledge or [])
+
+            original_input = {
+                "incident": incident.model_dump(),
+                "knowledge": [
+                    reference.model_dump()
+                    for reference in references
+                ],
+                "memories": memory_records,
+            }
+
+            protected = protector.redact_payload(
+                original_input
             )
 
-            memory_data = json.loads(formatted_memory)
+            if protected["incident"] == original_input["incident"]:
+                safe_incident = incident.model_copy(deep=True)
+            else:
+                safe_incident = EvidenceAgentInput.model_validate(
+                    protected["incident"]
+                )
+
+            safe_knowledge = []
+
+            for reference, original, sanitized in zip(
+                references,
+                original_input["knowledge"],
+                protected["knowledge"],
+            ):
+                if original == sanitized:
+                    safe_knowledge.append(
+                        reference.model_copy(deep=True)
+                    )
+                else:
+                    safe_knowledge.append(
+                        KnowledgeReference.model_validate(
+                            sanitized
+                        )
+                    )
 
             historical_memories = [
                 RemediationMemoryReference.model_validate(
                     record
                 )
-                for record in memory_data["memories"]
+                for record in protected["memories"]
             ]
 
-        remaining_budget()
+            remaining_budget()
 
-        initial_state: MultiAgentState = {
-            "incident": incident.model_copy(deep=True),
-            "historical_knowledge": [
-                reference.model_copy(deep=True)
-                for reference in (historical_knowledge or [])
-            ],
-            "historical_memories": historical_memories,
-            "request_id": request_id,
-            "executed_agents": [],
-            "skipped_agents": [],
-            "agent_durations": {},
-            "status": "running",
-            "failed_agent": None,
-            "error": None,
-        }
+            initial_state: MultiAgentState = {
+                "incident": safe_incident,
+                "historical_knowledge": safe_knowledge,
+                "historical_memories": historical_memories,
+                "request_id": request_id,
+                "executed_agents": [],
+                "skipped_agents": [],
+                "agent_durations": {},
+                "status": "running",
+                "failed_agent": None,
+                "error": None,
+            }
 
-        logger.info(
-            "Multi-agent investigation started | request_id=%s",
-            request_id,
-        )
+            logger.info(
+                "Multi-agent investigation started | request_id=%s",
+                request_id,
+            )
 
-        if repair_policy is not None:
-            if type(repair_policy) is not StructuredRepairPolicy:
-                raise TypeError("Invalid investigation repair policy.")
+            if repair_policy is not None:
+                if type(repair_policy) is not StructuredRepairPolicy:
+                    raise TypeError("Invalid investigation repair policy.")
 
-        repair_controller = None
+            repair_controller = None
 
-        if repair_policy is not None and repair_policy.enabled:
-            if self.fallback_policy.enabled:
-                raise ValueError(
-                    "Structured repair and model fallback "
-                    "cannot be enabled together."
+            if repair_policy is not None and repair_policy.enabled:
+                if self.fallback_policy.enabled:
+                    raise ValueError(
+                        "Structured repair and model fallback "
+                        "cannot be enabled together."
+                    )
+
+                repair_controller = StructuredRepairController(
+                    repair_policy
                 )
 
-            repair_controller = StructuredRepairController(
-                repair_policy
+            repair_scope = (
+                _StructuredRepairLifetime(self, repair_controller)
+                if repair_controller is not None
+                else None
             )
 
-        repair_scope = (
-            _StructuredRepairLifetime(self, repair_controller)
-            if repair_controller is not None
-            else None
-        )
-
-        repair_token = _structured_repair_scope.set(
-            repair_scope
-        )
-
-        try:
-            result = self.graph.invoke(
-                initial_state,
-                config={"recursion_limit": 10},
+            repair_token = _structured_repair_scope.set(
+                repair_scope
             )
 
-        finally:
+            try:
+                result = self.graph.invoke(
+                    initial_state,
+                    config={"recursion_limit": 10},
+                )
 
-            closing_scope = _structured_repair_scope.get()
+            finally:
 
-            if isinstance(
-                closing_scope,
-                _StructuredRepairLifetime,
-            ):
-                closing_scope.close()
-            _structured_repair_scope.reset(repair_token)
+                closing_scope = _structured_repair_scope.get()
 
-        logger.info(
-            "Multi-agent investigation finished | "
-            "request_id=%s | status=%s | executed_agents=%s",
-            request_id,
-            result["status"],
-            result["executed_agents"],
-        )
+                if isinstance(
+                    closing_scope,
+                    _StructuredRepairLifetime,
+                ):
+                    closing_scope.close()
+                _structured_repair_scope.reset(repair_token)
 
-        return result
+            logger.info(
+                "Multi-agent investigation finished | "
+                "request_id=%s | status=%s | executed_agents=%s",
+                request_id,
+                result["status"],
+                result["executed_agents"],
+            )
+
+            return result
 
 
     @property

@@ -30,6 +30,10 @@ from src.memory import (
 from src.memory_schemas import MAX_INCIDENT_ID
 from src.concurrency import inference_controller
 from src.resource_limits import read_bounded_response
+from src.credential_protection import (
+    current_or_new_protector,
+    credential_protection_scope,
+)
 logger = logging.getLogger(__name__)
 
 REQUIRED_INVESTIGATION_SECTIONS = [
@@ -233,9 +237,13 @@ def handle_special_request_node(
     classification = context.get("request_classification")
 
     if classification == "insufficient_information":
+        protected_context = current_or_new_protector().redact_payload(
+            context
+        )
+
         investigation = (
             "Evidence-supported observations:\n"
-            f"- The report states: {context['description']}\n\n"
+            f"- The report states: {protected_context['description']}\n\n"
             "Unverified root-cause hypotheses:\n"
             "- No root cause can be established from the information provided.\n\n"
             "Recommended diagnostic checks:\n"
@@ -414,9 +422,13 @@ def retrieve_knowledge_node(
     try:
         retriever = state.get("retriever")
 
+        query_context = current_or_new_protector().redact_payload(
+            context
+        )
+
         query = (
-            f"Incident: {context['title']}\n"
-            f"Description: {context['description']}"
+            f"Incident: {query_context['title']}\n"
+            f"Description: {query_context['description']}"
         )
 
         if retriever is None:
@@ -498,19 +510,14 @@ def generate_investigation_node(
         model,
     )
 
-    historical_knowledge = (
-        "\n\n".join(
-            f"Reference {index}:\n{document['text']}"
-            for index, document in enumerate(documents, start=1)
-        )
-        or "No relevant historical incident knowledge was retrieved."
-    )
+    protector = current_or_new_protector()
 
     remaining_budget()
 
     working_memory = state.get("working_memory")
 
-    historical_memory_context = ""
+    formatted_memory = None
+    memory_data = None
 
     if (
         working_memory is not None
@@ -520,11 +527,51 @@ def generate_investigation_node(
             working_memory
         )
 
-        if json.loads(formatted_memory)["memories"]:
-            historical_memory_context = (
-                "\nEPISODIC HISTORICAL MEMORY:\n"
-                f"{formatted_memory}\n"
+        memory_data = json.loads(formatted_memory)
+
+    remaining_budget()
+
+    # Discover credentials across all source fields before
+    # constructing the model-facing representations.
+    protected = protector.redact_payload({
+        "context": context,
+        "prompt_context": prompt_context,
+        "documents": documents,
+        "memory": memory_data,
+    })
+
+    prompt_context = protected["prompt_context"]
+    protected_documents = protected["documents"]
+
+    historical_knowledge = (
+        "\n\n".join(
+            f"Reference {index}:\n{document['text']}"
+            for index, document in enumerate(
+                protected_documents,
+                start=1,
             )
+        )
+        or "No relevant historical incident knowledge was retrieved."
+    )
+
+    historical_memory_context = ""
+
+    if memory_data is not None and memory_data["memories"]:
+
+        protected_memory = protected["memory"]
+
+        # Preserve historical formatting when no redaction
+        # was necessary.
+        if protected_memory != memory_data:
+            formatted_memory = json.dumps(
+                protected_memory,
+                ensure_ascii=True,
+            )
+
+        historical_memory_context = (
+            "\nEPISODIC HISTORICAL MEMORY:\n"
+            f"{formatted_memory}\n"
+        )
 
     remaining_budget()
 
@@ -886,7 +933,9 @@ or additional sections.
         model,
         result.get("prompt_eval_count", 0),
         result.get("eval_count", 0),
-        result.get("done_reason", "unknown"),
+        protector.redact_text(
+            str(result.get("done_reason", "unknown"))
+        ),
         result.get("load_duration", 0) / 1_000_000_000,
         result.get("prompt_eval_duration", 0) / 1_000_000_000,
         result.get("eval_duration", 0) / 1_000_000_000,
@@ -912,7 +961,18 @@ or additional sections.
         )
 
     try:
-        answer = validate_investigation_output(answer)
+        protected_result = protector.redact_payload({
+            "investigation": answer,
+            "retrieved_documents": documents,
+        })
+
+        answer = validate_investigation_output(
+            protected_result["investigation"]
+        )
+
+        protected_documents = protected_result[
+            "retrieved_documents"
+        ]
 
     except ValueError:
         duration = time.perf_counter() - start_time
@@ -943,7 +1003,12 @@ or additional sections.
 
     remaining_budget()
 
-    return {"investigation": answer.strip()}
+    output = {"investigation": answer.strip()}
+
+    if protected_documents != documents:
+        output["retrieved_documents"] = protected_documents
+
+    return output
 
 def finalize_investigation_node(
     state: InvestigationState,
@@ -953,6 +1018,15 @@ def finalize_investigation_node(
     context = state["context"]
     investigation = state.get("investigation", "")
     retrieved_documents = state.get("retrieved_documents", [])
+
+    protected = current_or_new_protector().redact_payload({
+        "context": context,
+        "investigation": investigation,
+        "retrieved_documents": retrieved_documents,
+    })
+
+    investigation = protected["investigation"]
+    retrieved_documents = protected["retrieved_documents"]
 
     return {
         "result": {
@@ -1056,49 +1130,51 @@ def investigate_incident(
     request_id: str | None = None,
 ) -> dict[str, Any]:
     """Run incident investigation and log total execution time."""
-    start_time = time.perf_counter()
-    incident_id = incident.get("id", "unknown")
 
-    logger.info(
-        "Investigation started | request_id=%s | incident_id=%s",
-        request_id or "not_available",
-        incident_id,
-    )
+    with credential_protection_scope(reuse_existing=True):
+        start_time = time.perf_counter()
+        incident_id = incident.get("id", "unknown")
 
-    state: InvestigationState = {
-        "incident": incident,
-        "model": model,
-        "retriever": retriever,
-        "request_id": request_id,
-    }
+        logger.info(
+            "Investigation started | request_id=%s | incident_id=%s",
+            request_id or "not_available",
+            incident_id,
+        )
 
-    try:
-        result = investigation_graph.invoke(state)
+        state: InvestigationState = {
+            "incident": incident,
+            "model": model,
+            "retriever": retriever,
+            "request_id": request_id,
+        }
 
-    except Exception:
+        try:
+            result = investigation_graph.invoke(state)
+
+        except Exception:
+            duration = time.perf_counter() - start_time
+
+            logger.exception(
+                "Investigation failed | request_id=%s | incident_id=%s | "
+                "model=%s | duration_seconds=%.3f",
+                request_id or "not_available",
+                incident_id,
+                model,
+                duration,
+            )
+            raise
+
         duration = time.perf_counter() - start_time
 
-        logger.exception(
-            "Investigation failed | request_id=%s | incident_id=%s | "
-            "model=%s | duration_seconds=%.3f",
+        logger.info(
+            "Investigation completed | request_id=%s | incident_id=%s | "
+            "model=%s | retrieved_documents=%d | "
+            "total_duration_seconds=%.3f",
             request_id or "not_available",
             incident_id,
             model,
+            len(result.get("retrieved_documents", [])),
             duration,
         )
-        raise
 
-    duration = time.perf_counter() - start_time
-
-    logger.info(
-        "Investigation completed | request_id=%s | incident_id=%s | "
-        "model=%s | retrieved_documents=%d | "
-        "total_duration_seconds=%.3f",
-        request_id or "not_available",
-        incident_id,
-        model,
-        len(result.get("retrieved_documents", [])),
-        duration,
-    )
-
-    return result["result"]
+        return result["result"]

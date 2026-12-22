@@ -1,5 +1,8 @@
 
 import json
+from src.credential_protection import (
+    current_or_new_protector,
+)
 import logging
 import time
 import urllib.error
@@ -333,7 +336,16 @@ class IncidentRetriever:
 
         remaining_budget()
 
-        embedding = self._embed(query)
+        protected_query = current_or_new_protector().redact_text(
+            query
+        )
+
+        if len(protected_query) > MAX_RETRIEVAL_QUERY_LENGTH:
+            raise ValueError(
+                "Search query exceeds the permitted length."
+            )
+
+        embedding = self._embed(protected_query)
 
         remaining_budget()
 
