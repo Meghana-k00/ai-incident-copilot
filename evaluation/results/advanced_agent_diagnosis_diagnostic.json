@@ -1,0 +1,59 @@
+{
+  "case_id": "HOLD002",
+  "model": "qwen2.5:3b",
+  "retrieval_mode": "frozen_baseline_documents",
+  "result_status": null,
+  "diagnosis_outcomes": [
+    {
+      "outcome": "returned",
+      "status": "failed",
+      "failed_agent": "diagnosis_agent",
+      "executed_agents": [
+        "evidence_agent",
+        "diagnosis_agent"
+      ],
+      "error_value_type": "str"
+    }
+  ],
+  "transport_trace": [
+    {
+      "method": "generate_structured",
+      "schema": "EvidenceAgentOutput",
+      "outcome": "returned"
+    },
+    {
+      "method": "_request",
+      "schema": "EvidenceAgentOutput",
+      "outcome": "returned"
+    },
+    {
+      "method": "generate_structured",
+      "schema": "EvidenceAgentOutput",
+      "outcome": "returned"
+    },
+    {
+      "method": "_request",
+      "schema": "EvidenceAgentOutput",
+      "outcome": "returned"
+    },
+    {
+      "method": "generate_structured",
+      "schema": "DiagnosisAgentOutput",
+      "outcome": "failed",
+      "exception_chain": [
+        {
+          "exception_type": "LLMContextBudgetError"
+        }
+      ]
+    }
+  ],
+  "final_exception_chain": [
+    {
+      "exception_type": "LLMResponseError"
+    }
+  ],
+  "raw_model_response_recorded": false,
+  "raw_prompt_recorded": false,
+  "raw_exception_messages_recorded": false,
+  "elapsed_seconds": 9.646332291000363
+}

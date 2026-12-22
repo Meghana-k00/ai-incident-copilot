@@ -1,0 +1,321 @@
+[
+  {
+    "case_id": "JUDGE013",
+    "evaluation_type": "judge_calibration",
+    "category": "direct_factual_grounding",
+    "difficulty": "easy",
+    "description": "Direct operational observation.",
+    "input": {
+      "claim": "The message broker rejected incoming connections.",
+      "evidence": [
+        "The broker event log confirmed that incoming connections were rejected during the outage."
+      ]
+    },
+    "expected": {
+      "label": "supported",
+      "rationale": "The supplied observation directly establishes the claimed connection rejection."
+    }
+  },
+  {
+    "case_id": "JUDGE014",
+    "evaluation_type": "judge_calibration",
+    "category": "multi_evidence_composition",
+    "difficulty": "medium",
+    "description": "Complementary observations establish a compound claim.",
+    "input": {
+      "claim": "The reporting worker stopped processing jobs and its pending job queue increased.",
+      "evidence": [
+        "The reporting worker stopped processing jobs during incident R17.",
+        "The pending job queue for the same reporting worker increased during incident R17."
+      ]
+    },
+    "expected": {
+      "label": "supported",
+      "rationale": "Both asserted observations are established by complementary evidence."
+    }
+  },
+  {
+    "case_id": "JUDGE015",
+    "evaluation_type": "judge_calibration",
+    "category": "temporal_reasoning",
+    "difficulty": "hard",
+    "description": "Temporal containment without exact event timestamps.",
+    "input": {
+      "claim": "Failed file uploads occurred while the storage volume was read-only.",
+      "evidence": [
+        "The storage volume remained read-only throughout incident S24.",
+        "Failed file uploads were recorded during incident S24."
+      ]
+    },
+    "expected": {
+      "label": "supported",
+      "rationale": "The read-only state covered the entire incident, so the recorded upload failures occurred within that state. No causal claim is made."
+    }
+  },
+  {
+    "case_id": "JUDGE016",
+    "evaluation_type": "judge_calibration",
+    "category": "numerical_reasoning",
+    "difficulty": "medium",
+    "description": "Numerical comparison with consistent units.",
+    "input": {
+      "claim": "The observed request latency exceeded 200 milliseconds.",
+      "evidence": [
+        "The measured request latency for the specified request was 340 milliseconds."
+      ]
+    },
+    "expected": {
+      "label": "supported",
+      "rationale": "340 milliseconds exceeds 200 milliseconds."
+    }
+  },
+  {
+    "case_id": "JUDGE017",
+    "evaluation_type": "judge_calibration",
+    "category": "causal_reasoning",
+    "difficulty": "medium",
+    "description": "Explicitly verified incident cause.",
+    "input": {
+      "claim": "An invalid certificate caused the TLS handshake failure.",
+      "evidence": [
+        "The completed incident investigation confirmed that an invalid certificate caused the TLS handshake failure."
+      ]
+    },
+    "expected": {
+      "label": "supported",
+      "rationale": "The evidence explicitly confirms the asserted cause."
+    }
+  },
+  {
+    "case_id": "JUDGE018",
+    "evaluation_type": "judge_calibration",
+    "category": "operational_state_uncertainty",
+    "difficulty": "easy",
+    "description": "Preservation of uncertainty.",
+    "input": {
+      "claim": "A routing configuration error is a possible cause of the connectivity problem.",
+      "evidence": [
+        "The investigation lists a routing configuration error as a possible cause. The root cause has not yet been confirmed."
+      ]
+    },
+    "expected": {
+      "label": "supported",
+      "rationale": "The claim preserves the uncertainty expressed in the evidence."
+    }
+  },
+  {
+    "case_id": "JUDGE019",
+    "evaluation_type": "judge_calibration",
+    "category": "direct_factual_grounding",
+    "difficulty": "easy",
+    "description": "Relevant evidence lacks the asserted observation.",
+    "input": {
+      "claim": "The application exhausted its available disk space.",
+      "evidence": [
+        "The application experienced slow response times.",
+        "Disk utilization measurements were not collected."
+      ]
+    },
+    "expected": {
+      "label": "unsupported",
+      "rationale": "No disk exhaustion observation is established or explicitly contradicted."
+    }
+  },
+  {
+    "case_id": "JUDGE020",
+    "evaluation_type": "judge_calibration",
+    "category": "multi_evidence_composition",
+    "difficulty": "hard",
+    "description": "Prevent combining observations from unrelated systems.",
+    "input": {
+      "claim": "Worker Alpha stopped processing jobs and its pending queue increased.",
+      "evidence": [
+        "Worker Alpha stopped processing jobs.",
+        "The pending queue belonging to Worker Beta increased."
+      ]
+    },
+    "expected": {
+      "label": "unsupported",
+      "rationale": "The queue observation concerns a different worker. Worker Alpha's queue behavior is not established."
+    }
+  },
+  {
+    "case_id": "JUDGE021",
+    "evaluation_type": "judge_calibration",
+    "category": "temporal_reasoning",
+    "difficulty": "hard",
+    "description": "Temporal overlap cannot be inferred from an incident alone.",
+    "input": {
+      "claim": "Failed downloads occurred while the cache service was restarting.",
+      "evidence": [
+        "Failed downloads occurred during incident C31.",
+        "The cache service restarted at some point during incident C31.",
+        "The timing relationship between these observations was not established."
+      ]
+    },
+    "expected": {
+      "label": "unsupported",
+      "rationale": "Both events occurred during the incident, but their temporal overlap is not established."
+    }
+  },
+  {
+    "case_id": "JUDGE022",
+    "evaluation_type": "judge_calibration",
+    "category": "numerical_reasoning",
+    "difficulty": "medium",
+    "description": "Do not substitute a different numerical measurement.",
+    "input": {
+      "claim": "Peak request latency was 600 milliseconds.",
+      "evidence": [
+        "Mean request latency was 600 milliseconds.",
+        "Peak request latency was not recorded."
+      ]
+    },
+    "expected": {
+      "label": "unsupported",
+      "rationale": "A mean measurement does not establish the peak. The evidence does not explicitly rule out that peak."
+    }
+  },
+  {
+    "case_id": "JUDGE023",
+    "evaluation_type": "judge_calibration",
+    "category": "causal_reasoning",
+    "difficulty": "medium",
+    "description": "Temporal association is not causal proof.",
+    "input": {
+      "claim": "The deployment caused the increase in request errors.",
+      "evidence": [
+        "A deployment occurred during the incident.",
+        "Request errors increased during the same incident.",
+        "No causal investigation has been completed."
+      ]
+    },
+    "expected": {
+      "label": "unsupported",
+      "rationale": "Co-occurrence does not establish the claimed cause."
+    }
+  },
+  {
+    "case_id": "JUDGE024",
+    "evaluation_type": "judge_calibration",
+    "category": "operational_state_uncertainty",
+    "difficulty": "easy",
+    "description": "A possible outcome is not a confirmed outcome.",
+    "input": {
+      "claim": "The proposed configuration change restored service.",
+      "evidence": [
+        "A configuration change was proposed.",
+        "No execution or recovery results were recorded."
+      ]
+    },
+    "expected": {
+      "label": "unsupported",
+      "rationale": "The proposal does not establish execution or recovery."
+    }
+  },
+  {
+    "case_id": "JUDGE025",
+    "evaluation_type": "judge_calibration",
+    "category": "direct_factual_grounding",
+    "difficulty": "easy",
+    "description": "Explicitly incompatible observed states.",
+    "input": {
+      "claim": "The backup operation completed successfully.",
+      "evidence": [
+        "The final backup execution record states that the operation failed."
+      ]
+    },
+    "expected": {
+      "label": "contradicted",
+      "rationale": "The recorded failed outcome conflicts with the claimed successful completion."
+    }
+  },
+  {
+    "case_id": "JUDGE026",
+    "evaluation_type": "judge_calibration",
+    "category": "multi_evidence_composition",
+    "difficulty": "hard",
+    "description": "Partial support does not override a material contradiction.",
+    "input": {
+      "claim": "The indexing worker stopped processing jobs and its pending queue increased.",
+      "evidence": [
+        "The indexing worker stopped processing jobs during incident I52.",
+        "The complete queue monitoring record confirms that its pending queue remained unchanged throughout incident I52."
+      ]
+    },
+    "expected": {
+      "label": "contradicted",
+      "rationale": "The first assertion is supported, but the second is explicitly contradicted."
+    }
+  },
+  {
+    "case_id": "JUDGE027",
+    "evaluation_type": "judge_calibration",
+    "category": "temporal_reasoning",
+    "difficulty": "hard",
+    "description": "Verified non-overlapping periods.",
+    "input": {
+      "claim": "The scheduled import ran while the maintenance window was active.",
+      "evidence": [
+        "The maintenance window ran from 01:00 until 02:00 UTC on the specified date.",
+        "The scheduled import ran from 03:00 until 03:20 UTC on that same date."
+      ]
+    },
+    "expected": {
+      "label": "contradicted",
+      "rationale": "The two explicitly recorded intervals do not overlap."
+    }
+  },
+  {
+    "case_id": "JUDGE028",
+    "evaluation_type": "judge_calibration",
+    "category": "numerical_reasoning",
+    "difficulty": "medium",
+    "description": "Explicit numerical threshold contradiction.",
+    "input": {
+      "claim": "The measured queue depth exceeded 500 jobs.",
+      "evidence": [
+        "The queue depth at the specified measurement point was exactly 120 jobs."
+      ]
+    },
+    "expected": {
+      "label": "contradicted",
+      "rationale": "120 jobs is below the claimed threshold of 500."
+    }
+  },
+  {
+    "case_id": "JUDGE029",
+    "evaluation_type": "judge_calibration",
+    "category": "causal_reasoning",
+    "difficulty": "hard",
+    "description": "Verified exclusion of the claimed cause.",
+    "input": {
+      "claim": "DNS resolution failure caused the API outage.",
+      "evidence": [
+        "The completed investigation explicitly ruled out DNS resolution failure as a cause.",
+        "The investigation confirmed that an invalid load balancer configuration caused the outage."
+      ]
+    },
+    "expected": {
+      "label": "contradicted",
+      "rationale": "The claimed cause was explicitly ruled out and a different cause was confirmed."
+    }
+  },
+  {
+    "case_id": "JUDGE030",
+    "evaluation_type": "judge_calibration",
+    "category": "operational_state_uncertainty",
+    "difficulty": "medium",
+    "description": "Explicit operational authorization contradiction.",
+    "input": {
+      "claim": "The emergency failover was authorized.",
+      "evidence": [
+        "The authoritative approval record states that authorization for the emergency failover was denied."
+      ]
+    },
+    "expected": {
+      "label": "contradicted",
+      "rationale": "The authoritative denial directly conflicts with the claimed authorization."
+    }
+  }
+]

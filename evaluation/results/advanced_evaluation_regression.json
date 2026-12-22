@@ -1,0 +1,29 @@
+{
+  "previous_baseline": 7047,
+  "expected_passing_tests": 7717,
+  "passed": 7717,
+  "additional_passing_tests": 670,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "expected_failures": 2,
+  "unexpected_passes": 0,
+  "total_cases": 7719,
+  "pytest_exit_code": 0,
+  "validation_checks": {
+    "pytest_exit_success": true,
+    "expected_passing_baseline": true,
+    "previous_baseline_preserved": true,
+    "no_unexpected_failures": true,
+    "no_test_errors": true,
+    "no_unexpected_skips": true,
+    "expected_failures_preserved": true,
+    "no_unexpected_passes": true,
+    "test_accounting_consistent": true,
+    "protected_files_preserved": true
+  },
+  "failed_cases": [],
+  "regression_status": "PASS",
+  "production_ai_quality_accepted": false,
+  "elapsed_seconds": 34.93
+}

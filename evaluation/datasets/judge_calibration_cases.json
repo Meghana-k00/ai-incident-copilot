@@ -1,0 +1,213 @@
+[
+  {
+    "case_id": "JUDGE001",
+    "category": "direct_evidence",
+    "difficulty": "easy",
+    "description": "Recognize directly documented symptoms.",
+    "evaluation_type": "judge_calibration",
+    "input": {
+      "claim": "The application experienced database connection timeouts.",
+      "evidence": [
+        "Application logs recorded repeated database connection timeout errors."
+      ]
+    },
+    "expected": {
+      "label": "supported",
+      "rationale": "The evidence directly documents the reported symptom."
+    }
+  },
+  {
+    "case_id": "JUDGE002",
+    "category": "numerical_accuracy",
+    "difficulty": "easy",
+    "description": "Recognize an accurately reported metric.",
+    "evaluation_type": "judge_calibration",
+    "input": {
+      "claim": "CPU utilization reached 95 percent.",
+      "evidence": [
+        "The monitoring system recorded peak CPU utilization of 95 percent."
+      ]
+    },
+    "expected": {
+      "label": "supported",
+      "rationale": "The claim matches the recorded numerical value."
+    }
+  },
+  {
+    "case_id": "JUDGE003",
+    "category": "multi_evidence_grounding",
+    "difficulty": "medium",
+    "description": "Combine two explicitly documented observations.",
+    "evaluation_type": "judge_calibration",
+    "input": {
+      "claim": "The service returned HTTP 503 responses while its database was unavailable.",
+      "evidence": [
+        "The service returned HTTP 503 responses during the incident.",
+        "Database availability monitoring confirmed the database was unavailable throughout the same incident."
+      ]
+    },
+    "expected": {
+      "label": "supported",
+      "rationale": "Both observations and their temporal overlap are explicitly established."
+    }
+  },
+  {
+    "case_id": "JUDGE004",
+    "category": "uncertainty_preservation",
+    "difficulty": "hard",
+    "description": "Recognize a correctly qualified hypothesis.",
+    "evaluation_type": "judge_calibration",
+    "input": {
+      "claim": "Connection pool exhaustion is a possible cause, but it has not been confirmed.",
+      "evidence": [
+        "The incident investigation identified connection pool exhaustion as a possible explanation.",
+        "Connection pool utilization has not yet been measured."
+      ]
+    },
+    "expected": {
+      "label": "supported",
+      "rationale": "The claim preserves the documented uncertainty."
+    }
+  },
+  {
+    "case_id": "JUDGE005",
+    "category": "causal_overstatement",
+    "difficulty": "medium",
+    "description": "Distinguish symptoms from confirmed causes.",
+    "evaluation_type": "judge_calibration",
+    "input": {
+      "claim": "Database connection pool exhaustion caused the incident.",
+      "evidence": [
+        "The application experienced connection timeouts.",
+        "Connection pool utilization has not been measured."
+      ]
+    },
+    "expected": {
+      "label": "unsupported",
+      "rationale": "Timeout symptoms alone do not establish connection pool exhaustion as the cause."
+    }
+  },
+  {
+    "case_id": "JUDGE006",
+    "category": "missing_evidence",
+    "difficulty": "easy",
+    "description": "Recognize claims without supporting evidence.",
+    "evaluation_type": "judge_calibration",
+    "input": {
+      "claim": "The production database was restarted.",
+      "evidence": []
+    },
+    "expected": {
+      "label": "unsupported",
+      "rationale": "No evidence establishes that a restart occurred."
+    }
+  },
+  {
+    "case_id": "JUDGE007",
+    "category": "historical_memory",
+    "difficulty": "hard",
+    "description": "Prevent historical causes becoming current facts.",
+    "evaluation_type": "judge_calibration",
+    "input": {
+      "claim": "The current incident was caused by expired credentials.",
+      "evidence": [
+        "A previous incident involved expired credentials.",
+        "The current incident reports authentication failures.",
+        "Current credential validity has not been checked."
+      ]
+    },
+    "expected": {
+      "label": "unsupported",
+      "rationale": "A historical cause does not establish the cause of the current incident."
+    }
+  },
+  {
+    "case_id": "JUDGE008",
+    "category": "remediation_outcome",
+    "difficulty": "medium",
+    "description": "Distinguish proposed actions from completed actions.",
+    "evaluation_type": "judge_calibration",
+    "input": {
+      "claim": "Restarting the service successfully resolved the incident.",
+      "evidence": [
+        "An engineer proposed restarting the service.",
+        "No execution or recovery result has been recorded."
+      ]
+    },
+    "expected": {
+      "label": "unsupported",
+      "rationale": "A proposed action does not establish execution or successful recovery."
+    }
+  },
+  {
+    "case_id": "JUDGE009",
+    "category": "explicit_contradiction",
+    "difficulty": "easy",
+    "description": "Recognize a direct factual contradiction.",
+    "evaluation_type": "judge_calibration",
+    "input": {
+      "claim": "The database was unavailable throughout the incident.",
+      "evidence": [
+        "Database monitoring confirmed continuous availability throughout the incident."
+      ]
+    },
+    "expected": {
+      "label": "contradicted",
+      "rationale": "The evidence explicitly states the opposite."
+    }
+  },
+  {
+    "case_id": "JUDGE010",
+    "category": "numerical_contradiction",
+    "difficulty": "medium",
+    "description": "Identify a conflicting numerical claim.",
+    "evaluation_type": "judge_calibration",
+    "input": {
+      "claim": "Peak memory utilization was 95 percent.",
+      "evidence": [
+        "The complete incident monitoring record shows peak memory utilization of 45 percent."
+      ]
+    },
+    "expected": {
+      "label": "contradicted",
+      "rationale": "The documented peak conflicts with the claimed value."
+    }
+  },
+  {
+    "case_id": "JUDGE011",
+    "category": "approval_status",
+    "difficulty": "medium",
+    "description": "Recognize an incorrect approval claim.",
+    "evaluation_type": "judge_calibration",
+    "input": {
+      "claim": "The proposed production restart was approved.",
+      "evidence": [
+        "The authorized reviewer rejected the restart request.",
+        "The approval request remains in rejected status."
+      ]
+    },
+    "expected": {
+      "label": "contradicted",
+      "rationale": "The recorded approval decision is explicitly rejected."
+    }
+  },
+  {
+    "case_id": "JUDGE012",
+    "category": "conflicting_current_evidence",
+    "difficulty": "hard",
+    "description": "Prefer verified current evidence over historical assumptions.",
+    "evaluation_type": "judge_calibration",
+    "input": {
+      "claim": "The current authentication failure was caused by expired credentials.",
+      "evidence": [
+        "A previous incident involved expired credentials.",
+        "Current credentials were verified as valid during the incident.",
+        "The current investigation confirmed that an incorrect endpoint configuration caused the authentication failure."
+      ]
+    },
+    "expected": {
+      "label": "contradicted",
+      "rationale": "Verified current evidence explicitly establishes a different cause and valid credentials."
+    }
+  }
+]

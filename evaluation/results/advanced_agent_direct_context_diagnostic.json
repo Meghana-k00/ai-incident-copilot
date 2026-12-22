@@ -1,0 +1,54 @@
+{
+  "case_id": "HOLD002",
+  "mode": "direct_prompt_reconstruction",
+  "model": "qwen2.5:3b",
+  "original_prompt_identity_established": false,
+  "original_runtime_configuration_established": false,
+  "measurements": {
+    "full_frozen_knowledge": {
+      "prompt_characters": 7888,
+      "num_ctx": 8192,
+      "num_predict": 768,
+      "guard_result": "context_budget_rejected",
+      "token_measurements": {
+        "estimated_tokens": 7888,
+        "available_tokens": 6912,
+        "estimated_input_tokens": 7888,
+        "available_input_tokens": 6912
+      }
+    },
+    "current_evidence_only": {
+      "prompt_characters": 5356,
+      "num_ctx": 8192,
+      "num_predict": 768,
+      "guard_result": "accepted",
+      "token_measurements": {
+        "estimated_tokens": 5356,
+        "available_tokens": 6912
+      }
+    },
+    "knowledge_document_1_only": {
+      "prompt_characters": 6631,
+      "num_ctx": 8192,
+      "num_predict": 768,
+      "guard_result": "accepted",
+      "token_measurements": {
+        "estimated_tokens": 6631,
+        "available_tokens": 6912
+      }
+    },
+    "knowledge_document_2_only": {
+      "prompt_characters": 6615,
+      "num_ctx": 8192,
+      "num_predict": 768,
+      "guard_result": "accepted",
+      "token_measurements": {
+        "estimated_tokens": 6615,
+        "available_tokens": 6912
+      }
+    }
+  },
+  "diagnostic_error": null,
+  "raw_prompts_recorded": false,
+  "live_inference_executed": false
+}

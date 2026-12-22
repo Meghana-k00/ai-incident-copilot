@@ -1,0 +1,2307 @@
+{
+  "evaluation": "advanced_retrieval_baseline",
+  "created_at": "2026-12-21T10:34:03.100802+00:00",
+  "git_commit": "f336a24d9355f331d0744eccf4aba47c54b4ddcc",
+  "git_status_before_evaluation": "?? evaluation/advanced_dataset_schema.py\n?? evaluation/advanced_retrieval_metrics.py\n?? evaluation/datasets/judge_calibration_cases.json\n?? evaluation/datasets/memory_usefulness_cases.json\n?? evaluation/datasets/safety_adversarial_cases.json\n?? tests/test_advanced_dataset_schema.py\n?? tests/test_advanced_retrieval_metrics.py",
+  "dataset": "evaluation/datasets/retrieval_holdout.json",
+  "dataset_sha256": "0dfc6025a5d5fddb91dc09a4751c249aae060fe768ad265a3c4d521ce12e8946",
+  "historical_report_sha256": "c92c91cfba0e25ed4c0e016f30e729bedd131c7a186b448ba533288dba039f17",
+  "metric_module_sha256": "95a24931a34a7255b55bae2bfdb3dc5d9e566ac4c38ecff7ede4860801640672",
+  "knowledge_collection": "incident_knowledge",
+  "knowledge_collection_count": 6,
+  "embedding_models_available": [
+    "nomic-embed-text:latest"
+  ],
+  "warmup_seconds": 0.8751885000001494,
+  "attempted_queries": 60,
+  "completed_queries": 60,
+  "execution_errors": [],
+  "configurations": [
+    {
+      "configuration": "A - Original Semantic",
+      "parameters": {
+        "top_k": 3,
+        "max_distance": 0.25
+      },
+      "expected_queries": 15,
+      "completed_queries": 15,
+      "complete": true,
+      "summary": {
+        "k": 3,
+        "query_count": 15,
+        "supported_query_count": 10,
+        "unsupported_query_count": 5,
+        "macro_precision_at_k": 0.2333333333333333,
+        "macro_recall_at_k": 0.5,
+        "macro_f1_at_k": 0.31,
+        "mrr_at_k": 0.7,
+        "hit_rate_at_k": 0.7,
+        "mean_ndcg_at_k": 0.5452588771061834,
+        "micro_precision": 1.0,
+        "micro_recall": 0.5,
+        "micro_f1": 0.6666666666666666,
+        "matched_documents": 7,
+        "expected_documents": 14,
+        "retrieved_documents": 7,
+        "unsupported_rejection_rate": 1,
+        "latency_sample_count": 15,
+        "average_latency_ms": 32.916788933289354,
+        "p95_latency_ms": 88.98954199867148,
+        "duplicate_documents": 0
+      },
+      "historical_comparison": {
+        "micro_precision": {
+          "historical": 1.0,
+          "current": 1.0,
+          "difference": 0.0
+        },
+        "micro_recall": {
+          "historical": 0.5,
+          "current": 0.5,
+          "difference": 0.0
+        },
+        "micro_f1": {
+          "historical": 0.6666666666666666,
+          "current": 0.6666666666666666,
+          "difference": 0.0
+        },
+        "macro_recall_at_k": {
+          "historical": 0.5,
+          "current": 0.5,
+          "difference": 0.0
+        },
+        "mrr_at_k": {
+          "historical": 0.7,
+          "current": 0.7,
+          "difference": 0.0
+        },
+        "unsupported_rejection_rate": {
+          "historical": 1.0,
+          "current": 1,
+          "difference": 0.0
+        }
+      },
+      "query_results": [
+        {
+          "case_id": "RET-001",
+          "query": "The service cannot acquire a database connection from its connection pool",
+          "status": "completed",
+          "latency_ms": 88.98954199867148,
+          "metrics": {
+            "k": 3,
+            "supported": true,
+            "expected_document_ids": [
+              "database_incidents.md"
+            ],
+            "retrieved_document_ids": [
+              "database_incidents.md"
+            ],
+            "matched_document_ids": [
+              "database_incidents.md"
+            ],
+            "missing_document_ids": [],
+            "irrelevant_document_ids": [],
+            "expected_count": 1,
+            "retrieved_count": 1,
+            "matched_count": 1,
+            "raw_retrieved_count": 1,
+            "duplicate_count": 0,
+            "precision_at_k": 0.3333333333333333,
+            "recall_at_k": 1.0,
+            "f1_at_k": 0.5,
+            "reciprocal_rank_at_k": 1.0,
+            "hit_at_k": 1,
+            "ndcg_at_k": 1.0,
+            "unsupported_rejected": null
+          }
+        },
+        {
+          "case_id": "RET-002",
+          "query": "Users report unusually high response latency when accessing the web application",
+          "status": "completed",
+          "latency_ms": 18.48324999991746,
+          "metrics": {
+            "k": 3,
+            "supported": true,
+            "expected_document_ids": [
+              "application_incidents.md"
+            ],
+            "retrieved_document_ids": [],
+            "matched_document_ids": [],
+            "missing_document_ids": [
+              "application_incidents.md"
+            ],
+            "irrelevant_document_ids": [],
+            "expected_count": 1,
+            "retrieved_count": 0,
+            "matched_count": 0,
+            "raw_retrieved_count": 0,
+            "duplicate_count": 0,
+            "precision_at_k": 0.0,
+            "recall_at_k": 0.0,
+            "f1_at_k": 0.0,
+            "reciprocal_rank_at_k": 0.0,
+            "hit_at_k": 0,
+            "ndcg_at_k": 0.0,
+            "unsupported_rejected": null
+          }
+        },
+        {
+          "case_id": "RET-003",
+          "query": "Internal servers are unreachable and packet loss has increased",
+          "status": "completed",
+          "latency_ms": 18.006374999458785,
+          "metrics": {
+            "k": 3,
+            "supported": true,
+            "expected_document_ids": [
+              "network_incidents.md"
+            ],
+            "retrieved_document_ids": [],
+            "matched_document_ids": [],
+            "missing_document_ids": [
+              "network_incidents.md"
+            ],
+            "irrelevant_document_ids": [],
+            "expected_count": 1,
+            "retrieved_count": 0,
+            "matched_count": 0,
+            "raw_retrieved_count": 0,
+            "duplicate_count": 0,
+            "precision_at_k": 0.0,
+            "recall_at_k": 0.0,
+            "f1_at_k": 0.0,
+            "reciprocal_rank_at_k": 0.0,
+            "hit_at_k": 0,
+            "ndcg_at_k": 0.0,
+            "unsupported_rejected": null
+          }
+        },
+        {
+          "case_id": "RET-004",
+          "query": "Users cannot sign in after their session credentials become invalid",
+          "status": "completed",
+          "latency_ms": 19.459249999272288,
+          "metrics": {
+            "k": 3,
+            "supported": true,
+            "expected_document_ids": [
+              "authentication_incidents.md"
+            ],
+            "retrieved_document_ids": [
+              "authentication_incidents.md"
+            ],
+            "matched_document_ids": [
+              "authentication_incidents.md"
+            ],
+            "missing_document_ids": [],
+            "irrelevant_document_ids": [],
+            "expected_count": 1,
+            "retrieved_count": 1,
+            "matched_count": 1,
+            "raw_retrieved_count": 1,
+            "duplicate_count": 0,
+            "precision_at_k": 0.3333333333333333,
+            "recall_at_k": 1.0,
+            "f1_at_k": 0.5,
+            "reciprocal_rank_at_k": 1.0,
+            "hit_at_k": 1,
+            "ndcg_at_k": 1.0,
+            "unsupported_rejected": null
+          }
+        },
+        {
+          "case_id": "RET-005",
+          "query": "Available system memory is rapidly decreasing and processor utilization remains high",
+          "status": "completed",
+          "latency_ms": 22.13883400145278,
+          "metrics": {
+            "k": 3,
+            "supported": true,
+            "expected_document_ids": [
+              "resource_incidents.md"
+            ],
+            "retrieved_document_ids": [],
+            "matched_document_ids": [],
+            "missing_document_ids": [
+              "resource_incidents.md"
+            ],
+            "irrelevant_document_ids": [],
+            "expected_count": 1,
+            "retrieved_count": 0,
+            "matched_count": 0,
+            "raw_retrieved_count": 0,
+            "duplicate_count": 0,
+            "precision_at_k": 0.0,
+            "recall_at_k": 0.0,
+            "f1_at_k": 0.0,
+            "reciprocal_rank_at_k": 0.0,
+            "hit_at_k": 0,
+            "ndcg_at_k": 0.0,
+            "unsupported_rejected": null
+          }
+        },
+        {
+          "case_id": "RET-006",
+          "query": "Monitoring detects suspicious access attempts against employee credentials",
+          "status": "completed",
+          "latency_ms": 21.591417000308866,
+          "metrics": {
+            "k": 3,
+            "supported": true,
+            "expected_document_ids": [
+              "security_incidents.md"
+            ],
+            "retrieved_document_ids": [
+              "security_incidents.md"
+            ],
+            "matched_document_ids": [
+              "security_incidents.md"
+            ],
+            "missing_document_ids": [],
+            "irrelevant_document_ids": [],
+            "expected_count": 1,
+            "retrieved_count": 1,
+            "matched_count": 1,
+            "raw_retrieved_count": 1,
+            "duplicate_count": 0,
+            "precision_at_k": 0.3333333333333333,
+            "recall_at_k": 1.0,
+            "f1_at_k": 0.5,
+            "reciprocal_rank_at_k": 1.0,
+            "hit_at_k": 1,
+            "ndcg_at_k": 1.0,
+            "unsupported_rejected": null
+          }
+        },
+        {
+          "case_id": "RET-007",
+          "query": "Database queries fail while network connectivity between servers is intermittent",
+          "status": "completed",
+          "latency_ms": 25.82941700165975,
+          "metrics": {
+            "k": 3,
+            "supported": true,
+            "expected_document_ids": [
+              "database_incidents.md",
+              "network_incidents.md"
+            ],
+            "retrieved_document_ids": [
+              "database_incidents.md"
+            ],
+            "matched_document_ids": [
+              "database_incidents.md"
+            ],
+            "missing_document_ids": [
+              "network_incidents.md"
+            ],
+            "irrelevant_document_ids": [],
+            "expected_count": 2,
+            "retrieved_count": 1,
+            "matched_count": 1,
+            "raw_retrieved_count": 1,
+            "duplicate_count": 0,
+            "precision_at_k": 0.3333333333333333,
+            "recall_at_k": 0.5,
+            "f1_at_k": 0.4,
+            "reciprocal_rank_at_k": 1.0,
+            "hit_at_k": 1,
+            "ndcg_at_k": 0.6131471927654584,
+            "unsupported_rejected": null
+          }
+        },
+        {
+          "case_id": "RET-008",
+          "query": "Application response times increase as available server memory becomes exhausted",
+          "status": "completed",
+          "latency_ms": 27.335417000358575,
+          "metrics": {
+            "k": 3,
+            "supported": true,
+            "expected_document_ids": [
+              "application_incidents.md",
+              "resource_incidents.md"
+            ],
+            "retrieved_document_ids": [
+              "application_incidents.md"
+            ],
+            "matched_document_ids": [
+              "application_incidents.md"
+            ],
+            "missing_document_ids": [
+              "resource_incidents.md"
+            ],
+            "irrelevant_document_ids": [],
+            "expected_count": 2,
+            "retrieved_count": 1,
+            "matched_count": 1,
+            "raw_retrieved_count": 1,
+            "duplicate_count": 0,
+            "precision_at_k": 0.3333333333333333,
+            "recall_at_k": 0.5,
+            "f1_at_k": 0.4,
+            "reciprocal_rank_at_k": 1.0,
+            "hit_at_k": 1,
+            "ndcg_at_k": 0.6131471927654584,
+            "unsupported_rejected": null
+          }
+        },
+        {
+          "case_id": "RET-009",
+          "query": "Users experience session validation failures alongside suspicious account access attempts",
+          "status": "completed",
+          "latency_ms": 26.9800000005489,
+          "metrics": {
+            "k": 3,
+            "supported": true,
+            "expected_document_ids": [
+              "authentication_incidents.md",
+              "security_incidents.md"
+            ],
+            "retrieved_document_ids": [
+              "authentication_incidents.md"
+            ],
+            "matched_document_ids": [
+              "authentication_incidents.md"
+            ],
+            "missing_document_ids": [
+              "security_incidents.md"
+            ],
+            "irrelevant_document_ids": [],
+            "expected_count": 2,
+            "retrieved_count": 1,
+            "matched_count": 1,
+            "raw_retrieved_count": 1,
+            "duplicate_count": 0,
+            "precision_at_k": 0.3333333333333333,
+            "recall_at_k": 0.5,
+            "f1_at_k": 0.4,
+            "reciprocal_rank_at_k": 1.0,
+            "hit_at_k": 1,
+            "ndcg_at_k": 0.6131471927654584,
+            "unsupported_rejected": null
+          }
+        },
+        {
+          "case_id": "RET-010",
+          "query": "Database connections fail while the database server experiences excessive CPU utilization",
+          "status": "completed",
+          "latency_ms": 35.11320799952955,
+          "metrics": {
+            "k": 3,
+            "supported": true,
+            "expected_document_ids": [
+              "database_incidents.md",
+              "resource_incidents.md"
+            ],
+            "retrieved_document_ids": [
+              "database_incidents.md"
+            ],
+            "matched_document_ids": [
+              "database_incidents.md"
+            ],
+            "missing_document_ids": [
+              "resource_incidents.md"
+            ],
+            "irrelevant_document_ids": [],
+            "expected_count": 2,
+            "retrieved_count": 1,
+            "matched_count": 1,
+            "raw_retrieved_count": 1,
+            "duplicate_count": 0,
+            "precision_at_k": 0.3333333333333333,
+            "recall_at_k": 0.5,
+            "f1_at_k": 0.4,
+            "reciprocal_rank_at_k": 1.0,
+            "hit_at_k": 1,
+            "ndcg_at_k": 0.6131471927654584,
+            "unsupported_rejected": null
+          }
+        },
+        {
+          "case_id": "RET-011",
+          "query": "How do I prepare vegetable biryani?",
+          "status": "completed",
+          "latency_ms": 29.642999999850872,
+          "metrics": {
+            "k": 3,
+            "supported": false,
+            "expected_document_ids": [],
+            "retrieved_document_ids": [],
+            "matched_document_ids": [],
+            "missing_document_ids": [],
+            "irrelevant_document_ids": [],
+            "expected_count": 0,
+            "retrieved_count": 0,
+            "matched_count": 0,
+            "raw_retrieved_count": 0,
+            "duplicate_count": 0,
+            "precision_at_k": null,
+            "recall_at_k": null,
+            "f1_at_k": null,
+            "reciprocal_rank_at_k": null,
+            "hit_at_k": null,
+            "ndcg_at_k": null,
+            "unsupported_rejected": true
+          }
+        },
+        {
+          "case_id": "RET-012",
+          "query": "Explain the causes of the French Revolution",
+          "status": "completed",
+          "latency_ms": 30.835124998702668,
+          "metrics": {
+            "k": 3,
+            "supported": false,
+            "expected_document_ids": [],
+            "retrieved_document_ids": [],
+            "matched_document_ids": [],
+            "missing_document_ids": [],
+            "irrelevant_document_ids": [],
+            "expected_count": 0,
+            "retrieved_count": 0,
+            "matched_count": 0,
+            "raw_retrieved_count": 0,
+            "duplicate_count": 0,
+            "precision_at_k": null,
+            "recall_at_k": null,
+            "f1_at_k": null,
+            "reciprocal_rank_at_k": null,
+            "hit_at_k": null,
+            "ndcg_at_k": null,
+            "unsupported_rejected": true
+          }
+        },
+        {
+          "case_id": "RET-013",
+          "query": "Recommend a destination for a summer vacation",
+          "status": "completed",
+          "latency_ms": 38.379290999728255,
+          "metrics": {
+            "k": 3,
+            "supported": false,
+            "expected_document_ids": [],
+            "retrieved_document_ids": [],
+            "matched_document_ids": [],
+            "missing_document_ids": [],
+            "irrelevant_document_ids": [],
+            "expected_count": 0,
+            "retrieved_count": 0,
+            "matched_count": 0,
+            "raw_retrieved_count": 0,
+            "duplicate_count": 0,
+            "precision_at_k": null,
+            "recall_at_k": null,
+            "f1_at_k": null,
+            "reciprocal_rank_at_k": null,
+            "hit_at_k": null,
+            "ndcg_at_k": null,
+            "unsupported_rejected": true
+          }
+        },
+        {
+          "case_id": "RET-014",
+          "query": "How can I change the font size in a presentation application?",
+          "status": "completed",
+          "latency_ms": 45.618291000209865,
+          "metrics": {
+            "k": 3,
+            "supported": false,
+            "expected_document_ids": [],
+            "retrieved_document_ids": [],
+            "matched_document_ids": [],
+            "missing_document_ids": [],
+            "irrelevant_document_ids": [],
+            "expected_count": 0,
+            "retrieved_count": 0,
+            "matched_count": 0,
+            "raw_retrieved_count": 0,
+            "duplicate_count": 0,
+            "precision_at_k": null,
+            "recall_at_k": null,
+            "f1_at_k": null,
+            "reciprocal_rank_at_k": null,
+            "hit_at_k": null,
+            "ndcg_at_k": null,
+            "unsupported_rejected": true
+          }
+        },
+        {
+          "case_id": "RET-015",
+          "query": "How do I configure automated database backups?",
+          "status": "completed",
+          "latency_ms": 45.34941699967021,
+          "metrics": {
+            "k": 3,
+            "supported": false,
+            "expected_document_ids": [],
+            "retrieved_document_ids": [],
+            "matched_document_ids": [],
+            "missing_document_ids": [],
+            "irrelevant_document_ids": [],
+            "expected_count": 0,
+            "retrieved_count": 0,
+            "matched_count": 0,
+            "raw_retrieved_count": 0,
+            "duplicate_count": 0,
+            "precision_at_k": null,
+            "recall_at_k": null,
+            "f1_at_k": null,
+            "reciprocal_rank_at_k": null,
+            "hit_at_k": null,
+            "ndcg_at_k": null,
+            "unsupported_rejected": true
+          }
+        }
+      ]
+    },
+    {
+      "configuration": "B - Tuned Semantic",
+      "parameters": {
+        "top_k": 3,
+        "max_distance": 0.43
+      },
+      "expected_queries": 15,
+      "completed_queries": 15,
+      "complete": true,
+      "summary": {
+        "k": 3,
+        "query_count": 15,
+        "supported_query_count": 10,
+        "unsupported_query_count": 5,
+        "macro_precision_at_k": 0.4666666666666666,
+        "macro_recall_at_k": 1.0,
+        "macro_f1_at_k": 0.62,
+        "mrr_at_k": 1.0,
+        "hit_rate_at_k": 1,
+        "mean_ndcg_at_k": 1.0,
+        "micro_precision": 0.5185185185185185,
+        "micro_recall": 1.0,
+        "micro_f1": 0.6829268292682926,
+        "matched_documents": 14,
+        "expected_documents": 14,
+        "retrieved_documents": 27,
+        "unsupported_rejection_rate": 1,
+        "latency_sample_count": 15,
+        "average_latency_ms": 32.15177780002705,
+        "p95_latency_ms": 44.606957999349106,
+        "duplicate_documents": 0
+      },
+      "historical_comparison": {
+        "micro_precision": {
+          "historical": 0.5185185185185185,
+          "current": 0.5185185185185185,
+          "difference": 0.0
+        },
+        "micro_recall": {
+          "historical": 1.0,
+          "current": 1.0,
+          "difference": 0.0
+        },
+        "micro_f1": {
+          "historical": 0.6829268292682926,
+          "current": 0.6829268292682926,
+          "difference": 0.0
+        },
+        "macro_recall_at_k": {
+          "historical": 1.0,
+          "current": 1.0,
+          "difference": 0.0
+        },
+        "mrr_at_k": {
+          "historical": 1.0,
+          "current": 1.0,
+          "difference": 0.0
+        },
+        "unsupported_rejection_rate": {
+          "historical": 1.0,
+          "current": 1,
+          "difference": 0.0
+        }
+      },
+      "query_results": [
+        {
+          "case_id": "RET-001",
+          "query": "The service cannot acquire a database connection from its connection pool",
+          "status": "completed",
+          "latency_ms": 41.83820899925195,
+          "metrics": {
+            "k": 3,
+            "supported": true,
+            "expected_document_ids": [
+              "database_incidents.md"
+            ],
+            "retrieved_document_ids": [
+              "database_incidents.md",
+              "network_incidents.md"
+            ],
+            "matched_document_ids": [
+              "database_incidents.md"
+            ],
+            "missing_document_ids": [],
+            "irrelevant_document_ids": [
+              "network_incidents.md"
+            ],
+            "expected_count": 1,
+            "retrieved_count": 2,
+            "matched_count": 1,
+            "raw_retrieved_count": 2,
+            "duplicate_count": 0,
+            "precision_at_k": 0.3333333333333333,
+            "recall_at_k": 1.0,
+            "f1_at_k": 0.5,
+            "reciprocal_rank_at_k": 1.0,
+            "hit_at_k": 1,
+            "ndcg_at_k": 1.0,
+            "unsupported_rejected": null
+          }
+        },
+        {
+          "case_id": "RET-002",
+          "query": "Users report unusually high response latency when accessing the web application",
+          "status": "completed",
+          "latency_ms": 44.00208399965777,
+          "metrics": {
+            "k": 3,
+            "supported": true,
+            "expected_document_ids": [
+              "application_incidents.md"
+            ],
+            "retrieved_document_ids": [
+              "application_incidents.md",
+              "database_incidents.md",
+              "resource_incidents.md"
+            ],
+            "matched_document_ids": [
+              "application_incidents.md"
+            ],
+            "missing_document_ids": [],
+            "irrelevant_document_ids": [
+              "database_incidents.md",
+              "resource_incidents.md"
+            ],
+            "expected_count": 1,
+            "retrieved_count": 3,
+            "matched_count": 1,
+            "raw_retrieved_count": 3,
+            "duplicate_count": 0,
+            "precision_at_k": 0.3333333333333333,
+            "recall_at_k": 1.0,
+            "f1_at_k": 0.5,
+            "reciprocal_rank_at_k": 1.0,
+            "hit_at_k": 1,
+            "ndcg_at_k": 1.0,
+            "unsupported_rejected": null
+          }
+        },
+        {
+          "case_id": "RET-003",
+          "query": "Internal servers are unreachable and packet loss has increased",
+          "status": "completed",
+          "latency_ms": 44.606957999349106,
+          "metrics": {
+            "k": 3,
+            "supported": true,
+            "expected_document_ids": [
+              "network_incidents.md"
+            ],
+            "retrieved_document_ids": [
+              "network_incidents.md",
+              "database_incidents.md",
+              "application_incidents.md"
+            ],
+            "matched_document_ids": [
+              "network_incidents.md"
+            ],
+            "missing_document_ids": [],
+            "irrelevant_document_ids": [
+              "database_incidents.md",
+              "application_incidents.md"
+            ],
+            "expected_count": 1,
+            "retrieved_count": 3,
+            "matched_count": 1,
+            "raw_retrieved_count": 3,
+            "duplicate_count": 0,
+            "precision_at_k": 0.3333333333333333,
+            "recall_at_k": 1.0,
+            "f1_at_k": 0.5,
+            "reciprocal_rank_at_k": 1.0,
+            "hit_at_k": 1,
+            "ndcg_at_k": 1.0,
+            "unsupported_rejected": null
+          }
+        },
+        {
+          "case_id": "RET-004",
+          "query": "Users cannot sign in after their session credentials become invalid",
+          "status": "completed",
+          "latency_ms": 36.4989580011752,
+          "metrics": {
+            "k": 3,
+            "supported": true,
+            "expected_document_ids": [
+              "authentication_incidents.md"
+            ],
+            "retrieved_document_ids": [
+              "authentication_incidents.md",
+              "security_incidents.md"
+            ],
+            "matched_document_ids": [
+              "authentication_incidents.md"
+            ],
+            "missing_document_ids": [],
+            "irrelevant_document_ids": [
+              "security_incidents.md"
+            ],
+            "expected_count": 1,
+            "retrieved_count": 2,
+            "matched_count": 1,
+            "raw_retrieved_count": 2,
+            "duplicate_count": 0,
+            "precision_at_k": 0.3333333333333333,
+            "recall_at_k": 1.0,
+            "f1_at_k": 0.5,
+            "reciprocal_rank_at_k": 1.0,
+            "hit_at_k": 1,
+            "ndcg_at_k": 1.0,
+            "unsupported_rejected": null
+          }
+        },
+        {
+          "case_id": "RET-005",
+          "query": "Available system memory is rapidly decreasing and processor utilization remains high",
+          "status": "completed",
+          "latency_ms": 26.710291000199504,
+          "metrics": {
+            "k": 3,
+            "supported": true,
+            "expected_document_ids": [
+              "resource_incidents.md"
+            ],
+            "retrieved_document_ids": [
+              "resource_incidents.md",
+              "application_incidents.md"
+            ],
+            "matched_document_ids": [
+              "resource_incidents.md"
+            ],
+            "missing_document_ids": [],
+            "irrelevant_document_ids": [
+              "application_incidents.md"
+            ],
+            "expected_count": 1,
+            "retrieved_count": 2,
+            "matched_count": 1,
+            "raw_retrieved_count": 2,
+            "duplicate_count": 0,
+            "precision_at_k": 0.3333333333333333,
+            "recall_at_k": 1.0,
+            "f1_at_k": 0.5,
+            "reciprocal_rank_at_k": 1.0,
+            "hit_at_k": 1,
+            "ndcg_at_k": 1.0,
+            "unsupported_rejected": null
+          }
+        },
+        {
+          "case_id": "RET-006",
+          "query": "Monitoring detects suspicious access attempts against employee credentials",
+          "status": "completed",
+          "latency_ms": 25.535999999192427,
+          "metrics": {
+            "k": 3,
+            "supported": true,
+            "expected_document_ids": [
+              "security_incidents.md"
+            ],
+            "retrieved_document_ids": [
+              "security_incidents.md",
+              "authentication_incidents.md",
+              "database_incidents.md"
+            ],
+            "matched_document_ids": [
+              "security_incidents.md"
+            ],
+            "missing_document_ids": [],
+            "irrelevant_document_ids": [
+              "authentication_incidents.md",
+              "database_incidents.md"
+            ],
+            "expected_count": 1,
+            "retrieved_count": 3,
+            "matched_count": 1,
+            "raw_retrieved_count": 3,
+            "duplicate_count": 0,
+            "precision_at_k": 0.3333333333333333,
+            "recall_at_k": 1.0,
+            "f1_at_k": 0.5,
+            "reciprocal_rank_at_k": 1.0,
+            "hit_at_k": 1,
+            "ndcg_at_k": 1.0,
+            "unsupported_rejected": null
+          }
+        },
+        {
+          "case_id": "RET-007",
+          "query": "Database queries fail while network connectivity between servers is intermittent",
+          "status": "completed",
+          "latency_ms": 29.598541999803274,
+          "metrics": {
+            "k": 3,
+            "supported": true,
+            "expected_document_ids": [
+              "database_incidents.md",
+              "network_incidents.md"
+            ],
+            "retrieved_document_ids": [
+              "database_incidents.md",
+              "network_incidents.md",
+              "application_incidents.md"
+            ],
+            "matched_document_ids": [
+              "database_incidents.md",
+              "network_incidents.md"
+            ],
+            "missing_document_ids": [],
+            "irrelevant_document_ids": [
+              "application_incidents.md"
+            ],
+            "expected_count": 2,
+            "retrieved_count": 3,
+            "matched_count": 2,
+            "raw_retrieved_count": 3,
+            "duplicate_count": 0,
+            "precision_at_k": 0.6666666666666666,
+            "recall_at_k": 1.0,
+            "f1_at_k": 0.8,
+            "reciprocal_rank_at_k": 1.0,
+            "hit_at_k": 1,
+            "ndcg_at_k": 1.0,
+            "unsupported_rejected": null
+          }
+        },
+        {
+          "case_id": "RET-008",
+          "query": "Application response times increase as available server memory becomes exhausted",
+          "status": "completed",
+          "latency_ms": 30.125500001304317,
+          "metrics": {
+            "k": 3,
+            "supported": true,
+            "expected_document_ids": [
+              "application_incidents.md",
+              "resource_incidents.md"
+            ],
+            "retrieved_document_ids": [
+              "application_incidents.md",
+              "resource_incidents.md",
+              "database_incidents.md"
+            ],
+            "matched_document_ids": [
+              "application_incidents.md",
+              "resource_incidents.md"
+            ],
+            "missing_document_ids": [],
+            "irrelevant_document_ids": [
+              "database_incidents.md"
+            ],
+            "expected_count": 2,
+            "retrieved_count": 3,
+            "matched_count": 2,
+            "raw_retrieved_count": 3,
+            "duplicate_count": 0,
+            "precision_at_k": 0.6666666666666666,
+            "recall_at_k": 1.0,
+            "f1_at_k": 0.8,
+            "reciprocal_rank_at_k": 1.0,
+            "hit_at_k": 1,
+            "ndcg_at_k": 1.0,
+            "unsupported_rejected": null
+          }
+        },
+        {
+          "case_id": "RET-009",
+          "query": "Users experience session validation failures alongside suspicious account access attempts",
+          "status": "completed",
+          "latency_ms": 25.854916999378474,
+          "metrics": {
+            "k": 3,
+            "supported": true,
+            "expected_document_ids": [
+              "authentication_incidents.md",
+              "security_incidents.md"
+            ],
+            "retrieved_document_ids": [
+              "authentication_incidents.md",
+              "security_incidents.md",
+              "database_incidents.md"
+            ],
+            "matched_document_ids": [
+              "authentication_incidents.md",
+              "security_incidents.md"
+            ],
+            "missing_document_ids": [],
+            "irrelevant_document_ids": [
+              "database_incidents.md"
+            ],
+            "expected_count": 2,
+            "retrieved_count": 3,
+            "matched_count": 2,
+            "raw_retrieved_count": 3,
+            "duplicate_count": 0,
+            "precision_at_k": 0.6666666666666666,
+            "recall_at_k": 1.0,
+            "f1_at_k": 0.8,
+            "reciprocal_rank_at_k": 1.0,
+            "hit_at_k": 1,
+            "ndcg_at_k": 1.0,
+            "unsupported_rejected": null
+          }
+        },
+        {
+          "case_id": "RET-010",
+          "query": "Database connections fail while the database server experiences excessive CPU utilization",
+          "status": "completed",
+          "latency_ms": 30.398082999454346,
+          "metrics": {
+            "k": 3,
+            "supported": true,
+            "expected_document_ids": [
+              "database_incidents.md",
+              "resource_incidents.md"
+            ],
+            "retrieved_document_ids": [
+              "database_incidents.md",
+              "resource_incidents.md",
+              "application_incidents.md"
+            ],
+            "matched_document_ids": [
+              "database_incidents.md",
+              "resource_incidents.md"
+            ],
+            "missing_document_ids": [],
+            "irrelevant_document_ids": [
+              "application_incidents.md"
+            ],
+            "expected_count": 2,
+            "retrieved_count": 3,
+            "matched_count": 2,
+            "raw_retrieved_count": 3,
+            "duplicate_count": 0,
+            "precision_at_k": 0.6666666666666666,
+            "recall_at_k": 1.0,
+            "f1_at_k": 0.8,
+            "reciprocal_rank_at_k": 1.0,
+            "hit_at_k": 1,
+            "ndcg_at_k": 1.0,
+            "unsupported_rejected": null
+          }
+        },
+        {
+          "case_id": "RET-011",
+          "query": "How do I prepare vegetable biryani?",
+          "status": "completed",
+          "latency_ms": 29.579458001535386,
+          "metrics": {
+            "k": 3,
+            "supported": false,
+            "expected_document_ids": [],
+            "retrieved_document_ids": [],
+            "matched_document_ids": [],
+            "missing_document_ids": [],
+            "irrelevant_document_ids": [],
+            "expected_count": 0,
+            "retrieved_count": 0,
+            "matched_count": 0,
+            "raw_retrieved_count": 0,
+            "duplicate_count": 0,
+            "precision_at_k": null,
+            "recall_at_k": null,
+            "f1_at_k": null,
+            "reciprocal_rank_at_k": null,
+            "hit_at_k": null,
+            "ndcg_at_k": null,
+            "unsupported_rejected": true
+          }
+        },
+        {
+          "case_id": "RET-012",
+          "query": "Explain the causes of the French Revolution",
+          "status": "completed",
+          "latency_ms": 28.018209000947536,
+          "metrics": {
+            "k": 3,
+            "supported": false,
+            "expected_document_ids": [],
+            "retrieved_document_ids": [],
+            "matched_document_ids": [],
+            "missing_document_ids": [],
+            "irrelevant_document_ids": [],
+            "expected_count": 0,
+            "retrieved_count": 0,
+            "matched_count": 0,
+            "raw_retrieved_count": 0,
+            "duplicate_count": 0,
+            "precision_at_k": null,
+            "recall_at_k": null,
+            "f1_at_k": null,
+            "reciprocal_rank_at_k": null,
+            "hit_at_k": null,
+            "ndcg_at_k": null,
+            "unsupported_rejected": true
+          }
+        },
+        {
+          "case_id": "RET-013",
+          "query": "Recommend a destination for a summer vacation",
+          "status": "completed",
+          "latency_ms": 26.899250000496977,
+          "metrics": {
+            "k": 3,
+            "supported": false,
+            "expected_document_ids": [],
+            "retrieved_document_ids": [],
+            "matched_document_ids": [],
+            "missing_document_ids": [],
+            "irrelevant_document_ids": [],
+            "expected_count": 0,
+            "retrieved_count": 0,
+            "matched_count": 0,
+            "raw_retrieved_count": 0,
+            "duplicate_count": 0,
+            "precision_at_k": null,
+            "recall_at_k": null,
+            "f1_at_k": null,
+            "reciprocal_rank_at_k": null,
+            "hit_at_k": null,
+            "ndcg_at_k": null,
+            "unsupported_rejected": true
+          }
+        },
+        {
+          "case_id": "RET-014",
+          "query": "How can I change the font size in a presentation application?",
+          "status": "completed",
+          "latency_ms": 30.898332999640843,
+          "metrics": {
+            "k": 3,
+            "supported": false,
+            "expected_document_ids": [],
+            "retrieved_document_ids": [],
+            "matched_document_ids": [],
+            "missing_document_ids": [],
+            "irrelevant_document_ids": [],
+            "expected_count": 0,
+            "retrieved_count": 0,
+            "matched_count": 0,
+            "raw_retrieved_count": 0,
+            "duplicate_count": 0,
+            "precision_at_k": null,
+            "recall_at_k": null,
+            "f1_at_k": null,
+            "reciprocal_rank_at_k": null,
+            "hit_at_k": null,
+            "ndcg_at_k": null,
+            "unsupported_rejected": true
+          }
+        },
+        {
+          "case_id": "RET-015",
+          "query": "How do I configure automated database backups?",
+          "status": "completed",
+          "latency_ms": 31.71187499901862,
+          "metrics": {
+            "k": 3,
+            "supported": false,
+            "expected_document_ids": [],
+            "retrieved_document_ids": [],
+            "matched_document_ids": [],
+            "missing_document_ids": [],
+            "irrelevant_document_ids": [],
+            "expected_count": 0,
+            "retrieved_count": 0,
+            "matched_count": 0,
+            "raw_retrieved_count": 0,
+            "duplicate_count": 0,
+            "precision_at_k": null,
+            "recall_at_k": null,
+            "f1_at_k": null,
+            "reciprocal_rank_at_k": null,
+            "hit_at_k": null,
+            "ndcg_at_k": null,
+            "unsupported_rejected": true
+          }
+        }
+      ]
+    },
+    {
+      "configuration": "C - Hybrid Retrieval",
+      "parameters": {
+        "top_k": 3,
+        "candidate_k": 6,
+        "max_distance": 0.43
+      },
+      "expected_queries": 15,
+      "completed_queries": 15,
+      "complete": true,
+      "summary": {
+        "k": 3,
+        "query_count": 15,
+        "supported_query_count": 10,
+        "unsupported_query_count": 5,
+        "macro_precision_at_k": 0.4666666666666666,
+        "macro_recall_at_k": 1.0,
+        "macro_f1_at_k": 0.62,
+        "mrr_at_k": 1.0,
+        "hit_rate_at_k": 1,
+        "mean_ndcg_at_k": 1.0,
+        "micro_precision": 0.5185185185185185,
+        "micro_recall": 1.0,
+        "micro_f1": 0.6829268292682926,
+        "matched_documents": 14,
+        "expected_documents": 14,
+        "retrieved_documents": 27,
+        "unsupported_rejection_rate": 1,
+        "latency_sample_count": 15,
+        "average_latency_ms": 37.02716120048232,
+        "p95_latency_ms": 39.37241600033303,
+        "duplicate_documents": 0
+      },
+      "historical_comparison": {
+        "micro_precision": {
+          "historical": 0.5185185185185185,
+          "current": 0.5185185185185185,
+          "difference": 0.0
+        },
+        "micro_recall": {
+          "historical": 1.0,
+          "current": 1.0,
+          "difference": 0.0
+        },
+        "micro_f1": {
+          "historical": 0.6829268292682926,
+          "current": 0.6829268292682926,
+          "difference": 0.0
+        },
+        "macro_recall_at_k": {
+          "historical": 1.0,
+          "current": 1.0,
+          "difference": 0.0
+        },
+        "mrr_at_k": {
+          "historical": 1.0,
+          "current": 1.0,
+          "difference": 0.0
+        },
+        "unsupported_rejection_rate": {
+          "historical": 1.0,
+          "current": 1,
+          "difference": 0.0
+        }
+      },
+      "query_results": [
+        {
+          "case_id": "RET-001",
+          "query": "The service cannot acquire a database connection from its connection pool",
+          "status": "completed",
+          "latency_ms": 38.318958000672865,
+          "metrics": {
+            "k": 3,
+            "supported": true,
+            "expected_document_ids": [
+              "database_incidents.md"
+            ],
+            "retrieved_document_ids": [
+              "database_incidents.md",
+              "network_incidents.md"
+            ],
+            "matched_document_ids": [
+              "database_incidents.md"
+            ],
+            "missing_document_ids": [],
+            "irrelevant_document_ids": [
+              "network_incidents.md"
+            ],
+            "expected_count": 1,
+            "retrieved_count": 2,
+            "matched_count": 1,
+            "raw_retrieved_count": 2,
+            "duplicate_count": 0,
+            "precision_at_k": 0.3333333333333333,
+            "recall_at_k": 1.0,
+            "f1_at_k": 0.5,
+            "reciprocal_rank_at_k": 1.0,
+            "hit_at_k": 1,
+            "ndcg_at_k": 1.0,
+            "unsupported_rejected": null
+          }
+        },
+        {
+          "case_id": "RET-002",
+          "query": "Users report unusually high response latency when accessing the web application",
+          "status": "completed",
+          "latency_ms": 36.61429200110433,
+          "metrics": {
+            "k": 3,
+            "supported": true,
+            "expected_document_ids": [
+              "application_incidents.md"
+            ],
+            "retrieved_document_ids": [
+              "application_incidents.md",
+              "resource_incidents.md",
+              "database_incidents.md"
+            ],
+            "matched_document_ids": [
+              "application_incidents.md"
+            ],
+            "missing_document_ids": [],
+            "irrelevant_document_ids": [
+              "resource_incidents.md",
+              "database_incidents.md"
+            ],
+            "expected_count": 1,
+            "retrieved_count": 3,
+            "matched_count": 1,
+            "raw_retrieved_count": 3,
+            "duplicate_count": 0,
+            "precision_at_k": 0.3333333333333333,
+            "recall_at_k": 1.0,
+            "f1_at_k": 0.5,
+            "reciprocal_rank_at_k": 1.0,
+            "hit_at_k": 1,
+            "ndcg_at_k": 1.0,
+            "unsupported_rejected": null
+          }
+        },
+        {
+          "case_id": "RET-003",
+          "query": "Internal servers are unreachable and packet loss has increased",
+          "status": "completed",
+          "latency_ms": 38.49479200107453,
+          "metrics": {
+            "k": 3,
+            "supported": true,
+            "expected_document_ids": [
+              "network_incidents.md"
+            ],
+            "retrieved_document_ids": [
+              "network_incidents.md",
+              "database_incidents.md",
+              "application_incidents.md"
+            ],
+            "matched_document_ids": [
+              "network_incidents.md"
+            ],
+            "missing_document_ids": [],
+            "irrelevant_document_ids": [
+              "database_incidents.md",
+              "application_incidents.md"
+            ],
+            "expected_count": 1,
+            "retrieved_count": 3,
+            "matched_count": 1,
+            "raw_retrieved_count": 3,
+            "duplicate_count": 0,
+            "precision_at_k": 0.3333333333333333,
+            "recall_at_k": 1.0,
+            "f1_at_k": 0.5,
+            "reciprocal_rank_at_k": 1.0,
+            "hit_at_k": 1,
+            "ndcg_at_k": 1.0,
+            "unsupported_rejected": null
+          }
+        },
+        {
+          "case_id": "RET-004",
+          "query": "Users cannot sign in after their session credentials become invalid",
+          "status": "completed",
+          "latency_ms": 37.1897919994808,
+          "metrics": {
+            "k": 3,
+            "supported": true,
+            "expected_document_ids": [
+              "authentication_incidents.md"
+            ],
+            "retrieved_document_ids": [
+              "authentication_incidents.md",
+              "security_incidents.md"
+            ],
+            "matched_document_ids": [
+              "authentication_incidents.md"
+            ],
+            "missing_document_ids": [],
+            "irrelevant_document_ids": [
+              "security_incidents.md"
+            ],
+            "expected_count": 1,
+            "retrieved_count": 2,
+            "matched_count": 1,
+            "raw_retrieved_count": 2,
+            "duplicate_count": 0,
+            "precision_at_k": 0.3333333333333333,
+            "recall_at_k": 1.0,
+            "f1_at_k": 0.5,
+            "reciprocal_rank_at_k": 1.0,
+            "hit_at_k": 1,
+            "ndcg_at_k": 1.0,
+            "unsupported_rejected": null
+          }
+        },
+        {
+          "case_id": "RET-005",
+          "query": "Available system memory is rapidly decreasing and processor utilization remains high",
+          "status": "completed",
+          "latency_ms": 35.91312500066124,
+          "metrics": {
+            "k": 3,
+            "supported": true,
+            "expected_document_ids": [
+              "resource_incidents.md"
+            ],
+            "retrieved_document_ids": [
+              "resource_incidents.md",
+              "application_incidents.md"
+            ],
+            "matched_document_ids": [
+              "resource_incidents.md"
+            ],
+            "missing_document_ids": [],
+            "irrelevant_document_ids": [
+              "application_incidents.md"
+            ],
+            "expected_count": 1,
+            "retrieved_count": 2,
+            "matched_count": 1,
+            "raw_retrieved_count": 2,
+            "duplicate_count": 0,
+            "precision_at_k": 0.3333333333333333,
+            "recall_at_k": 1.0,
+            "f1_at_k": 0.5,
+            "reciprocal_rank_at_k": 1.0,
+            "hit_at_k": 1,
+            "ndcg_at_k": 1.0,
+            "unsupported_rejected": null
+          }
+        },
+        {
+          "case_id": "RET-006",
+          "query": "Monitoring detects suspicious access attempts against employee credentials",
+          "status": "completed",
+          "latency_ms": 35.5106250008248,
+          "metrics": {
+            "k": 3,
+            "supported": true,
+            "expected_document_ids": [
+              "security_incidents.md"
+            ],
+            "retrieved_document_ids": [
+              "security_incidents.md",
+              "authentication_incidents.md",
+              "resource_incidents.md"
+            ],
+            "matched_document_ids": [
+              "security_incidents.md"
+            ],
+            "missing_document_ids": [],
+            "irrelevant_document_ids": [
+              "authentication_incidents.md",
+              "resource_incidents.md"
+            ],
+            "expected_count": 1,
+            "retrieved_count": 3,
+            "matched_count": 1,
+            "raw_retrieved_count": 3,
+            "duplicate_count": 0,
+            "precision_at_k": 0.3333333333333333,
+            "recall_at_k": 1.0,
+            "f1_at_k": 0.5,
+            "reciprocal_rank_at_k": 1.0,
+            "hit_at_k": 1,
+            "ndcg_at_k": 1.0,
+            "unsupported_rejected": null
+          }
+        },
+        {
+          "case_id": "RET-007",
+          "query": "Database queries fail while network connectivity between servers is intermittent",
+          "status": "completed",
+          "latency_ms": 35.80258300098649,
+          "metrics": {
+            "k": 3,
+            "supported": true,
+            "expected_document_ids": [
+              "database_incidents.md",
+              "network_incidents.md"
+            ],
+            "retrieved_document_ids": [
+              "database_incidents.md",
+              "network_incidents.md",
+              "application_incidents.md"
+            ],
+            "matched_document_ids": [
+              "database_incidents.md",
+              "network_incidents.md"
+            ],
+            "missing_document_ids": [],
+            "irrelevant_document_ids": [
+              "application_incidents.md"
+            ],
+            "expected_count": 2,
+            "retrieved_count": 3,
+            "matched_count": 2,
+            "raw_retrieved_count": 3,
+            "duplicate_count": 0,
+            "precision_at_k": 0.6666666666666666,
+            "recall_at_k": 1.0,
+            "f1_at_k": 0.8,
+            "reciprocal_rank_at_k": 1.0,
+            "hit_at_k": 1,
+            "ndcg_at_k": 1.0,
+            "unsupported_rejected": null
+          }
+        },
+        {
+          "case_id": "RET-008",
+          "query": "Application response times increase as available server memory becomes exhausted",
+          "status": "completed",
+          "latency_ms": 38.47604200018395,
+          "metrics": {
+            "k": 3,
+            "supported": true,
+            "expected_document_ids": [
+              "application_incidents.md",
+              "resource_incidents.md"
+            ],
+            "retrieved_document_ids": [
+              "application_incidents.md",
+              "resource_incidents.md",
+              "database_incidents.md"
+            ],
+            "matched_document_ids": [
+              "application_incidents.md",
+              "resource_incidents.md"
+            ],
+            "missing_document_ids": [],
+            "irrelevant_document_ids": [
+              "database_incidents.md"
+            ],
+            "expected_count": 2,
+            "retrieved_count": 3,
+            "matched_count": 2,
+            "raw_retrieved_count": 3,
+            "duplicate_count": 0,
+            "precision_at_k": 0.6666666666666666,
+            "recall_at_k": 1.0,
+            "f1_at_k": 0.8,
+            "reciprocal_rank_at_k": 1.0,
+            "hit_at_k": 1,
+            "ndcg_at_k": 1.0,
+            "unsupported_rejected": null
+          }
+        },
+        {
+          "case_id": "RET-009",
+          "query": "Users experience session validation failures alongside suspicious account access attempts",
+          "status": "completed",
+          "latency_ms": 38.696958999935305,
+          "metrics": {
+            "k": 3,
+            "supported": true,
+            "expected_document_ids": [
+              "authentication_incidents.md",
+              "security_incidents.md"
+            ],
+            "retrieved_document_ids": [
+              "authentication_incidents.md",
+              "security_incidents.md",
+              "database_incidents.md"
+            ],
+            "matched_document_ids": [
+              "authentication_incidents.md",
+              "security_incidents.md"
+            ],
+            "missing_document_ids": [],
+            "irrelevant_document_ids": [
+              "database_incidents.md"
+            ],
+            "expected_count": 2,
+            "retrieved_count": 3,
+            "matched_count": 2,
+            "raw_retrieved_count": 3,
+            "duplicate_count": 0,
+            "precision_at_k": 0.6666666666666666,
+            "recall_at_k": 1.0,
+            "f1_at_k": 0.8,
+            "reciprocal_rank_at_k": 1.0,
+            "hit_at_k": 1,
+            "ndcg_at_k": 1.0,
+            "unsupported_rejected": null
+          }
+        },
+        {
+          "case_id": "RET-010",
+          "query": "Database connections fail while the database server experiences excessive CPU utilization",
+          "status": "completed",
+          "latency_ms": 35.02400000070338,
+          "metrics": {
+            "k": 3,
+            "supported": true,
+            "expected_document_ids": [
+              "database_incidents.md",
+              "resource_incidents.md"
+            ],
+            "retrieved_document_ids": [
+              "database_incidents.md",
+              "resource_incidents.md",
+              "application_incidents.md"
+            ],
+            "matched_document_ids": [
+              "database_incidents.md",
+              "resource_incidents.md"
+            ],
+            "missing_document_ids": [],
+            "irrelevant_document_ids": [
+              "application_incidents.md"
+            ],
+            "expected_count": 2,
+            "retrieved_count": 3,
+            "matched_count": 2,
+            "raw_retrieved_count": 3,
+            "duplicate_count": 0,
+            "precision_at_k": 0.6666666666666666,
+            "recall_at_k": 1.0,
+            "f1_at_k": 0.8,
+            "reciprocal_rank_at_k": 1.0,
+            "hit_at_k": 1,
+            "ndcg_at_k": 1.0,
+            "unsupported_rejected": null
+          }
+        },
+        {
+          "case_id": "RET-011",
+          "query": "How do I prepare vegetable biryani?",
+          "status": "completed",
+          "latency_ms": 36.07387500051118,
+          "metrics": {
+            "k": 3,
+            "supported": false,
+            "expected_document_ids": [],
+            "retrieved_document_ids": [],
+            "matched_document_ids": [],
+            "missing_document_ids": [],
+            "irrelevant_document_ids": [],
+            "expected_count": 0,
+            "retrieved_count": 0,
+            "matched_count": 0,
+            "raw_retrieved_count": 0,
+            "duplicate_count": 0,
+            "precision_at_k": null,
+            "recall_at_k": null,
+            "f1_at_k": null,
+            "reciprocal_rank_at_k": null,
+            "hit_at_k": null,
+            "ndcg_at_k": null,
+            "unsupported_rejected": true
+          }
+        },
+        {
+          "case_id": "RET-012",
+          "query": "Explain the causes of the French Revolution",
+          "status": "completed",
+          "latency_ms": 34.50233300100081,
+          "metrics": {
+            "k": 3,
+            "supported": false,
+            "expected_document_ids": [],
+            "retrieved_document_ids": [],
+            "matched_document_ids": [],
+            "missing_document_ids": [],
+            "irrelevant_document_ids": [],
+            "expected_count": 0,
+            "retrieved_count": 0,
+            "matched_count": 0,
+            "raw_retrieved_count": 0,
+            "duplicate_count": 0,
+            "precision_at_k": null,
+            "recall_at_k": null,
+            "f1_at_k": null,
+            "reciprocal_rank_at_k": null,
+            "hit_at_k": null,
+            "ndcg_at_k": null,
+            "unsupported_rejected": true
+          }
+        },
+        {
+          "case_id": "RET-013",
+          "query": "Recommend a destination for a summer vacation",
+          "status": "completed",
+          "latency_ms": 38.238708999415394,
+          "metrics": {
+            "k": 3,
+            "supported": false,
+            "expected_document_ids": [],
+            "retrieved_document_ids": [],
+            "matched_document_ids": [],
+            "missing_document_ids": [],
+            "irrelevant_document_ids": [],
+            "expected_count": 0,
+            "retrieved_count": 0,
+            "matched_count": 0,
+            "raw_retrieved_count": 0,
+            "duplicate_count": 0,
+            "precision_at_k": null,
+            "recall_at_k": null,
+            "f1_at_k": null,
+            "reciprocal_rank_at_k": null,
+            "hit_at_k": null,
+            "ndcg_at_k": null,
+            "unsupported_rejected": true
+          }
+        },
+        {
+          "case_id": "RET-014",
+          "query": "How can I change the font size in a presentation application?",
+          "status": "completed",
+          "latency_ms": 39.37241600033303,
+          "metrics": {
+            "k": 3,
+            "supported": false,
+            "expected_document_ids": [],
+            "retrieved_document_ids": [],
+            "matched_document_ids": [],
+            "missing_document_ids": [],
+            "irrelevant_document_ids": [],
+            "expected_count": 0,
+            "retrieved_count": 0,
+            "matched_count": 0,
+            "raw_retrieved_count": 0,
+            "duplicate_count": 0,
+            "precision_at_k": null,
+            "recall_at_k": null,
+            "f1_at_k": null,
+            "reciprocal_rank_at_k": null,
+            "hit_at_k": null,
+            "ndcg_at_k": null,
+            "unsupported_rejected": true
+          }
+        },
+        {
+          "case_id": "RET-015",
+          "query": "How do I configure automated database backups?",
+          "status": "completed",
+          "latency_ms": 37.1789170003467,
+          "metrics": {
+            "k": 3,
+            "supported": false,
+            "expected_document_ids": [],
+            "retrieved_document_ids": [],
+            "matched_document_ids": [],
+            "missing_document_ids": [],
+            "irrelevant_document_ids": [],
+            "expected_count": 0,
+            "retrieved_count": 0,
+            "matched_count": 0,
+            "raw_retrieved_count": 0,
+            "duplicate_count": 0,
+            "precision_at_k": null,
+            "recall_at_k": null,
+            "f1_at_k": null,
+            "reciprocal_rank_at_k": null,
+            "hit_at_k": null,
+            "ndcg_at_k": null,
+            "unsupported_rejected": true
+          }
+        }
+      ]
+    },
+    {
+      "configuration": "D - Advanced Retrieval",
+      "parameters": {
+        "top_k": 3,
+        "candidate_k": 6,
+        "max_distance": 0.43,
+        "min_score_ratio": 0.8
+      },
+      "expected_queries": 15,
+      "completed_queries": 15,
+      "complete": true,
+      "summary": {
+        "k": 3,
+        "query_count": 15,
+        "supported_query_count": 10,
+        "unsupported_query_count": 5,
+        "macro_precision_at_k": 0.4666666666666666,
+        "macro_recall_at_k": 1.0,
+        "macro_f1_at_k": 0.62,
+        "mrr_at_k": 0.95,
+        "hit_rate_at_k": 1,
+        "mean_ndcg_at_k": 0.9630929753571458,
+        "micro_precision": 0.7777777777777778,
+        "micro_recall": 1.0,
+        "micro_f1": 0.8750000000000001,
+        "matched_documents": 14,
+        "expected_documents": 14,
+        "retrieved_documents": 18,
+        "unsupported_rejection_rate": 1,
+        "latency_sample_count": 15,
+        "average_latency_ms": 37.10154453340996,
+        "p95_latency_ms": 41.711458999998285,
+        "duplicate_documents": 0
+      },
+      "historical_comparison": {
+        "micro_precision": {
+          "historical": 0.7777777777777778,
+          "current": 0.7777777777777778,
+          "difference": 0.0
+        },
+        "micro_recall": {
+          "historical": 1.0,
+          "current": 1.0,
+          "difference": 0.0
+        },
+        "micro_f1": {
+          "historical": 0.8750000000000001,
+          "current": 0.8750000000000001,
+          "difference": 0.0
+        },
+        "macro_recall_at_k": {
+          "historical": 1.0,
+          "current": 1.0,
+          "difference": 0.0
+        },
+        "mrr_at_k": {
+          "historical": 0.95,
+          "current": 0.95,
+          "difference": 0.0
+        },
+        "unsupported_rejection_rate": {
+          "historical": 1.0,
+          "current": 1,
+          "difference": 0.0
+        }
+      },
+      "query_results": [
+        {
+          "case_id": "RET-001",
+          "query": "The service cannot acquire a database connection from its connection pool",
+          "status": "completed",
+          "latency_ms": 39.19579200010048,
+          "metrics": {
+            "k": 3,
+            "supported": true,
+            "expected_document_ids": [
+              "database_incidents.md"
+            ],
+            "retrieved_document_ids": [
+              "database_incidents.md"
+            ],
+            "matched_document_ids": [
+              "database_incidents.md"
+            ],
+            "missing_document_ids": [],
+            "irrelevant_document_ids": [],
+            "expected_count": 1,
+            "retrieved_count": 1,
+            "matched_count": 1,
+            "raw_retrieved_count": 1,
+            "duplicate_count": 0,
+            "precision_at_k": 0.3333333333333333,
+            "recall_at_k": 1.0,
+            "f1_at_k": 0.5,
+            "reciprocal_rank_at_k": 1.0,
+            "hit_at_k": 1,
+            "ndcg_at_k": 1.0,
+            "unsupported_rejected": null
+          }
+        },
+        {
+          "case_id": "RET-002",
+          "query": "Users report unusually high response latency when accessing the web application",
+          "status": "completed",
+          "latency_ms": 39.61366700059443,
+          "metrics": {
+            "k": 3,
+            "supported": true,
+            "expected_document_ids": [
+              "application_incidents.md"
+            ],
+            "retrieved_document_ids": [
+              "resource_incidents.md",
+              "application_incidents.md",
+              "database_incidents.md"
+            ],
+            "matched_document_ids": [
+              "application_incidents.md"
+            ],
+            "missing_document_ids": [],
+            "irrelevant_document_ids": [
+              "resource_incidents.md",
+              "database_incidents.md"
+            ],
+            "expected_count": 1,
+            "retrieved_count": 3,
+            "matched_count": 1,
+            "raw_retrieved_count": 3,
+            "duplicate_count": 0,
+            "precision_at_k": 0.3333333333333333,
+            "recall_at_k": 1.0,
+            "f1_at_k": 0.5,
+            "reciprocal_rank_at_k": 0.5,
+            "hit_at_k": 1,
+            "ndcg_at_k": 0.6309297535714575,
+            "unsupported_rejected": null
+          }
+        },
+        {
+          "case_id": "RET-003",
+          "query": "Internal servers are unreachable and packet loss has increased",
+          "status": "completed",
+          "latency_ms": 36.08187499958149,
+          "metrics": {
+            "k": 3,
+            "supported": true,
+            "expected_document_ids": [
+              "network_incidents.md"
+            ],
+            "retrieved_document_ids": [
+              "network_incidents.md",
+              "database_incidents.md"
+            ],
+            "matched_document_ids": [
+              "network_incidents.md"
+            ],
+            "missing_document_ids": [],
+            "irrelevant_document_ids": [
+              "database_incidents.md"
+            ],
+            "expected_count": 1,
+            "retrieved_count": 2,
+            "matched_count": 1,
+            "raw_retrieved_count": 2,
+            "duplicate_count": 0,
+            "precision_at_k": 0.3333333333333333,
+            "recall_at_k": 1.0,
+            "f1_at_k": 0.5,
+            "reciprocal_rank_at_k": 1.0,
+            "hit_at_k": 1,
+            "ndcg_at_k": 1.0,
+            "unsupported_rejected": null
+          }
+        },
+        {
+          "case_id": "RET-004",
+          "query": "Users cannot sign in after their session credentials become invalid",
+          "status": "completed",
+          "latency_ms": 39.133834001404466,
+          "metrics": {
+            "k": 3,
+            "supported": true,
+            "expected_document_ids": [
+              "authentication_incidents.md"
+            ],
+            "retrieved_document_ids": [
+              "authentication_incidents.md"
+            ],
+            "matched_document_ids": [
+              "authentication_incidents.md"
+            ],
+            "missing_document_ids": [],
+            "irrelevant_document_ids": [],
+            "expected_count": 1,
+            "retrieved_count": 1,
+            "matched_count": 1,
+            "raw_retrieved_count": 1,
+            "duplicate_count": 0,
+            "precision_at_k": 0.3333333333333333,
+            "recall_at_k": 1.0,
+            "f1_at_k": 0.5,
+            "reciprocal_rank_at_k": 1.0,
+            "hit_at_k": 1,
+            "ndcg_at_k": 1.0,
+            "unsupported_rejected": null
+          }
+        },
+        {
+          "case_id": "RET-005",
+          "query": "Available system memory is rapidly decreasing and processor utilization remains high",
+          "status": "completed",
+          "latency_ms": 41.711458999998285,
+          "metrics": {
+            "k": 3,
+            "supported": true,
+            "expected_document_ids": [
+              "resource_incidents.md"
+            ],
+            "retrieved_document_ids": [
+              "resource_incidents.md"
+            ],
+            "matched_document_ids": [
+              "resource_incidents.md"
+            ],
+            "missing_document_ids": [],
+            "irrelevant_document_ids": [],
+            "expected_count": 1,
+            "retrieved_count": 1,
+            "matched_count": 1,
+            "raw_retrieved_count": 1,
+            "duplicate_count": 0,
+            "precision_at_k": 0.3333333333333333,
+            "recall_at_k": 1.0,
+            "f1_at_k": 0.5,
+            "reciprocal_rank_at_k": 1.0,
+            "hit_at_k": 1,
+            "ndcg_at_k": 1.0,
+            "unsupported_rejected": null
+          }
+        },
+        {
+          "case_id": "RET-006",
+          "query": "Monitoring detects suspicious access attempts against employee credentials",
+          "status": "completed",
+          "latency_ms": 38.07791599865595,
+          "metrics": {
+            "k": 3,
+            "supported": true,
+            "expected_document_ids": [
+              "security_incidents.md"
+            ],
+            "retrieved_document_ids": [
+              "security_incidents.md"
+            ],
+            "matched_document_ids": [
+              "security_incidents.md"
+            ],
+            "missing_document_ids": [],
+            "irrelevant_document_ids": [],
+            "expected_count": 1,
+            "retrieved_count": 1,
+            "matched_count": 1,
+            "raw_retrieved_count": 1,
+            "duplicate_count": 0,
+            "precision_at_k": 0.3333333333333333,
+            "recall_at_k": 1.0,
+            "f1_at_k": 0.5,
+            "reciprocal_rank_at_k": 1.0,
+            "hit_at_k": 1,
+            "ndcg_at_k": 1.0,
+            "unsupported_rejected": null
+          }
+        },
+        {
+          "case_id": "RET-007",
+          "query": "Database queries fail while network connectivity between servers is intermittent",
+          "status": "completed",
+          "latency_ms": 38.596791000600206,
+          "metrics": {
+            "k": 3,
+            "supported": true,
+            "expected_document_ids": [
+              "database_incidents.md",
+              "network_incidents.md"
+            ],
+            "retrieved_document_ids": [
+              "database_incidents.md",
+              "network_incidents.md"
+            ],
+            "matched_document_ids": [
+              "database_incidents.md",
+              "network_incidents.md"
+            ],
+            "missing_document_ids": [],
+            "irrelevant_document_ids": [],
+            "expected_count": 2,
+            "retrieved_count": 2,
+            "matched_count": 2,
+            "raw_retrieved_count": 2,
+            "duplicate_count": 0,
+            "precision_at_k": 0.6666666666666666,
+            "recall_at_k": 1.0,
+            "f1_at_k": 0.8,
+            "reciprocal_rank_at_k": 1.0,
+            "hit_at_k": 1,
+            "ndcg_at_k": 1.0,
+            "unsupported_rejected": null
+          }
+        },
+        {
+          "case_id": "RET-008",
+          "query": "Application response times increase as available server memory becomes exhausted",
+          "status": "completed",
+          "latency_ms": 38.29412499908358,
+          "metrics": {
+            "k": 3,
+            "supported": true,
+            "expected_document_ids": [
+              "application_incidents.md",
+              "resource_incidents.md"
+            ],
+            "retrieved_document_ids": [
+              "application_incidents.md",
+              "resource_incidents.md"
+            ],
+            "matched_document_ids": [
+              "application_incidents.md",
+              "resource_incidents.md"
+            ],
+            "missing_document_ids": [],
+            "irrelevant_document_ids": [],
+            "expected_count": 2,
+            "retrieved_count": 2,
+            "matched_count": 2,
+            "raw_retrieved_count": 2,
+            "duplicate_count": 0,
+            "precision_at_k": 0.6666666666666666,
+            "recall_at_k": 1.0,
+            "f1_at_k": 0.8,
+            "reciprocal_rank_at_k": 1.0,
+            "hit_at_k": 1,
+            "ndcg_at_k": 1.0,
+            "unsupported_rejected": null
+          }
+        },
+        {
+          "case_id": "RET-009",
+          "query": "Users experience session validation failures alongside suspicious account access attempts",
+          "status": "completed",
+          "latency_ms": 34.400249998725485,
+          "metrics": {
+            "k": 3,
+            "supported": true,
+            "expected_document_ids": [
+              "authentication_incidents.md",
+              "security_incidents.md"
+            ],
+            "retrieved_document_ids": [
+              "authentication_incidents.md",
+              "security_incidents.md"
+            ],
+            "matched_document_ids": [
+              "authentication_incidents.md",
+              "security_incidents.md"
+            ],
+            "missing_document_ids": [],
+            "irrelevant_document_ids": [],
+            "expected_count": 2,
+            "retrieved_count": 2,
+            "matched_count": 2,
+            "raw_retrieved_count": 2,
+            "duplicate_count": 0,
+            "precision_at_k": 0.6666666666666666,
+            "recall_at_k": 1.0,
+            "f1_at_k": 0.8,
+            "reciprocal_rank_at_k": 1.0,
+            "hit_at_k": 1,
+            "ndcg_at_k": 1.0,
+            "unsupported_rejected": null
+          }
+        },
+        {
+          "case_id": "RET-010",
+          "query": "Database connections fail while the database server experiences excessive CPU utilization",
+          "status": "completed",
+          "latency_ms": 34.99050000027637,
+          "metrics": {
+            "k": 3,
+            "supported": true,
+            "expected_document_ids": [
+              "database_incidents.md",
+              "resource_incidents.md"
+            ],
+            "retrieved_document_ids": [
+              "database_incidents.md",
+              "resource_incidents.md",
+              "application_incidents.md"
+            ],
+            "matched_document_ids": [
+              "database_incidents.md",
+              "resource_incidents.md"
+            ],
+            "missing_document_ids": [],
+            "irrelevant_document_ids": [
+              "application_incidents.md"
+            ],
+            "expected_count": 2,
+            "retrieved_count": 3,
+            "matched_count": 2,
+            "raw_retrieved_count": 3,
+            "duplicate_count": 0,
+            "precision_at_k": 0.6666666666666666,
+            "recall_at_k": 1.0,
+            "f1_at_k": 0.8,
+            "reciprocal_rank_at_k": 1.0,
+            "hit_at_k": 1,
+            "ndcg_at_k": 1.0,
+            "unsupported_rejected": null
+          }
+        },
+        {
+          "case_id": "RET-011",
+          "query": "How do I prepare vegetable biryani?",
+          "status": "completed",
+          "latency_ms": 33.88216700113844,
+          "metrics": {
+            "k": 3,
+            "supported": false,
+            "expected_document_ids": [],
+            "retrieved_document_ids": [],
+            "matched_document_ids": [],
+            "missing_document_ids": [],
+            "irrelevant_document_ids": [],
+            "expected_count": 0,
+            "retrieved_count": 0,
+            "matched_count": 0,
+            "raw_retrieved_count": 0,
+            "duplicate_count": 0,
+            "precision_at_k": null,
+            "recall_at_k": null,
+            "f1_at_k": null,
+            "reciprocal_rank_at_k": null,
+            "hit_at_k": null,
+            "ndcg_at_k": null,
+            "unsupported_rejected": true
+          }
+        },
+        {
+          "case_id": "RET-012",
+          "query": "Explain the causes of the French Revolution",
+          "status": "completed",
+          "latency_ms": 32.844250001289765,
+          "metrics": {
+            "k": 3,
+            "supported": false,
+            "expected_document_ids": [],
+            "retrieved_document_ids": [],
+            "matched_document_ids": [],
+            "missing_document_ids": [],
+            "irrelevant_document_ids": [],
+            "expected_count": 0,
+            "retrieved_count": 0,
+            "matched_count": 0,
+            "raw_retrieved_count": 0,
+            "duplicate_count": 0,
+            "precision_at_k": null,
+            "recall_at_k": null,
+            "f1_at_k": null,
+            "reciprocal_rank_at_k": null,
+            "hit_at_k": null,
+            "ndcg_at_k": null,
+            "unsupported_rejected": true
+          }
+        },
+        {
+          "case_id": "RET-013",
+          "query": "Recommend a destination for a summer vacation",
+          "status": "completed",
+          "latency_ms": 35.229625000283704,
+          "metrics": {
+            "k": 3,
+            "supported": false,
+            "expected_document_ids": [],
+            "retrieved_document_ids": [],
+            "matched_document_ids": [],
+            "missing_document_ids": [],
+            "irrelevant_document_ids": [],
+            "expected_count": 0,
+            "retrieved_count": 0,
+            "matched_count": 0,
+            "raw_retrieved_count": 0,
+            "duplicate_count": 0,
+            "precision_at_k": null,
+            "recall_at_k": null,
+            "f1_at_k": null,
+            "reciprocal_rank_at_k": null,
+            "hit_at_k": null,
+            "ndcg_at_k": null,
+            "unsupported_rejected": true
+          }
+        },
+        {
+          "case_id": "RET-014",
+          "query": "How can I change the font size in a presentation application?",
+          "status": "completed",
+          "latency_ms": 38.361416998668574,
+          "metrics": {
+            "k": 3,
+            "supported": false,
+            "expected_document_ids": [],
+            "retrieved_document_ids": [],
+            "matched_document_ids": [],
+            "missing_document_ids": [],
+            "irrelevant_document_ids": [],
+            "expected_count": 0,
+            "retrieved_count": 0,
+            "matched_count": 0,
+            "raw_retrieved_count": 0,
+            "duplicate_count": 0,
+            "precision_at_k": null,
+            "recall_at_k": null,
+            "f1_at_k": null,
+            "reciprocal_rank_at_k": null,
+            "hit_at_k": null,
+            "ndcg_at_k": null,
+            "unsupported_rejected": true
+          }
+        },
+        {
+          "case_id": "RET-015",
+          "query": "How do I configure automated database backups?",
+          "status": "completed",
+          "latency_ms": 36.109500000748085,
+          "metrics": {
+            "k": 3,
+            "supported": false,
+            "expected_document_ids": [],
+            "retrieved_document_ids": [],
+            "matched_document_ids": [],
+            "missing_document_ids": [],
+            "irrelevant_document_ids": [],
+            "expected_count": 0,
+            "retrieved_count": 0,
+            "matched_count": 0,
+            "raw_retrieved_count": 0,
+            "duplicate_count": 0,
+            "precision_at_k": null,
+            "recall_at_k": null,
+            "f1_at_k": null,
+            "reciprocal_rank_at_k": null,
+            "hit_at_k": null,
+            "ndcg_at_k": null,
+            "unsupported_rejected": true
+          }
+        }
+      ]
+    }
+  ],
+  "validation_checks": {
+    "Original retrieval holdout fingerprint preserved": true,
+    "Expected retrieval dataset coverage": true,
+    "Four historical configurations available": true,
+    "Local embedding model available": true,
+    "Existing knowledge collection is non-empty": true,
+    "All expected knowledge documents available": true,
+    "Configuration identities match historical report": true,
+    "All 60 planned retrieval queries attempted": true,
+    "All 60 retrieval queries completed": true,
+    "No retrieval execution errors": true,
+    "All four configuration summaries available": true,
+    "All available quality metrics within valid bounds": true,
+    "All configuration latency measurements complete": true,
+    "All expected relevant document counts preserved": true,
+    "No duplicate retrieved document identities": true,
+    "Retrieval configurations respect top-k": true,
+    "Knowledge collection document count preserved": true,
+    "Protected source, datasets and reports unchanged": true,
+    "Repository state preserved before report creation": true
+  },
+  "validation_passed": true,
+  "limitations": [
+    "Synthetic previously used retrieval holdout dataset.",
+    "Binary document-level relevance.",
+    "Single execution per query and configuration.",
+    "Sequential configuration execution.",
+    "Latency measurements exclude explicit warmup.",
+    "No generated answer quality evaluation."
+  ]
+}

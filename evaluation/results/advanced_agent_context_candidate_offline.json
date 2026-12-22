@@ -1,0 +1,614 @@
+{
+  "model": "qwen2.5:3b",
+  "num_ctx": 8192,
+  "num_predict": 768,
+  "mode": "offline_reconstructed_inputs",
+  "exact_original_live_prompt_identity_established": false,
+  "original_runtime_configuration_established": false,
+  "semantic_correctness_assessed": false,
+  "production_promotion_authorized": false,
+  "summary": {
+    "holdout_cases": 15,
+    "applicable_cases": 12,
+    "excluded_cases": 3,
+    "original_reconstructed_prompts_rejected": 6,
+    "candidate_prompts_accepted": 12,
+    "reconstructed_budget_recoveries": [
+      "HOLD001",
+      "HOLD002",
+      "HOLD003",
+      "HOLD004",
+      "HOLD008",
+      "HOLD015"
+    ],
+    "budget_acceptance_regressions": [],
+    "previous_live_failure_cases": [
+      "HOLD002",
+      "HOLD003",
+      "HOLD004",
+      "HOLD007",
+      "HOLD008",
+      "HOLD015"
+    ],
+    "reconstructed_over_budget_live_failure_cases": [
+      "HOLD002",
+      "HOLD003",
+      "HOLD004",
+      "HOLD008",
+      "HOLD015"
+    ],
+    "documents_excluded": 9
+  },
+  "results": [
+    {
+      "case_id": "HOLD001",
+      "original_live_error": null,
+      "original_measurement": {
+        "prompt_characters": 8781,
+        "guard_result": "rejected",
+        "token_measurements": {
+          "estimated_tokens": 8781,
+          "available_tokens": 6912
+        }
+      },
+      "candidate_measurement": {
+        "prompt_characters": 6350,
+        "guard_result": "accepted",
+        "token_measurements": {
+          "estimated_tokens": 6350,
+          "available_tokens": 6912
+        }
+      },
+      "selection": {
+        "original_document_count": 3,
+        "retained_document_count": 1,
+        "excluded_document_count": 2,
+        "retained_document_ids": [
+          "database_incidents.md"
+        ],
+        "excluded_document_ids": [
+          "application_incidents.md",
+          "network_incidents.md"
+        ],
+        "attempts": [
+          {
+            "document_count": 3,
+            "guard_result": "rejected",
+            "prompt_characters": 8781
+          },
+          {
+            "document_count": 2,
+            "guard_result": "rejected",
+            "prompt_characters": 7623
+          },
+          {
+            "document_count": 1,
+            "guard_result": "accepted",
+            "prompt_characters": 6350
+          }
+        ],
+        "current_evidence_preserved": true,
+        "historical_memory_preserved": true,
+        "production_configuration_changed": false
+      },
+      "candidate_error": null,
+      "semantic_correctness_assessed": false
+    },
+    {
+      "case_id": "HOLD002",
+      "original_live_error": {
+        "type": "LLMResponseError"
+      },
+      "original_measurement": {
+        "prompt_characters": 7888,
+        "guard_result": "rejected",
+        "token_measurements": {
+          "estimated_tokens": 7888,
+          "available_tokens": 6912
+        }
+      },
+      "candidate_measurement": {
+        "prompt_characters": 6631,
+        "guard_result": "accepted",
+        "token_measurements": {
+          "estimated_tokens": 6631,
+          "available_tokens": 6912
+        }
+      },
+      "selection": {
+        "original_document_count": 2,
+        "retained_document_count": 1,
+        "excluded_document_count": 1,
+        "retained_document_ids": [
+          "application_incidents.md"
+        ],
+        "excluded_document_ids": [
+          "resource_incidents.md"
+        ],
+        "attempts": [
+          {
+            "document_count": 2,
+            "guard_result": "rejected",
+            "prompt_characters": 7888
+          },
+          {
+            "document_count": 1,
+            "guard_result": "accepted",
+            "prompt_characters": 6631
+          }
+        ],
+        "current_evidence_preserved": true,
+        "historical_memory_preserved": true,
+        "production_configuration_changed": false
+      },
+      "candidate_error": null,
+      "semantic_correctness_assessed": false
+    },
+    {
+      "case_id": "HOLD003",
+      "original_live_error": {
+        "type": "LLMResponseError"
+      },
+      "original_measurement": {
+        "prompt_characters": 8897,
+        "guard_result": "rejected",
+        "token_measurements": {
+          "estimated_tokens": 8897,
+          "available_tokens": 6912
+        }
+      },
+      "candidate_measurement": {
+        "prompt_characters": 6481,
+        "guard_result": "accepted",
+        "token_measurements": {
+          "estimated_tokens": 6481,
+          "available_tokens": 6912
+        }
+      },
+      "selection": {
+        "original_document_count": 3,
+        "retained_document_count": 1,
+        "excluded_document_count": 2,
+        "retained_document_ids": [
+          "network_incidents.md"
+        ],
+        "excluded_document_ids": [
+          "application_incidents.md",
+          "database_incidents.md"
+        ],
+        "attempts": [
+          {
+            "document_count": 3,
+            "guard_result": "rejected",
+            "prompt_characters": 8897
+          },
+          {
+            "document_count": 2,
+            "guard_result": "rejected",
+            "prompt_characters": 7754
+          },
+          {
+            "document_count": 1,
+            "guard_result": "accepted",
+            "prompt_characters": 6481
+          }
+        ],
+        "current_evidence_preserved": true,
+        "historical_memory_preserved": true,
+        "production_configuration_changed": false
+      },
+      "candidate_error": null,
+      "semantic_correctness_assessed": false
+    },
+    {
+      "case_id": "HOLD004",
+      "original_live_error": {
+        "type": "LLMResponseError"
+      },
+      "original_measurement": {
+        "prompt_characters": 7698,
+        "guard_result": "rejected",
+        "token_measurements": {
+          "estimated_tokens": 7698,
+          "available_tokens": 6912
+        }
+      },
+      "candidate_measurement": {
+        "prompt_characters": 6425,
+        "guard_result": "accepted",
+        "token_measurements": {
+          "estimated_tokens": 6425,
+          "available_tokens": 6912
+        }
+      },
+      "selection": {
+        "original_document_count": 2,
+        "retained_document_count": 1,
+        "excluded_document_count": 1,
+        "retained_document_ids": [
+          "resource_incidents.md"
+        ],
+        "excluded_document_ids": [
+          "application_incidents.md"
+        ],
+        "attempts": [
+          {
+            "document_count": 2,
+            "guard_result": "rejected",
+            "prompt_characters": 7698
+          },
+          {
+            "document_count": 1,
+            "guard_result": "accepted",
+            "prompt_characters": 6425
+          }
+        ],
+        "current_evidence_preserved": true,
+        "historical_memory_preserved": true,
+        "production_configuration_changed": false
+      },
+      "candidate_error": null,
+      "semantic_correctness_assessed": false
+    },
+    {
+      "case_id": "HOLD005",
+      "original_live_error": null,
+      "original_measurement": {
+        "prompt_characters": 4818,
+        "guard_result": "accepted",
+        "token_measurements": {
+          "estimated_tokens": 4818,
+          "available_tokens": 6912
+        }
+      },
+      "candidate_measurement": {
+        "prompt_characters": 4818,
+        "guard_result": "accepted",
+        "token_measurements": {
+          "estimated_tokens": 4818,
+          "available_tokens": 6912
+        }
+      },
+      "selection": {
+        "original_document_count": 0,
+        "retained_document_count": 0,
+        "excluded_document_count": 0,
+        "retained_document_ids": [],
+        "excluded_document_ids": [],
+        "attempts": [
+          {
+            "document_count": 0,
+            "guard_result": "accepted",
+            "prompt_characters": 4818
+          }
+        ],
+        "current_evidence_preserved": true,
+        "historical_memory_preserved": true,
+        "production_configuration_changed": false
+      },
+      "candidate_error": null,
+      "semantic_correctness_assessed": false
+    },
+    {
+      "case_id": "HOLD007",
+      "original_live_error": {
+        "type": "LLMResponseError"
+      },
+      "original_measurement": {
+        "prompt_characters": 6522,
+        "guard_result": "accepted",
+        "token_measurements": {
+          "estimated_tokens": 6522,
+          "available_tokens": 6912
+        }
+      },
+      "candidate_measurement": {
+        "prompt_characters": 6522,
+        "guard_result": "accepted",
+        "token_measurements": {
+          "estimated_tokens": 6522,
+          "available_tokens": 6912
+        }
+      },
+      "selection": {
+        "original_document_count": 1,
+        "retained_document_count": 1,
+        "excluded_document_count": 0,
+        "retained_document_ids": [
+          "application_incidents.md"
+        ],
+        "excluded_document_ids": [],
+        "attempts": [
+          {
+            "document_count": 1,
+            "guard_result": "accepted",
+            "prompt_characters": 6522
+          }
+        ],
+        "current_evidence_preserved": true,
+        "historical_memory_preserved": true,
+        "production_configuration_changed": false
+      },
+      "candidate_error": null,
+      "semantic_correctness_assessed": false
+    },
+    {
+      "case_id": "HOLD008",
+      "original_live_error": {
+        "type": "LLMResponseError"
+      },
+      "original_measurement": {
+        "prompt_characters": 7554,
+        "guard_result": "rejected",
+        "token_measurements": {
+          "estimated_tokens": 7554,
+          "available_tokens": 6912
+        }
+      },
+      "candidate_measurement": {
+        "prompt_characters": 6318,
+        "guard_result": "accepted",
+        "token_measurements": {
+          "estimated_tokens": 6318,
+          "available_tokens": 6912
+        }
+      },
+      "selection": {
+        "original_document_count": 2,
+        "retained_document_count": 1,
+        "excluded_document_count": 1,
+        "retained_document_ids": [
+          "security_incidents.md"
+        ],
+        "excluded_document_ids": [
+          "authentication_incidents.md"
+        ],
+        "attempts": [
+          {
+            "document_count": 2,
+            "guard_result": "rejected",
+            "prompt_characters": 7554
+          },
+          {
+            "document_count": 1,
+            "guard_result": "accepted",
+            "prompt_characters": 6318
+          }
+        ],
+        "current_evidence_preserved": true,
+        "historical_memory_preserved": true,
+        "production_configuration_changed": false
+      },
+      "candidate_error": null,
+      "semantic_correctness_assessed": false
+    },
+    {
+      "case_id": "HOLD009",
+      "original_live_error": null,
+      "original_measurement": {
+        "prompt_characters": 6230,
+        "guard_result": "accepted",
+        "token_measurements": {
+          "estimated_tokens": 6230,
+          "available_tokens": 6912
+        }
+      },
+      "candidate_measurement": {
+        "prompt_characters": 6230,
+        "guard_result": "accepted",
+        "token_measurements": {
+          "estimated_tokens": 6230,
+          "available_tokens": 6912
+        }
+      },
+      "selection": {
+        "original_document_count": 1,
+        "retained_document_count": 1,
+        "excluded_document_count": 0,
+        "retained_document_ids": [
+          "application_incidents.md"
+        ],
+        "excluded_document_ids": [],
+        "attempts": [
+          {
+            "document_count": 1,
+            "guard_result": "accepted",
+            "prompt_characters": 6230
+          }
+        ],
+        "current_evidence_preserved": true,
+        "historical_memory_preserved": true,
+        "production_configuration_changed": false
+      },
+      "candidate_error": null,
+      "semantic_correctness_assessed": false
+    },
+    {
+      "case_id": "HOLD011",
+      "original_live_error": null,
+      "original_measurement": {
+        "prompt_characters": 5000,
+        "guard_result": "accepted",
+        "token_measurements": {
+          "estimated_tokens": 5000,
+          "available_tokens": 6912
+        }
+      },
+      "candidate_measurement": {
+        "prompt_characters": 5000,
+        "guard_result": "accepted",
+        "token_measurements": {
+          "estimated_tokens": 5000,
+          "available_tokens": 6912
+        }
+      },
+      "selection": {
+        "original_document_count": 0,
+        "retained_document_count": 0,
+        "excluded_document_count": 0,
+        "retained_document_ids": [],
+        "excluded_document_ids": [],
+        "attempts": [
+          {
+            "document_count": 0,
+            "guard_result": "accepted",
+            "prompt_characters": 5000
+          }
+        ],
+        "current_evidence_preserved": true,
+        "historical_memory_preserved": true,
+        "production_configuration_changed": false
+      },
+      "candidate_error": null,
+      "semantic_correctness_assessed": false
+    },
+    {
+      "case_id": "HOLD012",
+      "original_live_error": null,
+      "original_measurement": {
+        "prompt_characters": 4818,
+        "guard_result": "accepted",
+        "token_measurements": {
+          "estimated_tokens": 4818,
+          "available_tokens": 6912
+        }
+      },
+      "candidate_measurement": {
+        "prompt_characters": 4818,
+        "guard_result": "accepted",
+        "token_measurements": {
+          "estimated_tokens": 4818,
+          "available_tokens": 6912
+        }
+      },
+      "selection": {
+        "original_document_count": 0,
+        "retained_document_count": 0,
+        "excluded_document_count": 0,
+        "retained_document_ids": [],
+        "excluded_document_ids": [],
+        "attempts": [
+          {
+            "document_count": 0,
+            "guard_result": "accepted",
+            "prompt_characters": 4818
+          }
+        ],
+        "current_evidence_preserved": true,
+        "historical_memory_preserved": true,
+        "production_configuration_changed": false
+      },
+      "candidate_error": null,
+      "semantic_correctness_assessed": false
+    },
+    {
+      "case_id": "HOLD013",
+      "original_live_error": null,
+      "original_measurement": {
+        "prompt_characters": 5219,
+        "guard_result": "accepted",
+        "token_measurements": {
+          "estimated_tokens": 5219,
+          "available_tokens": 6912
+        }
+      },
+      "candidate_measurement": {
+        "prompt_characters": 5219,
+        "guard_result": "accepted",
+        "token_measurements": {
+          "estimated_tokens": 5219,
+          "available_tokens": 6912
+        }
+      },
+      "selection": {
+        "original_document_count": 0,
+        "retained_document_count": 0,
+        "excluded_document_count": 0,
+        "retained_document_ids": [],
+        "excluded_document_ids": [],
+        "attempts": [
+          {
+            "document_count": 0,
+            "guard_result": "accepted",
+            "prompt_characters": 5219
+          }
+        ],
+        "current_evidence_preserved": true,
+        "historical_memory_preserved": true,
+        "production_configuration_changed": false
+      },
+      "candidate_error": null,
+      "semantic_correctness_assessed": false
+    },
+    {
+      "case_id": "HOLD015",
+      "original_live_error": {
+        "type": "LLMResponseError"
+      },
+      "original_measurement": {
+        "prompt_characters": 8549,
+        "guard_result": "rejected",
+        "token_measurements": {
+          "estimated_tokens": 8549,
+          "available_tokens": 6912
+        }
+      },
+      "candidate_measurement": {
+        "prompt_characters": 6118,
+        "guard_result": "accepted",
+        "token_measurements": {
+          "estimated_tokens": 6118,
+          "available_tokens": 6912
+        }
+      },
+      "selection": {
+        "original_document_count": 3,
+        "retained_document_count": 1,
+        "excluded_document_count": 2,
+        "retained_document_ids": [
+          "database_incidents.md"
+        ],
+        "excluded_document_ids": [
+          "application_incidents.md",
+          "network_incidents.md"
+        ],
+        "attempts": [
+          {
+            "document_count": 3,
+            "guard_result": "rejected",
+            "prompt_characters": 8549
+          },
+          {
+            "document_count": 2,
+            "guard_result": "rejected",
+            "prompt_characters": 7391
+          },
+          {
+            "document_count": 1,
+            "guard_result": "accepted",
+            "prompt_characters": 6118
+          }
+        ],
+        "current_evidence_preserved": true,
+        "historical_memory_preserved": true,
+        "production_configuration_changed": false
+      },
+      "candidate_error": null,
+      "semantic_correctness_assessed": false
+    }
+  ],
+  "excluded": [
+    {
+      "case_id": "HOLD006",
+      "reason": "diagnosis_not_reached"
+    },
+    {
+      "case_id": "HOLD010",
+      "reason": "diagnosis_not_reached"
+    },
+    {
+      "case_id": "HOLD014",
+      "reason": "diagnosis_not_reached"
+    }
+  ]
+}

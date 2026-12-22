@@ -1,0 +1,13 @@
+{
+  "case_id": "HOLD002",
+  "mode": "offline_reconstructed_agent_input",
+  "original_prompt_identity_established": false,
+  "measurements": {},
+  "counters": {
+    "recorded_evidence_replays": 1,
+    "blocked_inference_attempts": 0
+  },
+  "error": "TypeError",
+  "raw_prompts_recorded": false,
+  "production_inference_executed": false
+}

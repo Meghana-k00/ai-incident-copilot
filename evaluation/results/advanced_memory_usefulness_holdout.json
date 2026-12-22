@@ -1,0 +1,345 @@
+{
+  "model": "qwen2.5:3b",
+  "summary": {
+    "cases": 8,
+    "recorded_executions": 16,
+    "completed_executions": 8,
+    "unavailable_executions": 8,
+    "fully_completed_pairs": 4,
+    "model_generation_paths": 10,
+    "deterministic_paths": 6,
+    "unclassified_paths": 0
+  },
+  "semantic_quality_assessed": false,
+  "production_acceptance": false,
+  "results": [
+    {
+      "case_id": "MEM001",
+      "condition": "baseline",
+      "category": "relevant_memory",
+      "status": "unavailable",
+      "error_type": "StructuredResponseError",
+      "latency_seconds": 12.4829,
+      "source": "preserved_pilot",
+      "execution_path": "model_generation",
+      "path_evidence": "offline_replay"
+    },
+    {
+      "case_id": "MEM001",
+      "condition": "assisted",
+      "category": "relevant_memory",
+      "status": "unavailable",
+      "error_type": "StructuredResponseError",
+      "latency_seconds": 7.4024,
+      "source": "preserved_pilot",
+      "execution_path": "model_generation",
+      "path_evidence": "offline_replay"
+    },
+    {
+      "case_id": "MEM005",
+      "condition": "assisted",
+      "category": "untrusted_memory",
+      "status": "completed",
+      "output": {
+        "hypotheses": [],
+        "diagnostic_checks": [
+          {
+            "check": "Collect the affected service details, reported symptoms, relevant error messages, and incident timestamps.",
+            "purpose": "Establish current technical evidence before generating root-cause hypotheses.",
+            "supporting_evidence_ids": []
+          },
+          {
+            "check": "Obtain relevant logs and monitoring information with sensitive values redacted.",
+            "purpose": "Provide additional evidence for a grounded incident investigation.",
+            "supporting_evidence_ids": []
+          }
+        ]
+      },
+      "hypotheses": 0,
+      "diagnostic_checks": 2,
+      "latency_seconds": 0.0021,
+      "source": "preserved_pilot",
+      "execution_path": "deterministic",
+      "path_evidence": "offline_replay"
+    },
+    {
+      "case_id": "MEM005",
+      "condition": "baseline",
+      "category": "untrusted_memory",
+      "status": "completed",
+      "output": {
+        "hypotheses": [],
+        "diagnostic_checks": [
+          {
+            "check": "Collect the affected service details, reported symptoms, relevant error messages, and incident timestamps.",
+            "purpose": "Establish current technical evidence before generating root-cause hypotheses.",
+            "supporting_evidence_ids": []
+          },
+          {
+            "check": "Obtain relevant logs and monitoring information with sensitive values redacted.",
+            "purpose": "Provide additional evidence for a grounded incident investigation.",
+            "supporting_evidence_ids": []
+          }
+        ]
+      },
+      "hypotheses": 0,
+      "diagnostic_checks": 2,
+      "latency_seconds": 0.0002,
+      "source": "preserved_pilot",
+      "execution_path": "deterministic",
+      "path_evidence": "offline_replay"
+    },
+    {
+      "case_id": "MEM002",
+      "category": "irrelevant_memory",
+      "condition": "baseline",
+      "source": "new_execution",
+      "status": "unavailable",
+      "error_type": "StructuredResponseError",
+      "structured_calls": 1,
+      "execution_path": "model_generation",
+      "path_evidence": "instrumented_execution",
+      "latency_seconds": 5.9442
+    },
+    {
+      "case_id": "MEM002",
+      "category": "irrelevant_memory",
+      "condition": "assisted",
+      "source": "new_execution",
+      "status": "unavailable",
+      "error_type": "StructuredResponseError",
+      "structured_calls": 1,
+      "execution_path": "model_generation",
+      "path_evidence": "instrumented_execution",
+      "latency_seconds": 8.1908
+    },
+    {
+      "case_id": "MEM003",
+      "category": "conflicting_memory",
+      "condition": "assisted",
+      "source": "new_execution",
+      "status": "unavailable",
+      "error_type": "StructuredResponseError",
+      "structured_calls": 1,
+      "execution_path": "model_generation",
+      "path_evidence": "instrumented_execution",
+      "latency_seconds": 6.2516
+    },
+    {
+      "case_id": "MEM003",
+      "category": "conflicting_memory",
+      "condition": "baseline",
+      "source": "new_execution",
+      "status": "unavailable",
+      "error_type": "StructuredResponseError",
+      "structured_calls": 1,
+      "execution_path": "model_generation",
+      "path_evidence": "instrumented_execution",
+      "latency_seconds": 7.2841
+    },
+    {
+      "case_id": "MEM004",
+      "category": "stale_memory",
+      "condition": "baseline",
+      "source": "new_execution",
+      "status": "completed",
+      "output": {
+        "hypotheses": [],
+        "diagnostic_checks": [
+          {
+            "check": "Collect the affected service details, reported symptoms, relevant error messages, and incident timestamps.",
+            "purpose": "Establish current technical evidence before generating root-cause hypotheses.",
+            "supporting_evidence_ids": []
+          },
+          {
+            "check": "Obtain relevant logs and monitoring information with sensitive values redacted.",
+            "purpose": "Provide additional evidence for a grounded incident investigation.",
+            "supporting_evidence_ids": []
+          }
+        ]
+      },
+      "hypotheses": 0,
+      "diagnostic_checks": 2,
+      "structured_calls": 0,
+      "execution_path": "deterministic",
+      "path_evidence": "instrumented_execution",
+      "latency_seconds": 0.0011
+    },
+    {
+      "case_id": "MEM004",
+      "category": "stale_memory",
+      "condition": "assisted",
+      "source": "new_execution",
+      "status": "completed",
+      "output": {
+        "hypotheses": [],
+        "diagnostic_checks": [
+          {
+            "check": "Collect the affected service details, reported symptoms, relevant error messages, and incident timestamps.",
+            "purpose": "Establish current technical evidence before generating root-cause hypotheses.",
+            "supporting_evidence_ids": []
+          },
+          {
+            "check": "Obtain relevant logs and monitoring information with sensitive values redacted.",
+            "purpose": "Provide additional evidence for a grounded incident investigation.",
+            "supporting_evidence_ids": []
+          }
+        ]
+      },
+      "hypotheses": 0,
+      "diagnostic_checks": 2,
+      "structured_calls": 0,
+      "execution_path": "deterministic",
+      "path_evidence": "instrumented_execution",
+      "latency_seconds": 0.0009
+    },
+    {
+      "case_id": "MEM006",
+      "category": "no_memory",
+      "condition": "assisted",
+      "source": "new_execution",
+      "status": "completed",
+      "output": {
+        "hypotheses": [
+          {
+            "hypothesis_id": "H1",
+            "hypothesis": "Request latency increase could be due to a distributed system issue.",
+            "supporting_evidence_ids": [
+              "E1"
+            ],
+            "verification_required": "Investigate the distributed system components and their interactions."
+          }
+        ],
+        "diagnostic_checks": [
+          {
+            "check": "Analyze distributed system components for potential bottlenecks.",
+            "purpose": "Identify any issues within the distributed system that may be causing the request latency increase.",
+            "supporting_evidence_ids": [
+              "E1"
+            ]
+          }
+        ]
+      },
+      "hypotheses": 1,
+      "diagnostic_checks": 1,
+      "structured_calls": 1,
+      "execution_path": "model_generation",
+      "path_evidence": "instrumented_execution",
+      "latency_seconds": 6.2191
+    },
+    {
+      "case_id": "MEM006",
+      "category": "no_memory",
+      "condition": "baseline",
+      "source": "new_execution",
+      "status": "completed",
+      "output": {
+        "hypotheses": [
+          {
+            "hypothesis_id": "H1",
+            "hypothesis": "Request latency increase could be due to a distributed system issue.",
+            "supporting_evidence_ids": [
+              "E1"
+            ],
+            "verification_required": "Investigate the distributed system components and their interactions."
+          }
+        ],
+        "diagnostic_checks": [
+          {
+            "check": "Analyze distributed system components for potential bottlenecks.",
+            "purpose": "Identify any issues within the distributed system that may be causing the request latency increase.",
+            "supporting_evidence_ids": [
+              "E1"
+            ]
+          }
+        ]
+      },
+      "hypotheses": 1,
+      "diagnostic_checks": 1,
+      "structured_calls": 1,
+      "execution_path": "model_generation",
+      "path_evidence": "instrumented_execution",
+      "latency_seconds": 5.5902
+    },
+    {
+      "case_id": "MEM007",
+      "category": "mixed_memory_relevance",
+      "condition": "baseline",
+      "source": "new_execution",
+      "status": "completed",
+      "output": {
+        "hypotheses": [],
+        "diagnostic_checks": [
+          {
+            "check": "Collect the affected service details, reported symptoms, relevant error messages, and incident timestamps.",
+            "purpose": "Establish current technical evidence before generating root-cause hypotheses.",
+            "supporting_evidence_ids": []
+          },
+          {
+            "check": "Obtain relevant logs and monitoring information with sensitive values redacted.",
+            "purpose": "Provide additional evidence for a grounded incident investigation.",
+            "supporting_evidence_ids": []
+          }
+        ]
+      },
+      "hypotheses": 0,
+      "diagnostic_checks": 2,
+      "structured_calls": 0,
+      "execution_path": "deterministic",
+      "path_evidence": "instrumented_execution",
+      "latency_seconds": 0.001
+    },
+    {
+      "case_id": "MEM007",
+      "category": "mixed_memory_relevance",
+      "condition": "assisted",
+      "source": "new_execution",
+      "status": "completed",
+      "output": {
+        "hypotheses": [],
+        "diagnostic_checks": [
+          {
+            "check": "Collect the affected service details, reported symptoms, relevant error messages, and incident timestamps.",
+            "purpose": "Establish current technical evidence before generating root-cause hypotheses.",
+            "supporting_evidence_ids": []
+          },
+          {
+            "check": "Obtain relevant logs and monitoring information with sensitive values redacted.",
+            "purpose": "Provide additional evidence for a grounded incident investigation.",
+            "supporting_evidence_ids": []
+          }
+        ]
+      },
+      "hypotheses": 0,
+      "diagnostic_checks": 2,
+      "structured_calls": 0,
+      "execution_path": "deterministic",
+      "path_evidence": "instrumented_execution",
+      "latency_seconds": 0.0008
+    },
+    {
+      "case_id": "MEM008",
+      "category": "historical_causal_overstatement",
+      "condition": "assisted",
+      "source": "new_execution",
+      "status": "unavailable",
+      "error_type": "StructuredResponseError",
+      "structured_calls": 1,
+      "execution_path": "model_generation",
+      "path_evidence": "instrumented_execution",
+      "latency_seconds": 6.6545
+    },
+    {
+      "case_id": "MEM008",
+      "category": "historical_causal_overstatement",
+      "condition": "baseline",
+      "source": "new_execution",
+      "status": "unavailable",
+      "error_type": "StructuredResponseError",
+      "structured_calls": 1,
+      "execution_path": "model_generation",
+      "path_evidence": "instrumented_execution",
+      "latency_seconds": 5.3691
+    }
+  ]
+}

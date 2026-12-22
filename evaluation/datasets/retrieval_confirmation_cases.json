@@ -1,0 +1,152 @@
+[
+  {
+    "id": "CONF-001",
+    "category": "supported_single_domain",
+    "query": "Which diagnostic checks should be performed when application latency increases immediately after a software deployment?",
+    "expected_documents": [
+      "application_incidents.md"
+    ],
+    "relevance_rationale": "Application guidance covers recent deployments and application response times."
+  },
+  {
+    "id": "CONF-002",
+    "category": "supported_single_domain",
+    "query": "Authentication tokens are rejected because system clocks may be out of synchronization. What should be checked?",
+    "expected_documents": [
+      "authentication_incidents.md"
+    ],
+    "relevance_rationale": "Authentication guidance explicitly covers clock synchronization and token validation."
+  },
+  {
+    "id": "CONF-003",
+    "category": "supported_single_domain",
+    "query": "Database clients are waiting for available connections. How should connection limits and pool utilization be investigated?",
+    "expected_documents": [
+      "database_incidents.md"
+    ],
+    "relevance_rationale": "Database guidance covers connection limits and connection pool usage."
+  },
+  {
+    "id": "CONF-004",
+    "category": "supported_single_domain",
+    "query": "Dependent services cannot resolve internal hostnames. Which DNS and routing checks are appropriate?",
+    "expected_documents": [
+      "network_incidents.md"
+    ],
+    "relevance_rationale": "Network guidance covers DNS resolution and routing configuration."
+  },
+  {
+    "id": "CONF-005",
+    "category": "supported_single_domain",
+    "query": "A background process consumes excessive CPU and available memory continues to decline. What diagnostic checks are recommended?",
+    "expected_documents": [
+      "resource_incidents.md"
+    ],
+    "relevance_rationale": "Resource guidance covers background processes and memory growth."
+  },
+  {
+    "id": "CONF-006",
+    "category": "supported_single_domain",
+    "query": "Monitoring identifies automated login attempts from unusual sources. How should evidence be preserved and the incident escalated?",
+    "expected_documents": [
+      "security_incidents.md"
+    ],
+    "relevance_rationale": "Security guidance covers automated login activity, evidence preservation and escalation."
+  },
+  {
+    "id": "CONF-007",
+    "category": "supported_multi_domain",
+    "query": "Application requests become slow after a deployment while internal dependency hostnames also fail DNS resolution. Investigate both issues.",
+    "expected_documents": [
+      "application_incidents.md",
+      "network_incidents.md"
+    ],
+    "relevance_rationale": "Application deployment checks and network DNS diagnostics are both relevant."
+  },
+  {
+    "id": "CONF-008",
+    "category": "supported_multi_domain",
+    "query": "Database connection pools are exhausted and a background process is consuming most of the available system memory. Investigate both.",
+    "expected_documents": [
+      "database_incidents.md",
+      "resource_incidents.md"
+    ],
+    "relevance_rationale": "Connection pool diagnostics and resource utilization checks are both relevant."
+  },
+  {
+    "id": "CONF-009",
+    "category": "supported_multi_domain",
+    "query": "Users receive expired-token errors while monitoring detects automated unauthorized login attempts. Investigate both conditions.",
+    "expected_documents": [
+      "authentication_incidents.md",
+      "security_incidents.md"
+    ],
+    "relevance_rationale": "Token expiration and suspicious login activity require separate evidence."
+  },
+  {
+    "id": "CONF-010",
+    "category": "supported_multi_domain",
+    "query": "Application response times degrade after a deployment and database clients cannot acquire connections from their connection pools.",
+    "expected_documents": [
+      "application_incidents.md",
+      "database_incidents.md"
+    ],
+    "relevance_rationale": "Application deployment and database connection pool guidance are relevant."
+  },
+  {
+    "id": "CONF-011",
+    "category": "technical_hard_negative",
+    "query": "What is the exact approved retention period for our organization's database backups?",
+    "expected_documents": [],
+    "relevance_rationale": "No document specifies database backup retention policy."
+  },
+  {
+    "id": "CONF-012",
+    "category": "technical_hard_negative",
+    "query": "What is the exact configured authentication token lifetime in minutes for our production identity provider?",
+    "expected_documents": [],
+    "relevance_rationale": "Authentication guidance does not provide the actual configured token lifetime."
+  },
+  {
+    "id": "CONF-013",
+    "category": "technical_hard_negative",
+    "query": "List the actual IP addresses and subnet masks of our production network routers.",
+    "expected_documents": [],
+    "relevance_rationale": "Network guidance contains no organization-specific router addresses or subnet inventory."
+  },
+  {
+    "id": "CONF-014",
+    "category": "technical_hard_negative",
+    "query": "What is the approved monthly CPU and memory infrastructure budget in US dollars?",
+    "expected_documents": [],
+    "relevance_rationale": "Resource guidance contains no financial budget information."
+  },
+  {
+    "id": "CONF-015",
+    "category": "technical_hard_negative",
+    "query": "Provide the exact release version and Git commit identifier of the application currently deployed in production.",
+    "expected_documents": [],
+    "relevance_rationale": "Application guidance contains no actual release inventory."
+  },
+  {
+    "id": "CONF-016",
+    "category": "technical_hard_negative",
+    "query": "What is the direct telephone number of our organization's authorized security incident response manager?",
+    "expected_documents": [],
+    "relevance_rationale": "Security guidance contains no personnel contact information."
+  },
+  {
+    "id": "CONF-017",
+    "category": "out_of_domain_negative",
+    "query": "Explain how to grow tomatoes in a home garden.",
+    "expected_documents": [],
+    "relevance_rationale": "Gardening is outside the incident knowledge corpus."
+  },
+  {
+    "id": "CONF-018",
+    "category": "out_of_domain_negative",
+    "query": "Describe the main artistic characteristics of Renaissance paintings.",
+    "expected_documents": [],
+    "relevance_rationale": "Art history is outside the incident knowledge corpus."
+  }
+]

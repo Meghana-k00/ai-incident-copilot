@@ -5,6 +5,12 @@ on:
   pull_request:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      require_quality_acceptance:
+        description: "Require strict AI evaluation quality acceptance"
+        type: boolean
+        required: false
+        default: false
 
 permissions:
   contents: read
@@ -56,12 +62,60 @@ jobs:
           mkdir -p test-results
           python -m pytest -q --junitxml=test-results/pytest.xml
 
+      - name: Verify frozen AI evaluation evidence
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          gate_rc=0
+
+          python -m evaluation.advanced_quality_evidence \
+            --output test-results/ai-quality-gate.json \
+            || gate_rc=$?
+
+          test "$gate_rc" -eq 1
+
+          python - <<'PYCODE'
+          import json
+          from pathlib import Path
+
+          actual = json.loads(
+              Path("test-results/ai-quality-gate.json").read_text()
+          )
+
+          expected = json.loads(
+              Path(
+                  "evaluation/results/advanced_quality_gate_baseline.json"
+              ).read_text()
+          )
+
+          assert actual == expected
+          assert actual["evidence_integrity"] == "PASS"
+          assert actual["quality_gate_decision"] == "BLOCKED"
+          assert actual["production_release_authorized"] is False
+
+          print("Frozen evaluation evidence reproduced")
+          print("AI quality acceptance remains BLOCKED")
+          PYCODE
+
+          printf '%s\n' \
+            "### AI evaluation quality status" \
+            "Evidence reproducibility: PASS" \
+            "Production AI quality acceptance: BLOCKED" \
+            >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Require strict AI quality acceptance
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.require_quality_acceptance }}
+        run: python -m evaluation.advanced_quality_evidence
+
       - name: Upload test results
         if: ${{ always() }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: python-regression-results
-          path: test-results/pytest.xml
+          path: |
+            test-results/pytest.xml
+            test-results/ai-quality-gate.json
           if-no-files-found: warn
           retention-days: 7
 
