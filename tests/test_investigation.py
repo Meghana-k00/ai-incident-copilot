@@ -97,7 +97,7 @@ def test_investigate_incident_returns_result(monkeypatch):
         )
 
         assert payload["options"]["num_ctx"] == 8192
-        assert payload["options"]["num_predict"] == 220
+        assert payload["options"]["num_predict"] == 512
 
         return FakeResponse()
     monkeypatch.setattr(

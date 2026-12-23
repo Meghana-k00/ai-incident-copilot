@@ -4723,6 +4723,25 @@ def test_mcp_dependency_llm_bounded_timeout(
 
     try:
         if architecture == "single_agent":
+            narrative = (
+                "Evidence-supported observations:\n"
+                "- Database connection timeout reported.\n\n"
+                "Unverified root-cause hypotheses:\n"
+                "- The cause has not been established.\n\n"
+                "Recommended diagnostic checks:\n"
+                "- Check database availability and logs.\n\n"
+                "Safe remediation suggestions:\n"
+                "- No corrective action is justified yet.\n\n"
+                "Evidence gaps:\n"
+                "- Database health information is unavailable."
+            )
+
+            response.read.return_value = json.dumps({
+                "done": True,
+                "done_reason": "stop",
+                "response": narrative,
+            }).encode("utf-8")
+
             budget_investigation.generate_investigation_node(
                 budget_llm_state
             )

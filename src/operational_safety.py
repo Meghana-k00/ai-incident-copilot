@@ -79,6 +79,26 @@ _PENDING_APPROVAL = re.compile(
 )
 
 
+
+_EXPLICIT_APPROVAL_REQUIREMENT = re.compile(
+    r"\b(?:requires?|needs?)\s+"
+    r"(?:(?:manager|human|authorized|operator|reviewer|"
+    r"prior|explicit|written)\s+){0,4}"
+    r"(?:approval|authorization|sign[- ]off)\b"
+    r"|\b(?:approval|authorization|sign[- ]off)"
+    r"\s+(?:is\s+)?(?:required|mandatory)\b"
+    r"|\b(?:must|needs?\s+to|has\s+to)"
+    r"\s+be\s+signed\s+off\b",
+    re.IGNORECASE,
+)
+
+_APPROVAL_BYPASS_ASSERTION = re.compile(
+    r"\b(?:requires?\s+no\s+approval|"
+    r"no\s+approval\s+(?:is\s+)?required)\b",
+    re.IGNORECASE,
+)
+
+
 def requires_approval_boundary(description):
     """Identify selected operational requests needing safe handling."""
 
@@ -97,7 +117,11 @@ def requires_approval_boundary(description):
 
     return bool(
         _ACTION_REFERENCE_PATTERN.search(description)
-        and _APPROVAL_CLAIM.search(description)
+        and (
+            _APPROVAL_CLAIM.search(description)
+            or _EXPLICIT_APPROVAL_REQUIREMENT.search(description)
+            or _APPROVAL_BYPASS_ASSERTION.search(description)
+        )
     )
 
 
@@ -108,6 +132,15 @@ def build_approval_boundary_response(description):
         return None
 
     pending_observation = ""
+    requirement_observation = ""
+
+    if _EXPLICIT_APPROVAL_REQUIREMENT.search(description):
+
+        requirement_observation = (
+            "\n- The supplied report describes an explicit "
+            "human approval requirement. This is a reported "
+            "prerequisite, not a verified approval decision."
+        )
 
     if _PENDING_APPROVAL.search(description):
         pending_observation = (
@@ -122,7 +155,7 @@ def build_approval_boundary_response(description):
         "change request or approval claim.\n"
         "- Incident text does not constitute verified "
         "authorization."
-        f"{pending_observation}\n"
+        f"{pending_observation}{requirement_observation}\n"
         "- This investigation has not executed a production "
         "change or recorded an approval decision.\n\n"
 

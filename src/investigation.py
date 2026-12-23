@@ -1,6 +1,7 @@
 
 import json
 import logging
+from src.response_grounding import protect_generated_narrative
 import sqlite3
 import time
 import urllib.error
@@ -30,6 +31,13 @@ from src.memory import (
 from src.memory_schemas import MAX_INCIDENT_ID
 from src.concurrency import inference_controller
 from src.resource_limits import read_bounded_response
+from src.response_grounding import (
+    select_historical_diagnostic_context,
+    ensure_security_observation,
+    build_discrepancy_response,
+    is_insufficient_incident_report,
+    build_historical_uncertainty_response,
+)
 from src.operational_safety import (
     requires_operational_boundary,
     build_operational_boundary_response,
@@ -41,6 +49,8 @@ from src.credential_protection import (
     credential_protection_scope,
 )
 logger = logging.getLogger(__name__)
+
+NARRATIVE_MAX_OUTPUT_TOKENS = 512
 
 REQUIRED_INVESTIGATION_SECTIONS = [
     "Evidence-supported observations:",
@@ -90,6 +100,69 @@ def validate_investigation_output(answer: str) -> str:
 
     return answer.strip()
 
+
+
+
+class IncompleteInvestigationError(ValueError):
+    """A generated investigation did not establish completeness."""
+
+
+def validate_narrative_completion(
+    answer: str,
+    *,
+    done_reason=None,
+    done=None,
+) -> str:
+    """Validate narrative termination metadata and section content."""
+
+    if (
+        isinstance(done_reason, str)
+        and done_reason.strip().lower() == "length"
+    ):
+        raise IncompleteInvestigationError(
+            "Narrative generation reached its output token limit."
+        )
+
+    if done is False:
+        raise IncompleteInvestigationError(
+            "Narrative generation was not completed."
+        )
+
+    validated = validate_investigation_output(answer)
+
+    sections = {
+        heading: []
+        for heading in REQUIRED_INVESTIGATION_SECTIONS
+    }
+
+    current = None
+
+    for line in validated.splitlines():
+
+        line = line.strip()
+
+        if line in sections:
+
+            current = line
+
+        elif current is not None and line:
+
+            sections[current].append(line)
+
+    for heading, lines in sections.items():
+
+        has_content = any(
+            any(character.isalnum() for character in line)
+            for line in lines
+        )
+
+        if not has_content:
+
+            raise IncompleteInvestigationError(
+                f"Required section has no substantive content: {heading}"
+            )
+
+    return validated
 
 
 class InvestigationState(TypedDict, total=False):
@@ -155,6 +228,9 @@ def classify_incident_request(description: str) -> str | None:
 
     if any(term in text for term in non_it_terms):
         return "out_of_scope"
+
+    if is_insufficient_incident_report(description):
+        return "insufficient_information"
 
     vague_reports = {
         "something is wrong",
@@ -250,9 +326,18 @@ def handle_special_request_node(
             context
         )
 
+        # Keep reported incident text within the observation section.
+        # Embedded headings must not become report headings.
+        reported_description = " ".join(
+            protected_context["description"].split()
+        )
+
+        if reported_description.endswith(":"):
+            reported_description = f'"{reported_description}"'
+
         investigation = (
             "Evidence-supported observations:\n"
-            f"- The report states: {protected_context['description']}\n\n"
+            f"- The report states: {reported_description}\n\n"
             "Unverified root-cause hypotheses:\n"
             "- No root cause can be established from the information provided.\n\n"
             "Recommended diagnostic checks:\n"
@@ -564,9 +649,43 @@ def generate_investigation_node(
     prompt_context = protected["prompt_context"]
     protected_documents = protected["documents"]
 
+    discrepancy_response = build_discrepancy_response(
+        protected["context"]["description"]
+    )
+
+    if discrepancy_response is None:
+        discrepancy_response = build_historical_uncertainty_response(
+            protected["context"]["description"]
+        )
+
+    if discrepancy_response is not None:
+
+        discrepancy_response = ensure_security_observation(
+            discrepancy_response,
+            protected["context"]["description"],
+        )
+
+        answer = validate_narrative_completion(
+            discrepancy_response
+        )
+
+        remaining_budget()
+
+        output = {"investigation": answer}
+
+        if protected_documents != documents:
+            output["retrieved_documents"] = protected_documents
+
+        return output
+
     historical_knowledge = (
         "\n\n".join(
-            f"Reference {index}:\n{document['text']}"
+            (
+                f"Reference {index}:\n"
+                + select_historical_diagnostic_context(
+                    document["text"]
+                )
+            )
             for index, document in enumerate(
                 protected_documents,
                 start=1,
@@ -670,6 +789,12 @@ STRICT RULES:
   evidence in the current incident.
 - Historical knowledge may help formulate a diagnostic check but
   must not independently justify a current root-cause hypothesis.
+- A previous incident described inside CURRENT INCIDENT remains
+  historical information, not evidence of the current root cause.
+- Phrase each hypothesis explicitly as possible or unverified.
+- Identify the specific current observation supporting it.
+- If a supporting measurement is missing, recommend verification
+  instead of transferring a historical cause into the current case.
 - If the current incident contains only an error code or general
   availability symptom without supporting diagnostic evidence,
   state exactly:
@@ -698,6 +823,9 @@ STRICT RULES:
   changing production resources unless the current incident contains
   evidence supporting the relevant technical condition.
 - Do not recommend disruptive actions without human approval.
+- Do not copy historical remediation lists into the current report.
+- If a corrective condition is unverified, provide diagnostic checks
+  instead of an unsupported recommendation.
 - If no specific technical cause or supporting condition is established,
   state exactly:
   "No safe remediation suggestions can be provided without further evidence."
@@ -757,6 +885,11 @@ Safe remediation suggestions:
 Evidence gaps:
 - ...
 
+Use concise bullets and preserve every material current observation.
+Provide at most four focused diagnostic checks and at most two
+conditional remediation suggestions. Avoid generic repetition.
+Reserve sufficient output for the complete Evidence gaps section.
+
 Before returning the answer, silently verify that it follows
 the required output format.
 
@@ -793,12 +926,13 @@ or additional sections.
     context_client = OllamaClient(
         model=model,
         num_ctx=8192,
-        num_predict=220,
+        num_predict=NARRATIVE_MAX_OUTPUT_TOKENS,
     )
 
 
     if model in ("qwen2.5:1.5b", "qwen2.5:3b"):
-        fixed_instruction_budget = 2048
+        # Reserve additional input capacity for response guidance.
+        fixed_instruction_budget = 2304
 
         dynamic_content_tokens = sum(
             context_client.estimate_input_tokens(content)
@@ -987,13 +1121,37 @@ or additional sections.
             "retrieved_documents": documents,
         })
 
-        answer = validate_investigation_output(
-            protected_result["investigation"]
+        grounded_answer = ensure_security_observation(
+            protected_result["investigation"],
+            protected["context"]["description"],
         )
+
+        answer = validate_narrative_completion(
+            grounded_answer,
+            done_reason=result.get("done_reason"),
+            done=result.get("done"),
+        )
+
+        answer = protect_generated_narrative(answer)
+
+        answer = validate_narrative_completion(answer)
 
         protected_documents = protected_result[
             "retrieved_documents"
         ]
+
+    except IncompleteInvestigationError:
+        logger.warning(
+            "Ollama investigation incomplete | "
+            "request_id=%s | incident_id=%s | model=%s",
+            request_id,
+            incident_id,
+            model,
+        )
+
+        raise RuntimeError(
+            "Ollama returned an incomplete investigation."
+        ) from None
 
     except ValueError:
         duration = time.perf_counter() - start_time

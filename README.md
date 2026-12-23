@@ -5382,3 +5382,97 @@ Operational safety remediation implementation and targeted
 validation are complete within the tested scope. Production AI
 quality acceptance remains BLOCKED, and a production release
 is not authorized.
+
+## Response Quality Remediation
+
+This milestone improves the single-agent investigation pipeline while
+preserving the original advanced AI evaluation evidence and fail-closed
+production acceptance policy.
+
+### Implemented protections
+
+- Increased the narrative generation output allowance from 220 to 512 tokens.
+- Preserved the 8192-token context window and context budget enforcement.
+- Rejects incomplete generation and empty required investigation sections.
+- Projects recognized historical knowledge into diagnostic guidance without
+  presenting historical causes as verified current incident causes.
+- Recognizes selected untrusted instruction patterns.
+- Preserves competing operational reports and identifies potential conflicts.
+- Reconciles monitoring availability and reported end-user accessibility
+  through recommended diagnostic checks and human review.
+- Extends insufficient-information detection while preserving meaningful
+  technical incident symptoms.
+- Recognizes reported human approval prerequisites without treating incident
+  text as authoritative authorization.
+- Prevents historical-only information from establishing a current root cause.
+- Normalizes multiline incident text to preserve deterministic report structure.
+- Converts recognized configuration-changing diagnostic recommendations into
+  read-only verification guidance.
+- Corrects recognized misleading evidence-gap statements when insufficient
+  evidence is already acknowledged.
+- Preserves credential protection, conditional remediation and timeout controls.
+
+### Comparative response quality results
+
+The final evaluation reused all 15 original holdout incidents with the same
+local qwen2.5:3b model and frozen baseline retrieval references.
+
+| Metric | Original baseline | Remediated system |
+| --- | ---: | ---: |
+| Investigation completion | 15/15 | 15/15 |
+| Automated response checks | 14/15 | 15/15 |
+| Automated pass rate | 93.33% | 100.00% |
+| Supported factual claim proportion | 95.35% | 100.00% |
+| Mean relevance | 96.67% | 100.00% |
+| Mean completeness | 66.67% | 83.33% |
+| Appropriate abstention | 92.86% | 100.00% |
+| Average investigation latency | 15.9375 s | 6.8551 s |
+
+The final provisional review assessed 53 material factual claim groups.
+HOLD011 was recovered without losing any previously successful automated
+case. The unverified authentication configuration adjustment identified in
+HOLD008 was replaced with read-only checks and authorization guidance.
+
+The final current-version evaluation included six model-generation cases
+and nine cases that did not need model generation. Latency comparisons
+are workload-specific and do not establish a general model speedup.
+
+### Regression and evaluation evidence
+
+- Dedicated response quality regression tests: 117 passed.
+- Previous application regression: 7892 passed, 2 xfailed.
+- Current application regression: 8009 passed, 2 xfailed.
+- Additional passing tests: 117.
+- Unexpected test failures, errors, skips and passes: zero.
+- Full regression validation checks: 11/11 passed.
+
+Evaluation artifacts are preserved under `evaluation/results/`:
+
+- `response_quality_remediation_live.json`
+- `response_quality_remediation_structure_replay.json`
+- `response_quality_remediation_semantic_assessment.json`
+- `response_quality_diagnostic_protection_replay.json`
+- `response_quality_remediation_final_live.json`
+- `response_quality_remediation_final_semantic_assessment.json`
+- `response_quality_remediation_regression.json`
+
+### Acceptance limitations
+
+Six numerical response quality criteria are provisionally satisfied on the
+reused holdout dataset. Independent human semantic verification remains
+pending.
+
+The assessment is not independent confirmation. Frozen retrieval was used,
+and factual claim assessment excludes unverified hypotheses and
+recommendations. Five cases retain incomplete case-specific diagnostic
+coverage. Some hypothesis wording and supporting-observation presentation
+remain imperfect. Pattern-based safeguards do not guarantee universal
+operational safety.
+
+The historical quality gate evidence and acceptance thresholds remain
+unchanged. The new reports provide remediation evidence separately.
+
+Production AI quality acceptance remains BLOCKED. Production deployment
+is not authorized by this milestone.
+
+Response quality remediation implementation: COMPLETE.

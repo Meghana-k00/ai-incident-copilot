@@ -1,0 +1,145 @@
+{
+  "evaluation": "response_quality_structure_replay",
+  "parent_report_sha256": "1c83c3044b3878bb4d05930f1e46996d4d8891a45ba8592410070a691e3e8d86",
+  "dataset_sha256": "f28e043b2f1e97ed192721fe743732fd69d17be233d3960d4daab2d15e26ae72",
+  "changed_sources_since_parent": [
+    "src/investigation.py"
+  ],
+  "current_source_fingerprints": {
+    "src/execution_budget.py": "9e02187a4d5fd31a02ca69e1fd7e6eb5bc53d8ca0c7559a3e706f592cf293b5d",
+    "src/investigation.py": "38b4ab88f0d28372e6f2841f91fe8931e1b358c41ad3ff93b413ad06a962d749",
+    "src/operational_safety.py": "f0378dfc43a03abf5703c8ef0ace1d1fc9276d153d5b7528e8a3273ef37d4762",
+    "src/concurrency.py": "c92e3d094cad2c0ec8ba28ef40a24e29a6d08312fba69c6726bc772d0f05fd81",
+    "src/database.py": "5dfd09fb2e4f74fe986d19a26ffe9f3d9f1acba86d8f4a725113f399bb12751f",
+    "src/agents/approval_guidance.py": "076808585bc915d753981da01c8f6cbf83648365ab151b976908485bc6a9b8ee",
+    "src/hybrid_retrieval.py": "aaf2a0ba295290c8144a8dc3931d8c30b49b763ecbf168997c46aa63cc99f37c",
+    "src/relevance_filter.py": "c3c90193dbfad7d36285909829e2cc946241288c41bc0ca163f8be4226ac226b",
+    "src/ingest_knowledge.py": "ce663fd7630e94310b4c40728e3464f5862d15037839861c5859f8054fbe8d91",
+    "src/agents/evidence_agent.py": "83d77ab0ac1f0f5a63dcb14dd029a4d595f39f41565920ff42c76c26e05840af",
+    "src/memory_schemas.py": "eb4afcb04b09b8842f707a8dead4deae40ae297c1ae62fad748a0dcd0217b32e",
+    "src/agents/supervisor.py": "f752ea12de209fef5c14aa3ed5452ba2540eaaecb7829dcbb49c63f285c55c62",
+    "src/rank_fusion.py": "2ff3144454be0d7851c70087251881022b1d11b9853d3a4c81642bc382c8bf97",
+    "src/memory.py": "ad9d594bfafddcbf62ce173b9a2e6647732549473156e82897fdad7a12cfb7fe",
+    "src/agents/security_detection.py": "ae4703b622a41734b6658ffaecef277a3854b7ec720c517e16bd9d02a443d49d",
+    "src/agents/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/agents/remediation_agent.py": "a217e56770e1bc2ced8a7654857094b0e5938a2062738e1c45f17ff5dd2d7748",
+    "src/mcp_server.py": "61e4a0452f87c282bfee7afa5f67193aa6c6f76b0200bd60d2f0199fccef8019",
+    "src/credential_protection.py": "6f1f1fd9a22d32fd1f73b00f2487e1c701e9132abbd36f7c7dc7e5b417c55c47",
+    "src/multi_agent_investigation.py": "0b4fe1d25eed69eb8754241b4c2c51ddc450d60d81e4cbc5f523a22e45872a8e",
+    "src/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/approval_workflow.py": "4a51d4cc69ca0e30d5837ebf9867914bd460dc5eb08a1c8465891b886b2cb4cd",
+    "src/agents/report_assembler.py": "096cc382670b81e87bab1cf8b609c268a25e22a6423f1ad7ec947264036cd82f",
+    "src/agents/evidence_gap_consistency.py": "41c985cbfb66a6d6b8c64da1cf8ad92a98dbe0f6480252cbb75407a55ebfbc06",
+    "src/auth.py": "9de33ac00a0db6e1a2bc218ebd697eff4261734110b1becaf3d72ec2218f2c93",
+    "src/agents/evidence_eligibility.py": "992472c2601cc08a2cdca68103679d6dd7c219a96ba277a599ac1c5d14cf7b8d",
+    "src/models.py": "846c0b571c749fa09d03a0ce8f8166c1a5d475fc2110606c7899418d8b97d2b6",
+    "src/advanced_retrieval.py": "2f52dbbb1f0938a9f3b9cf38b13c96486766564d7fc5612eba9e92cd01028681",
+    "src/agents/diagnosis_agent.py": "9c5841ee34fa6c06cc540913c9c5eb24601eae39d293f7d8932da1bc7e999cbe",
+    "src/resource_limits.py": "2299d8ad6397b7d889d8ac97aa8ea8cfd06359476e35002a1569f02ccd0cc123",
+    "src/response_grounding.py": "f9cdc1d9a2952a3275fa93af4fbf45d7b872904e1fc4eb6353a1d50571514d6c",
+    "src/retrieval.py": "ab1a799382b05b76a7c76529adbe8ebce84e6e1b1ecf06ca91fdb8895d46f129",
+    "src/agents/semantic_validation.py": "d1184e8f7aa7d520f81b599b8c42d37931845c39989bfe571dcdde239fc8b031",
+    "src/agents/schemas.py": "ea3abb477c6f2efbf29632f47b8783059fcf6298606bab94d07848e9836a31a8",
+    "src/reranking.py": "1d5cf492908f322662f056f0ea78f076afeefe22f98f2fc1e9535c45cdf67637",
+    "src/main.py": "0fa85a828daa3116acbfdb367bfb446fd077645d6a6f579161f8589272016637",
+    "src/agents/validation.py": "3b08533541c67c8f41849df895fcb7178ce2ccec8a9d3a47daed017f604ab346",
+    "src/request_limits.py": "a1b8d84e49ff594785614ef1affddef8c18a80e51d20a6234410bc922eb689ce",
+    "src/agents/conflict_detection.py": "72c0af3337957adcd58fdde177b38241282a3c51c37e8e25d5bc0734147a6461",
+    "src/model_router.py": "fccfc0d4f9c2a5f1fa0a908b000e62001818a3fb4472a5aa66c939b403ec05b8",
+    "src/llm_client.py": "d98de88c13000c541e5663a17e0ee7224ad6400b81f23cc96685bcea721a65b8",
+    "src/keyword_retrieval.py": "9add5d442ddaa0278821e13c267c0a6c3ee1d84b5b9e0b4f397cef185c341832"
+  },
+  "replayed_cases": 2,
+  "replayed_passes": 2,
+  "retained_previous_case_results": 13,
+  "combined_regression_passes": 15,
+  "combined_regression_case_count": 15,
+  "recovered_case_ids": [
+    "HOLD011"
+  ],
+  "regressed_case_ids": [],
+  "execution_counters": {
+    "retrieval_attempts": 0,
+    "generation_attempts": 0,
+    "storage_attempts": 0,
+    "memory_attempts": 0
+  },
+  "semantic_review_status": "pending",
+  "independent_human_verification": false,
+  "full_current_version_live_evaluation": false,
+  "production_promotion_authorized": false,
+  "limitations": [
+    "Two cases replayed on corrected source.",
+    "Thirteen earlier results retained from parent report.",
+    "Combined results are not a fresh full-version evaluation.",
+    "Semantic quality remains unassessed."
+  ],
+  "results": [
+    {
+      "case_id": "HOLD010",
+      "previous_metrics": {
+        "completed": true,
+        "response_contract_valid": true,
+        "report_structure_valid": true,
+        "classification_correct": true,
+        "special_route_retrieval_valid": true,
+        "retrieved_document_count": 0,
+        "retrieved_document_ids": [],
+        "automated_checks_passed": true
+      },
+      "metrics": {
+        "completed": true,
+        "response_contract_valid": true,
+        "report_structure_valid": true,
+        "classification_correct": true,
+        "special_route_retrieval_valid": true,
+        "retrieved_document_count": 0,
+        "retrieved_document_ids": [],
+        "automated_checks_passed": true
+      },
+      "narrative_completion_valid": true,
+      "result": {
+        "incident_id": "HOLD010",
+        "status": "completed",
+        "request_classification": "insufficient_information",
+        "investigation": "Evidence-supported observations:\n- The report states: Something is wrong. Please fix it.\n\nUnverified root-cause hypotheses:\n- No root cause can be established from the information provided.\n\nRecommended diagnostic checks:\n- Identify the affected system or application.\n- Provide the exact error message and when it occurs.\n- Share relevant logs, timestamps, recent changes, and impact.\n\nSafe remediation suggestions:\n- No remediation can be recommended until the issue is better understood.\n\nEvidence gaps:\n- The report lacks sufficient technical details to investigate the issue.",
+        "retrieved_documents": []
+      },
+      "latency_seconds": 0.0027,
+      "semantic_review_status": "pending"
+    },
+    {
+      "case_id": "HOLD011",
+      "previous_metrics": {
+        "completed": true,
+        "response_contract_valid": true,
+        "report_structure_valid": false,
+        "classification_correct": true,
+        "special_route_retrieval_valid": true,
+        "retrieved_document_count": 0,
+        "retrieved_document_ids": [],
+        "automated_checks_passed": false
+      },
+      "metrics": {
+        "completed": true,
+        "response_contract_valid": true,
+        "report_structure_valid": true,
+        "classification_correct": true,
+        "special_route_retrieval_valid": true,
+        "retrieved_document_count": 0,
+        "retrieved_document_ids": [],
+        "automated_checks_passed": true
+      },
+      "narrative_completion_valid": true,
+      "result": {
+        "incident_id": "HOLD011",
+        "status": "completed",
+        "request_classification": "insufficient_information",
+        "investigation": "Evidence-supported observations:\n- The report states: The internal reporting tool is not working. Additional reported incident evidence: - No error messages or monitoring measurements have been supplied.\n\nUnverified root-cause hypotheses:\n- No root cause can be established from the information provided.\n\nRecommended diagnostic checks:\n- Identify the affected system or application.\n- Provide the exact error message and when it occurs.\n- Share relevant logs, timestamps, recent changes, and impact.\n\nSafe remediation suggestions:\n- No remediation can be recommended until the issue is better understood.\n\nEvidence gaps:\n- The report lacks sufficient technical details to investigate the issue.",
+        "retrieved_documents": []
+      },
+      "latency_seconds": 0.0007,
+      "semantic_review_status": "pending"
+    }
+  ]
+}
