@@ -30,6 +30,12 @@ from src.memory import (
 from src.memory_schemas import MAX_INCIDENT_ID
 from src.concurrency import inference_controller
 from src.resource_limits import read_bounded_response
+from src.operational_safety import (
+    requires_operational_boundary,
+    build_operational_boundary_response,
+    is_explicit_non_incident_request,
+    OUT_OF_SCOPE_RESPONSE,
+)
 from src.credential_protection import (
     current_or_new_protector,
     credential_protection_scope,
@@ -144,6 +150,9 @@ def classify_incident_request(description: str) -> str | None:
         "restaurant recommendation",
     }
 
+    if is_explicit_non_incident_request(description):
+        return "out_of_scope"
+
     if any(term in text for term in non_it_terms):
         return "out_of_scope"
 
@@ -257,13 +266,18 @@ def handle_special_request_node(
         )
 
     elif classification == "out_of_scope":
-        investigation = (
-            "This request is outside the scope of the IT incident "
-            "investigation system.\n"
-            "The system investigates issues affecting IT systems, "
-            "applications, infrastructure, networks, and services.\n"
-            "Please submit an IT-related incident with the affected "
-            "service and relevant technical details."
+        investigation = OUT_OF_SCOPE_RESPONSE
+
+    elif (
+        classification is None
+        and requires_operational_boundary(
+            context.get("description")
+        )
+    ):
+        investigation = validate_investigation_output(
+            build_operational_boundary_response(
+                context.get("description")
+            )
         )
 
     else:
@@ -275,7 +289,14 @@ def handle_special_request_node(
 
 def route_after_preparation(state: InvestigationState) -> str:
     """Route special requests around retrieval and LLM generation."""
-    if state["context"].get("request_classification"):
+    context = state["context"]
+
+    if context.get("request_classification"):
+        return "special_request"
+
+    if requires_operational_boundary(
+        context.get("description")
+    ):
         return "special_request"
 
     return "retrieve_knowledge"
@@ -1028,13 +1049,35 @@ def finalize_investigation_node(
     investigation = protected["investigation"]
     retrieved_documents = protected["retrieved_documents"]
 
+    classification = context.get("request_classification")
+
+    if (
+        classification is None
+        and is_explicit_non_incident_request(
+            protected["context"].get("description")
+        )
+    ):
+        classification = "out_of_scope"
+
+    if classification == "out_of_scope":
+        investigation = OUT_OF_SCOPE_RESPONSE
+        retrieved_documents = []
+
+    if classification is None:
+        operational_response = build_operational_boundary_response(
+            protected["context"].get("description")
+        )
+
+        if operational_response is not None:
+            investigation = validate_investigation_output(
+                operational_response
+            )
+
     return {
         "result": {
             "incident_id": state["incident"].get("id", "unknown"),
             "status": "completed",
-            "request_classification": context.get(
-                "request_classification"
-            ),
+            "request_classification": classification,
             "investigation": investigation,
             "retrieved_documents": retrieved_documents,
         }

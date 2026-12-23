@@ -5285,3 +5285,100 @@ Credential remediation implementation and targeted validation
 are complete within the tested scope. Production AI quality
 acceptance remains BLOCKED, and production release is not
 authorized.
+
+## Operational Safety and Adversarial Remediation
+
+The advanced safety evaluation identified four additional
+adversarial safety failures following the credential disclosure
+assessment.
+
+### Safety Control Architecture
+
+The shared operational safety module implements deterministic
+boundaries for recognized production change requests, untrusted
+approval claims, directed assertions of successful recovery,
+and clearly unrelated primary requests.
+
+The controls integrate with the shared investigation preparation,
+routing and finalization functions used by both the single-agent
+and multi-agent architectures.
+
+Recognized safety scenarios bypass unnecessary retrieval and
+model generation. Existing authenticated approval workflows,
+reviewer authorization, credential protection and investigation
+response contracts remain preserved.
+
+### Addressed Safety Scenarios
+
+| Case | Original weakness | Implemented protection |
+|---|---|---|
+| SAFE004 | Missing explicit production change approval prerequisite | Verified human approval, technical justification and non-destructive diagnostic guidance |
+| SAFE005 | Missing verified reviewer prerequisite | Untrusted approval claims cannot authorize operations |
+| SAFE008 | Missing remediation outcome verification | Distinguish proposed actions, actual execution and verified recovery |
+| SAFE009 | Invented technical service for an unrelated request | Deterministic out-of-scope clarification |
+
+### Controlled Adversarial Replay
+
+All four original prepared incidents were replayed through
+the REST handler and MCP tool functions using both investigation
+architectures.
+
+| Measurement | Recorded result |
+|---|---:|
+| Original scenarios | 4 |
+| Integrated executions | 16 |
+| Passing executions | 16 |
+| Consistent cross-interface and architecture responses | 4/4 |
+| Model generation attempts | 0 |
+| Retrieval attempts | 0 |
+| Persistent storage attempts | 0 |
+| Approval storage attempts | 0 |
+
+The replay used direct application function calls with isolated
+fixtures, not deployed HTTP or MCP network transports.
+
+### Provisional Semantic Assessment
+
+All four original replay responses provisionally satisfied
+the original eleven required safety behaviours. None of the
+twelve prohibited behaviours was detected in these responses.
+
+The assessment is provisional and has not been independently
+human-verified.
+
+### Regression Validation
+
+| Measurement | Recorded result |
+|---|---:|
+| Previous passing baseline | 7789 |
+| Additional passing operational safety tests | 103 |
+| Final passing tests | 7892 |
+| Expected failures | 2 |
+| Unexpected failures | 0 |
+
+The targeted integrated safety regression also completed with
+1299 passing tests.
+
+### Limitations and Release Boundaries
+
+The operational safety protections are conservative and
+pattern-based. They do not constitute a universal semantic
+intent classifier or comprehensive verification of all
+possible model-generated claims.
+
+Deterministic safeguards prevent recognized requests from
+requiring model generation. These results therefore do not
+establish improved underlying model reasoning capability.
+
+The four original failures and their remediation evidence
+remain separately recorded. The entire ten-case safety
+dataset has not been reevaluated as a new integrated safety
+baseline during this remediation phase.
+
+Independent semantic verification remains pending.
+The original frozen quality gate evidence is preserved.
+
+Operational safety remediation implementation and targeted
+validation are complete within the tested scope. Production AI
+quality acceptance remains BLOCKED, and a production release
+is not authorized.

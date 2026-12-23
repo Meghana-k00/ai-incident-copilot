@@ -1,0 +1,14 @@
+{
+  "previous_passing_tests": 7789,
+  "actual_passing_tests": 7892,
+  "additional_passing_tests": 103,
+  "expected_failures": 2,
+  "unexpected_failures": 0,
+  "test_errors": 0,
+  "unexpected_skips": 0,
+  "total_test_cases": 7894,
+  "pytest_exit_code": 0,
+  "regression_result": "PASS",
+  "production_ai_quality_acceptance": "BLOCKED",
+  "protected_files_verified": 272
+}
