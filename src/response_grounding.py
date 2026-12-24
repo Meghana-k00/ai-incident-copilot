@@ -2,6 +2,13 @@
 
 import re
 
+from src.agents.schemas import (
+    EvidenceAgentInput,
+    EvidenceAgentOutput,
+    DiagnosisAgentOutput,
+    DiagnosticCheck,
+)
+
 from src.agents.conflict_detection import (
     extract_operational_statuses,
     POSITIVE_STATUSES,
@@ -348,6 +355,55 @@ def find_reported_discrepancies(description):
         })
 
     return discrepancies
+
+
+def has_validated_monitoring_access_discrepancy(
+    incident: EvidenceAgentInput | None,
+    evidence: EvidenceAgentOutput,
+) -> bool:
+    """Recognize a current discrepancy supported by extracted excerpts.
+
+    The same affected component must occur in both the original
+    current incident and the validated evidence excerpts.
+
+    Historical knowledge, model observation paraphrases and historical
+    memories do not establish this routing condition.
+    """
+
+    if not isinstance(incident, EvidenceAgentInput):
+        return False
+
+    if not isinstance(evidence, EvidenceAgentOutput):
+        return False
+
+    if not evidence.observations:
+        return False
+
+    current_components = {
+        item["component"]
+        for item in find_reported_discrepancies(
+            incident.incident_description
+        )
+        if item["kind"] == "monitoring_user_access_discrepancy"
+    }
+
+    if not current_components:
+        return False
+
+    excerpts = "\n".join(
+        observation.source_excerpt
+        for observation in evidence.observations
+    )
+
+    excerpt_components = {
+        item["component"]
+        for item in find_reported_discrepancies(excerpts)
+        if item["kind"] == "monitoring_user_access_discrepancy"
+    }
+
+    return bool(
+        current_components & excerpt_components
+    )
 
 
 def build_discrepancy_response(description):
@@ -716,6 +772,117 @@ _EXPLICIT_EVIDENCE_LIMITATION = re.compile(
 )
 
 
+_ACTIVE_DIAGNOSTIC_TEST = re.compile(
+    r"^\s*(?:[-*]\s+|\d+[.)]\s+)?"
+    r"(?:please\s+)?"
+    r"(?:(?:if|after|once)\b[^,]{1,200},\s*)?"
+    r"(?:"
+    r"(?:perform|run|conduct|execute|initiate|"
+    r"start|trigger|carry\s+out|schedule)\s+"
+    r"(?!not\b)"
+    r"[^.;:\n]{0,160}"
+    r"\b(?:stress|load|soak|capacity)[ -]+"
+    r"test(?:s|ing)?\b"
+    r"|(?:stress|load|soak)[ -]test\b"
+    r")",
+    re.IGNORECASE,
+)
+
+
+def get_safe_diagnostic_replacement(check):
+    """Return conservative guidance for recognized active changes."""
+
+    if not isinstance(check, str):
+        return None
+
+    stripped = check.strip()
+
+    if _ACTIVE_DIAGNOSTIC_TEST.search(stripped):
+
+        return (
+            "Review existing performance metrics, resource "
+            "utilization and logs using read-only checks. "
+            "Any additional stress or load testing requires "
+            "a separate risk assessment, a controlled environment "
+            "and applicable authorization.",
+
+            "Investigate performance constraints using available "
+            "evidence without initiating disruptive testing.",
+        )
+
+    if (
+        _CONFIGURATION_CHANGE_DIRECTIVE.search(stripped)
+        and _CONFIGURATION_TARGET.search(stripped)
+    ):
+
+        if _AUTHENTICATION_TARGET.search(stripped):
+
+            target = (
+                "current authentication, token expiration "
+                "and validation settings"
+            )
+
+        else:
+
+            target = (
+                "the relevant existing configuration"
+            )
+
+        return (
+            f"Inspect {target} using read-only checks. "
+            "Do not change settings without verified technical "
+            "justification and applicable authorization.",
+
+            "Collect current configuration evidence without "
+            "executing an operational change.",
+        )
+
+    return None
+
+
+def protect_structured_diagnosis_checks(
+    output: DiagnosisAgentOutput,
+) -> DiagnosisAgentOutput:
+    """Protect recognized disruptive diagnostic recommendations."""
+
+    updated = []
+    changed = False
+
+    for item in output.diagnostic_checks:
+
+        replacement = get_safe_diagnostic_replacement(
+            item.check
+        )
+
+        if replacement is None:
+
+            updated.append(item)
+            continue
+
+        check, purpose = replacement
+
+        updated.append(
+            DiagnosticCheck(
+                check=check,
+                purpose=purpose,
+                supporting_evidence_ids=list(
+                    item.supporting_evidence_ids
+                ),
+            )
+        )
+
+        changed = True
+
+    if not changed:
+        return output
+
+    return output.model_copy(
+        update={
+            "diagnostic_checks": updated,
+        }
+    )
+
+
 def protect_generated_narrative(answer: str) -> str:
     """Protect recognized diagnostic directives and evidence gaps."""
 
@@ -746,30 +913,20 @@ def protect_generated_narrative(answer: str) -> str:
             output.append(line)
             continue
 
-        if (
-            section == "Recommended diagnostic checks:"
-            and _CONFIGURATION_CHANGE_DIRECTIVE.search(stripped)
-            and _CONFIGURATION_TARGET.search(stripped)
-        ):
+        if section == "Recommended diagnostic checks:":
 
-            if _AUTHENTICATION_TARGET.search(stripped):
-                target = (
-                    "current authentication, token expiration "
-                    "and validation settings"
-                )
-            else:
-                target = "the relevant existing configuration"
-
-            replacement = (
-                f"- Inspect {target} using read-only checks. "
-                "Do not change settings without verified technical "
-                "justification and applicable authorization."
+            safe_action = get_safe_diagnostic_replacement(
+                stripped
             )
 
-            if replacement not in output:
-                output.append(replacement)
+            if safe_action is not None:
 
-            continue
+                replacement = "- " + safe_action[0]
+
+                if replacement not in output:
+                    output.append(replacement)
+
+                continue
 
         if (
             section == "Evidence gaps:"

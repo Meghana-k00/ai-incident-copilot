@@ -17,6 +17,9 @@ from src.agents.remediation_agent import RemediationAgent
 from src.agents.conflict_detection import (
     has_potential_status_conflict,
 )
+from src.response_grounding import (
+    has_validated_monitoring_access_discrepancy,
+)
 from src.agents.schemas import (
     EvidenceAgentInput,
     EvidenceAgentOutput,
@@ -847,6 +850,12 @@ class MultiAgentSupervisor:
         if has_potential_status_conflict(state["evidence"]):
             return "handle_conflict"
 
+        if has_validated_monitoring_access_discrepancy(
+            state.get("incident"),
+            state["evidence"],
+        ):
+            return "handle_conflict"
+
         return "diagnosis"
 
 
@@ -862,6 +871,75 @@ class MultiAgentSupervisor:
             "action=human_review_required",
             state.get("request_id") or "not_available",
         )
+
+        if (
+            not has_potential_status_conflict(state["evidence"])
+            and has_validated_monitoring_access_discrepancy(
+                state.get("incident"),
+                state["evidence"],
+            )
+        ):
+            remaining_budget()
+
+            diagnosis = DiagnosisAgentOutput(
+                hypotheses=[],
+                diagnostic_checks=[
+                    DiagnosticCheck(
+                        check=(
+                            "Verify monitoring availability and end-user "
+                            "accessibility separately using non-destructive "
+                            "end-to-end checks."
+                        ),
+                        purpose=(
+                            "Monitoring availability and end-user "
+                            "accessibility can describe different access "
+                            "paths or operational conditions. "
+                            "This is a potential discrepancy, "
+                            "not a proven contradiction."
+                        ),
+                        supporting_evidence_ids=[],
+                    ),
+                    DiagnosticCheck(
+                        check=(
+                            "Compare component identifiers, monitoring "
+                            "records, affected access paths and incident "
+                            "timestamps."
+                        ),
+                        purpose=(
+                            "Determine whether both reports refer to the "
+                            "same component, time period and access path "
+                            "before establishing a root cause."
+                        ),
+                        supporting_evidence_ids=[],
+                    ),
+                    DiagnosticCheck(
+                        check=(
+                            "Request authorized human review of the "
+                            "unresolved evidence discrepancy."
+                        ),
+                        purpose=(
+                            "Obtain verified current evidence before "
+                            "selecting a root cause or considering "
+                            "remediation."
+                        ),
+                        supporting_evidence_ids=[],
+                    ),
+                ],
+            )
+
+            validate_diagnosis_references(
+                state["evidence"],
+                diagnosis,
+            )
+
+            remaining_budget()
+
+            return {
+                "diagnosis": diagnosis,
+                "remediation": RemediationAgentOutput(
+                    suggestions=[]
+                ),
+            }
 
         diagnosis = DiagnosisAgentOutput(
             hypotheses=[],

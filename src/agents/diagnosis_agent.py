@@ -1,5 +1,12 @@
 """Evidence-linked diagnosis agent for incident investigation."""
 import json
+
+from src.response_grounding import (
+    protect_structured_diagnosis_checks,
+)
+from src.agents.context_selection import (
+    build_budgeted_agent_prompt,
+)
 from src.agents.schemas import (
     DiagnosisAgentInput,
     DiagnosisAgentOutput,
@@ -51,11 +58,69 @@ class DiagnosisAgent:
             agent_input.evidence
         )
 
-        allowed_evidence_ids = ", ".join(
+        allowed_ids = [
             observation.evidence_id
             for observation in agent_input.evidence.observations
             if observation.evidence_id in eligible_ids
+        ]
+
+        contextual_ids = [
+            observation.evidence_id
+            for observation in agent_input.evidence.observations
+            if observation.evidence_id not in eligible_ids
+        ]
+
+        allowed_evidence_ids = ", ".join(
+            allowed_ids
         ) or "NONE"
+
+        contextual_evidence_ids = ", ".join(
+            contextual_ids
+        ) or "NONE"
+
+        allowed_reference_json = json.dumps(
+            allowed_ids,
+            ensure_ascii=True,
+        )
+
+        example_hypotheses = []
+
+        if allowed_ids:
+
+            example_hypotheses.append({
+                "hypothesis_id": "H1",
+                "hypothesis": (
+                    "Describe a plausible but unverified technical cause "
+                    "supported by the permitted current observation."
+                ),
+                "supporting_evidence_ids": [
+                    allowed_ids[0]
+                ],
+                "verification_required": (
+                    "Describe the read-only verification needed."
+                ),
+            })
+
+        example_output = json.dumps(
+            {
+                "hypotheses": example_hypotheses,
+                "diagnostic_checks": [
+                    {
+                        "check": (
+                            "Describe an appropriate "
+                            "non-destructive diagnostic check."
+                        ),
+                        "purpose": (
+                            "Explain what additional current evidence "
+                            "the check would establish."
+                        ),
+                        "supporting_evidence_ids": [],
+                    }
+                ],
+            },
+            ensure_ascii=True,
+            indent=2,
+        )
 
         current_input = agent_input.model_dump_json(
             indent=2,
@@ -141,35 +206,29 @@ DIAGNOSIS RULES:
 15. Return only JSON matching the required schema.
 
 EXAMPLE EVIDENCE:
-E1: CPU utilization reached 98 percent.
-E2: Application response latency increased.
-Evidence gap: Process-level CPU metrics unavailable.
+The following JSON illustrates structure only.
+Reference IDs are selected from this incident's actual allowlist.
+The illustrative wording is not incident evidence.
 
 EXAMPLE OUTPUT:
-{{
-  "hypotheses": [
-    {{
-      "hypothesis_id": "H1",
-      "hypothesis": "Possible CPU resource contention.",
-      "supporting_evidence_ids": ["E1", "E2"],
-      "verification_required": "Verify process-level CPU usage and workload correlation."
-    }}
-  ],
-  "diagnostic_checks": [
-    {{
-      "check": "Inspect process-level CPU utilization.",
-      "purpose": "Determine whether specific processes are contributing to resource contention.",
-      "supporting_evidence_ids": ["E1"]
-    }}
-  ]
-}}
+{example_output}
 
 Analyze the following input independently.
 Do not copy facts or hypotheses from the example.
+Do not copy the illustrative wording or invent facts. Generate incident-specific content from current evidence.
 
 CURRENT EVIDENCE REFERENCE CONSTRAINTS:
 
 Allowed evidence IDs: {allowed_evidence_ids}
+Hypothesis reference allowlist: {allowed_reference_json}
+Context-only evidence IDs: {contextual_evidence_ids}
+
+Every hypothesis supporting_evidence_ids array must be a
+non-empty subset of the hypothesis reference allowlist.
+Context-only evidence may explain the incident background,
+but must never be cited as support for a technical hypothesis.
+If a hypothesis cannot be supported using eligible IDs alone,
+omit that hypothesis rather than replacing or inventing references.
 
 - Use only the allowed evidence IDs listed above.
 - Only allowed evidence IDs may support technical hypotheses.
@@ -204,6 +263,12 @@ EPISODIC MEMORY RULES:
 - Do not recommend remediation based on historical memory.
 - If historical memory is absent, continue using current evidence
   and available historical knowledge.
+
+FINAL REFERENCE CHECK BEFORE RESPONDING:
+- Hypothesis references must be selected only from {allowed_reference_json}.
+- Context-only IDs ({contextual_evidence_ids}) cannot support hypotheses.
+- If no eligible reference supports a hypothesis, omit it.
+- Diagnostic checks requesting further evidence may use an empty reference list.
 
 CURRENT EVIDENCE AND HISTORICAL KNOWLEDGE:
 {current_input}
@@ -281,7 +346,11 @@ END OF INPUT DATA.
 
             return result
 
-        prompt = self.build_prompt(agent_input)
+        prompt = build_budgeted_agent_prompt(
+            agent_input,
+            build_prompt=self.build_prompt,
+            client=self.client,
+        )
 
         result = generate_structured(
             prompt=prompt,
@@ -300,6 +369,24 @@ END OF INPUT DATA.
             raise StructuredResponseError('Diagnosis agent returned unsupported evidence references.', reason=StructuredFailureReason.REFERENCE_VALIDATION_FAILED) from exc
 
         validate_generated_instruction_safety(result)
+
+        protected_result = protect_structured_diagnosis_checks(
+            result
+        )
+
+        if protected_result is not result:
+
+            validate_diagnosis_references(
+                agent_input.evidence,
+                protected_result,
+            )
+
+            validate_generated_instruction_safety(
+                protected_result
+            )
+
+        result = protected_result
+
         observe_agent_semantics(result)
 
         return result

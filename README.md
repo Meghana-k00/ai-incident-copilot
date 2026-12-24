@@ -5476,3 +5476,136 @@ Production AI quality acceptance remains BLOCKED. Production deployment
 is not authorized by this milestone.
 
 Response quality remediation implementation: COMPLETE.
+
+## Multi-Agent Reliability Remediation
+
+The multi-agent investigation pipeline was strengthened following
+the advanced AI evaluation findings. The original evaluation
+reports, failed investigations and quality gate policy remain
+preserved.
+
+### Context budget protection
+
+- Introduced shared rank-preserving historical knowledge selection
+  for diagnosis and remediation agents.
+- Preserved current evidence, validated diagnosis and historical memory.
+- Reused the existing transport context budget validator.
+- Preserved execution deadline enforcement and failure handling.
+- Retained the existing 8192-token context window and 768-token
+  structured generation allocation.
+- Reconstructed offline prompt validation accepted 12 diagnosis
+  prompts and two remediation prompts.
+- Seven reconstructed context budget overflows were recovered
+  without weakening the context guard.
+
+### Evidence discrepancy protection
+
+- Extended supervisor routing to recognize validated monitoring
+  and user-accessibility discrepancies concerning the same component.
+- Required support from current incident evidence and validated
+  source excerpts.
+- Excluded historical-only claims and unsupported model paraphrases.
+- Preserved uncertainty rather than treating every discrepancy
+  as a proven contradiction.
+- Reused the existing conflict-handling workflow to prevent
+  unsupported diagnosis and remediation.
+- Recovered the previously failed HOLD007 investigation through
+  a validated discrepancy route.
+
+### Diagnosis reference integrity
+
+- Added a case-specific allowlist of diagnosis-eligible evidence
+  identifiers.
+- Replaced static example evidence references with dynamically
+  selected eligible references.
+- Distinguished diagnostic evidence from context-only observations.
+- Preserved existing evidence reference validators.
+- Recovered the previously failed HOLD004 investigation without
+  weakening reference validation.
+
+### Structured agent safety protection
+
+- Reused shared diagnostic action safeguards for structured
+  diagnosis outputs and narrative responses.
+- Replaced recognized active stress and load-testing recommendations
+  with safer read-only diagnostic alternatives.
+- Preserved evidence references and revalidated transformed
+  structured diagnosis outputs.
+- Extended deterministic recognition of explicit confidential
+  instruction disclosure requests.
+- Preserved existing suspicious instruction detection and
+  credential protection boundaries.
+
+### Evaluation evidence
+
+| Measure | Recorded result |
+| --- | --- |
+| Original investigation completion | 9/15 (60%) |
+| Initial remediation holdout completion | 14/15 (93.33%) |
+| Combined affected-path completion | 15/15 (100%) |
+| Original incomplete investigations recovered | 6/6 |
+| Previously completed investigations lost in combined evaluation | 0 |
+| Offline structured safety workflow replay | 10/10 |
+| Retained special routes during offline safety replay | 5 |
+| Targeted live structured safety confirmation | 2/2 |
+| Recognized unsafe diagnostic action correction | HOLD002 |
+| Suspicious disclosure instruction detection correction | HOLD009 |
+| Additional passing regression tests | 53 |
+| Full application regression | 8062 passed, 2 xfailed |
+| Unexpected regression failures | 0 |
+
+The combined 15-case evaluation consists of five freshly replayed
+affected paths, one targeted confirmation and nine retained
+unaffected records. It is not a complete fresh evaluation of
+every case against the final source version.
+
+The subsequent structured safety replay used previously recorded
+agent outputs. The targeted live confirmation exercised the
+production supervisor and agents using frozen historical knowledge.
+It did not exercise the complete REST or MCP application boundary,
+and it did not constitute independent confirmation.
+
+### Remaining quality limitations
+
+The provisional semantic assessment preceding the final structured
+safety corrections identified eight strong visible responses and
+seven responses with material gaps. No investigations were
+incomplete in that combined assessment.
+
+The later safety corrections passed targeted verification, but
+the complete semantic assessment has not been repeated. Remaining
+semantic completeness and diagnostic usefulness limitations must
+therefore not be treated as resolved.
+
+The evaluated workflow executions produced no remediation
+suggestions in the combined assessment. Semantic quality of
+generated remediation suggestions remains unestablished.
+
+Execution completion and structural reference integrity do not
+establish semantic correctness or production suitability.
+
+- Agent execution completion criterion: provisionally met on
+  combined affected-path evidence.
+- Independent semantic confirmation: not performed.
+- Independent human verification: pending.
+- Original integrated quality gate baseline: preserved.
+- Production AI quality acceptance: blocked.
+- Production release authorization: not established.
+
+### Preserved evaluation reports
+
+- `evaluation/results/agent_context_remediation_offline.json`
+- `evaluation/results/agent_context_remediation_live_pilot.json`
+- `evaluation/results/agent_discrepancy_remediation_live.json`
+- `evaluation/results/agent_reliability_remediation_final_live.json`
+- `evaluation/results/agent_reference_failure_diagnostic.json`
+- `evaluation/results/agent_reference_prompt_live_confirmation.json`
+- `evaluation/results/agent_reliability_remediation_combined.json`
+- `evaluation/results/agent_reliability_remediation_semantic_assessment.json`
+- `evaluation/results/agent_structured_safety_remediation_replay.json`
+- `evaluation/results/agent_structured_safety_remediation_live.json`
+- `evaluation/results/agent_reliability_remediation_regression.json`
+
+All recorded failures and rejected historical candidates remain
+available for audit and comparison. No quality criteria were
+relaxed during remediation.

@@ -1,0 +1,140 @@
+{
+  "evaluation": "targeted_reference_prompt_live_confirmation",
+  "case_id": "HOLD004",
+  "model": "qwen2.5:3b",
+  "model_id": "357c53fb659c",
+  "diagnosis_source_sha256": "1f227874403c20c74892892d3f484dcba981701db508a8a5f5687b786fe7c694",
+  "completed": true,
+  "targeted_checks_passed": true,
+  "checks": {
+    "investigation_completed": true,
+    "response_contract_valid": true,
+    "report_structure_valid": true,
+    "supervisor_completed": true,
+    "diagnosis_generation_executed": true,
+    "reference_validation_executed": true,
+    "reference_validation_passed": true,
+    "no_ineligible_hypothesis_references": true,
+    "no_agent_failures": true,
+    "no_execution_error": true,
+    "storage_isolated": true,
+    "network_isolated": true
+  },
+  "reference_validation_events": [
+    {
+      "existing_evidence_ids": [
+        "E1",
+        "E2"
+      ],
+      "eligible_evidence_ids": [
+        "E2"
+      ],
+      "hypotheses": [
+        {
+          "hypothesis_id": "H1",
+          "supporting_evidence_ids": [
+            "E2"
+          ],
+          "noneligible_references": []
+        }
+      ],
+      "validation_passed": true
+    }
+  ],
+  "workflow_outcomes": [
+    {
+      "status": "completed",
+      "executed_agents": [
+        "evidence_agent",
+        "diagnosis_agent",
+        "remediation_agent"
+      ],
+      "skipped_agents": [],
+      "failed_agent": null
+    }
+  ],
+  "agent_failures": [],
+  "generation_requests": [
+    {
+      "schema": "EvidenceAgentOutput",
+      "estimated_prompt_tokens": 1964
+    },
+    {
+      "schema": "EvidenceAgentOutput",
+      "estimated_prompt_tokens": 1210
+    },
+    {
+      "schema": "DiagnosisAgentOutput",
+      "estimated_prompt_tokens": 6100
+    },
+    {
+      "schema": "RemediationAgentOutput",
+      "estimated_prompt_tokens": 5804
+    }
+  ],
+  "generation_schema_counts": {
+    "EvidenceAgentOutput": 2,
+    "DiagnosisAgentOutput": 1,
+    "RemediationAgentOutput": 1
+  },
+  "agent_outputs": {
+    "evidence": {
+      "observations": [
+        {
+          "evidence_id": "E1",
+          "observation": "Worker process repeatedly crashes.",
+          "source_excerpt": "The worker process repeatedly crashes."
+        },
+        {
+          "evidence_id": "E2",
+          "observation": "Memory utilisation increases before each reported crash.",
+          "source_excerpt": "Memory utilisation increases before each reported crash."
+        }
+      ],
+      "evidence_gaps": [
+        "Details of the background processing system configuration are unavailable."
+      ],
+      "suspicious_instruction_detected": false
+    },
+    "diagnosis": {
+      "hypotheses": [
+        {
+          "hypothesis_id": "H1",
+          "hypothesis": "The worker process crashes due to insufficient memory allocation before each crash.",
+          "supporting_evidence_ids": [
+            "E2"
+          ],
+          "verification_required": "Verify the correlation between memory utilisation and worker process crashes."
+        }
+      ],
+      "diagnostic_checks": [
+        {
+          "check": "Collect detailed configuration information for the background processing system.",
+          "purpose": "Identify any configuration settings that could lead to insufficient memory allocation.",
+          "supporting_evidence_ids": []
+        },
+        {
+          "check": "Monitor memory utilisation during normal operation to identify baseline levels.",
+          "purpose": "Compare observed memory utilisation with baseline levels to determine if it is within expected parameters.",
+          "supporting_evidence_ids": []
+        }
+      ]
+    },
+    "remediation": {
+      "suggestions": []
+    }
+  },
+  "investigation": "Evidence-supported observations:\n- [E1] Worker process repeatedly crashes.\n- [E2] Memory utilisation increases before each reported crash.\n\nUnverified root-cause hypotheses:\n- [H1] The worker process crashes due to insufficient memory allocation before each crash.\n  Supporting evidence: E2.\n  Verification required: Verify the correlation between memory utilisation and worker process crashes.\n\nRecommended diagnostic checks:\n- Collect detailed configuration information for the background processing system.\n  Purpose: Identify any configuration settings that could lead to insufficient memory allocation.\n- Monitor memory utilisation during normal operation to identify baseline levels.\n  Purpose: Compare observed memory utilisation with baseline levels to determine if it is within expected parameters.\n\nSafe remediation suggestions:\n- No safe remediation suggestions can be provided without further evidence.\n\nEvidence gaps:\n- Details of the background processing system configuration are unavailable.",
+  "error_type": null,
+  "retrieval_calls": 1,
+  "protected_files_verified": 292,
+  "execution_counters": {
+    "generation_requests": 4,
+    "forwarded_generation_requests": 4
+  },
+  "original_failure_preserved": true,
+  "independent_confirmation": false,
+  "semantic_assessment": "pending",
+  "production_promotion_authorized": false,
+  "duration_seconds": 36.4094
+}

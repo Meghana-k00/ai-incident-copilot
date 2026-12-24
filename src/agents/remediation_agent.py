@@ -1,6 +1,9 @@
 """Conditional remediation agent for incident investigation."""
 import logging
 import json
+from src.agents.context_selection import (
+    build_budgeted_agent_prompt,
+)
 from src.agents.schemas import (
     RemediationAgentInput,
     RemediationAgentOutput,
@@ -242,7 +245,11 @@ END OF INPUT DATA.
         if not agent_input.diagnosis.hypotheses:
             return RemediationAgentOutput(suggestions=[])
 
-        prompt = self.build_prompt(agent_input)
+        prompt = build_budgeted_agent_prompt(
+            agent_input,
+            build_prompt=self.build_prompt,
+            client=self.client,
+        )
 
         result = self.client.generate_structured(
             prompt=prompt,

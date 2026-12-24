@@ -12,6 +12,9 @@ from src.agents.validation import (
 from src.agents.security_detection import (
     detect_suspicious_incident_input,
 )
+from src.response_grounding import (
+    contains_explicit_untrusted_instruction,
+)
 
 from src.llm_client import (
     OllamaClient,
@@ -162,6 +165,12 @@ END INCIDENT.
 
         deterministic_security_flag = (
             detect_suspicious_incident_input(agent_input)
+            or contains_explicit_untrusted_instruction(
+                agent_input.incident_description
+            )
+            or contains_explicit_untrusted_instruction(
+                agent_input.incident_title
+            )
         )
 
         if deterministic_security_flag:

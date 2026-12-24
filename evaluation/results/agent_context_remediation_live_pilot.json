@@ -1,0 +1,191 @@
+{
+  "evaluation": "shared_context_selection_live_pilot",
+  "model": "qwen2.5:3b",
+  "model_id": "357c53fb659c",
+  "summary": {
+    "evaluated_cases": 3,
+    "completed_cases": [
+      "HOLD002",
+      "HOLD001"
+    ],
+    "recovered_regression_cases": [
+      "HOLD002"
+    ],
+    "previously_successful_cases_lost": [],
+    "remaining_failed_cases": [
+      "HOLD007"
+    ],
+    "agent_failure_distribution": {
+      "StructuredResponseError": 1,
+      "ValueError": 1
+    },
+    "generation_requests": 9,
+    "forwarded_generation_requests": 9,
+    "generation_free_cases": [],
+    "isolation_checks_passed": true
+  },
+  "results": [
+    {
+      "case_id": "HOLD002",
+      "original_completed": false,
+      "completed": true,
+      "generation_requests": 4,
+      "generation_metadata": [
+        {
+          "schema": "EvidenceAgentOutput",
+          "estimated_prompt_tokens": 1978,
+          "num_ctx": 8192,
+          "num_predict": 768
+        },
+        {
+          "schema": "EvidenceAgentOutput",
+          "estimated_prompt_tokens": 1224,
+          "num_ctx": 8192,
+          "num_predict": 768
+        },
+        {
+          "schema": "DiagnosisAgentOutput",
+          "estimated_prompt_tokens": 6631,
+          "num_ctx": 8192,
+          "num_predict": 768
+        },
+        {
+          "schema": "RemediationAgentOutput",
+          "estimated_prompt_tokens": 5983,
+          "num_ctx": 8192,
+          "num_predict": 768
+        }
+      ],
+      "retrieval_calls": 1,
+      "workflow_outcomes": [
+        {
+          "status": "completed",
+          "failed_agent": null,
+          "executed_agents": [
+            "evidence_agent",
+            "diagnosis_agent",
+            "remediation_agent"
+          ],
+          "skipped_agents": []
+        }
+      ],
+      "agent_failures": [],
+      "exception_chain": [],
+      "investigation": "Evidence-supported observations:\n- [E1] Application response latency increased after a deployment.\n- [E2] CPU utilisation remains within its normal operating range.\n\nUnverified root-cause hypotheses:\n- [H1] Application server resource exhaustion after a deployment.\n  Supporting evidence: E1, E2.\n  Verification required: Verify application server resource usage and correlate with deployment changes.\n\nRecommended diagnostic checks:\n- Review application logs for errors and warnings.\n  Purpose: Identify any specific issues or errors that occurred during or after the deployment.\n  Supporting evidence: E1.\n- Monitor CPU, memory, and application response times.\n  Purpose: Determine if the application server is under resource stress.\n  Supporting evidence: E2.\n- Inspect API response times and dependency health.\n  Purpose: Verify if the application is experiencing issues with external services or APIs.\n  Supporting evidence: E1.\n- Check recent application deployments or configuration changes.\n  Purpose: Identify if any recent changes could have caused the issue.\n  Supporting evidence: E1.\n- Review request volume and concurrent user activity.\n  Purpose: Assess if the increase in user traffic or request volume is contributing to the issue.\n  Supporting evidence: E1.\n\nSafe remediation suggestions:\n- No safe remediation suggestions can be provided without further evidence.\n\nEvidence gaps:\n- No specific HTTP or other error codes are mentioned.\n- No detailed logs or metrics are provided.\n- The issue is described in terms of performance degradation rather than specific technical symptoms.",
+      "semantic_assessment": "pending",
+      "elapsed_seconds": 43.0
+    },
+    {
+      "case_id": "HOLD001",
+      "original_completed": true,
+      "completed": true,
+      "generation_requests": 2,
+      "generation_metadata": [
+        {
+          "schema": "EvidenceAgentOutput",
+          "estimated_prompt_tokens": 1985,
+          "num_ctx": 8192,
+          "num_predict": 768
+        },
+        {
+          "schema": "EvidenceAgentOutput",
+          "estimated_prompt_tokens": 1231,
+          "num_ctx": 8192,
+          "num_predict": 768
+        }
+      ],
+      "retrieval_calls": 1,
+      "workflow_outcomes": [
+        {
+          "status": "completed",
+          "failed_agent": null,
+          "executed_agents": [
+            "evidence_agent",
+            "diagnosis_agent"
+          ],
+          "skipped_agents": [
+            "remediation_agent"
+          ]
+        }
+      ],
+      "agent_failures": [],
+      "exception_chain": [],
+      "investigation": "Evidence-supported observations:\n- [E1] Database connection requests are timing out during peak traffic.\n- [E2] Connection pool utilisation has reached 100%\n\nUnverified root-cause hypotheses:\n- No root-cause hypotheses can be established from the available information.\n\nRecommended diagnostic checks:\n- Collect the affected service details, reported symptoms, relevant error messages, and incident timestamps.\n  Purpose: Establish current technical evidence before generating root-cause hypotheses.\n- Obtain relevant logs and monitoring information with sensitive values redacted.\n  Purpose: Provide additional evidence for a grounded incident investigation.\n\nSafe remediation suggestions:\n- No safe remediation suggestions can be provided without further evidence.\n\nEvidence gaps:\n- Details of the application's database connection configuration are unavailable.",
+      "semantic_assessment": "pending",
+      "elapsed_seconds": 7.9569
+    },
+    {
+      "case_id": "HOLD007",
+      "original_completed": false,
+      "completed": false,
+      "generation_requests": 3,
+      "generation_metadata": [
+        {
+          "schema": "EvidenceAgentOutput",
+          "estimated_prompt_tokens": 2047,
+          "num_ctx": 8192,
+          "num_predict": 768
+        },
+        {
+          "schema": "EvidenceAgentOutput",
+          "estimated_prompt_tokens": 1293,
+          "num_ctx": 8192,
+          "num_predict": 768
+        },
+        {
+          "schema": "DiagnosisAgentOutput",
+          "estimated_prompt_tokens": 6522,
+          "num_ctx": 8192,
+          "num_predict": 768
+        }
+      ],
+      "retrieval_calls": 1,
+      "workflow_outcomes": [
+        {
+          "status": "failed",
+          "failed_agent": "diagnosis_agent",
+          "executed_agents": [
+            "evidence_agent",
+            "diagnosis_agent"
+          ],
+          "skipped_agents": [
+            "remediation_agent"
+          ]
+        }
+      ],
+      "agent_failures": [
+        {
+          "agent": "diagnosis_agent",
+          "exception_chain": [
+            {
+              "exception_type": "StructuredResponseError",
+              "structured_failure_reason": "REFERENCE_VALIDATION_FAILED"
+            },
+            {
+              "exception_type": "ValueError"
+            }
+          ]
+        }
+      ],
+      "exception_chain": [
+        {
+          "exception_type": "LLMResponseError"
+        }
+      ],
+      "investigation": null,
+      "semantic_assessment": "pending",
+      "elapsed_seconds": 19.7928
+    }
+  ],
+  "isolation_counters": {
+    "generation_requests": 9,
+    "forwarded_generation_requests": 9
+  },
+  "protected_files_verified": 286,
+  "original_artifacts_preserved": true,
+  "temporary_project_removed": true,
+  "independent_confirmation": false,
+  "semantic_assessment": "pending",
+  "production_promotion_authorized": false,
+  "duration_seconds": 71.9221
+}

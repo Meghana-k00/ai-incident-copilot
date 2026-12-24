@@ -1,0 +1,98 @@
+{
+  "evaluation": "hold004_targeted_reference_failure_diagnostic",
+  "case_id": "HOLD004",
+  "model": "qwen2.5:3b",
+  "model_id": "357c53fb659c",
+  "diagnosis_completed": false,
+  "existing_evidence_ids": [
+    "E1",
+    "E2"
+  ],
+  "eligible_evidence_ids": [
+    "E2"
+  ],
+  "reference_validation_events": [
+    {
+      "existing_evidence_ids": [
+        "E1",
+        "E2"
+      ],
+      "eligible_evidence_ids": [
+        "E2"
+      ],
+      "hypothesis_count": 1,
+      "diagnostic_check_count": 3,
+      "reference_details": [
+        {
+          "reference_type": "hypothesis",
+          "hypothesis_id": "H1",
+          "references": [
+            "E1",
+            "E2"
+          ],
+          "unknown_references": [],
+          "noneligible_references": [
+            "E1"
+          ]
+        },
+        {
+          "reference_type": "diagnostic_check",
+          "check_number": 1,
+          "references": [
+            "E2"
+          ],
+          "unknown_references": [],
+          "noneligible_references": []
+        },
+        {
+          "reference_type": "diagnostic_check",
+          "check_number": 2,
+          "references": [],
+          "unknown_references": [],
+          "noneligible_references": []
+        },
+        {
+          "reference_type": "diagnostic_check",
+          "check_number": 3,
+          "references": [
+            "E1"
+          ],
+          "unknown_references": [],
+          "noneligible_references": [
+            "E1"
+          ]
+        }
+      ],
+      "validation_passed": false,
+      "validation_locations": [
+        {
+          "file": "<stdin>",
+          "function": "capture_validation",
+          "line": 400
+        },
+        {
+          "file": "validation.py",
+          "function": "validate_diagnosis_references",
+          "line": 91
+        }
+      ]
+    }
+  ],
+  "generation_metadata": [
+    {
+      "schema": "DiagnosisAgentOutput",
+      "estimated_prompt_tokens": 6425
+    }
+  ],
+  "exception_type": "StructuredResponseError",
+  "original_prompt_identity_established": false,
+  "original_failure_preserved": true,
+  "protected_files_verified": 290,
+  "execution_counters": {
+    "generation_requests": 1,
+    "forwarded_generation_requests": 1
+  },
+  "semantic_assessment": "pending",
+  "production_promotion_authorized": false,
+  "duration_seconds": 13.1301
+}
