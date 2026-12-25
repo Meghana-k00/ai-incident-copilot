@@ -53,7 +53,7 @@ def test_default_node_uses_advanced_retrieval(state, evidence):
                 "Description: Application cannot connect to database",
                 top_k=3,
                 candidate_k=6,
-                max_distance=0.43,
+                max_distance=0.35,
                 min_score_ratio=0.80,
             )
 

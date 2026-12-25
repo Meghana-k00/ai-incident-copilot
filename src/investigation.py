@@ -18,6 +18,7 @@ from langgraph.graph import END, START, StateGraph
 from src.retrieval import IncidentRetriever
 
 from src.advanced_retrieval import AdvancedRetriever
+from src.runbook_answerability import filter_runbook_answerability
 from src.execution_budget import bounded_timeout, remaining_budget
 from src.memory import (
     WorkingMemory,
@@ -543,12 +544,29 @@ def retrieve_knowledge_node(
             )
 
         if isinstance(retriever, AdvancedRetriever):
+            # Synthetic titles are not operational evidence
+            # and must not influence semantic retrieval.
+            # Preserve genuine incident titles and use only
+            # the already-redacted description for ad hoc input.
+            retrieval_query = (
+                query_context["description"]
+                if context.get("metadata_is_synthetic")
+                else query
+            )
+
             retrieved_documents = retriever.search(
-                query,
+                retrieval_query,
                 top_k=3,
                 candidate_k=6,
-                max_distance=0.43,
+                max_distance=0.35,
                 min_score_ratio=0.80,
+            )
+
+            # Generic troubleshooting runbooks cannot establish
+            # exact deployment-specific operational facts.
+            retrieved_documents = filter_runbook_answerability(
+                retrieval_query,
+                retrieved_documents,
             )
         else:
             retrieved_documents = retriever.search(

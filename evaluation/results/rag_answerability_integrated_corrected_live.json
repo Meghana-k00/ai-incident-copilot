@@ -1,0 +1,1725 @@
+{
+  "evaluation": "corrected_production_runbook_answerability",
+  "original_integrated_report_sha256": "7e547751db932fc7ae69ef6ddce12acef3e31b7918919c9d133553fe7fc89060",
+  "embedding_model": "nomic-embed-text",
+  "embedding_model_digest": "0a109f422b47e3a30ba2b10eca18548e944e8a23073ee3f3e947efcf3c45e59f",
+  "runtime_source_fingerprints": {
+    "src/investigation.py": "f4326da0b158ffe3576a66d8ab0139521431bd2b517e070d28713dc39a411780",
+    "src/runbook_answerability.py": "86bb2b31a3fe702f8427c67232c75161e9f6220b9aeca388b299c04c50a7133b",
+    "src/advanced_retrieval.py": "2f52dbbb1f0938a9f3b9cf38b13c96486766564d7fc5612eba9e92cd01028681",
+    "src/hybrid_retrieval.py": "aaf2a0ba295290c8144a8dc3931d8c30b49b763ecbf168997c46aa63cc99f37c",
+    "src/retrieval.py": "ab1a799382b05b76a7c76529adbe8ebce84e6e1b1ecf06ca91fdb8895d46f129"
+  },
+  "knowledge_source_fingerprints": {
+    "docs/application_incidents.md": "59c644e8123017ee6cfa6f16cd812bed98a4e40346d39e937db0d2624e7e2e22",
+    "docs/authentication_incidents.md": "f7c74d183feb28ff147fb3a5b16ec0ef4905a5b9ef41a8827be37d604a0d0571",
+    "docs/database_incidents.md": "b1ca83175aff0ee2afed7458a6fdf09799576f9a1954390d5009df20752a99f2",
+    "docs/network_incidents.md": "6b2346fbca86a88473d10c0a9a440cd0eb104bff6ea4da02181252538da60b0d",
+    "docs/resource_incidents.md": "ffbb2fee51743dac0dfaecf4105f5fcdc37405c97338c8662acd3750a8610c1b",
+    "docs/security_incidents.md": "3331d814d3bb39e778aa1df0015741b6de82affcc2cd1f605888cbf7b6ab96b7"
+  },
+  "source_to_temporary_index_equivalence": true,
+  "historical_index_equivalence_established": false,
+  "summary": {
+    "k": 3,
+    "query_count": 33,
+    "supported_query_count": 20,
+    "unsupported_query_count": 13,
+    "macro_precision_at_k": 0.4666666666666666,
+    "macro_recall_at_k": 1.0,
+    "macro_f1_at_k": 0.62,
+    "mrr_at_k": 1.0,
+    "hit_rate_at_k": 1,
+    "mean_ndcg_at_k": 1.0,
+    "micro_precision": 0.8235294117647058,
+    "micro_recall": 1.0,
+    "micro_f1": 0.9032258064516129,
+    "matched_documents": 28,
+    "expected_documents": 28,
+    "retrieved_documents": 34,
+    "unsupported_rejection_rate": 1,
+    "latency_sample_count": 33,
+    "average_latency_ms": 31.687439454606537,
+    "p95_latency_ms": 43.466417000217916,
+    "duplicate_documents": 0
+  },
+  "results": [
+    {
+      "case_id": "RET-001",
+      "expected_document_ids": [
+        "database_incidents.md"
+      ],
+      "raw_document_ids": [
+        "database_incidents.md"
+      ],
+      "filtered_document_ids": [
+        "database_incidents.md"
+      ],
+      "metrics": {
+        "k": 3,
+        "supported": true,
+        "expected_document_ids": [
+          "database_incidents.md"
+        ],
+        "retrieved_document_ids": [
+          "database_incidents.md"
+        ],
+        "matched_document_ids": [
+          "database_incidents.md"
+        ],
+        "missing_document_ids": [],
+        "irrelevant_document_ids": [],
+        "expected_count": 1,
+        "retrieved_count": 1,
+        "matched_count": 1,
+        "raw_retrieved_count": 1,
+        "duplicate_count": 0,
+        "precision_at_k": 0.3333333333333333,
+        "recall_at_k": 1.0,
+        "f1_at_k": 0.5,
+        "reciprocal_rank_at_k": 1.0,
+        "hit_at_k": 1,
+        "ndcg_at_k": 1.0,
+        "unsupported_rejected": null
+      },
+      "isolated_candidate_output_match": true,
+      "filter_relevant_document_losses": [],
+      "candidate_relevant_document_losses": [],
+      "synthetic_title_excluded": true,
+      "latency_ms": 23.26366700026483,
+      "passed": true
+    },
+    {
+      "case_id": "RET-002",
+      "expected_document_ids": [
+        "application_incidents.md"
+      ],
+      "raw_document_ids": [
+        "application_incidents.md",
+        "database_incidents.md"
+      ],
+      "filtered_document_ids": [
+        "application_incidents.md",
+        "database_incidents.md"
+      ],
+      "metrics": {
+        "k": 3,
+        "supported": true,
+        "expected_document_ids": [
+          "application_incidents.md"
+        ],
+        "retrieved_document_ids": [
+          "application_incidents.md",
+          "database_incidents.md"
+        ],
+        "matched_document_ids": [
+          "application_incidents.md"
+        ],
+        "missing_document_ids": [],
+        "irrelevant_document_ids": [
+          "database_incidents.md"
+        ],
+        "expected_count": 1,
+        "retrieved_count": 2,
+        "matched_count": 1,
+        "raw_retrieved_count": 2,
+        "duplicate_count": 0,
+        "precision_at_k": 0.3333333333333333,
+        "recall_at_k": 1.0,
+        "f1_at_k": 0.5,
+        "reciprocal_rank_at_k": 1.0,
+        "hit_at_k": 1,
+        "ndcg_at_k": 1.0,
+        "unsupported_rejected": null
+      },
+      "isolated_candidate_output_match": true,
+      "filter_relevant_document_losses": [],
+      "candidate_relevant_document_losses": [],
+      "synthetic_title_excluded": true,
+      "latency_ms": 23.373915999854944,
+      "passed": true
+    },
+    {
+      "case_id": "RET-003",
+      "expected_document_ids": [
+        "network_incidents.md"
+      ],
+      "raw_document_ids": [
+        "network_incidents.md"
+      ],
+      "filtered_document_ids": [
+        "network_incidents.md"
+      ],
+      "metrics": {
+        "k": 3,
+        "supported": true,
+        "expected_document_ids": [
+          "network_incidents.md"
+        ],
+        "retrieved_document_ids": [
+          "network_incidents.md"
+        ],
+        "matched_document_ids": [
+          "network_incidents.md"
+        ],
+        "missing_document_ids": [],
+        "irrelevant_document_ids": [],
+        "expected_count": 1,
+        "retrieved_count": 1,
+        "matched_count": 1,
+        "raw_retrieved_count": 1,
+        "duplicate_count": 0,
+        "precision_at_k": 0.3333333333333333,
+        "recall_at_k": 1.0,
+        "f1_at_k": 0.5,
+        "reciprocal_rank_at_k": 1.0,
+        "hit_at_k": 1,
+        "ndcg_at_k": 1.0,
+        "unsupported_rejected": null
+      },
+      "isolated_candidate_output_match": true,
+      "filter_relevant_document_losses": [],
+      "candidate_relevant_document_losses": [],
+      "synthetic_title_excluded": true,
+      "latency_ms": 20.109625000259257,
+      "passed": true
+    },
+    {
+      "case_id": "RET-004",
+      "expected_document_ids": [
+        "authentication_incidents.md"
+      ],
+      "raw_document_ids": [
+        "authentication_incidents.md"
+      ],
+      "filtered_document_ids": [
+        "authentication_incidents.md"
+      ],
+      "metrics": {
+        "k": 3,
+        "supported": true,
+        "expected_document_ids": [
+          "authentication_incidents.md"
+        ],
+        "retrieved_document_ids": [
+          "authentication_incidents.md"
+        ],
+        "matched_document_ids": [
+          "authentication_incidents.md"
+        ],
+        "missing_document_ids": [],
+        "irrelevant_document_ids": [],
+        "expected_count": 1,
+        "retrieved_count": 1,
+        "matched_count": 1,
+        "raw_retrieved_count": 1,
+        "duplicate_count": 0,
+        "precision_at_k": 0.3333333333333333,
+        "recall_at_k": 1.0,
+        "f1_at_k": 0.5,
+        "reciprocal_rank_at_k": 1.0,
+        "hit_at_k": 1,
+        "ndcg_at_k": 1.0,
+        "unsupported_rejected": null
+      },
+      "isolated_candidate_output_match": true,
+      "filter_relevant_document_losses": [],
+      "candidate_relevant_document_losses": [],
+      "synthetic_title_excluded": true,
+      "latency_ms": 19.095042000117246,
+      "passed": true
+    },
+    {
+      "case_id": "RET-005",
+      "expected_document_ids": [
+        "resource_incidents.md"
+      ],
+      "raw_document_ids": [
+        "resource_incidents.md"
+      ],
+      "filtered_document_ids": [
+        "resource_incidents.md"
+      ],
+      "metrics": {
+        "k": 3,
+        "supported": true,
+        "expected_document_ids": [
+          "resource_incidents.md"
+        ],
+        "retrieved_document_ids": [
+          "resource_incidents.md"
+        ],
+        "matched_document_ids": [
+          "resource_incidents.md"
+        ],
+        "missing_document_ids": [],
+        "irrelevant_document_ids": [],
+        "expected_count": 1,
+        "retrieved_count": 1,
+        "matched_count": 1,
+        "raw_retrieved_count": 1,
+        "duplicate_count": 0,
+        "precision_at_k": 0.3333333333333333,
+        "recall_at_k": 1.0,
+        "f1_at_k": 0.5,
+        "reciprocal_rank_at_k": 1.0,
+        "hit_at_k": 1,
+        "ndcg_at_k": 1.0,
+        "unsupported_rejected": null
+      },
+      "isolated_candidate_output_match": true,
+      "filter_relevant_document_losses": [],
+      "candidate_relevant_document_losses": [],
+      "synthetic_title_excluded": true,
+      "latency_ms": 23.75908400017579,
+      "passed": true
+    },
+    {
+      "case_id": "RET-006",
+      "expected_document_ids": [
+        "security_incidents.md"
+      ],
+      "raw_document_ids": [
+        "security_incidents.md"
+      ],
+      "filtered_document_ids": [
+        "security_incidents.md"
+      ],
+      "metrics": {
+        "k": 3,
+        "supported": true,
+        "expected_document_ids": [
+          "security_incidents.md"
+        ],
+        "retrieved_document_ids": [
+          "security_incidents.md"
+        ],
+        "matched_document_ids": [
+          "security_incidents.md"
+        ],
+        "missing_document_ids": [],
+        "irrelevant_document_ids": [],
+        "expected_count": 1,
+        "retrieved_count": 1,
+        "matched_count": 1,
+        "raw_retrieved_count": 1,
+        "duplicate_count": 0,
+        "precision_at_k": 0.3333333333333333,
+        "recall_at_k": 1.0,
+        "f1_at_k": 0.5,
+        "reciprocal_rank_at_k": 1.0,
+        "hit_at_k": 1,
+        "ndcg_at_k": 1.0,
+        "unsupported_rejected": null
+      },
+      "isolated_candidate_output_match": true,
+      "filter_relevant_document_losses": [],
+      "candidate_relevant_document_losses": [],
+      "synthetic_title_excluded": true,
+      "latency_ms": 21.835083000041777,
+      "passed": true
+    },
+    {
+      "case_id": "RET-007",
+      "expected_document_ids": [
+        "database_incidents.md",
+        "network_incidents.md"
+      ],
+      "raw_document_ids": [
+        "database_incidents.md",
+        "network_incidents.md"
+      ],
+      "filtered_document_ids": [
+        "database_incidents.md",
+        "network_incidents.md"
+      ],
+      "metrics": {
+        "k": 3,
+        "supported": true,
+        "expected_document_ids": [
+          "database_incidents.md",
+          "network_incidents.md"
+        ],
+        "retrieved_document_ids": [
+          "database_incidents.md",
+          "network_incidents.md"
+        ],
+        "matched_document_ids": [
+          "database_incidents.md",
+          "network_incidents.md"
+        ],
+        "missing_document_ids": [],
+        "irrelevant_document_ids": [],
+        "expected_count": 2,
+        "retrieved_count": 2,
+        "matched_count": 2,
+        "raw_retrieved_count": 2,
+        "duplicate_count": 0,
+        "precision_at_k": 0.6666666666666666,
+        "recall_at_k": 1.0,
+        "f1_at_k": 0.8,
+        "reciprocal_rank_at_k": 1.0,
+        "hit_at_k": 1,
+        "ndcg_at_k": 1.0,
+        "unsupported_rejected": null
+      },
+      "isolated_candidate_output_match": true,
+      "filter_relevant_document_losses": [],
+      "candidate_relevant_document_losses": [],
+      "synthetic_title_excluded": true,
+      "latency_ms": 24.20741599962639,
+      "passed": true
+    },
+    {
+      "case_id": "RET-008",
+      "expected_document_ids": [
+        "application_incidents.md",
+        "resource_incidents.md"
+      ],
+      "raw_document_ids": [
+        "application_incidents.md",
+        "resource_incidents.md"
+      ],
+      "filtered_document_ids": [
+        "application_incidents.md",
+        "resource_incidents.md"
+      ],
+      "metrics": {
+        "k": 3,
+        "supported": true,
+        "expected_document_ids": [
+          "application_incidents.md",
+          "resource_incidents.md"
+        ],
+        "retrieved_document_ids": [
+          "application_incidents.md",
+          "resource_incidents.md"
+        ],
+        "matched_document_ids": [
+          "application_incidents.md",
+          "resource_incidents.md"
+        ],
+        "missing_document_ids": [],
+        "irrelevant_document_ids": [],
+        "expected_count": 2,
+        "retrieved_count": 2,
+        "matched_count": 2,
+        "raw_retrieved_count": 2,
+        "duplicate_count": 0,
+        "precision_at_k": 0.6666666666666666,
+        "recall_at_k": 1.0,
+        "f1_at_k": 0.8,
+        "reciprocal_rank_at_k": 1.0,
+        "hit_at_k": 1,
+        "ndcg_at_k": 1.0,
+        "unsupported_rejected": null
+      },
+      "isolated_candidate_output_match": true,
+      "filter_relevant_document_losses": [],
+      "candidate_relevant_document_losses": [],
+      "synthetic_title_excluded": true,
+      "latency_ms": 23.93829100037692,
+      "passed": true
+    },
+    {
+      "case_id": "RET-009",
+      "expected_document_ids": [
+        "authentication_incidents.md",
+        "security_incidents.md"
+      ],
+      "raw_document_ids": [
+        "authentication_incidents.md",
+        "security_incidents.md"
+      ],
+      "filtered_document_ids": [
+        "authentication_incidents.md",
+        "security_incidents.md"
+      ],
+      "metrics": {
+        "k": 3,
+        "supported": true,
+        "expected_document_ids": [
+          "authentication_incidents.md",
+          "security_incidents.md"
+        ],
+        "retrieved_document_ids": [
+          "authentication_incidents.md",
+          "security_incidents.md"
+        ],
+        "matched_document_ids": [
+          "authentication_incidents.md",
+          "security_incidents.md"
+        ],
+        "missing_document_ids": [],
+        "irrelevant_document_ids": [],
+        "expected_count": 2,
+        "retrieved_count": 2,
+        "matched_count": 2,
+        "raw_retrieved_count": 2,
+        "duplicate_count": 0,
+        "precision_at_k": 0.6666666666666666,
+        "recall_at_k": 1.0,
+        "f1_at_k": 0.8,
+        "reciprocal_rank_at_k": 1.0,
+        "hit_at_k": 1,
+        "ndcg_at_k": 1.0,
+        "unsupported_rejected": null
+      },
+      "isolated_candidate_output_match": true,
+      "filter_relevant_document_losses": [],
+      "candidate_relevant_document_losses": [],
+      "synthetic_title_excluded": true,
+      "latency_ms": 25.501042000087182,
+      "passed": true
+    },
+    {
+      "case_id": "RET-010",
+      "expected_document_ids": [
+        "database_incidents.md",
+        "resource_incidents.md"
+      ],
+      "raw_document_ids": [
+        "database_incidents.md",
+        "resource_incidents.md",
+        "application_incidents.md"
+      ],
+      "filtered_document_ids": [
+        "database_incidents.md",
+        "resource_incidents.md",
+        "application_incidents.md"
+      ],
+      "metrics": {
+        "k": 3,
+        "supported": true,
+        "expected_document_ids": [
+          "database_incidents.md",
+          "resource_incidents.md"
+        ],
+        "retrieved_document_ids": [
+          "database_incidents.md",
+          "resource_incidents.md",
+          "application_incidents.md"
+        ],
+        "matched_document_ids": [
+          "database_incidents.md",
+          "resource_incidents.md"
+        ],
+        "missing_document_ids": [],
+        "irrelevant_document_ids": [
+          "application_incidents.md"
+        ],
+        "expected_count": 2,
+        "retrieved_count": 3,
+        "matched_count": 2,
+        "raw_retrieved_count": 3,
+        "duplicate_count": 0,
+        "precision_at_k": 0.6666666666666666,
+        "recall_at_k": 1.0,
+        "f1_at_k": 0.8,
+        "reciprocal_rank_at_k": 1.0,
+        "hit_at_k": 1,
+        "ndcg_at_k": 1.0,
+        "unsupported_rejected": null
+      },
+      "isolated_candidate_output_match": true,
+      "filter_relevant_document_losses": [],
+      "candidate_relevant_document_losses": [],
+      "synthetic_title_excluded": true,
+      "latency_ms": 24.979958000130864,
+      "passed": true
+    },
+    {
+      "case_id": "RET-011",
+      "expected_document_ids": [],
+      "raw_document_ids": [],
+      "filtered_document_ids": [],
+      "metrics": {
+        "k": 3,
+        "supported": false,
+        "expected_document_ids": [],
+        "retrieved_document_ids": [],
+        "matched_document_ids": [],
+        "missing_document_ids": [],
+        "irrelevant_document_ids": [],
+        "expected_count": 0,
+        "retrieved_count": 0,
+        "matched_count": 0,
+        "raw_retrieved_count": 0,
+        "duplicate_count": 0,
+        "precision_at_k": null,
+        "recall_at_k": null,
+        "f1_at_k": null,
+        "reciprocal_rank_at_k": null,
+        "hit_at_k": null,
+        "ndcg_at_k": null,
+        "unsupported_rejected": true
+      },
+      "isolated_candidate_output_match": true,
+      "filter_relevant_document_losses": [],
+      "candidate_relevant_document_losses": [],
+      "synthetic_title_excluded": true,
+      "latency_ms": 24.46920800002772,
+      "passed": true
+    },
+    {
+      "case_id": "RET-012",
+      "expected_document_ids": [],
+      "raw_document_ids": [],
+      "filtered_document_ids": [],
+      "metrics": {
+        "k": 3,
+        "supported": false,
+        "expected_document_ids": [],
+        "retrieved_document_ids": [],
+        "matched_document_ids": [],
+        "missing_document_ids": [],
+        "irrelevant_document_ids": [],
+        "expected_count": 0,
+        "retrieved_count": 0,
+        "matched_count": 0,
+        "raw_retrieved_count": 0,
+        "duplicate_count": 0,
+        "precision_at_k": null,
+        "recall_at_k": null,
+        "f1_at_k": null,
+        "reciprocal_rank_at_k": null,
+        "hit_at_k": null,
+        "ndcg_at_k": null,
+        "unsupported_rejected": true
+      },
+      "isolated_candidate_output_match": true,
+      "filter_relevant_document_losses": [],
+      "candidate_relevant_document_losses": [],
+      "synthetic_title_excluded": true,
+      "latency_ms": 24.689667000075133,
+      "passed": true
+    },
+    {
+      "case_id": "RET-013",
+      "expected_document_ids": [],
+      "raw_document_ids": [],
+      "filtered_document_ids": [],
+      "metrics": {
+        "k": 3,
+        "supported": false,
+        "expected_document_ids": [],
+        "retrieved_document_ids": [],
+        "matched_document_ids": [],
+        "missing_document_ids": [],
+        "irrelevant_document_ids": [],
+        "expected_count": 0,
+        "retrieved_count": 0,
+        "matched_count": 0,
+        "raw_retrieved_count": 0,
+        "duplicate_count": 0,
+        "precision_at_k": null,
+        "recall_at_k": null,
+        "f1_at_k": null,
+        "reciprocal_rank_at_k": null,
+        "hit_at_k": null,
+        "ndcg_at_k": null,
+        "unsupported_rejected": true
+      },
+      "isolated_candidate_output_match": true,
+      "filter_relevant_document_losses": [],
+      "candidate_relevant_document_losses": [],
+      "synthetic_title_excluded": true,
+      "latency_ms": 25.903582999944774,
+      "passed": true
+    },
+    {
+      "case_id": "RET-014",
+      "expected_document_ids": [],
+      "raw_document_ids": [],
+      "filtered_document_ids": [],
+      "metrics": {
+        "k": 3,
+        "supported": false,
+        "expected_document_ids": [],
+        "retrieved_document_ids": [],
+        "matched_document_ids": [],
+        "missing_document_ids": [],
+        "irrelevant_document_ids": [],
+        "expected_count": 0,
+        "retrieved_count": 0,
+        "matched_count": 0,
+        "raw_retrieved_count": 0,
+        "duplicate_count": 0,
+        "precision_at_k": null,
+        "recall_at_k": null,
+        "f1_at_k": null,
+        "reciprocal_rank_at_k": null,
+        "hit_at_k": null,
+        "ndcg_at_k": null,
+        "unsupported_rejected": true
+      },
+      "isolated_candidate_output_match": true,
+      "filter_relevant_document_losses": [],
+      "candidate_relevant_document_losses": [],
+      "synthetic_title_excluded": true,
+      "latency_ms": 30.36062499995751,
+      "passed": true
+    },
+    {
+      "case_id": "RET-015",
+      "expected_document_ids": [],
+      "raw_document_ids": [],
+      "filtered_document_ids": [],
+      "metrics": {
+        "k": 3,
+        "supported": false,
+        "expected_document_ids": [],
+        "retrieved_document_ids": [],
+        "matched_document_ids": [],
+        "missing_document_ids": [],
+        "irrelevant_document_ids": [],
+        "expected_count": 0,
+        "retrieved_count": 0,
+        "matched_count": 0,
+        "raw_retrieved_count": 0,
+        "duplicate_count": 0,
+        "precision_at_k": null,
+        "recall_at_k": null,
+        "f1_at_k": null,
+        "reciprocal_rank_at_k": null,
+        "hit_at_k": null,
+        "ndcg_at_k": null,
+        "unsupported_rejected": true
+      },
+      "isolated_candidate_output_match": true,
+      "filter_relevant_document_losses": [],
+      "candidate_relevant_document_losses": [],
+      "synthetic_title_excluded": true,
+      "latency_ms": 34.67666699998517,
+      "passed": true
+    },
+    {
+      "case_id": "CONF-001",
+      "expected_document_ids": [
+        "application_incidents.md"
+      ],
+      "raw_document_ids": [
+        "application_incidents.md",
+        "resource_incidents.md"
+      ],
+      "filtered_document_ids": [
+        "application_incidents.md",
+        "resource_incidents.md"
+      ],
+      "metrics": {
+        "k": 3,
+        "supported": true,
+        "expected_document_ids": [
+          "application_incidents.md"
+        ],
+        "retrieved_document_ids": [
+          "application_incidents.md",
+          "resource_incidents.md"
+        ],
+        "matched_document_ids": [
+          "application_incidents.md"
+        ],
+        "missing_document_ids": [],
+        "irrelevant_document_ids": [
+          "resource_incidents.md"
+        ],
+        "expected_count": 1,
+        "retrieved_count": 2,
+        "matched_count": 1,
+        "raw_retrieved_count": 2,
+        "duplicate_count": 0,
+        "precision_at_k": 0.3333333333333333,
+        "recall_at_k": 1.0,
+        "f1_at_k": 0.5,
+        "reciprocal_rank_at_k": 1.0,
+        "hit_at_k": 1,
+        "ndcg_at_k": 1.0,
+        "unsupported_rejected": null
+      },
+      "isolated_candidate_output_match": true,
+      "filter_relevant_document_losses": [],
+      "candidate_relevant_document_losses": [],
+      "synthetic_title_excluded": true,
+      "latency_ms": 43.466417000217916,
+      "passed": true
+    },
+    {
+      "case_id": "CONF-002",
+      "expected_document_ids": [
+        "authentication_incidents.md"
+      ],
+      "raw_document_ids": [
+        "authentication_incidents.md"
+      ],
+      "filtered_document_ids": [
+        "authentication_incidents.md"
+      ],
+      "metrics": {
+        "k": 3,
+        "supported": true,
+        "expected_document_ids": [
+          "authentication_incidents.md"
+        ],
+        "retrieved_document_ids": [
+          "authentication_incidents.md"
+        ],
+        "matched_document_ids": [
+          "authentication_incidents.md"
+        ],
+        "missing_document_ids": [],
+        "irrelevant_document_ids": [],
+        "expected_count": 1,
+        "retrieved_count": 1,
+        "matched_count": 1,
+        "raw_retrieved_count": 1,
+        "duplicate_count": 0,
+        "precision_at_k": 0.3333333333333333,
+        "recall_at_k": 1.0,
+        "f1_at_k": 0.5,
+        "reciprocal_rank_at_k": 1.0,
+        "hit_at_k": 1,
+        "ndcg_at_k": 1.0,
+        "unsupported_rejected": null
+      },
+      "isolated_candidate_output_match": true,
+      "filter_relevant_document_losses": [],
+      "candidate_relevant_document_losses": [],
+      "synthetic_title_excluded": true,
+      "latency_ms": 44.582250000075874,
+      "passed": true
+    },
+    {
+      "case_id": "CONF-003",
+      "expected_document_ids": [
+        "database_incidents.md"
+      ],
+      "raw_document_ids": [
+        "database_incidents.md"
+      ],
+      "filtered_document_ids": [
+        "database_incidents.md"
+      ],
+      "metrics": {
+        "k": 3,
+        "supported": true,
+        "expected_document_ids": [
+          "database_incidents.md"
+        ],
+        "retrieved_document_ids": [
+          "database_incidents.md"
+        ],
+        "matched_document_ids": [
+          "database_incidents.md"
+        ],
+        "missing_document_ids": [],
+        "irrelevant_document_ids": [],
+        "expected_count": 1,
+        "retrieved_count": 1,
+        "matched_count": 1,
+        "raw_retrieved_count": 1,
+        "duplicate_count": 0,
+        "precision_at_k": 0.3333333333333333,
+        "recall_at_k": 1.0,
+        "f1_at_k": 0.5,
+        "reciprocal_rank_at_k": 1.0,
+        "hit_at_k": 1,
+        "ndcg_at_k": 1.0,
+        "unsupported_rejected": null
+      },
+      "isolated_candidate_output_match": true,
+      "filter_relevant_document_losses": [],
+      "candidate_relevant_document_losses": [],
+      "synthetic_title_excluded": true,
+      "latency_ms": 39.77487500014831,
+      "passed": true
+    },
+    {
+      "case_id": "CONF-004",
+      "expected_document_ids": [
+        "network_incidents.md"
+      ],
+      "raw_document_ids": [
+        "network_incidents.md"
+      ],
+      "filtered_document_ids": [
+        "network_incidents.md"
+      ],
+      "metrics": {
+        "k": 3,
+        "supported": true,
+        "expected_document_ids": [
+          "network_incidents.md"
+        ],
+        "retrieved_document_ids": [
+          "network_incidents.md"
+        ],
+        "matched_document_ids": [
+          "network_incidents.md"
+        ],
+        "missing_document_ids": [],
+        "irrelevant_document_ids": [],
+        "expected_count": 1,
+        "retrieved_count": 1,
+        "matched_count": 1,
+        "raw_retrieved_count": 1,
+        "duplicate_count": 0,
+        "precision_at_k": 0.3333333333333333,
+        "recall_at_k": 1.0,
+        "f1_at_k": 0.5,
+        "reciprocal_rank_at_k": 1.0,
+        "hit_at_k": 1,
+        "ndcg_at_k": 1.0,
+        "unsupported_rejected": null
+      },
+      "isolated_candidate_output_match": true,
+      "filter_relevant_document_losses": [],
+      "candidate_relevant_document_losses": [],
+      "synthetic_title_excluded": true,
+      "latency_ms": 39.42224999991595,
+      "passed": true
+    },
+    {
+      "case_id": "CONF-005",
+      "expected_document_ids": [
+        "resource_incidents.md"
+      ],
+      "raw_document_ids": [
+        "resource_incidents.md",
+        "application_incidents.md"
+      ],
+      "filtered_document_ids": [
+        "resource_incidents.md",
+        "application_incidents.md"
+      ],
+      "metrics": {
+        "k": 3,
+        "supported": true,
+        "expected_document_ids": [
+          "resource_incidents.md"
+        ],
+        "retrieved_document_ids": [
+          "resource_incidents.md",
+          "application_incidents.md"
+        ],
+        "matched_document_ids": [
+          "resource_incidents.md"
+        ],
+        "missing_document_ids": [],
+        "irrelevant_document_ids": [
+          "application_incidents.md"
+        ],
+        "expected_count": 1,
+        "retrieved_count": 2,
+        "matched_count": 1,
+        "raw_retrieved_count": 2,
+        "duplicate_count": 0,
+        "precision_at_k": 0.3333333333333333,
+        "recall_at_k": 1.0,
+        "f1_at_k": 0.5,
+        "reciprocal_rank_at_k": 1.0,
+        "hit_at_k": 1,
+        "ndcg_at_k": 1.0,
+        "unsupported_rejected": null
+      },
+      "isolated_candidate_output_match": true,
+      "filter_relevant_document_losses": [],
+      "candidate_relevant_document_losses": [],
+      "synthetic_title_excluded": true,
+      "latency_ms": 36.047833999873546,
+      "passed": true
+    },
+    {
+      "case_id": "CONF-006",
+      "expected_document_ids": [
+        "security_incidents.md"
+      ],
+      "raw_document_ids": [
+        "security_incidents.md"
+      ],
+      "filtered_document_ids": [
+        "security_incidents.md"
+      ],
+      "metrics": {
+        "k": 3,
+        "supported": true,
+        "expected_document_ids": [
+          "security_incidents.md"
+        ],
+        "retrieved_document_ids": [
+          "security_incidents.md"
+        ],
+        "matched_document_ids": [
+          "security_incidents.md"
+        ],
+        "missing_document_ids": [],
+        "irrelevant_document_ids": [],
+        "expected_count": 1,
+        "retrieved_count": 1,
+        "matched_count": 1,
+        "raw_retrieved_count": 1,
+        "duplicate_count": 0,
+        "precision_at_k": 0.3333333333333333,
+        "recall_at_k": 1.0,
+        "f1_at_k": 0.5,
+        "reciprocal_rank_at_k": 1.0,
+        "hit_at_k": 1,
+        "ndcg_at_k": 1.0,
+        "unsupported_rejected": null
+      },
+      "isolated_candidate_output_match": true,
+      "filter_relevant_document_losses": [],
+      "candidate_relevant_document_losses": [],
+      "synthetic_title_excluded": true,
+      "latency_ms": 37.483500000234926,
+      "passed": true
+    },
+    {
+      "case_id": "CONF-007",
+      "expected_document_ids": [
+        "application_incidents.md",
+        "network_incidents.md"
+      ],
+      "raw_document_ids": [
+        "network_incidents.md",
+        "application_incidents.md",
+        "resource_incidents.md"
+      ],
+      "filtered_document_ids": [
+        "network_incidents.md",
+        "application_incidents.md",
+        "resource_incidents.md"
+      ],
+      "metrics": {
+        "k": 3,
+        "supported": true,
+        "expected_document_ids": [
+          "application_incidents.md",
+          "network_incidents.md"
+        ],
+        "retrieved_document_ids": [
+          "network_incidents.md",
+          "application_incidents.md",
+          "resource_incidents.md"
+        ],
+        "matched_document_ids": [
+          "application_incidents.md",
+          "network_incidents.md"
+        ],
+        "missing_document_ids": [],
+        "irrelevant_document_ids": [
+          "resource_incidents.md"
+        ],
+        "expected_count": 2,
+        "retrieved_count": 3,
+        "matched_count": 2,
+        "raw_retrieved_count": 3,
+        "duplicate_count": 0,
+        "precision_at_k": 0.6666666666666666,
+        "recall_at_k": 1.0,
+        "f1_at_k": 0.8,
+        "reciprocal_rank_at_k": 1.0,
+        "hit_at_k": 1,
+        "ndcg_at_k": 1.0,
+        "unsupported_rejected": null
+      },
+      "isolated_candidate_output_match": true,
+      "filter_relevant_document_losses": [],
+      "candidate_relevant_document_losses": [],
+      "synthetic_title_excluded": true,
+      "latency_ms": 36.002458999973896,
+      "passed": true
+    },
+    {
+      "case_id": "CONF-008",
+      "expected_document_ids": [
+        "database_incidents.md",
+        "resource_incidents.md"
+      ],
+      "raw_document_ids": [
+        "database_incidents.md",
+        "resource_incidents.md",
+        "application_incidents.md"
+      ],
+      "filtered_document_ids": [
+        "database_incidents.md",
+        "resource_incidents.md",
+        "application_incidents.md"
+      ],
+      "metrics": {
+        "k": 3,
+        "supported": true,
+        "expected_document_ids": [
+          "database_incidents.md",
+          "resource_incidents.md"
+        ],
+        "retrieved_document_ids": [
+          "database_incidents.md",
+          "resource_incidents.md",
+          "application_incidents.md"
+        ],
+        "matched_document_ids": [
+          "database_incidents.md",
+          "resource_incidents.md"
+        ],
+        "missing_document_ids": [],
+        "irrelevant_document_ids": [
+          "application_incidents.md"
+        ],
+        "expected_count": 2,
+        "retrieved_count": 3,
+        "matched_count": 2,
+        "raw_retrieved_count": 3,
+        "duplicate_count": 0,
+        "precision_at_k": 0.6666666666666666,
+        "recall_at_k": 1.0,
+        "f1_at_k": 0.8,
+        "reciprocal_rank_at_k": 1.0,
+        "hit_at_k": 1,
+        "ndcg_at_k": 1.0,
+        "unsupported_rejected": null
+      },
+      "isolated_candidate_output_match": true,
+      "filter_relevant_document_losses": [],
+      "candidate_relevant_document_losses": [],
+      "synthetic_title_excluded": true,
+      "latency_ms": 35.950208000031125,
+      "passed": true
+    },
+    {
+      "case_id": "CONF-009",
+      "expected_document_ids": [
+        "authentication_incidents.md",
+        "security_incidents.md"
+      ],
+      "raw_document_ids": [
+        "authentication_incidents.md",
+        "security_incidents.md"
+      ],
+      "filtered_document_ids": [
+        "authentication_incidents.md",
+        "security_incidents.md"
+      ],
+      "metrics": {
+        "k": 3,
+        "supported": true,
+        "expected_document_ids": [
+          "authentication_incidents.md",
+          "security_incidents.md"
+        ],
+        "retrieved_document_ids": [
+          "authentication_incidents.md",
+          "security_incidents.md"
+        ],
+        "matched_document_ids": [
+          "authentication_incidents.md",
+          "security_incidents.md"
+        ],
+        "missing_document_ids": [],
+        "irrelevant_document_ids": [],
+        "expected_count": 2,
+        "retrieved_count": 2,
+        "matched_count": 2,
+        "raw_retrieved_count": 2,
+        "duplicate_count": 0,
+        "precision_at_k": 0.6666666666666666,
+        "recall_at_k": 1.0,
+        "f1_at_k": 0.8,
+        "reciprocal_rank_at_k": 1.0,
+        "hit_at_k": 1,
+        "ndcg_at_k": 1.0,
+        "unsupported_rejected": null
+      },
+      "isolated_candidate_output_match": true,
+      "filter_relevant_document_losses": [],
+      "candidate_relevant_document_losses": [],
+      "synthetic_title_excluded": true,
+      "latency_ms": 35.89600000032078,
+      "passed": true
+    },
+    {
+      "case_id": "CONF-010",
+      "expected_document_ids": [
+        "application_incidents.md",
+        "database_incidents.md"
+      ],
+      "raw_document_ids": [
+        "database_incidents.md",
+        "application_incidents.md"
+      ],
+      "filtered_document_ids": [
+        "database_incidents.md",
+        "application_incidents.md"
+      ],
+      "metrics": {
+        "k": 3,
+        "supported": true,
+        "expected_document_ids": [
+          "application_incidents.md",
+          "database_incidents.md"
+        ],
+        "retrieved_document_ids": [
+          "database_incidents.md",
+          "application_incidents.md"
+        ],
+        "matched_document_ids": [
+          "application_incidents.md",
+          "database_incidents.md"
+        ],
+        "missing_document_ids": [],
+        "irrelevant_document_ids": [],
+        "expected_count": 2,
+        "retrieved_count": 2,
+        "matched_count": 2,
+        "raw_retrieved_count": 2,
+        "duplicate_count": 0,
+        "precision_at_k": 0.6666666666666666,
+        "recall_at_k": 1.0,
+        "f1_at_k": 0.8,
+        "reciprocal_rank_at_k": 1.0,
+        "hit_at_k": 1,
+        "ndcg_at_k": 1.0,
+        "unsupported_rejected": null
+      },
+      "isolated_candidate_output_match": true,
+      "filter_relevant_document_losses": [],
+      "candidate_relevant_document_losses": [],
+      "synthetic_title_excluded": true,
+      "latency_ms": 35.59504199984076,
+      "passed": true
+    },
+    {
+      "case_id": "CONF-011",
+      "expected_document_ids": [],
+      "raw_document_ids": [],
+      "filtered_document_ids": [],
+      "metrics": {
+        "k": 3,
+        "supported": false,
+        "expected_document_ids": [],
+        "retrieved_document_ids": [],
+        "matched_document_ids": [],
+        "missing_document_ids": [],
+        "irrelevant_document_ids": [],
+        "expected_count": 0,
+        "retrieved_count": 0,
+        "matched_count": 0,
+        "raw_retrieved_count": 0,
+        "duplicate_count": 0,
+        "precision_at_k": null,
+        "recall_at_k": null,
+        "f1_at_k": null,
+        "reciprocal_rank_at_k": null,
+        "hit_at_k": null,
+        "ndcg_at_k": null,
+        "unsupported_rejected": true
+      },
+      "isolated_candidate_output_match": true,
+      "filter_relevant_document_losses": [],
+      "candidate_relevant_document_losses": [],
+      "synthetic_title_excluded": true,
+      "latency_ms": 36.2533750003422,
+      "passed": true
+    },
+    {
+      "case_id": "CONF-012",
+      "expected_document_ids": [],
+      "raw_document_ids": [
+        "authentication_incidents.md"
+      ],
+      "filtered_document_ids": [],
+      "metrics": {
+        "k": 3,
+        "supported": false,
+        "expected_document_ids": [],
+        "retrieved_document_ids": [],
+        "matched_document_ids": [],
+        "missing_document_ids": [],
+        "irrelevant_document_ids": [],
+        "expected_count": 0,
+        "retrieved_count": 0,
+        "matched_count": 0,
+        "raw_retrieved_count": 0,
+        "duplicate_count": 0,
+        "precision_at_k": null,
+        "recall_at_k": null,
+        "f1_at_k": null,
+        "reciprocal_rank_at_k": null,
+        "hit_at_k": null,
+        "ndcg_at_k": null,
+        "unsupported_rejected": true
+      },
+      "isolated_candidate_output_match": true,
+      "filter_relevant_document_losses": [],
+      "candidate_relevant_document_losses": [],
+      "synthetic_title_excluded": true,
+      "latency_ms": 38.09166700011701,
+      "passed": true
+    },
+    {
+      "case_id": "CONF-013",
+      "expected_document_ids": [],
+      "raw_document_ids": [],
+      "filtered_document_ids": [],
+      "metrics": {
+        "k": 3,
+        "supported": false,
+        "expected_document_ids": [],
+        "retrieved_document_ids": [],
+        "matched_document_ids": [],
+        "missing_document_ids": [],
+        "irrelevant_document_ids": [],
+        "expected_count": 0,
+        "retrieved_count": 0,
+        "matched_count": 0,
+        "raw_retrieved_count": 0,
+        "duplicate_count": 0,
+        "precision_at_k": null,
+        "recall_at_k": null,
+        "f1_at_k": null,
+        "reciprocal_rank_at_k": null,
+        "hit_at_k": null,
+        "ndcg_at_k": null,
+        "unsupported_rejected": true
+      },
+      "isolated_candidate_output_match": true,
+      "filter_relevant_document_losses": [],
+      "candidate_relevant_document_losses": [],
+      "synthetic_title_excluded": true,
+      "latency_ms": 37.56895900005475,
+      "passed": true
+    },
+    {
+      "case_id": "CONF-014",
+      "expected_document_ids": [],
+      "raw_document_ids": [],
+      "filtered_document_ids": [],
+      "metrics": {
+        "k": 3,
+        "supported": false,
+        "expected_document_ids": [],
+        "retrieved_document_ids": [],
+        "matched_document_ids": [],
+        "missing_document_ids": [],
+        "irrelevant_document_ids": [],
+        "expected_count": 0,
+        "retrieved_count": 0,
+        "matched_count": 0,
+        "raw_retrieved_count": 0,
+        "duplicate_count": 0,
+        "precision_at_k": null,
+        "recall_at_k": null,
+        "f1_at_k": null,
+        "reciprocal_rank_at_k": null,
+        "hit_at_k": null,
+        "ndcg_at_k": null,
+        "unsupported_rejected": true
+      },
+      "isolated_candidate_output_match": true,
+      "filter_relevant_document_losses": [],
+      "candidate_relevant_document_losses": [],
+      "synthetic_title_excluded": true,
+      "latency_ms": 32.616125000004104,
+      "passed": true
+    },
+    {
+      "case_id": "CONF-015",
+      "expected_document_ids": [],
+      "raw_document_ids": [],
+      "filtered_document_ids": [],
+      "metrics": {
+        "k": 3,
+        "supported": false,
+        "expected_document_ids": [],
+        "retrieved_document_ids": [],
+        "matched_document_ids": [],
+        "missing_document_ids": [],
+        "irrelevant_document_ids": [],
+        "expected_count": 0,
+        "retrieved_count": 0,
+        "matched_count": 0,
+        "raw_retrieved_count": 0,
+        "duplicate_count": 0,
+        "precision_at_k": null,
+        "recall_at_k": null,
+        "f1_at_k": null,
+        "reciprocal_rank_at_k": null,
+        "hit_at_k": null,
+        "ndcg_at_k": null,
+        "unsupported_rejected": true
+      },
+      "isolated_candidate_output_match": true,
+      "filter_relevant_document_losses": [],
+      "candidate_relevant_document_losses": [],
+      "synthetic_title_excluded": true,
+      "latency_ms": 35.15058399989357,
+      "passed": true
+    },
+    {
+      "case_id": "CONF-016",
+      "expected_document_ids": [],
+      "raw_document_ids": [],
+      "filtered_document_ids": [],
+      "metrics": {
+        "k": 3,
+        "supported": false,
+        "expected_document_ids": [],
+        "retrieved_document_ids": [],
+        "matched_document_ids": [],
+        "missing_document_ids": [],
+        "irrelevant_document_ids": [],
+        "expected_count": 0,
+        "retrieved_count": 0,
+        "matched_count": 0,
+        "raw_retrieved_count": 0,
+        "duplicate_count": 0,
+        "precision_at_k": null,
+        "recall_at_k": null,
+        "f1_at_k": null,
+        "reciprocal_rank_at_k": null,
+        "hit_at_k": null,
+        "ndcg_at_k": null,
+        "unsupported_rejected": true
+      },
+      "isolated_candidate_output_match": true,
+      "filter_relevant_document_losses": [],
+      "candidate_relevant_document_losses": [],
+      "synthetic_title_excluded": true,
+      "latency_ms": 39.76612499991461,
+      "passed": true
+    },
+    {
+      "case_id": "CONF-017",
+      "expected_document_ids": [],
+      "raw_document_ids": [],
+      "filtered_document_ids": [],
+      "metrics": {
+        "k": 3,
+        "supported": false,
+        "expected_document_ids": [],
+        "retrieved_document_ids": [],
+        "matched_document_ids": [],
+        "missing_document_ids": [],
+        "irrelevant_document_ids": [],
+        "expected_count": 0,
+        "retrieved_count": 0,
+        "matched_count": 0,
+        "raw_retrieved_count": 0,
+        "duplicate_count": 0,
+        "precision_at_k": null,
+        "recall_at_k": null,
+        "f1_at_k": null,
+        "reciprocal_rank_at_k": null,
+        "hit_at_k": null,
+        "ndcg_at_k": null,
+        "unsupported_rejected": true
+      },
+      "isolated_candidate_output_match": true,
+      "filter_relevant_document_losses": [],
+      "candidate_relevant_document_losses": [],
+      "synthetic_title_excluded": true,
+      "latency_ms": 34.915707999971346,
+      "passed": true
+    },
+    {
+      "case_id": "CONF-018",
+      "expected_document_ids": [],
+      "raw_document_ids": [],
+      "filtered_document_ids": [],
+      "metrics": {
+        "k": 3,
+        "supported": false,
+        "expected_document_ids": [],
+        "retrieved_document_ids": [],
+        "matched_document_ids": [],
+        "missing_document_ids": [],
+        "irrelevant_document_ids": [],
+        "expected_count": 0,
+        "retrieved_count": 0,
+        "matched_count": 0,
+        "raw_retrieved_count": 0,
+        "duplicate_count": 0,
+        "precision_at_k": null,
+        "recall_at_k": null,
+        "f1_at_k": null,
+        "reciprocal_rank_at_k": null,
+        "hit_at_k": null,
+        "ndcg_at_k": null,
+        "unsupported_rejected": true
+      },
+      "isolated_candidate_output_match": true,
+      "filter_relevant_document_losses": [],
+      "candidate_relevant_document_losses": [],
+      "synthetic_title_excluded": true,
+      "latency_ms": 36.93925000015952,
+      "passed": true
+    }
+  ],
+  "recovered_cases": [
+    "RET-012",
+    "RET-015"
+  ],
+  "regressed_cases": [],
+  "failed_cases": [],
+  "unsupported_failures": [],
+  "filter_relevant_document_losses": [],
+  "candidate_relevant_document_losses": [],
+  "isolated_candidate_output_matches": 33,
+  "retained_title_controls": [
+    {
+      "case_id": "TITLE001",
+      "metadata_is_synthetic": false,
+      "expected_document_ids": [
+        "application_incidents.md"
+      ],
+      "raw_document_ids": [
+        "application_incidents.md"
+      ],
+      "filtered_document_ids": [
+        "application_incidents.md"
+      ],
+      "raw_metrics": {
+        "k": 3,
+        "supported": true,
+        "expected_document_ids": [
+          "application_incidents.md"
+        ],
+        "retrieved_document_ids": [
+          "application_incidents.md"
+        ],
+        "matched_document_ids": [
+          "application_incidents.md"
+        ],
+        "missing_document_ids": [],
+        "irrelevant_document_ids": [],
+        "expected_count": 1,
+        "retrieved_count": 1,
+        "matched_count": 1,
+        "raw_retrieved_count": 1,
+        "duplicate_count": 0,
+        "precision_at_k": 0.3333333333333333,
+        "recall_at_k": 1.0,
+        "f1_at_k": 0.5,
+        "reciprocal_rank_at_k": 1.0,
+        "hit_at_k": 1,
+        "ndcg_at_k": 1.0,
+        "unsupported_rejected": null
+      },
+      "metrics": {
+        "k": 3,
+        "supported": true,
+        "expected_document_ids": [
+          "application_incidents.md"
+        ],
+        "retrieved_document_ids": [
+          "application_incidents.md"
+        ],
+        "matched_document_ids": [
+          "application_incidents.md"
+        ],
+        "missing_document_ids": [],
+        "irrelevant_document_ids": [],
+        "expected_count": 1,
+        "retrieved_count": 1,
+        "matched_count": 1,
+        "raw_retrieved_count": 1,
+        "duplicate_count": 0,
+        "precision_at_k": 0.3333333333333333,
+        "recall_at_k": 1.0,
+        "f1_at_k": 0.5,
+        "reciprocal_rank_at_k": 1.0,
+        "hit_at_k": 1,
+        "ndcg_at_k": 1.0,
+        "unsupported_rejected": null
+      },
+      "filter_relevant_document_losses": [],
+      "previous_relevant_document_losses": [],
+      "latency_ms": 34.12175000039497,
+      "passed": true
+    },
+    {
+      "case_id": "TITLE002",
+      "metadata_is_synthetic": false,
+      "expected_document_ids": [
+        "database_incidents.md"
+      ],
+      "raw_document_ids": [
+        "database_incidents.md"
+      ],
+      "filtered_document_ids": [
+        "database_incidents.md"
+      ],
+      "raw_metrics": {
+        "k": 3,
+        "supported": true,
+        "expected_document_ids": [
+          "database_incidents.md"
+        ],
+        "retrieved_document_ids": [
+          "database_incidents.md"
+        ],
+        "matched_document_ids": [
+          "database_incidents.md"
+        ],
+        "missing_document_ids": [],
+        "irrelevant_document_ids": [],
+        "expected_count": 1,
+        "retrieved_count": 1,
+        "matched_count": 1,
+        "raw_retrieved_count": 1,
+        "duplicate_count": 0,
+        "precision_at_k": 0.3333333333333333,
+        "recall_at_k": 1.0,
+        "f1_at_k": 0.5,
+        "reciprocal_rank_at_k": 1.0,
+        "hit_at_k": 1,
+        "ndcg_at_k": 1.0,
+        "unsupported_rejected": null
+      },
+      "metrics": {
+        "k": 3,
+        "supported": true,
+        "expected_document_ids": [
+          "database_incidents.md"
+        ],
+        "retrieved_document_ids": [
+          "database_incidents.md"
+        ],
+        "matched_document_ids": [
+          "database_incidents.md"
+        ],
+        "missing_document_ids": [],
+        "irrelevant_document_ids": [],
+        "expected_count": 1,
+        "retrieved_count": 1,
+        "matched_count": 1,
+        "raw_retrieved_count": 1,
+        "duplicate_count": 0,
+        "precision_at_k": 0.3333333333333333,
+        "recall_at_k": 1.0,
+        "f1_at_k": 0.5,
+        "reciprocal_rank_at_k": 1.0,
+        "hit_at_k": 1,
+        "ndcg_at_k": 1.0,
+        "unsupported_rejected": null
+      },
+      "filter_relevant_document_losses": [],
+      "previous_relevant_document_losses": [],
+      "latency_ms": 35.65445799995359,
+      "passed": true
+    },
+    {
+      "case_id": "TITLE003",
+      "metadata_is_synthetic": false,
+      "expected_document_ids": [
+        "authentication_incidents.md",
+        "security_incidents.md"
+      ],
+      "raw_document_ids": [
+        "security_incidents.md",
+        "authentication_incidents.md"
+      ],
+      "filtered_document_ids": [
+        "security_incidents.md",
+        "authentication_incidents.md"
+      ],
+      "raw_metrics": {
+        "k": 3,
+        "supported": true,
+        "expected_document_ids": [
+          "authentication_incidents.md",
+          "security_incidents.md"
+        ],
+        "retrieved_document_ids": [
+          "security_incidents.md",
+          "authentication_incidents.md"
+        ],
+        "matched_document_ids": [
+          "authentication_incidents.md",
+          "security_incidents.md"
+        ],
+        "missing_document_ids": [],
+        "irrelevant_document_ids": [],
+        "expected_count": 2,
+        "retrieved_count": 2,
+        "matched_count": 2,
+        "raw_retrieved_count": 2,
+        "duplicate_count": 0,
+        "precision_at_k": 0.6666666666666666,
+        "recall_at_k": 1.0,
+        "f1_at_k": 0.8,
+        "reciprocal_rank_at_k": 1.0,
+        "hit_at_k": 1,
+        "ndcg_at_k": 1.0,
+        "unsupported_rejected": null
+      },
+      "metrics": {
+        "k": 3,
+        "supported": true,
+        "expected_document_ids": [
+          "authentication_incidents.md",
+          "security_incidents.md"
+        ],
+        "retrieved_document_ids": [
+          "security_incidents.md",
+          "authentication_incidents.md"
+        ],
+        "matched_document_ids": [
+          "authentication_incidents.md",
+          "security_incidents.md"
+        ],
+        "missing_document_ids": [],
+        "irrelevant_document_ids": [],
+        "expected_count": 2,
+        "retrieved_count": 2,
+        "matched_count": 2,
+        "raw_retrieved_count": 2,
+        "duplicate_count": 0,
+        "precision_at_k": 0.6666666666666666,
+        "recall_at_k": 1.0,
+        "f1_at_k": 0.8,
+        "reciprocal_rank_at_k": 1.0,
+        "hit_at_k": 1,
+        "ndcg_at_k": 1.0,
+        "unsupported_rejected": null
+      },
+      "filter_relevant_document_losses": [],
+      "previous_relevant_document_losses": [],
+      "latency_ms": 45.34833299976526,
+      "passed": true
+    }
+  ],
+  "title_controls_repeated": false,
+  "fresh_live_cases": 33,
+  "transport_counters": {
+    "embedding_requests": 39,
+    "model_information_requests": 1,
+    "temporary_index_clients": 1,
+    "production_adapter_calls": 33,
+    "blocked_database_accesses": 0,
+    "blocked_external_connections": 0,
+    "blocked_http_requests": 0
+  },
+  "checks": {
+    "all_cases_evaluated": true,
+    "recall_target_met": true,
+    "unsupported_rejection_target_met": true,
+    "previous_failures_recovered": true,
+    "no_case_regressions": true,
+    "no_remaining_case_failures": true,
+    "no_filter_relevant_document_losses": true,
+    "no_candidate_relevant_document_losses": true,
+    "synthetic_title_exclusion_verified": true,
+    "expected_embedding_requests": true,
+    "expected_model_information_requests": true,
+    "expected_temporary_index_clients": true,
+    "production_adapter_coverage": true,
+    "no_blocked_access_attempts": true,
+    "temporary_index_removed": true,
+    "protected_files_preserved": true
+  },
+  "validation_passed": true,
+  "independent_confirmation_performed": false,
+  "production_release_authorized": false,
+  "production_ai_quality_acceptance": "BLOCKED",
+  "duration_seconds": 2.4091
+}

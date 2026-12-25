@@ -5701,3 +5701,84 @@ Production deployment is not authorized by these results.
 
 Original unsuccessful evaluations and candidate challenge failures are
 retained for reproducibility and traceability.
+
+## RAG Answerability Remediation
+
+The incident investigation retrieval pipeline applies a scoped
+answerability filter to generic troubleshooting runbooks. A topical
+document match does not establish an organization's actual deployed
+configuration, approved policy values, infrastructure budget, release
+inventory, or personnel contact information.
+
+### Implementation
+
+- Evaluated two answerability candidates before production integration.
+- Version 2 recovered all five failures from the 24-case development challenge.
+- Preserved diagnostic and mixed operational investigation requests.
+- Integrated the validated filter through the shared investigation retrieval node used by both investigation architectures.
+- Set the investigation-specific advanced retrieval maximum distance to `0.35`.
+- Preserved the generic advanced retrieval default of `0.43`.
+- Preserved the legacy injected retriever distance of `0.25`.
+- Preserved candidate limit `6`, final retrieval limit `3`, and minimum score ratio `0.80`.
+- Excluded synthetic incident titles from advanced retrieval queries while preserving genuine incident titles.
+- Preserved existing credential redaction, ranking, retrieval errors, and custom retrieval contracts.
+
+### Validation Results
+
+| Validation | Result |
+|---|---:|
+| Answerability V2 development challenge | 24/24 |
+| Isolated live configuration evaluations | 66 |
+| Initial integrated retrieval cases passed | 31/33 |
+| Corrected integrated retrieval cases passed | 33/33 |
+| Corrected integrated recall | 100% |
+| Initial integrated precision | 58.33% |
+| Corrected integrated precision | 82.35% |
+| Initial integrated unsupported rejection | 84.62% |
+| Corrected integrated unsupported rejection | 100% |
+| Relevant document losses | 0 |
+| Original integrated failures recovered | 2/2 |
+| Exact isolated candidate output matches | 33/33 |
+| Retained genuine-title controls | 3/3 |
+| Dedicated RAG regression tests | 113 passed |
+| Full application regression | 8309 passed, 2 xfailed |
+
+The initial integrated evaluation exposed a query-format regression in
+`RET-012` and `RET-015`. Synthetic incident titles changed the text
+submitted for semantic retrieval. The affected query path was corrected
+and all 33 cases were evaluated again through the production retrieval
+adapter. The original failed report remains intact.
+
+Live validation used the local `nomic-embed-text` embedding model and a
+temporary vector index containing the six original knowledge documents.
+The temporary index was removed after evaluation. Production vector
+storage and production incident databases were not accessed.
+
+### Evaluation Evidence
+
+- `evaluation/results/rag_answerability_candidate_offline.json`
+- `evaluation/results/rag_answerability_candidate_challenge.json`
+- `evaluation/results/rag_answerability_candidate_v2_offline.json`
+- `evaluation/results/rag_answerability_candidate_isolated_live.json`
+- `evaluation/results/rag_answerability_integrated_live.json`
+- `evaluation/results/rag_answerability_integrated_corrected_live.json`
+- `evaluation/results/rag_answerability_remediation_regression.json`
+
+### Acceptance Boundaries
+
+All three numerical RAG quality criteria are met provisionally on the
+evaluated dataset: retrieval recall, unsupported query rejection, and
+relevant document preservation.
+
+The development datasets were reused during candidate improvement and
+regression validation. Independent confirmation has not been performed.
+The genuine-title controls were retained from the earlier successful
+execution rather than repeated. Equivalence to the historical production
+vector index has not been established.
+
+The answerability filter is scoped to generic troubleshooting runbooks,
+not authoritative configuration databases or arbitrary knowledge corpora.
+
+The original frozen quality gate baseline and acceptance policy remain
+unchanged. Overall production AI quality acceptance remains BLOCKED.
+No production release or deployment is authorized by this remediation.
