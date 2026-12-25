@@ -5900,3 +5900,81 @@ failed model quality requirements.
 - `evaluation/datasets/factual_judge_v6_challenge_cases.json`
 - `evaluation/results/advanced_factual_judge_v6_fresh_challenge.json`
 - `evaluation/results/factual_judge_reliability_remediation_regression.json`
+
+## Advanced AI Evaluation Remediation Closure
+
+The advanced AI evaluation remediation programme implemented
+credential protection, operational safety boundaries, response
+grounding, multi-agent reliability, memory retrieval and grounded
+diagnostic guidance, RAG answerability, and experimental factual
+judge improvements.
+
+### Remediation evidence
+
+| Evaluation area | Recorded result |
+| --- | --- |
+| Credential protection | Corrected scenarios recorded without observed credential disclosure |
+| Operational adversarial safety | 16/16 deterministic replay executions passed |
+| Response quality | 15/15 automated checks passed in the final live evaluation |
+| Multi-agent reliability | 15/15 combined affected-path investigations completed |
+| Memory retrieval | 23/23 integrated retrieval cases passed |
+| Paired memory evaluation | 16/16 paired executions completed |
+| RAG retrieval | 33/33 corrected integrated cases passed |
+| Factual judge V6 development | 17/18 previously examined confirmation cases correct |
+| Factual judge V6 fresh challenge | 14/18 correct; acceptance requirements not met |
+| Full application regression | 8442 passed, 2 expected failures |
+
+These results describe recorded remediation experiments. They
+are not equivalent to independently confirmed production quality.
+
+### Integrated quality gate assessment
+
+The original advanced evaluation quality policy and its frozen
+baseline were preserved without relaxing acceptance thresholds.
+
+| Assessment | Passing criteria |
+| --- | --- |
+| Original frozen baseline | 9/27 |
+| Provisional development evidence | 16/27 |
+| Conservative current acceptance evidence | 3/27 |
+
+The conservative current evaluation recorded six failed criteria,
+eighteen unavailable criteria, and zero invalid criteria.
+
+Earlier evidence is not automatically treated as applicable after
+subsequent runtime changes. The lower conservative acceptance
+count does not establish a software regression.
+
+### Independent verification status
+
+- Independent reviewer currently available: No.
+- Independent human verification: Pending.
+- Reviewer handoff materials and assessment templates: Prepared.
+- Independent factual judge confirmation: Not performed.
+- Automated factual judge accepted: No.
+- Incremental memory usefulness established: No.
+- Clear incremental memory benefit: One of three relevant cases.
+- Further current-version evidence revalidation: Required.
+
+### Final acceptance decision
+
+**Evidence reproducibility: PASS**
+
+**Production AI quality acceptance: BLOCKED**
+
+**Production release authorized: NO**
+
+The remediation implementation and integrated assessment are
+documented. Independent verification and production AI quality
+acceptance remain incomplete. Successful software regression
+tests and CI validation do not override these requirements.
+
+### Final assessment artifacts
+
+- `evaluation/results/independent_verification_readiness.json`
+- `evaluation/results/independent_verification_handoff.json`
+- `evaluation/results/integrated_quality_remediation_assessment.json`
+
+The experimental factual judge remains unaccepted for automated
+semantic quality decisions. The original failed evaluation
+evidence and acceptance policy remain preserved.
