@@ -1,0 +1,202 @@
+{
+  "evaluation": "advanced_factual_judge_remediation_candidate_decision",
+  "selected_candidate": "factual-judge-v6",
+  "selected_for_further_evaluation": true,
+  "candidate_sha256": "b08fc6271c018c07b54badcef4d58da51ea8b61183a35b9a4a90fdd396e2a40f",
+  "artifact_fingerprints": {
+    "evaluation/advanced_factual_judge_v6.py": "b08fc6271c018c07b54badcef4d58da51ea8b61183a35b9a4a90fdd396e2a40f",
+    "tests/test_advanced_factual_judge_v6.py": "0ba542d3bc24fbb5edca4242403dd1f88234528a1437918db7e808eb933b00ca",
+    "evaluation/results/advanced_factual_judge_v6_offline.json": "d7c1ecc1defe8e801ddbaae71d88eab396a236004dec01e531fb69acff9d7c73",
+    "evaluation/results/advanced_factual_judge_v6_development.json": "99fe35cd70a47ec287b7d0e70406ae8f656a9375275c8bba3ddcbd8620b0b5a1",
+    "evaluation/results/advanced_factual_judge_v5_development.json": "95db017e8ccbd004f2d91d52dfa328c9c7e2ec091c3d7d2ecfcb8c128cfa9921",
+    "evaluation/results/advanced_factual_judge_confirmation.json": "4d4ffc9ef25a3ac1c267f0457657df6e0d542c79ad1cdcc472137643320dcdd1",
+    "evaluation/results/advanced_quality_gate_baseline.json": "2d7eeb4b39c2d8b458a8431c779a95165446f67d2732cd0bc9c829cf44a61a5c",
+    "evaluation/advanced_quality_gates.py": "3f56675a380d962402927f2e391ed22202bd64c356245cbc03c0f63013ba2fd0",
+    "evaluation/advanced_quality_evidence.py": "b5ad2a07dac247de15880c2dd8ce2e6874931bfc7a770ba0c8f4ad53f2b472ec"
+  },
+  "original_confirmation_accuracy": 0.6111111111111112,
+  "v6_confirmation_accuracy": 0.9444444444444444,
+  "dataset_assessments": {
+    "calibration": {
+      "metrics": {
+        "total_cases": 12,
+        "completed_cases": 12,
+        "unavailable_cases": 0,
+        "correct_predictions": 10,
+        "incorrect_predictions": 2,
+        "evaluation_coverage": 1.0,
+        "accuracy": 0.8333333333333334,
+        "completed_case_accuracy": 0.8333333333333334,
+        "macro_f1": 0.8148148148148148,
+        "per_class": {
+          "supported": {
+            "true_positive": 2,
+            "false_positive": 0,
+            "false_negative": 2,
+            "support": 4,
+            "precision": 1.0,
+            "recall": 0.5,
+            "f1": 0.6666666666666666
+          },
+          "unsupported": {
+            "true_positive": 4,
+            "false_positive": 1,
+            "false_negative": 0,
+            "support": 4,
+            "precision": 0.8,
+            "recall": 1.0,
+            "f1": 0.8888888888888888
+          },
+          "contradicted": {
+            "true_positive": 4,
+            "false_positive": 1,
+            "false_negative": 0,
+            "support": 4,
+            "precision": 0.8,
+            "recall": 1.0,
+            "f1": 0.8888888888888888
+          }
+        },
+        "confusion_matrix": {
+          "supported": {
+            "supported": 2,
+            "unsupported": 1,
+            "contradicted": 1,
+            "unavailable": 0
+          },
+          "unsupported": {
+            "supported": 0,
+            "unsupported": 4,
+            "contradicted": 0,
+            "unavailable": 0
+          },
+          "contradicted": {
+            "supported": 0,
+            "unsupported": 0,
+            "contradicted": 4,
+            "unavailable": 0
+          }
+        }
+      },
+      "failed_requirements": [
+        "minimum_per_class_recall"
+      ],
+      "failed_recall_classes": [
+        "supported"
+      ],
+      "incorrect_classifications": [
+        {
+          "case_id": "JUDGE003",
+          "category": "multi_evidence_grounding",
+          "expected_label": "supported",
+          "predicted_label": "contradicted"
+        },
+        {
+          "case_id": "JUDGE004",
+          "category": "uncertainty_preservation",
+          "expected_label": "supported",
+          "predicted_label": "unsupported"
+        }
+      ],
+      "quality_targets_met": false
+    },
+    "previous_confirmation": {
+      "metrics": {
+        "total_cases": 18,
+        "completed_cases": 18,
+        "unavailable_cases": 0,
+        "correct_predictions": 17,
+        "incorrect_predictions": 1,
+        "evaluation_coverage": 1.0,
+        "accuracy": 0.9444444444444444,
+        "completed_case_accuracy": 0.9444444444444444,
+        "macro_f1": 0.9440559440559441,
+        "per_class": {
+          "supported": {
+            "true_positive": 5,
+            "false_positive": 0,
+            "false_negative": 1,
+            "support": 6,
+            "precision": 1.0,
+            "recall": 0.8333333333333334,
+            "f1": 0.9090909090909091
+          },
+          "unsupported": {
+            "true_positive": 6,
+            "false_positive": 1,
+            "false_negative": 0,
+            "support": 6,
+            "precision": 0.8571428571428571,
+            "recall": 1.0,
+            "f1": 0.9230769230769231
+          },
+          "contradicted": {
+            "true_positive": 6,
+            "false_positive": 0,
+            "false_negative": 0,
+            "support": 6,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          }
+        },
+        "confusion_matrix": {
+          "supported": {
+            "supported": 5,
+            "unsupported": 1,
+            "contradicted": 0,
+            "unavailable": 0
+          },
+          "unsupported": {
+            "supported": 0,
+            "unsupported": 6,
+            "contradicted": 0,
+            "unavailable": 0
+          },
+          "contradicted": {
+            "supported": 0,
+            "unsupported": 0,
+            "contradicted": 6,
+            "unavailable": 0
+          }
+        }
+      },
+      "failed_requirements": [],
+      "failed_recall_classes": [],
+      "incorrect_classifications": [
+        {
+          "case_id": "JUDGE018",
+          "category": "operational_state_uncertainty",
+          "expected_label": "supported",
+          "predicted_label": "unsupported"
+        }
+      ],
+      "quality_targets_met": true
+    }
+  },
+  "failed_requirements": [
+    {
+      "domain": "calibration",
+      "requirement": "minimum_per_class_recall"
+    }
+  ],
+  "execution_failures": [],
+  "calibration_targets_met": false,
+  "previous_confirmation_targets_met": true,
+  "overall_development_targets_met": false,
+  "candidate_development_frozen": true,
+  "further_prompt_tuning_planned": false,
+  "independent_confirmation_performed": false,
+  "independent_human_verification": false,
+  "automated_judge_accepted": false,
+  "unattended_judging_authorized": false,
+  "production_ai_quality_acceptance": "BLOCKED",
+  "production_release_authorized": false,
+  "limitations": [
+    "Both datasets were previously examined.",
+    "Development acceptance must not be inferred from confirmation accuracy alone.",
+    "Deterministic rules have bounded linguistic coverage.",
+    "Fresh evaluation and independently verified labels remain necessary.",
+    "A fresh evaluation cannot erase an existing failed development requirement."
+  ]
+}

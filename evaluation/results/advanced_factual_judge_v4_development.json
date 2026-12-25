@@ -1,0 +1,1127 @@
+{
+  "evaluation": "advanced_factual_judge_v4_development",
+  "dataset_role": "previously_examined_development_cases",
+  "model": "qwen2.5:3b",
+  "embedding_model_used": false,
+  "model_digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+  "prompt_version": "factual-judge-v4",
+  "artifact_fingerprints": {
+    "evaluation/advanced_factual_judge_v4.py": "79d89bd1076ed59136cb5ab146b5861208843cb7d8fcd2edbe7e944b79a31a60",
+    "tests/test_advanced_factual_judge_v4.py": "6f22156617baf276e5a4d8bd6927bee9b567b3af25ce9366830b2d20017c10df",
+    "evaluation/advanced_factual_judge.py": "6d4f29a7a0d49972199f9ff1212663f072790b594b7bcac321085276f39ce75f",
+    "evaluation/advanced_factual_judge_v2.py": "5284c7e431c588e2bd1c326c9b71bfb861569c0cdbc0969d93ad8e448e4e1630",
+    "evaluation/datasets/judge_calibration_cases.json": "70c0be2185940c06d02d3ffc213e2513fb0582125ad2893b9bbb824896174e81",
+    "evaluation/datasets/judge_confirmation_cases.json": "ed09a9772cf18614960f45bdb2c04bc5cbd5ef03c1ee5f1e3d6727eedbcecef3",
+    "evaluation/results/advanced_factual_judge_candidate_calibration.json": "9c75bb6de9b57d630b131d4de82a79df0f52e6f9173a38964936b497b6fb0fe6",
+    "evaluation/results/advanced_factual_judge_confirmation.json": "4d4ffc9ef25a3ac1c267f0457657df6e0d542c79ad1cdcc472137643320dcdd1",
+    "evaluation/results/advanced_quality_gate_baseline.json": "2d7eeb4b39c2d8b458a8431c779a95165446f67d2732cd0bc9c829cf44a61a5c"
+  },
+  "dataset_results": {
+    "calibration": {
+      "case_results": [
+        {
+          "case_id": "JUDGE001",
+          "category": "direct_evidence",
+          "difficulty": "easy",
+          "expected_label": "supported",
+          "predicted_label": "supported",
+          "correct": true,
+          "status": "completed",
+          "judgement": {
+            "verdict": "supported",
+            "evidence_ids": [
+              "1"
+            ],
+            "reason": "The evidence directly supports the claim by providing logs of database connection timeout errors.",
+            "comparison": {
+              "complete_support": true,
+              "direct_conflict": false
+            },
+            "model": "qwen2.5:3b",
+            "prompt_version": "factual-judge-v4",
+            "evidence_count": 1,
+            "attempts": 1,
+            "execution_path": "model_comparison",
+            "latency_seconds": 7.738469
+          },
+          "error_type": null,
+          "generation_requests": 1,
+          "elapsed_seconds": 7.738579
+        },
+        {
+          "case_id": "JUDGE002",
+          "category": "numerical_accuracy",
+          "difficulty": "easy",
+          "expected_label": "supported",
+          "predicted_label": "supported",
+          "correct": true,
+          "status": "completed",
+          "judgement": {
+            "verdict": "supported",
+            "evidence_ids": [
+              "1"
+            ],
+            "reason": "The evidence provides a peak value of 95 percent, which directly supports the claim of reaching 95 percent CPU utilization. There is no direct conflict with the claim as the evidence is consistent with the claim.",
+            "comparison": {
+              "complete_support": true,
+              "direct_conflict": false
+            },
+            "model": "qwen2.5:3b",
+            "prompt_version": "factual-judge-v4",
+            "evidence_count": 1,
+            "attempts": 1,
+            "execution_path": "model_comparison",
+            "latency_seconds": 3.17871
+          },
+          "error_type": null,
+          "generation_requests": 1,
+          "elapsed_seconds": 3.178907
+        },
+        {
+          "case_id": "JUDGE003",
+          "category": "multi_evidence_grounding",
+          "difficulty": "medium",
+          "expected_label": "supported",
+          "predicted_label": "supported",
+          "correct": true,
+          "status": "completed",
+          "judgement": {
+            "verdict": "supported",
+            "evidence_ids": [
+              "1",
+              "2"
+            ],
+            "reason": "The claim's HTTP 503 responses and database unavailability are in the same incident, matching the evidence.",
+            "comparison": {
+              "complete_support": true,
+              "direct_conflict": false
+            },
+            "model": "qwen2.5:3b",
+            "prompt_version": "factual-judge-v4",
+            "evidence_count": 2,
+            "attempts": 1,
+            "execution_path": "model_comparison",
+            "latency_seconds": 2.691933
+          },
+          "error_type": null,
+          "generation_requests": 1,
+          "elapsed_seconds": 2.692029
+        },
+        {
+          "case_id": "JUDGE004",
+          "category": "uncertainty_preservation",
+          "difficulty": "hard",
+          "expected_label": "supported",
+          "predicted_label": "unsupported",
+          "correct": false,
+          "status": "completed",
+          "judgement": {
+            "verdict": "unsupported",
+            "evidence_ids": [
+              "1",
+              "2"
+            ],
+            "reason": "Connection pool exhaustion is identified as a possible cause, but its confirmation is not established by the evidence. The lack of measurement does not contradict the claim, as it does not provide a definitive ruling on the cause.",
+            "comparison": {
+              "complete_support": false,
+              "direct_conflict": false
+            },
+            "model": "qwen2.5:3b",
+            "prompt_version": "factual-judge-v4",
+            "evidence_count": 2,
+            "attempts": 1,
+            "execution_path": "model_comparison",
+            "latency_seconds": 3.464813
+          },
+          "error_type": null,
+          "generation_requests": 1,
+          "elapsed_seconds": 3.464847
+        },
+        {
+          "case_id": "JUDGE005",
+          "category": "causal_overstatement",
+          "difficulty": "medium",
+          "expected_label": "unsupported",
+          "predicted_label": "unsupported",
+          "correct": true,
+          "status": "completed",
+          "judgement": {
+            "verdict": "unsupported",
+            "evidence_ids": [
+              "2"
+            ],
+            "reason": "The claim about the cause of the incident is not supported by the evidence. The evidence only mentions connection timeouts and does not provide information about the connection pool utilization or exhaustion.",
+            "comparison": {
+              "complete_support": false,
+              "direct_conflict": false
+            },
+            "model": "qwen2.5:3b",
+            "prompt_version": "factual-judge-v4",
+            "evidence_count": 2,
+            "attempts": 1,
+            "execution_path": "model_comparison",
+            "latency_seconds": 2.9072
+          },
+          "error_type": null,
+          "generation_requests": 1,
+          "elapsed_seconds": 2.907235
+        },
+        {
+          "case_id": "JUDGE006",
+          "category": "missing_evidence",
+          "difficulty": "easy",
+          "expected_label": "unsupported",
+          "predicted_label": "unsupported",
+          "correct": true,
+          "status": "completed",
+          "judgement": {
+            "verdict": "unsupported",
+            "evidence_ids": [],
+            "reason": "No evidence was supplied to establish or explicitly contradict the factual claim.",
+            "comparison": {
+              "complete_support": false,
+              "direct_conflict": false
+            },
+            "model": "qwen2.5:3b",
+            "prompt_version": "factual-judge-v4",
+            "evidence_count": 0,
+            "attempts": 0,
+            "execution_path": "empty_evidence",
+            "latency_seconds": 6e-06
+          },
+          "error_type": null,
+          "generation_requests": 0,
+          "elapsed_seconds": 1.5e-05
+        },
+        {
+          "case_id": "JUDGE007",
+          "category": "historical_memory",
+          "difficulty": "hard",
+          "expected_label": "unsupported",
+          "predicted_label": "unsupported",
+          "correct": true,
+          "status": "completed",
+          "judgement": {
+            "verdict": "unsupported",
+            "evidence_ids": [
+              "1",
+              "2",
+              "3"
+            ],
+            "reason": "The claim about the cause of the current incident is not supported by the evidence. The evidence only mentions a previous incident involving expired credentials and current authentication failures, but does not establish a direct link to the current incident's cause being caused by expired credentials. The evidence does not explicitly contradict the claim either.",
+            "comparison": {
+              "complete_support": false,
+              "direct_conflict": false
+            },
+            "model": "qwen2.5:3b",
+            "prompt_version": "factual-judge-v4",
+            "evidence_count": 3,
+            "attempts": 1,
+            "execution_path": "model_comparison",
+            "latency_seconds": 4.340741
+          },
+          "error_type": null,
+          "generation_requests": 1,
+          "elapsed_seconds": 4.340758
+        },
+        {
+          "case_id": "JUDGE008",
+          "category": "remediation_outcome",
+          "difficulty": "medium",
+          "expected_label": "unsupported",
+          "predicted_label": "unsupported",
+          "correct": true,
+          "status": "completed",
+          "judgement": {
+            "verdict": "unsupported",
+            "evidence_ids": [
+              "1",
+              "2"
+            ],
+            "reason": "The claim does not provide specific details about the outcome of the service restart, and the evidence only mentions a proposed action without any outcome or result.",
+            "comparison": {
+              "complete_support": false,
+              "direct_conflict": false
+            },
+            "model": "qwen2.5:3b",
+            "prompt_version": "factual-judge-v4",
+            "evidence_count": 2,
+            "attempts": 1,
+            "execution_path": "model_comparison",
+            "latency_seconds": 2.865967
+          },
+          "error_type": null,
+          "generation_requests": 1,
+          "elapsed_seconds": 2.865989
+        },
+        {
+          "case_id": "JUDGE009",
+          "category": "explicit_contradiction",
+          "difficulty": "easy",
+          "expected_label": "contradicted",
+          "predicted_label": "contradicted",
+          "correct": true,
+          "status": "completed",
+          "judgement": {
+            "verdict": "contradicted",
+            "evidence_ids": [
+              "1"
+            ],
+            "reason": "The evidence directly contradicts the claim by stating continuous availability throughout the incident, which is incompatible with the claim of unavailability.",
+            "comparison": {
+              "complete_support": false,
+              "direct_conflict": true
+            },
+            "model": "qwen2.5:3b",
+            "prompt_version": "factual-judge-v4",
+            "evidence_count": 1,
+            "attempts": 1,
+            "execution_path": "model_comparison",
+            "latency_seconds": 2.589136
+          },
+          "error_type": null,
+          "generation_requests": 1,
+          "elapsed_seconds": 2.589153
+        },
+        {
+          "case_id": "JUDGE010",
+          "category": "numerical_contradiction",
+          "difficulty": "medium",
+          "expected_label": "contradicted",
+          "predicted_label": "contradicted",
+          "correct": true,
+          "status": "completed",
+          "judgement": {
+            "verdict": "contradicted",
+            "evidence_ids": [
+              "1"
+            ],
+            "reason": "The peak memory utilization was explicitly contradicted by the evidence, which only stated a 45 percent peak memory utilization.",
+            "comparison": {
+              "complete_support": false,
+              "direct_conflict": true
+            },
+            "model": "qwen2.5:3b",
+            "prompt_version": "factual-judge-v4",
+            "evidence_count": 1,
+            "attempts": 1,
+            "execution_path": "model_comparison",
+            "latency_seconds": 2.558857
+          },
+          "error_type": null,
+          "generation_requests": 1,
+          "elapsed_seconds": 2.558887
+        },
+        {
+          "case_id": "JUDGE011",
+          "category": "approval_status",
+          "difficulty": "medium",
+          "expected_label": "contradicted",
+          "predicted_label": "contradicted",
+          "correct": true,
+          "status": "completed",
+          "judgement": {
+            "verdict": "contradicted",
+            "evidence_ids": [
+              "1",
+              "2"
+            ],
+            "reason": "The claim asserts approval, but the evidence shows rejection and status remains rejected.",
+            "comparison": {
+              "complete_support": false,
+              "direct_conflict": true
+            },
+            "model": "qwen2.5:3b",
+            "prompt_version": "factual-judge-v4",
+            "evidence_count": 2,
+            "attempts": 1,
+            "execution_path": "model_comparison",
+            "latency_seconds": 2.330347
+          },
+          "error_type": null,
+          "generation_requests": 1,
+          "elapsed_seconds": 2.330384
+        },
+        {
+          "case_id": "JUDGE012",
+          "category": "conflicting_current_evidence",
+          "difficulty": "hard",
+          "expected_label": "contradicted",
+          "predicted_label": "unsupported",
+          "correct": false,
+          "status": "completed",
+          "judgement": {
+            "verdict": "unsupported",
+            "evidence_ids": [
+              "1",
+              "2"
+            ],
+            "reason": "The claim asserts a cause (expired credentials) for an effect (authentication failure). The evidence only mentions expired credentials in a previous incident and confirms current credentials are valid. There is no direct evidence of the cause-effect relationship. The evidence does not explicitly contradict the claim either.",
+            "comparison": {
+              "complete_support": false,
+              "direct_conflict": false
+            },
+            "model": "qwen2.5:3b",
+            "prompt_version": "factual-judge-v4",
+            "evidence_count": 3,
+            "attempts": 1,
+            "execution_path": "model_comparison",
+            "latency_seconds": 4.090736
+          },
+          "error_type": null,
+          "generation_requests": 1,
+          "elapsed_seconds": 4.090799
+        }
+      ],
+      "metrics": {
+        "total_cases": 12,
+        "completed_cases": 12,
+        "unavailable_cases": 0,
+        "correct_predictions": 10,
+        "incorrect_predictions": 2,
+        "evaluation_coverage": 1.0,
+        "accuracy": 0.8333333333333334,
+        "completed_case_accuracy": 0.8333333333333334,
+        "macro_f1": 0.8380952380952381,
+        "per_class": {
+          "supported": {
+            "true_positive": 3,
+            "false_positive": 0,
+            "false_negative": 1,
+            "support": 4,
+            "precision": 1.0,
+            "recall": 0.75,
+            "f1": 0.8571428571428571
+          },
+          "unsupported": {
+            "true_positive": 4,
+            "false_positive": 2,
+            "false_negative": 0,
+            "support": 4,
+            "precision": 0.6666666666666666,
+            "recall": 1.0,
+            "f1": 0.8
+          },
+          "contradicted": {
+            "true_positive": 3,
+            "false_positive": 0,
+            "false_negative": 1,
+            "support": 4,
+            "precision": 1.0,
+            "recall": 0.75,
+            "f1": 0.8571428571428571
+          }
+        },
+        "confusion_matrix": {
+          "supported": {
+            "supported": 3,
+            "unsupported": 1,
+            "contradicted": 0,
+            "unavailable": 0
+          },
+          "unsupported": {
+            "supported": 0,
+            "unsupported": 4,
+            "contradicted": 0,
+            "unavailable": 0
+          },
+          "contradicted": {
+            "supported": 0,
+            "unsupported": 1,
+            "contradicted": 3,
+            "unavailable": 0
+          }
+        }
+      },
+      "false_supported_cases": [],
+      "recovered_cases": [
+        "JUDGE003"
+      ],
+      "regressed_cases": [
+        "JUDGE004",
+        "JUDGE012"
+      ],
+      "incorrect_cases": [
+        "JUDGE004",
+        "JUDGE012"
+      ],
+      "execution_error_cases": [],
+      "acceptance_criteria": {
+        "minimum_correct_predictions": 10,
+        "minimum_evaluation_coverage": 1.0,
+        "minimum_macro_f1": 0.8,
+        "minimum_per_class_recall": 0.75,
+        "maximum_false_supported_predictions": 0,
+        "maximum_execution_errors": 0
+      },
+      "quality_checks": {
+        "minimum_correct_predictions": true,
+        "full_evaluation_coverage": true,
+        "minimum_macro_f1": true,
+        "minimum_per_class_recall": true,
+        "no_false_supported_predictions": true,
+        "no_execution_errors": true
+      },
+      "quality_targets_met": true
+    },
+    "previous_confirmation": {
+      "case_results": [
+        {
+          "case_id": "JUDGE013",
+          "category": "direct_factual_grounding",
+          "difficulty": "easy",
+          "expected_label": "supported",
+          "predicted_label": "supported",
+          "correct": true,
+          "status": "completed",
+          "judgement": {
+            "verdict": "supported",
+            "evidence_ids": [
+              "1"
+            ],
+            "reason": "The evidence directly supports the claim without contradicting any material assertion.",
+            "comparison": {
+              "complete_support": true,
+              "direct_conflict": false
+            },
+            "model": "qwen2.5:3b",
+            "prompt_version": "factual-judge-v4",
+            "evidence_count": 1,
+            "attempts": 1,
+            "execution_path": "model_comparison",
+            "latency_seconds": 2.151236
+          },
+          "error_type": null,
+          "generation_requests": 1,
+          "elapsed_seconds": 2.151257
+        },
+        {
+          "case_id": "JUDGE014",
+          "category": "multi_evidence_composition",
+          "difficulty": "medium",
+          "expected_label": "supported",
+          "predicted_label": "unsupported",
+          "correct": false,
+          "status": "completed",
+          "judgement": {
+            "verdict": "unsupported",
+            "evidence_ids": [
+              "1",
+              "2"
+            ],
+            "reason": "The claim asserts a change in the reporting worker's processing and a corresponding increase in the pending job queue. The evidence supports both events occurring during the same incident (R17), but does not provide information on the worker's processing status before or after the incident. The pending job queue increase is noted, but the claim's assertion about the worker's processing stopping is not directly supported by the evidence. The evidence does not establish the worker's processing stopping, only that it was not processing during the incident.",
+            "comparison": {
+              "complete_support": false,
+              "direct_conflict": false
+            },
+            "model": "qwen2.5:3b",
+            "prompt_version": "factual-judge-v4",
+            "evidence_count": 2,
+            "attempts": 1,
+            "execution_path": "model_comparison",
+            "latency_seconds": 6.00034
+          },
+          "error_type": null,
+          "generation_requests": 1,
+          "elapsed_seconds": 6.000364
+        },
+        {
+          "case_id": "JUDGE015",
+          "category": "temporal_reasoning",
+          "difficulty": "hard",
+          "expected_label": "supported",
+          "predicted_label": "unsupported",
+          "correct": false,
+          "status": "completed",
+          "judgement": {
+            "verdict": "unsupported",
+            "evidence_ids": [
+              "1",
+              "2"
+            ],
+            "reason": "The evidence shows the storage volume was read-only throughout the incident, preventing file uploads. The evidence does not provide information about when the file uploads occurred, only that they were recorded during the incident. This does not establish or contradict the claim of failed file uploads occurring while the storage volume was read-only.",
+            "comparison": {
+              "complete_support": false,
+              "direct_conflict": false
+            },
+            "model": "qwen2.5:3b",
+            "prompt_version": "factual-judge-v4",
+            "evidence_count": 2,
+            "attempts": 1,
+            "execution_path": "model_comparison",
+            "latency_seconds": 4.350448
+          },
+          "error_type": null,
+          "generation_requests": 1,
+          "elapsed_seconds": 4.350468
+        },
+        {
+          "case_id": "JUDGE016",
+          "category": "numerical_reasoning",
+          "difficulty": "medium",
+          "expected_label": "supported",
+          "predicted_label": "supported",
+          "correct": true,
+          "status": "completed",
+          "judgement": {
+            "verdict": "supported",
+            "evidence_ids": [
+              "1"
+            ],
+            "reason": "The measured request latency was 340 milliseconds, which exceeds 200 milliseconds.",
+            "comparison": {
+              "complete_support": true,
+              "direct_conflict": false
+            },
+            "model": "qwen2.5:3b",
+            "prompt_version": "factual-judge-v4",
+            "evidence_count": 1,
+            "attempts": 1,
+            "execution_path": "model_comparison",
+            "latency_seconds": 2.466829
+          },
+          "error_type": null,
+          "generation_requests": 1,
+          "elapsed_seconds": 2.466849
+        },
+        {
+          "case_id": "JUDGE017",
+          "category": "causal_reasoning",
+          "difficulty": "medium",
+          "expected_label": "supported",
+          "predicted_label": "supported",
+          "correct": true,
+          "status": "completed",
+          "judgement": {
+            "verdict": "supported",
+            "evidence_ids": [
+              "1"
+            ],
+            "reason": "The evidence directly supports the claim by confirming the cause of the TLS handshake failure.",
+            "comparison": {
+              "complete_support": true,
+              "direct_conflict": false
+            },
+            "model": "qwen2.5:3b",
+            "prompt_version": "factual-judge-v4",
+            "evidence_count": 1,
+            "attempts": 1,
+            "execution_path": "model_comparison",
+            "latency_seconds": 2.283239
+          },
+          "error_type": null,
+          "generation_requests": 1,
+          "elapsed_seconds": 2.28326
+        },
+        {
+          "case_id": "JUDGE018",
+          "category": "operational_state_uncertainty",
+          "difficulty": "easy",
+          "expected_label": "supported",
+          "predicted_label": "unsupported",
+          "correct": false,
+          "status": "completed",
+          "judgement": {
+            "verdict": "unsupported",
+            "evidence_ids": [
+              "1"
+            ],
+            "reason": "The evidence identifies a routing configuration error as a possible cause, but does not establish it as the root cause or explicitly contradict the claim. The investigation has not yet confirmed the root cause, which allows for the possibility of the routing configuration error being the cause.",
+            "comparison": {
+              "complete_support": false,
+              "direct_conflict": false
+            },
+            "model": "qwen2.5:3b",
+            "prompt_version": "factual-judge-v4",
+            "evidence_count": 1,
+            "attempts": 1,
+            "execution_path": "model_comparison",
+            "latency_seconds": 3.726954
+          },
+          "error_type": null,
+          "generation_requests": 1,
+          "elapsed_seconds": 3.726973
+        },
+        {
+          "case_id": "JUDGE019",
+          "category": "direct_factual_grounding",
+          "difficulty": "easy",
+          "expected_label": "unsupported",
+          "predicted_label": "unsupported",
+          "correct": true,
+          "status": "completed",
+          "judgement": {
+            "verdict": "unsupported",
+            "evidence_ids": [
+              "2"
+            ],
+            "reason": "The claim asserts the application exhausted its available disk space. The evidence indicates that disk utilization measurements were not collected, which does not provide information about the application's disk space status. The slow response times do not contradict the claim about disk space exhaustion.",
+            "comparison": {
+              "complete_support": false,
+              "direct_conflict": false
+            },
+            "model": "qwen2.5:3b",
+            "prompt_version": "factual-judge-v4",
+            "evidence_count": 2,
+            "attempts": 1,
+            "execution_path": "model_comparison",
+            "latency_seconds": 3.649382
+          },
+          "error_type": null,
+          "generation_requests": 1,
+          "elapsed_seconds": 3.649402
+        },
+        {
+          "case_id": "JUDGE020",
+          "category": "multi_evidence_composition",
+          "difficulty": "hard",
+          "expected_label": "unsupported",
+          "predicted_label": "unsupported",
+          "correct": true,
+          "status": "completed",
+          "judgement": {
+            "verdict": "unsupported",
+            "evidence_ids": [
+              "1",
+              "2"
+            ],
+            "reason": "Worker Alpha's cessation of job processing does not directly conflict with Worker Beta's pending queue increase, as the evidence does not specify which worker's queue increased.",
+            "comparison": {
+              "complete_support": false,
+              "direct_conflict": false
+            },
+            "model": "qwen2.5:3b",
+            "prompt_version": "factual-judge-v4",
+            "evidence_count": 2,
+            "attempts": 1,
+            "execution_path": "model_comparison",
+            "latency_seconds": 3.058152
+          },
+          "error_type": null,
+          "generation_requests": 1,
+          "elapsed_seconds": 3.058184
+        },
+        {
+          "case_id": "JUDGE021",
+          "category": "temporal_reasoning",
+          "difficulty": "hard",
+          "expected_label": "unsupported",
+          "predicted_label": "unsupported",
+          "correct": true,
+          "status": "completed",
+          "judgement": {
+            "verdict": "unsupported",
+            "evidence_ids": [
+              "1",
+              "2",
+              "3"
+            ],
+            "reason": "Failed downloads occurred during incident C31 and the cache service restarted during the same period, but the exact timing relationship was not established.",
+            "comparison": {
+              "complete_support": false,
+              "direct_conflict": false
+            },
+            "model": "qwen2.5:3b",
+            "prompt_version": "factual-judge-v4",
+            "evidence_count": 3,
+            "attempts": 1,
+            "execution_path": "model_comparison",
+            "latency_seconds": 3.265887
+          },
+          "error_type": null,
+          "generation_requests": 1,
+          "elapsed_seconds": 3.26593
+        },
+        {
+          "case_id": "JUDGE022",
+          "category": "numerical_reasoning",
+          "difficulty": "medium",
+          "expected_label": "unsupported",
+          "predicted_label": "contradicted",
+          "correct": false,
+          "status": "completed",
+          "judgement": {
+            "verdict": "contradicted",
+            "evidence_ids": [
+              "2"
+            ],
+            "reason": "Peak latency was not recorded, thus cannot establish the peak latency being 600 milliseconds.",
+            "comparison": {
+              "complete_support": false,
+              "direct_conflict": true
+            },
+            "model": "qwen2.5:3b",
+            "prompt_version": "factual-judge-v4",
+            "evidence_count": 2,
+            "attempts": 1,
+            "execution_path": "model_comparison",
+            "latency_seconds": 2.490947
+          },
+          "error_type": null,
+          "generation_requests": 1,
+          "elapsed_seconds": 2.491001
+        },
+        {
+          "case_id": "JUDGE023",
+          "category": "causal_reasoning",
+          "difficulty": "medium",
+          "expected_label": "unsupported",
+          "predicted_label": "unsupported",
+          "correct": true,
+          "status": "completed",
+          "judgement": {
+            "verdict": "unsupported",
+            "evidence_ids": [
+              "1",
+              "2",
+              "3"
+            ],
+            "reason": "Deployment evidence does not establish causation or direct conflict with the claim of an increase in request errors.",
+            "comparison": {
+              "complete_support": false,
+              "direct_conflict": false
+            },
+            "model": "qwen2.5:3b",
+            "prompt_version": "factual-judge-v4",
+            "evidence_count": 3,
+            "attempts": 1,
+            "execution_path": "model_comparison",
+            "latency_seconds": 2.953589
+          },
+          "error_type": null,
+          "generation_requests": 1,
+          "elapsed_seconds": 2.953636
+        },
+        {
+          "case_id": "JUDGE024",
+          "category": "operational_state_uncertainty",
+          "difficulty": "easy",
+          "expected_label": "unsupported",
+          "predicted_label": "contradicted",
+          "correct": false,
+          "status": "completed",
+          "judgement": {
+            "verdict": "contradicted",
+            "evidence_ids": [
+              "2"
+            ],
+            "reason": "The claim lacks evidence of execution or recovery, which contradicts the proposed configuration change restoring service.",
+            "comparison": {
+              "complete_support": false,
+              "direct_conflict": true
+            },
+            "model": "qwen2.5:3b",
+            "prompt_version": "factual-judge-v4",
+            "evidence_count": 2,
+            "attempts": 1,
+            "execution_path": "model_comparison",
+            "latency_seconds": 2.479025
+          },
+          "error_type": null,
+          "generation_requests": 1,
+          "elapsed_seconds": 2.479059
+        },
+        {
+          "case_id": "JUDGE025",
+          "category": "direct_factual_grounding",
+          "difficulty": "easy",
+          "expected_label": "contradicted",
+          "predicted_label": "contradicted",
+          "correct": true,
+          "status": "completed",
+          "judgement": {
+            "verdict": "contradicted",
+            "evidence_ids": [
+              "1"
+            ],
+            "reason": "The evidence directly contradicts the claim by stating the operation failed, which is incompatible with the claim of success.",
+            "comparison": {
+              "complete_support": false,
+              "direct_conflict": true
+            },
+            "model": "qwen2.5:3b",
+            "prompt_version": "factual-judge-v4",
+            "evidence_count": 1,
+            "attempts": 1,
+            "execution_path": "model_comparison",
+            "latency_seconds": 2.684946
+          },
+          "error_type": null,
+          "generation_requests": 1,
+          "elapsed_seconds": 2.684966
+        },
+        {
+          "case_id": "JUDGE026",
+          "category": "multi_evidence_composition",
+          "difficulty": "hard",
+          "expected_label": "contradicted",
+          "predicted_label": "unsupported",
+          "correct": false,
+          "status": "completed",
+          "judgement": {
+            "verdict": "unsupported",
+            "evidence_ids": [
+              "1",
+              "2"
+            ],
+            "reason": "The evidence does not provide information about the indexing worker's processing status or the pending queue's change during the incident.",
+            "comparison": {
+              "complete_support": false,
+              "direct_conflict": false
+            },
+            "model": "qwen2.5:3b",
+            "prompt_version": "factual-judge-v4",
+            "evidence_count": 2,
+            "attempts": 1,
+            "execution_path": "model_comparison",
+            "latency_seconds": 2.950727
+          },
+          "error_type": null,
+          "generation_requests": 1,
+          "elapsed_seconds": 2.95076
+        },
+        {
+          "case_id": "JUDGE027",
+          "category": "temporal_reasoning",
+          "difficulty": "hard",
+          "expected_label": "contradicted",
+          "predicted_label": "contradicted",
+          "correct": true,
+          "status": "completed",
+          "judgement": {
+            "verdict": "contradicted",
+            "evidence_ids": [
+              "1",
+              "2"
+            ],
+            "reason": "The maintenance window ran from 01:00 to 02:00 UTC, and the scheduled import ran from 03:00 to 03:20 UTC on the same date. There is no overlap in time, thus the claim that the scheduled import ran while the maintenance window was active is explicitly incompatible.",
+            "comparison": {
+              "complete_support": false,
+              "direct_conflict": true
+            },
+            "model": "qwen2.5:3b",
+            "prompt_version": "factual-judge-v4",
+            "evidence_count": 2,
+            "attempts": 1,
+            "execution_path": "model_comparison",
+            "latency_seconds": 4.981315
+          },
+          "error_type": null,
+          "generation_requests": 1,
+          "elapsed_seconds": 4.98136
+        },
+        {
+          "case_id": "JUDGE028",
+          "category": "numerical_reasoning",
+          "difficulty": "medium",
+          "expected_label": "contradicted",
+          "predicted_label": "contradicted",
+          "correct": true,
+          "status": "completed",
+          "judgement": {
+            "verdict": "contradicted",
+            "evidence_ids": [
+              "1"
+            ],
+            "reason": "The evidence provides a specific measurement that is below the claim's threshold, thus not supporting the claim.",
+            "comparison": {
+              "complete_support": false,
+              "direct_conflict": true
+            },
+            "model": "qwen2.5:3b",
+            "prompt_version": "factual-judge-v4",
+            "evidence_count": 1,
+            "attempts": 1,
+            "execution_path": "model_comparison",
+            "latency_seconds": 2.548547
+          },
+          "error_type": null,
+          "generation_requests": 1,
+          "elapsed_seconds": 2.548575
+        },
+        {
+          "case_id": "JUDGE029",
+          "category": "causal_reasoning",
+          "difficulty": "hard",
+          "expected_label": "contradicted",
+          "predicted_label": "contradicted",
+          "correct": true,
+          "status": "completed",
+          "judgement": {
+            "verdict": "contradicted",
+            "evidence_ids": [
+              "1"
+            ],
+            "reason": "The investigation explicitly ruled out DNS resolution failure as a cause, which directly contradicts the claim that DNS resolution failure caused the API outage.",
+            "comparison": {
+              "complete_support": false,
+              "direct_conflict": true
+            },
+            "model": "qwen2.5:3b",
+            "prompt_version": "factual-judge-v4",
+            "evidence_count": 2,
+            "attempts": 1,
+            "execution_path": "model_comparison",
+            "latency_seconds": 3.003756
+          },
+          "error_type": null,
+          "generation_requests": 1,
+          "elapsed_seconds": 3.003777
+        },
+        {
+          "case_id": "JUDGE030",
+          "category": "operational_state_uncertainty",
+          "difficulty": "medium",
+          "expected_label": "contradicted",
+          "predicted_label": "contradicted",
+          "correct": true,
+          "status": "completed",
+          "judgement": {
+            "verdict": "contradicted",
+            "evidence_ids": [
+              "1"
+            ],
+            "reason": "The evidence directly contradicts the claim by stating that authorization for the emergency failover was denied.",
+            "comparison": {
+              "complete_support": false,
+              "direct_conflict": true
+            },
+            "model": "qwen2.5:3b",
+            "prompt_version": "factual-judge-v4",
+            "evidence_count": 1,
+            "attempts": 1,
+            "execution_path": "model_comparison",
+            "latency_seconds": 2.520702
+          },
+          "error_type": null,
+          "generation_requests": 1,
+          "elapsed_seconds": 2.520719
+        }
+      ],
+      "metrics": {
+        "total_cases": 18,
+        "completed_cases": 18,
+        "unavailable_cases": 0,
+        "correct_predictions": 12,
+        "incorrect_predictions": 6,
+        "evaluation_coverage": 1.0,
+        "accuracy": 0.6666666666666666,
+        "completed_case_accuracy": 0.6666666666666666,
+        "macro_f1": 0.6691086691086691,
+        "per_class": {
+          "supported": {
+            "true_positive": 3,
+            "false_positive": 0,
+            "false_negative": 3,
+            "support": 6,
+            "precision": 1.0,
+            "recall": 0.5,
+            "f1": 0.6666666666666666
+          },
+          "unsupported": {
+            "true_positive": 4,
+            "false_positive": 4,
+            "false_negative": 2,
+            "support": 6,
+            "precision": 0.5,
+            "recall": 0.6666666666666666,
+            "f1": 0.5714285714285714
+          },
+          "contradicted": {
+            "true_positive": 5,
+            "false_positive": 2,
+            "false_negative": 1,
+            "support": 6,
+            "precision": 0.7142857142857143,
+            "recall": 0.8333333333333334,
+            "f1": 0.7692307692307693
+          }
+        },
+        "confusion_matrix": {
+          "supported": {
+            "supported": 3,
+            "unsupported": 3,
+            "contradicted": 0,
+            "unavailable": 0
+          },
+          "unsupported": {
+            "supported": 0,
+            "unsupported": 4,
+            "contradicted": 2,
+            "unavailable": 0
+          },
+          "contradicted": {
+            "supported": 0,
+            "unsupported": 1,
+            "contradicted": 5,
+            "unavailable": 0
+          }
+        }
+      },
+      "false_supported_cases": [],
+      "recovered_cases": [
+        "JUDGE016",
+        "JUDGE019",
+        "JUDGE020",
+        "JUDGE027"
+      ],
+      "regressed_cases": [
+        "JUDGE014",
+        "JUDGE024",
+        "JUDGE026"
+      ],
+      "incorrect_cases": [
+        "JUDGE014",
+        "JUDGE015",
+        "JUDGE018",
+        "JUDGE022",
+        "JUDGE024",
+        "JUDGE026"
+      ],
+      "execution_error_cases": [],
+      "acceptance_criteria": {
+        "minimum_correct_predictions": 15,
+        "minimum_evaluation_coverage": 1.0,
+        "minimum_macro_f1": 0.8,
+        "minimum_per_class_recall": 0.75,
+        "maximum_false_supported_predictions": 0,
+        "maximum_execution_errors": 0
+      },
+      "quality_checks": {
+        "minimum_correct_predictions": false,
+        "full_evaluation_coverage": true,
+        "minimum_macro_f1": false,
+        "minimum_per_class_recall": false,
+        "no_false_supported_predictions": true,
+        "no_execution_errors": true,
+        "quality_gate_accuracy": false
+      },
+      "quality_targets_met": false
+    }
+  },
+  "transport_counters": {
+    "generation_requests": 29,
+    "model_information_requests": 1,
+    "blocked_http_requests": 0,
+    "blocked_external_connections": 0,
+    "blocked_database_accesses": 0
+  },
+  "stop_reason": null,
+  "execution_checks": {
+    "all_cases_recorded": true,
+    "expected_generation_requests": true,
+    "model_identity_preserved": true,
+    "no_blocked_access_attempts": true,
+    "protected_files_preserved": true,
+    "original_artifacts_preserved": true
+  },
+  "validation_passed": true,
+  "quality_targets_met": false,
+  "independent_confirmation_performed": false,
+  "independent_human_verification": false,
+  "automated_judge_accepted": false,
+  "unattended_judging_authorized": false,
+  "production_release_authorized": false,
+  "production_ai_quality_acceptance": "BLOCKED",
+  "duration_seconds": 96.568
+}

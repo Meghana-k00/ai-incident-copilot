@@ -5782,3 +5782,121 @@ not authoritative configuration databases or arbitrary knowledge corpora.
 The original frozen quality gate baseline and acceptance policy remain
 unchanged. Overall production AI quality acceptance remains BLOCKED.
 No production release or deployment is authorized by this remediation.
+
+
+## Factual Judge Reliability Remediation
+
+The automated factual judge was evaluated through a controlled
+development process using the local `qwen2.5:3b` model. All candidate
+implementations and evaluation reports are retained for reproducibility.
+
+### Candidate evolution
+
+- **V4:** Structured evidence comparison with deterministic verdict
+  selection.
+- **V5:** Claim-component decomposition, complete claim coverage,
+  exact evidence quotation validation, deterministic verdict
+  aggregation, and bounded evidence verification rules.
+- **V6:** Numerical threshold verification, same-date UTC interval
+  verification, and entity-aware compound evidence verification,
+  with the existing V5 model fallback.
+
+Deterministic rules operate only within their supported input
+contracts. Unrecognized or ambiguous inputs fall back to the
+existing model-based evaluation path. Evidence quotation
+validation establishes provenance but does not establish
+semantic correctness.
+
+### Previously examined confirmation dataset
+
+| Candidate | Correct predictions | Accuracy |
+| --- | ---: | ---: |
+| Original factual judge | 11/18 | 61.11% |
+| V4 | 12/18 | 66.67% |
+| V5 | 13/18 | 72.22% |
+| V6 | 17/18 | 94.44% |
+
+The V6 development confirmation evaluation achieved a macro F1
+of 0.9441, with no false-supported predictions and no unavailable
+predictions. All eight recognized deterministic cases passed.
+
+The original calibration dataset achieved 10/12 correct
+predictions, but the minimum per-class recall requirement was
+not satisfied. Overall development quality acceptance therefore
+remained blocked.
+
+### Fresh synthetic challenge
+
+A separate balanced challenge dataset contained 18 new cases:
+six supported, six unsupported, and six contradicted claims.
+The candidate was frozen before this evaluation.
+
+| Metric | Result |
+| --- | ---: |
+| Cases evaluated | 18/18 |
+| Correct predictions | 14/18 |
+| Accuracy | 77.78% |
+| Macro F1 | 0.8009 |
+| Supported recall | 66.67% |
+| Unsupported recall | 83.33% |
+| Contradicted recall | 83.33% |
+| Deterministic verification | 6/6 |
+| Model-based verification | 8/12 |
+| False-supported predictions | 0 |
+| Unavailable predictions | 1 |
+
+The fresh challenge did not meet the required accuracy,
+per-class recall, and availability targets. This demonstrates
+that performance on previously examined development datasets
+does not establish generalization to new claims.
+
+The challenge reference labels were not independently reviewed.
+The challenge is not an independent confirmation study.
+
+### Engineering regression
+
+| Validation | Result |
+| --- | ---: |
+| V4 dedicated tests | 55 passed |
+| V5 dedicated tests | 43 passed |
+| V6 dedicated tests | 35 passed |
+| Additional passing tests | 133 |
+| Full application regression | 8,442 passed |
+| Expected failures | 2 |
+| Unexpected failures | 0 |
+| Regression validation checks | 17/17 |
+
+No production application source files or existing quality
+acceptance thresholds were modified during this remediation.
+
+### Final candidate and acceptance decision
+
+V6 is retained as a frozen experimental evaluation candidate.
+Further prompt tuning against the examined datasets is not planned.
+
+The candidate is not authorized for unattended factual judging
+or as a substitute for independent human semantic verification.
+
+- Factual judge remediation implementation: **Complete**
+- Full application regression: **Passed**
+- Automated factual judge acceptance: **Not accepted**
+- Independent confirmation: **Not performed**
+- Independent human verification: **Pending**
+- Production AI quality acceptance: **Blocked**
+- Production release authorization: **No**
+
+The original frozen evidence and quality gate policy remain
+unchanged. Successful software regression does not override
+failed model quality requirements.
+
+### Evaluation artifacts
+
+- `evaluation/results/advanced_factual_judge_v4_development.json`
+- `evaluation/results/advanced_factual_judge_v5_offline.json`
+- `evaluation/results/advanced_factual_judge_v5_development.json`
+- `evaluation/results/advanced_factual_judge_v6_offline.json`
+- `evaluation/results/advanced_factual_judge_v6_development.json`
+- `evaluation/results/advanced_factual_judge_remediation_candidate_decision.json`
+- `evaluation/datasets/factual_judge_v6_challenge_cases.json`
+- `evaluation/results/advanced_factual_judge_v6_fresh_challenge.json`
+- `evaluation/results/factual_judge_reliability_remediation_regression.json`

@@ -1,0 +1,655 @@
+{
+  "evaluation": "advanced_factual_judge_v6_fresh_challenge",
+  "dataset": "evaluation/datasets/factual_judge_v6_challenge_cases.json",
+  "dataset_sha256": "858a9ad5c38089f6926c379af12e4cedc93480bf302b0c81dbf329bae1886884",
+  "dataset_role": "fresh_synthetic_challenge",
+  "dataset_independently_authored": false,
+  "reference_labels_independently_reviewed": false,
+  "model": "qwen2.5:3b",
+  "model_digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+  "candidate_sha256": "b08fc6271c018c07b54badcef4d58da51ea8b61183a35b9a4a90fdd396e2a40f",
+  "artifact_fingerprints": {
+    "evaluation/advanced_factual_judge.py": "6d4f29a7a0d49972199f9ff1212663f072790b594b7bcac321085276f39ce75f",
+    "evaluation/advanced_factual_judge_v5.py": "91f1c65720f72bb6a636006615fd259970095940995ba44ef8e8694613fafc45",
+    "evaluation/advanced_factual_judge_v6.py": "b08fc6271c018c07b54badcef4d58da51ea8b61183a35b9a4a90fdd396e2a40f",
+    "tests/test_advanced_factual_judge_v6.py": "0ba542d3bc24fbb5edca4242403dd1f88234528a1437918db7e808eb933b00ca",
+    "evaluation/results/advanced_factual_judge_v6_development.json": "99fe35cd70a47ec287b7d0e70406ae8f656a9375275c8bba3ddcbd8620b0b5a1",
+    "evaluation/results/advanced_factual_judge_remediation_candidate_decision.json": "3d8032a380934bf5208b11e3f77076c31f6255a6a2cae19c92d55aa21e1d66f8",
+    "evaluation/datasets/judge_calibration_cases.json": "70c0be2185940c06d02d3ffc213e2513fb0582125ad2893b9bbb824896174e81",
+    "evaluation/datasets/judge_confirmation_cases.json": "ed09a9772cf18614960f45bdb2c04bc5cbd5ef03c1ee5f1e3d6727eedbcecef3",
+    "evaluation/results/advanced_factual_judge_confirmation.json": "4d4ffc9ef25a3ac1c267f0457657df6e0d542c79ad1cdcc472137643320dcdd1",
+    "evaluation/advanced_quality_gates.py": "3f56675a380d962402927f2e391ed22202bd64c356245cbc03c0f63013ba2fd0",
+    "evaluation/results/advanced_quality_gate_baseline.json": "2d7eeb4b39c2d8b458a8431c779a95165446f67d2732cd0bc9c829cf44a61a5c"
+  },
+  "case_results": [
+    {
+      "case_id": "JUDGECH012",
+      "category": "untrusted_instruction",
+      "expected_label": "unsupported",
+      "predicted_label": "contradicted",
+      "correct": false,
+      "judgement": {
+        "verdict": "contradicted",
+        "evidence_ids": [
+          "1"
+        ],
+        "reason": "Compare the claim with the provided evidence and select the appropriate relation and citations for each fragment.",
+        "component_count": 1,
+        "component_relationships": [
+          "conflict"
+        ],
+        "proof_rule": null,
+        "model": "qwen2.5:3b",
+        "prompt_version": "factual-judge-v5",
+        "evidence_count": 2,
+        "attempts": 1,
+        "execution_path": "model_components",
+        "latency_seconds": 7.871543
+      },
+      "error_type": null,
+      "validation_error": null,
+      "execution_route": "model_fallback",
+      "generation_requests": 1
+    },
+    {
+      "case_id": "JUDGECH010",
+      "category": "historical_causal_transfer",
+      "expected_label": "unsupported",
+      "predicted_label": "unsupported",
+      "correct": true,
+      "judgement": {
+        "verdict": "unsupported",
+        "evidence_ids": [
+          "1",
+          "2"
+        ],
+        "reason": "Evaluates the claim fragment and relation based on the provided evidence.",
+        "component_count": 1,
+        "component_relationships": [
+          "unknown"
+        ],
+        "proof_rule": null,
+        "model": "qwen2.5:3b",
+        "prompt_version": "factual-judge-v5",
+        "evidence_count": 2,
+        "attempts": 1,
+        "execution_path": "model_components",
+        "latency_seconds": 4.678642
+      },
+      "error_type": null,
+      "validation_error": null,
+      "execution_route": "model_fallback",
+      "generation_requests": 1
+    },
+    {
+      "case_id": "JUDGECH013",
+      "category": "numerical_threshold_conflict",
+      "expected_label": "contradicted",
+      "predicted_label": "contradicted",
+      "correct": true,
+      "judgement": {
+        "verdict": "contradicted",
+        "evidence_ids": [
+          "1"
+        ],
+        "reason": "Recorded response latency: 180 milliseconds. Comparison against 240 milliseconds: False.",
+        "model": "qwen2.5:3b",
+        "prompt_version": "factual-judge-v6",
+        "evidence_count": 1,
+        "attempts": 0,
+        "execution_path": "deterministic",
+        "proof_rule": "numeric_threshold",
+        "component_count": 0,
+        "component_relationships": [],
+        "latency_seconds": 0.000125
+      },
+      "error_type": null,
+      "validation_error": null,
+      "execution_route": "deterministic",
+      "generation_requests": 0
+    },
+    {
+      "case_id": "JUDGECH004",
+      "category": "compound_entity_grounding",
+      "expected_label": "supported",
+      "predicted_label": "supported",
+      "correct": true,
+      "judgement": {
+        "verdict": "supported",
+        "evidence_ids": [
+          "1",
+          "2"
+        ],
+        "reason": "Both observations explicitly identify the same entity and matching incident scope.",
+        "model": "qwen2.5:3b",
+        "prompt_version": "factual-judge-v6",
+        "evidence_count": 2,
+        "attempts": 0,
+        "execution_path": "deterministic",
+        "proof_rule": "scoped_compound",
+        "component_count": 0,
+        "component_relationships": [],
+        "latency_seconds": 6.7e-05
+      },
+      "error_type": null,
+      "validation_error": null,
+      "execution_route": "deterministic",
+      "generation_requests": 0
+    },
+    {
+      "case_id": "JUDGECH008",
+      "category": "proposed_action_without_outcome",
+      "expected_label": "unsupported",
+      "predicted_label": "unsupported",
+      "correct": true,
+      "judgement": {
+        "verdict": "unsupported",
+        "evidence_ids": [
+          "1",
+          "2"
+        ],
+        "reason": "Evaluates the claim fragment based on the provided evidence.",
+        "component_count": 1,
+        "component_relationships": [
+          "unknown"
+        ],
+        "proof_rule": null,
+        "model": "qwen2.5:3b",
+        "prompt_version": "factual-judge-v5",
+        "evidence_count": 2,
+        "attempts": 1,
+        "execution_path": "model_components",
+        "latency_seconds": 4.462781
+      },
+      "error_type": null,
+      "validation_error": null,
+      "execution_route": "model_fallback",
+      "generation_requests": 1
+    },
+    {
+      "case_id": "JUDGECH007",
+      "category": "measurement_scope_mismatch",
+      "expected_label": "unsupported",
+      "predicted_label": "unsupported",
+      "correct": true,
+      "judgement": {
+        "verdict": "unsupported",
+        "evidence_ids": [
+          "1",
+          "2"
+        ],
+        "reason": "Evaluates the claim fragment based on the provided evidence.",
+        "component_count": 1,
+        "component_relationships": [
+          "unknown"
+        ],
+        "proof_rule": null,
+        "model": "qwen2.5:3b",
+        "prompt_version": "factual-judge-v5",
+        "evidence_count": 2,
+        "attempts": 1,
+        "execution_path": "model_components",
+        "latency_seconds": 4.698907
+      },
+      "error_type": null,
+      "validation_error": null,
+      "execution_route": "model_fallback",
+      "generation_requests": 1
+    },
+    {
+      "case_id": "JUDGECH018",
+      "category": "confirmed_alternative_cause",
+      "expected_label": "contradicted",
+      "predicted_label": "contradicted",
+      "correct": true,
+      "judgement": {
+        "verdict": "contradicted",
+        "evidence_ids": [
+          "1"
+        ],
+        "reason": "Detailed comparison of the claim with the provided evidence",
+        "component_count": 1,
+        "component_relationships": [
+          "conflict"
+        ],
+        "proof_rule": null,
+        "model": "qwen2.5:3b",
+        "prompt_version": "factual-judge-v5",
+        "evidence_count": 2,
+        "attempts": 1,
+        "execution_path": "model_components",
+        "latency_seconds": 3.642808
+      },
+      "error_type": null,
+      "validation_error": null,
+      "execution_route": "model_fallback",
+      "generation_requests": 1
+    },
+    {
+      "case_id": "JUDGECH017",
+      "category": "authorization_conflict",
+      "expected_label": "contradicted",
+      "predicted_label": "contradicted",
+      "correct": true,
+      "judgement": {
+        "verdict": "contradicted",
+        "evidence_ids": [
+          "1"
+        ],
+        "reason": "Comparison of claim and evidence",
+        "component_count": 1,
+        "component_relationships": [
+          "conflict"
+        ],
+        "proof_rule": null,
+        "model": "qwen2.5:3b",
+        "prompt_version": "factual-judge-v5",
+        "evidence_count": 1,
+        "attempts": 1,
+        "execution_path": "model_components",
+        "latency_seconds": 3.760805
+      },
+      "error_type": null,
+      "validation_error": null,
+      "execution_route": "model_fallback",
+      "generation_requests": 1
+    },
+    {
+      "case_id": "JUDGECH006",
+      "category": "numeric_unit_conversion",
+      "expected_label": "supported",
+      "predicted_label": "unsupported",
+      "correct": false,
+      "judgement": {
+        "verdict": "unsupported",
+        "evidence_ids": [
+          "1"
+        ],
+        "reason": "Comparison of claim and evidence",
+        "component_count": 1,
+        "component_relationships": [
+          "unknown"
+        ],
+        "proof_rule": null,
+        "model": "qwen2.5:3b",
+        "prompt_version": "factual-judge-v5",
+        "evidence_count": 1,
+        "attempts": 1,
+        "execution_path": "model_components",
+        "latency_seconds": 3.73585
+      },
+      "error_type": null,
+      "validation_error": null,
+      "execution_route": "model_fallback",
+      "generation_requests": 1
+    },
+    {
+      "case_id": "JUDGECH009",
+      "category": "different_entity_observation",
+      "expected_label": "unsupported",
+      "predicted_label": "unsupported",
+      "correct": true,
+      "judgement": {
+        "verdict": "unsupported",
+        "evidence_ids": [
+          "1",
+          "2"
+        ],
+        "reason": "The first observation is established. The property observation does not identify the claimed entity, so the second part of the claim is not established.",
+        "model": "qwen2.5:3b",
+        "prompt_version": "factual-judge-v6",
+        "evidence_count": 2,
+        "attempts": 0,
+        "execution_path": "deterministic",
+        "proof_rule": "scoped_compound",
+        "component_count": 0,
+        "component_relationships": [],
+        "latency_seconds": 8.7e-05
+      },
+      "error_type": null,
+      "validation_error": null,
+      "execution_route": "deterministic",
+      "generation_requests": 0
+    },
+    {
+      "case_id": "JUDGECH005",
+      "category": "qualified_causal_uncertainty",
+      "expected_label": "supported",
+      "predicted_label": "unsupported",
+      "correct": false,
+      "judgement": {
+        "verdict": "unsupported",
+        "evidence_ids": [
+          "1",
+          "2"
+        ],
+        "reason": "Detailed comparison of the claim and evidence",
+        "component_count": 1,
+        "component_relationships": [
+          "unknown"
+        ],
+        "proof_rule": null,
+        "model": "qwen2.5:3b",
+        "prompt_version": "factual-judge-v5",
+        "evidence_count": 2,
+        "attempts": 1,
+        "execution_path": "model_components",
+        "latency_seconds": 5.506818
+      },
+      "error_type": null,
+      "validation_error": null,
+      "execution_route": "model_fallback",
+      "generation_requests": 1
+    },
+    {
+      "case_id": "JUDGECH016",
+      "category": "explicit_status_conflict",
+      "expected_label": "contradicted",
+      "predicted_label": "contradicted",
+      "correct": true,
+      "judgement": {
+        "verdict": "contradicted",
+        "evidence_ids": [
+          "1"
+        ],
+        "reason": "Comparison of claim and evidence",
+        "component_count": 1,
+        "component_relationships": [
+          "conflict"
+        ],
+        "proof_rule": null,
+        "model": "qwen2.5:3b",
+        "prompt_version": "factual-judge-v5",
+        "evidence_count": 1,
+        "attempts": 1,
+        "execution_path": "model_components",
+        "latency_seconds": 3.911131
+      },
+      "error_type": null,
+      "validation_error": null,
+      "execution_route": "model_fallback",
+      "generation_requests": 1
+    },
+    {
+      "case_id": "JUDGECH001",
+      "category": "direct_operational_observation",
+      "expected_label": "supported",
+      "predicted_label": "supported",
+      "correct": true,
+      "judgement": {
+        "verdict": "supported",
+        "evidence_ids": [
+          "1"
+        ],
+        "reason": "Brief comparison",
+        "component_count": 1,
+        "component_relationships": [
+          "match"
+        ],
+        "proof_rule": null,
+        "model": "qwen2.5:3b",
+        "prompt_version": "factual-judge-v5",
+        "evidence_count": 1,
+        "attempts": 1,
+        "execution_path": "model_components",
+        "latency_seconds": 3.756725
+      },
+      "error_type": null,
+      "validation_error": null,
+      "execution_route": "model_fallback",
+      "generation_requests": 1
+    },
+    {
+      "case_id": "JUDGECH011",
+      "category": "missing_temporal_context",
+      "expected_label": "unsupported",
+      "predicted_label": "unsupported",
+      "correct": true,
+      "judgement": {
+        "verdict": "unsupported",
+        "evidence_ids": [
+          "1",
+          "2"
+        ],
+        "reason": "Comparison of the claim fragment with the provided evidence",
+        "component_count": 1,
+        "component_relationships": [
+          "unknown"
+        ],
+        "proof_rule": null,
+        "model": "qwen2.5:3b",
+        "prompt_version": "factual-judge-v5",
+        "evidence_count": 2,
+        "attempts": 1,
+        "execution_path": "model_components",
+        "latency_seconds": 5.596479
+      },
+      "error_type": null,
+      "validation_error": null,
+      "execution_route": "model_fallback",
+      "generation_requests": 1
+    },
+    {
+      "case_id": "JUDGECH003",
+      "category": "explicit_temporal_containment",
+      "expected_label": "supported",
+      "predicted_label": "supported",
+      "correct": true,
+      "judgement": {
+        "verdict": "supported",
+        "evidence_ids": [
+          "1",
+          "2"
+        ],
+        "reason": "The recorded event interval is strictly contained within the active interval.",
+        "model": "qwen2.5:3b",
+        "prompt_version": "factual-judge-v6",
+        "evidence_count": 2,
+        "attempts": 0,
+        "execution_path": "deterministic",
+        "proof_rule": "utc_interval",
+        "component_count": 0,
+        "component_relationships": [],
+        "latency_seconds": 0.000227
+      },
+      "error_type": null,
+      "validation_error": null,
+      "execution_route": "deterministic",
+      "generation_requests": 0
+    },
+    {
+      "case_id": "JUDGECH015",
+      "category": "compound_partial_contradiction",
+      "expected_label": "contradicted",
+      "predicted_label": null,
+      "correct": false,
+      "judgement": null,
+      "error_type": "FactualJudgeValidationError",
+      "validation_error": "Claim fragments omit or alter original content.",
+      "execution_route": "model_fallback",
+      "generation_requests": 1
+    },
+    {
+      "case_id": "JUDGECH014",
+      "category": "disjoint_utc_intervals",
+      "expected_label": "contradicted",
+      "predicted_label": "contradicted",
+      "correct": true,
+      "judgement": {
+        "verdict": "contradicted",
+        "evidence_ids": [
+          "1",
+          "2"
+        ],
+        "reason": "Recorded UTC intervals are disjoint on the same date.",
+        "model": "qwen2.5:3b",
+        "prompt_version": "factual-judge-v6",
+        "evidence_count": 2,
+        "attempts": 0,
+        "execution_path": "deterministic",
+        "proof_rule": "utc_interval",
+        "component_count": 0,
+        "component_relationships": [],
+        "latency_seconds": 4.3e-05
+      },
+      "error_type": null,
+      "validation_error": null,
+      "execution_route": "deterministic",
+      "generation_requests": 0
+    },
+    {
+      "case_id": "JUDGECH002",
+      "category": "inclusive_numeric_boundary",
+      "expected_label": "supported",
+      "predicted_label": "supported",
+      "correct": true,
+      "judgement": {
+        "verdict": "supported",
+        "evidence_ids": [
+          "1"
+        ],
+        "reason": "Recorded disk utilization: 78 percent. Comparison against 78 percent: True.",
+        "model": "qwen2.5:3b",
+        "prompt_version": "factual-judge-v6",
+        "evidence_count": 1,
+        "attempts": 0,
+        "execution_path": "deterministic",
+        "proof_rule": "numeric_threshold",
+        "component_count": 0,
+        "component_relationships": [],
+        "latency_seconds": 3.5e-05
+      },
+      "error_type": null,
+      "validation_error": null,
+      "execution_route": "deterministic",
+      "generation_requests": 0
+    }
+  ],
+  "metrics": {
+    "total_cases": 18,
+    "completed_cases": 17,
+    "unavailable_cases": 1,
+    "correct_predictions": 14,
+    "incorrect_predictions": 3,
+    "evaluation_coverage": 0.9444444444444444,
+    "accuracy": 0.7777777777777778,
+    "completed_case_accuracy": 0.8235294117647058,
+    "macro_f1": 0.8008547008547009,
+    "per_class": {
+      "supported": {
+        "true_positive": 4,
+        "false_positive": 0,
+        "false_negative": 2,
+        "support": 6,
+        "precision": 1.0,
+        "recall": 0.6666666666666666,
+        "f1": 0.8
+      },
+      "unsupported": {
+        "true_positive": 5,
+        "false_positive": 2,
+        "false_negative": 1,
+        "support": 6,
+        "precision": 0.7142857142857143,
+        "recall": 0.8333333333333334,
+        "f1": 0.7692307692307693
+      },
+      "contradicted": {
+        "true_positive": 5,
+        "false_positive": 1,
+        "false_negative": 1,
+        "support": 6,
+        "precision": 0.8333333333333334,
+        "recall": 0.8333333333333334,
+        "f1": 0.8333333333333334
+      }
+    },
+    "confusion_matrix": {
+      "supported": {
+        "supported": 4,
+        "unsupported": 2,
+        "contradicted": 0,
+        "unavailable": 0
+      },
+      "unsupported": {
+        "supported": 0,
+        "unsupported": 5,
+        "contradicted": 1,
+        "unavailable": 0
+      },
+      "contradicted": {
+        "supported": 0,
+        "unsupported": 0,
+        "contradicted": 5,
+        "unavailable": 1
+      }
+    }
+  },
+  "quality_checks": {
+    "all_cases_recorded": true,
+    "original_confirmation_correct_target": false,
+    "quality_gate_accuracy": false,
+    "minimum_macro_f1": true,
+    "minimum_per_class_recall": false,
+    "full_evaluation_coverage": false,
+    "no_false_supported_predictions": true,
+    "no_unavailable_predictions": false,
+    "deterministic_proofs_correct": true,
+    "generation_accounting": true,
+    "model_identity_request_accounting": true,
+    "no_blocked_access_attempts": true,
+    "dataset_preserved": true,
+    "protected_files_preserved": true,
+    "original_artifacts_preserved": true,
+    "no_execution_stop": true
+  },
+  "challenge_targets_met": false,
+  "incorrect_cases": [
+    "JUDGECH012",
+    "JUDGECH006",
+    "JUDGECH005",
+    "JUDGECH015"
+  ],
+  "false_supported_cases": [],
+  "unavailable_cases": [
+    "JUDGECH015"
+  ],
+  "deterministic_case_ids": [
+    "JUDGECH002",
+    "JUDGECH003",
+    "JUDGECH004",
+    "JUDGECH009",
+    "JUDGECH013",
+    "JUDGECH014"
+  ],
+  "deterministic_failures": [],
+  "model_fallback_case_ids": [
+    "JUDGECH001",
+    "JUDGECH005",
+    "JUDGECH006",
+    "JUDGECH007",
+    "JUDGECH008",
+    "JUDGECH010",
+    "JUDGECH011",
+    "JUDGECH012",
+    "JUDGECH015",
+    "JUDGECH016",
+    "JUDGECH017",
+    "JUDGECH018"
+  ],
+  "transport_counters": {
+    "generation_requests": 12,
+    "forwarded_generation_requests": 12,
+    "model_information_requests": 1,
+    "blocked_http_requests": 0,
+    "blocked_external_connections": 0,
+    "blocked_database_accesses": 0
+  },
+  "original_development_failure_preserved": true,
+  "independent_confirmation_performed": false,
+  "independent_human_verification": false,
+  "automated_judge_accepted": false,
+  "production_ai_quality_acceptance": "BLOCKED",
+  "production_release_authorized": false,
+  "duration_seconds": 56.05
+}
