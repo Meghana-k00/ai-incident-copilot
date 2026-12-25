@@ -5609,3 +5609,95 @@ establish semantic correctness or production suitability.
 All recorded failures and rejected historical candidates remain
 available for audit and comparison. No quality criteria were
 relaxed during remediation.
+
+## Memory Retrieval and Diagnostic Grounding Remediation
+
+This remediation improves historical memory retrieval and diagnostic
+grounding while preserving existing eligibility, authorization, credential
+protection, reference validation and execution-budget boundaries.
+
+### Implementation
+
+- Extended memory relevance evaluation with concept-based matching.
+- Preserved the existing similarity threshold of 0.3.
+- Retained service, incident, expiration and active-status eligibility filters.
+- Added safeguards against obsolete, conflicting and untrusted historical data.
+- Preserved bounded retrieval and existing ranking for eligible legacy matches.
+- Added deterministic memory-guided, read-only diagnostic recommendations.
+- Integrated current-evidence grounding into deterministic and
+  model-generated diagnosis paths.
+- Preserved structured evidence-reference validation and operational
+  safety protections.
+
+### Evaluation results
+
+| Evaluation | Result |
+| --- | --- |
+| Original relevant memories retrieved | 0/4 |
+| Improved retrieval on original dataset | 4/4 |
+| Integrated original and challenge retrieval cases | 23/23 |
+| Combined relevant memories retrieved | 10/10 |
+| Combined retrieval precision | 100% |
+| Combined retrieval recall | 100% |
+| Combined retrieval F1 | 100% |
+| Combined negative memory rejections | 15/15 |
+| Prohibited memory matches | 0 |
+| Storage lifecycle controls | 12/12 |
+| Diagnostic grounding challenge cases | 18/18 |
+| Completed paired memory executions | 16/16 |
+| Fully completed memory pairs | 8/8 |
+| Negative and no-memory control pairs preserved | 5/5 |
+| Final integrated offline diagnosis replay | 16/16 |
+| Added passing regression tests | 134 |
+| Full application regression | 8196 passed, 2 xfailed |
+| Unexpected regression failures | 0 |
+
+The original and challenge datasets contain development evaluation cases.
+Their results do not constitute independent confirmation.
+
+### Provisional semantic assessment
+
+MEM007 demonstrated clear incremental memory benefit by adding current
+connection pool capacity and network connectivity checks without asserting
+an unsupported root cause.
+
+MEM001 and MEM008 did not establish additional memory-specific benefit.
+MEM001 retained a diagnostic focus concern.
+
+Shared current-evidence grounding improved MEM002, MEM003, MEM004,
+MEM005 and MEM008. These improvements are not attributed to historical
+memory itself.
+
+The final assessment combines recorded paired executions with integrated
+offline diagnostic replay. Independent confirmation of the final runtime
+configuration has not been performed.
+
+### Memory quality acceptance status
+
+| Criterion | Current evaluation evidence |
+| --- | --- |
+| Retrieval recall target | Met |
+| Negative memory rejection | Met |
+| Prohibited memory acceptance | Met |
+| Paired execution coverage | Met |
+| Broad memory usefulness established | Not established |
+| Independent human verification | Pending |
+
+Four of six memory quality criteria are provisionally met on the
+remediation evidence. The original frozen quality gate and its
+acceptance thresholds remain unchanged.
+
+The memory remediation implementation and regression validation are
+complete. Production AI quality acceptance remains blocked.
+Production deployment is not authorized by these results.
+
+### Evaluation evidence
+
+- [Integrated memory retrieval](evaluation/results/memory_relevance_integrated_retrieval.json)
+- [Paired memory evaluation](evaluation/results/memory_usefulness_remediation_paired_holdout.json)
+- [Integrated diagnostic grounding replay](evaluation/results/memory_diagnostic_grounding_integrated_replay.json)
+- [Full memory remediation regression](evaluation/results/memory_usefulness_remediation_regression.json)
+- [Final provisional semantic assessment](evaluation/results/memory_usefulness_remediation_final_semantic_assessment.json)
+
+Original unsuccessful evaluations and candidate challenge failures are
+retained for reproducibility and traceability.

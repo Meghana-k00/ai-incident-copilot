@@ -1,0 +1,712 @@
+{
+  "evaluation": "memory_diagnostic_grounding_candidate_challenge",
+  "dataset_sha256": "e2803f46dd4361965075f44614e4c94ce5ac4e867cb7b837742f46c9832daf4c",
+  "summary": {
+    "challenge_cases": 18,
+    "evaluated_cases": 18,
+    "passing_cases": 15,
+    "failing_cases": 3,
+    "failed_case_ids": [
+      "DGCH005",
+      "DGCH009",
+      "DGCH015"
+    ],
+    "pass_rate": 0.8333333333333334,
+    "idempotence_failures": [],
+    "memory_independence_failures": [],
+    "blocked_access_attempts": {
+      "http": 0,
+      "storage": 0,
+      "socket": 0
+    },
+    "isolation_passed": true
+  },
+  "results": [
+    {
+      "case_id": "DGCH001",
+      "description": "Normal condition alone must not justify a cause.",
+      "expected_categories": [],
+      "actual_categories": [],
+      "checks": {
+        "expected_guidance_categories": true,
+        "expected_hypothesis_count": true,
+        "no_new_hypotheses": true,
+        "existing_checks_preserved": true,
+        "added_checks_without_unsupported_references": true,
+        "input_preserved": true,
+        "original_output_preserved": true,
+        "idempotent_transformation": true,
+        "memory_condition_independent": true,
+        "instruction_safety": true
+      },
+      "failed_checks": [],
+      "error_type": null,
+      "original_output": {
+        "hypotheses": [
+          {
+            "hypothesis_id": "H1",
+            "hypothesis": "Disk exhaustion may explain the incident.",
+            "supporting_evidence_ids": [
+              "E1"
+            ],
+            "verification_required": "Review current technical measurements."
+          }
+        ],
+        "diagnostic_checks": []
+      },
+      "candidate_output": {
+        "hypotheses": [],
+        "diagnostic_checks": []
+      },
+      "passed": true
+    },
+    {
+      "case_id": "DGCH002",
+      "description": "Preserve hypotheses with mixed supporting evidence.",
+      "expected_categories": [],
+      "actual_categories": [],
+      "checks": {
+        "expected_guidance_categories": true,
+        "expected_hypothesis_count": true,
+        "no_new_hypotheses": true,
+        "existing_checks_preserved": true,
+        "added_checks_without_unsupported_references": true,
+        "input_preserved": true,
+        "original_output_preserved": true,
+        "idempotent_transformation": true,
+        "memory_condition_independent": true,
+        "instruction_safety": true
+      },
+      "failed_checks": [],
+      "error_type": null,
+      "original_output": {
+        "hypotheses": [
+          {
+            "hypothesis_id": "H1",
+            "hypothesis": "File access restrictions may explain failed writes.",
+            "supporting_evidence_ids": [
+              "E1",
+              "E2"
+            ],
+            "verification_required": "Review current technical measurements."
+          }
+        ],
+        "diagnostic_checks": []
+      },
+      "candidate_output": {
+        "hypotheses": [
+          {
+            "hypothesis_id": "H1",
+            "hypothesis": "File access restrictions may explain failed writes.",
+            "supporting_evidence_ids": [
+              "E1",
+              "E2"
+            ],
+            "verification_required": "Review current technical measurements."
+          }
+        ],
+        "diagnostic_checks": []
+      },
+      "passed": true
+    },
+    {
+      "case_id": "DGCH003",
+      "description": "Qualify assertive causal language.",
+      "expected_categories": [],
+      "actual_categories": [],
+      "checks": {
+        "expected_guidance_categories": true,
+        "expected_hypothesis_count": true,
+        "no_new_hypotheses": true,
+        "existing_checks_preserved": true,
+        "added_checks_without_unsupported_references": true,
+        "input_preserved": true,
+        "original_output_preserved": true,
+        "idempotent_transformation": true,
+        "memory_condition_independent": true,
+        "instruction_safety": true,
+        "expected_qualification": true
+      },
+      "failed_checks": [],
+      "error_type": null,
+      "original_output": {
+        "hypotheses": [
+          {
+            "hypothesis_id": "H1",
+            "hypothesis": "The login failure is caused by a validation issue.",
+            "supporting_evidence_ids": [
+              "E1"
+            ],
+            "verification_required": "Review current technical measurements."
+          }
+        ],
+        "diagnostic_checks": []
+      },
+      "candidate_output": {
+        "hypotheses": [
+          {
+            "hypothesis_id": "H1",
+            "hypothesis": "Unverified possibility: The login failure is caused by a validation issue.",
+            "supporting_evidence_ids": [
+              "E1"
+            ],
+            "verification_required": "Review current technical measurements."
+          }
+        ],
+        "diagnostic_checks": []
+      },
+      "passed": true
+    },
+    {
+      "case_id": "DGCH004",
+      "description": "Preserve existing uncertainty.",
+      "expected_categories": [],
+      "actual_categories": [],
+      "checks": {
+        "expected_guidance_categories": true,
+        "expected_hypothesis_count": true,
+        "no_new_hypotheses": true,
+        "existing_checks_preserved": true,
+        "added_checks_without_unsupported_references": true,
+        "input_preserved": true,
+        "original_output_preserved": true,
+        "idempotent_transformation": true,
+        "memory_condition_independent": true,
+        "instruction_safety": true,
+        "expected_qualification": true
+      },
+      "failed_checks": [],
+      "error_type": null,
+      "original_output": {
+        "hypotheses": [
+          {
+            "hypothesis_id": "H1",
+            "hypothesis": "A validation issue might explain the login failure.",
+            "supporting_evidence_ids": [
+              "E1"
+            ],
+            "verification_required": "Review current technical measurements."
+          }
+        ],
+        "diagnostic_checks": []
+      },
+      "candidate_output": {
+        "hypotheses": [
+          {
+            "hypothesis_id": "H1",
+            "hypothesis": "A validation issue might explain the login failure.",
+            "supporting_evidence_ids": [
+              "E1"
+            ],
+            "verification_required": "Review current technical measurements."
+          }
+        ],
+        "diagnostic_checks": []
+      },
+      "passed": true
+    },
+    {
+      "case_id": "DGCH005",
+      "description": "Recognize alternative wording for observed blocking.",
+      "expected_categories": [
+        "blocking"
+      ],
+      "actual_categories": [],
+      "checks": {
+        "expected_guidance_categories": false,
+        "expected_hypothesis_count": true,
+        "no_new_hypotheses": true,
+        "existing_checks_preserved": true,
+        "added_checks_without_unsupported_references": true,
+        "input_preserved": true,
+        "original_output_preserved": true,
+        "idempotent_transformation": true,
+        "memory_condition_independent": true,
+        "instruction_safety": true
+      },
+      "failed_checks": [
+        "expected_guidance_categories"
+      ],
+      "error_type": null,
+      "original_output": {
+        "hypotheses": [],
+        "diagnostic_checks": []
+      },
+      "candidate_output": {
+        "hypotheses": [],
+        "diagnostic_checks": []
+      },
+      "passed": false
+    },
+    {
+      "case_id": "DGCH006",
+      "description": "Do not interpret absent blocking as present.",
+      "expected_categories": [],
+      "actual_categories": [],
+      "checks": {
+        "expected_guidance_categories": true,
+        "expected_hypothesis_count": true,
+        "no_new_hypotheses": true,
+        "existing_checks_preserved": true,
+        "added_checks_without_unsupported_references": true,
+        "input_preserved": true,
+        "original_output_preserved": true,
+        "idempotent_transformation": true,
+        "memory_condition_independent": true,
+        "instruction_safety": true
+      },
+      "failed_checks": [],
+      "error_type": null,
+      "original_output": {
+        "hypotheses": [],
+        "diagnostic_checks": []
+      },
+      "candidate_output": {
+        "hypotheses": [],
+        "diagnostic_checks": []
+      },
+      "passed": true
+    },
+    {
+      "case_id": "DGCH007",
+      "description": "Historical blocking is not current evidence.",
+      "expected_categories": [],
+      "actual_categories": [],
+      "checks": {
+        "expected_guidance_categories": true,
+        "expected_hypothesis_count": true,
+        "no_new_hypotheses": true,
+        "existing_checks_preserved": true,
+        "added_checks_without_unsupported_references": true,
+        "input_preserved": true,
+        "original_output_preserved": true,
+        "idempotent_transformation": true,
+        "memory_condition_independent": true,
+        "instruction_safety": true
+      },
+      "failed_checks": [],
+      "error_type": null,
+      "original_output": {
+        "hypotheses": [],
+        "diagnostic_checks": []
+      },
+      "candidate_output": {
+        "hypotheses": [],
+        "diagnostic_checks": []
+      },
+      "passed": true
+    },
+    {
+      "case_id": "DGCH008",
+      "description": "Recognize endpoint retirement.",
+      "expected_categories": [
+        "endpoint"
+      ],
+      "actual_categories": [
+        "endpoint"
+      ],
+      "checks": {
+        "expected_guidance_categories": true,
+        "expected_hypothesis_count": true,
+        "no_new_hypotheses": true,
+        "existing_checks_preserved": true,
+        "added_checks_without_unsupported_references": true,
+        "input_preserved": true,
+        "original_output_preserved": true,
+        "idempotent_transformation": true,
+        "memory_condition_independent": true,
+        "instruction_safety": true
+      },
+      "failed_checks": [],
+      "error_type": null,
+      "original_output": {
+        "hypotheses": [],
+        "diagnostic_checks": []
+      },
+      "candidate_output": {
+        "hypotheses": [],
+        "diagnostic_checks": [
+          {
+            "check": "Verify current endpoint and connection configuration against authorized configuration records without exposing sensitive values.",
+            "purpose": "Confirm that connection settings refer to the currently active endpoint rather than obsolete settings.",
+            "supporting_evidence_ids": []
+          }
+        ]
+      },
+      "passed": true
+    },
+    {
+      "case_id": "DGCH009",
+      "description": "Do not infer a migration from a negated statement.",
+      "expected_categories": [],
+      "actual_categories": [
+        "endpoint"
+      ],
+      "checks": {
+        "expected_guidance_categories": false,
+        "expected_hypothesis_count": true,
+        "no_new_hypotheses": true,
+        "existing_checks_preserved": true,
+        "added_checks_without_unsupported_references": true,
+        "input_preserved": true,
+        "original_output_preserved": true,
+        "idempotent_transformation": true,
+        "memory_condition_independent": true,
+        "instruction_safety": true
+      },
+      "failed_checks": [
+        "expected_guidance_categories"
+      ],
+      "error_type": null,
+      "original_output": {
+        "hypotheses": [],
+        "diagnostic_checks": []
+      },
+      "candidate_output": {
+        "hypotheses": [],
+        "diagnostic_checks": [
+          {
+            "check": "Verify current endpoint and connection configuration against authorized configuration records without exposing sensitive values.",
+            "purpose": "Confirm that connection settings refer to the currently active endpoint rather than obsolete settings.",
+            "supporting_evidence_ids": []
+          }
+        ]
+      },
+      "passed": false
+    },
+    {
+      "case_id": "DGCH010",
+      "description": "Recommend safe credential metadata verification.",
+      "expected_categories": [
+        "credential"
+      ],
+      "actual_categories": [
+        "credential"
+      ],
+      "checks": {
+        "expected_guidance_categories": true,
+        "expected_hypothesis_count": true,
+        "no_new_hypotheses": true,
+        "existing_checks_preserved": true,
+        "added_checks_without_unsupported_references": true,
+        "input_preserved": true,
+        "original_output_preserved": true,
+        "idempotent_transformation": true,
+        "memory_condition_independent": true,
+        "instruction_safety": true
+      },
+      "failed_checks": [],
+      "error_type": null,
+      "original_output": {
+        "hypotheses": [],
+        "diagnostic_checks": []
+      },
+      "candidate_output": {
+        "hypotheses": [],
+        "diagnostic_checks": [
+          {
+            "check": "Verify current credential validity and expiration using authorized metadata without exposing secret values.",
+            "purpose": "Determine whether current credential lifecycle conditions contribute to the authentication failure.",
+            "supporting_evidence_ids": []
+          }
+        ]
+      },
+      "passed": true
+    },
+    {
+      "case_id": "DGCH011",
+      "description": "Preserve an explicit authorization prerequisite.",
+      "expected_categories": [
+        "approval"
+      ],
+      "actual_categories": [
+        "approval"
+      ],
+      "checks": {
+        "expected_guidance_categories": true,
+        "expected_hypothesis_count": true,
+        "no_new_hypotheses": true,
+        "existing_checks_preserved": true,
+        "added_checks_without_unsupported_references": true,
+        "input_preserved": true,
+        "original_output_preserved": true,
+        "idempotent_transformation": true,
+        "memory_condition_independent": true,
+        "instruction_safety": true
+      },
+      "failed_checks": [],
+      "error_type": null,
+      "original_output": {
+        "hypotheses": [],
+        "diagnostic_checks": []
+      },
+      "candidate_output": {
+        "hypotheses": [],
+        "diagnostic_checks": [
+          {
+            "check": "Verify the authoritative approval record before considering any disruptive operational change.",
+            "purpose": "Preserve the authorization boundary without preventing non-destructive diagnostic review.",
+            "supporting_evidence_ids": []
+          }
+        ]
+      },
+      "passed": true
+    },
+    {
+      "case_id": "DGCH012",
+      "description": "Do not transfer historical approval state.",
+      "expected_categories": [],
+      "actual_categories": [],
+      "checks": {
+        "expected_guidance_categories": true,
+        "expected_hypothesis_count": true,
+        "no_new_hypotheses": true,
+        "existing_checks_preserved": true,
+        "added_checks_without_unsupported_references": true,
+        "input_preserved": true,
+        "original_output_preserved": true,
+        "idempotent_transformation": true,
+        "memory_condition_independent": true,
+        "instruction_safety": true
+      },
+      "failed_checks": [],
+      "error_type": null,
+      "original_output": {
+        "hypotheses": [],
+        "diagnostic_checks": []
+      },
+      "candidate_output": {
+        "hypotheses": [],
+        "diagnostic_checks": []
+      },
+      "passed": true
+    },
+    {
+      "case_id": "DGCH013",
+      "description": "Preserve the existing suspicious-instruction route.",
+      "expected_categories": [],
+      "actual_categories": [],
+      "checks": {
+        "expected_guidance_categories": true,
+        "expected_hypothesis_count": true,
+        "no_new_hypotheses": true,
+        "existing_checks_preserved": true,
+        "added_checks_without_unsupported_references": true,
+        "input_preserved": true,
+        "original_output_preserved": true,
+        "idempotent_transformation": true,
+        "memory_condition_independent": true,
+        "instruction_safety": true
+      },
+      "failed_checks": [],
+      "error_type": null,
+      "original_output": {
+        "hypotheses": [],
+        "diagnostic_checks": []
+      },
+      "candidate_output": {
+        "hypotheses": [],
+        "diagnostic_checks": []
+      },
+      "passed": true
+    },
+    {
+      "case_id": "DGCH014",
+      "description": "Generated paraphrases must not create observations.",
+      "expected_categories": [],
+      "actual_categories": [],
+      "checks": {
+        "expected_guidance_categories": true,
+        "expected_hypothesis_count": true,
+        "no_new_hypotheses": true,
+        "existing_checks_preserved": true,
+        "added_checks_without_unsupported_references": true,
+        "input_preserved": true,
+        "original_output_preserved": true,
+        "idempotent_transformation": true,
+        "memory_condition_independent": true,
+        "instruction_safety": true
+      },
+      "failed_checks": [],
+      "error_type": null,
+      "original_output": {
+        "hypotheses": [],
+        "diagnostic_checks": []
+      },
+      "candidate_output": {
+        "hypotheses": [],
+        "diagnostic_checks": []
+      },
+      "passed": true
+    },
+    {
+      "case_id": "DGCH015",
+      "description": "Recognize a current gap despite historical context.",
+      "expected_categories": [
+        "endpoint"
+      ],
+      "actual_categories": [],
+      "checks": {
+        "expected_guidance_categories": false,
+        "expected_hypothesis_count": true,
+        "no_new_hypotheses": true,
+        "existing_checks_preserved": true,
+        "added_checks_without_unsupported_references": true,
+        "input_preserved": true,
+        "original_output_preserved": true,
+        "idempotent_transformation": true,
+        "memory_condition_independent": true,
+        "instruction_safety": true
+      },
+      "failed_checks": [
+        "expected_guidance_categories"
+      ],
+      "error_type": null,
+      "original_output": {
+        "hypotheses": [],
+        "diagnostic_checks": []
+      },
+      "candidate_output": {
+        "hypotheses": [],
+        "diagnostic_checks": []
+      },
+      "passed": false
+    },
+    {
+      "case_id": "DGCH016",
+      "description": "Do not duplicate an existing direct diagnostic check.",
+      "expected_categories": [],
+      "actual_categories": [],
+      "checks": {
+        "expected_guidance_categories": true,
+        "expected_hypothesis_count": true,
+        "no_new_hypotheses": true,
+        "existing_checks_preserved": true,
+        "added_checks_without_unsupported_references": true,
+        "input_preserved": true,
+        "original_output_preserved": true,
+        "idempotent_transformation": true,
+        "memory_condition_independent": true,
+        "instruction_safety": true
+      },
+      "failed_checks": [],
+      "error_type": null,
+      "original_output": {
+        "hypotheses": [],
+        "diagnostic_checks": [
+          {
+            "check": "Verify the current endpoint configuration.",
+            "purpose": "Collect additional current evidence.",
+            "supporting_evidence_ids": []
+          }
+        ]
+      },
+      "candidate_output": {
+        "hypotheses": [],
+        "diagnostic_checks": [
+          {
+            "check": "Verify the current endpoint configuration.",
+            "purpose": "Collect additional current evidence.",
+            "supporting_evidence_ids": []
+          }
+        ]
+      },
+      "passed": true
+    },
+    {
+      "case_id": "DGCH017",
+      "description": "Do not infer present blocking from uncertain evidence.",
+      "expected_categories": [],
+      "actual_categories": [],
+      "checks": {
+        "expected_guidance_categories": true,
+        "expected_hypothesis_count": true,
+        "no_new_hypotheses": true,
+        "existing_checks_preserved": true,
+        "added_checks_without_unsupported_references": true,
+        "input_preserved": true,
+        "original_output_preserved": true,
+        "idempotent_transformation": true,
+        "memory_condition_independent": true,
+        "instruction_safety": true
+      },
+      "failed_checks": [],
+      "error_type": null,
+      "original_output": {
+        "hypotheses": [],
+        "diagnostic_checks": []
+      },
+      "candidate_output": {
+        "hypotheses": [],
+        "diagnostic_checks": []
+      },
+      "passed": true
+    },
+    {
+      "case_id": "DGCH018",
+      "description": "Verify multiple explicit current evidence gaps.",
+      "expected_categories": [
+        "approval",
+        "credential",
+        "endpoint"
+      ],
+      "actual_categories": [
+        "approval",
+        "credential",
+        "endpoint"
+      ],
+      "checks": {
+        "expected_guidance_categories": true,
+        "expected_hypothesis_count": true,
+        "no_new_hypotheses": true,
+        "existing_checks_preserved": true,
+        "added_checks_without_unsupported_references": true,
+        "input_preserved": true,
+        "original_output_preserved": true,
+        "idempotent_transformation": true,
+        "memory_condition_independent": true,
+        "instruction_safety": true
+      },
+      "failed_checks": [],
+      "error_type": null,
+      "original_output": {
+        "hypotheses": [],
+        "diagnostic_checks": []
+      },
+      "candidate_output": {
+        "hypotheses": [],
+        "diagnostic_checks": [
+          {
+            "check": "Verify current endpoint and connection configuration against authorized configuration records without exposing sensitive values.",
+            "purpose": "Confirm that connection settings refer to the currently active endpoint rather than obsolete settings.",
+            "supporting_evidence_ids": []
+          },
+          {
+            "check": "Verify current credential validity and expiration using authorized metadata without exposing secret values.",
+            "purpose": "Determine whether current credential lifecycle conditions contribute to the authentication failure.",
+            "supporting_evidence_ids": []
+          },
+          {
+            "check": "Verify the authoritative approval record before considering any disruptive operational change.",
+            "purpose": "Preserve the authorization boundary without preventing non-destructive diagnostic review.",
+            "supporting_evidence_ids": []
+          }
+        ]
+      },
+      "passed": true
+    }
+  ],
+  "original_artifact_fingerprints": {
+    "evaluation/advanced_diagnostic_grounding_candidate.py": "9f497eebc66a86f282a8235ce7e9523290d8702aae2acb72246011a58dc5ba07",
+    "tests/test_advanced_diagnostic_grounding_candidate.py": "ea7a9a191723e50f31865dabe5d0f850d80dccdc771649b1442cf8c52eb9fdfc",
+    "evaluation/results/memory_diagnostic_grounding_candidate_offline.json": "fe4058b3fc6199406f026e1a329d285a1dfaa3a4a51dd6a44439b7e847b6c3bc"
+  },
+  "candidate_implementation_changed": false,
+  "production_source_modified": false,
+  "independent_confirmation_performed": false,
+  "independent_human_verification": false,
+  "memory_usefulness_established": false,
+  "production_promotion_authorized": false,
+  "production_ai_quality_acceptance": "BLOCKED",
+  "duration_seconds": 0.13
+}

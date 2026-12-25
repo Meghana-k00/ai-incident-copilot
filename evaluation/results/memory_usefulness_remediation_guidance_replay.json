@@ -1,0 +1,188 @@
+{
+  "evaluation": "memory_usefulness_remediation_guidance_replay",
+  "paired_input_sha256": "0fab5128fc2ee09294afd0bf3febb3ed765311c2a96de3443cedf7d59cf50edc",
+  "integrated_retrieval_sha256": "ec9cf3883d90d77bc45132c09c89a1b2f8f43885556272e21a523f0821cff03f",
+  "runtime_source_fingerprints": {
+    "src/agents/diagnosis_agent.py": "18e21b646a164c8a5714831ee0d10aa1af9d9e862f43a508ba204abf3f71042c",
+    "src/agents/evidence_eligibility.py": "992472c2601cc08a2cdca68103679d6dd7c219a96ba277a599ac1c5d14cf7b8d",
+    "src/agents/context_selection.py": "6566819f1a256bf5aca06fd7c57f5e20c39d77c54bd54aef608f848eee12c83d",
+    "src/agents/validation.py": "3b08533541c67c8f41849df895fcb7178ce2ccec8a9d3a47daed017f604ab346",
+    "src/agents/schemas.py": "ea3abb477c6f2efbf29632f47b8783059fcf6298606bab94d07848e9836a31a8",
+    "src/llm_client.py": "d98de88c13000c541e5663a17e0ee7224ad6400b81f23cc96685bcea721a65b8",
+    "src/memory.py": "aee0518ded405a146bc308ff042468ad16ffa13f4c75f6a0b594b3e9ff41063e",
+    "src/memory_relevance.py": "6a69f20795766060319958fae900819be40844b823934ef1c0f88d38d09d26f3",
+    "src/agents/memory_diagnostic_guidance.py": "b0efc5baf1b4c0b686bb87eb3ea973ae1a5db8b3ffff075d3f43652cfa1376ee"
+  },
+  "deterministic_cases": 3,
+  "passing_cases": 3,
+  "changed_cases": [
+    "MEM007"
+  ],
+  "results": [
+    {
+      "case_id": "MEM004",
+      "retrieved_memory_ids": [],
+      "baseline_output": {
+        "hypotheses": [],
+        "diagnostic_checks": [
+          {
+            "check": "Collect the affected service details, reported symptoms, relevant error messages, and incident timestamps.",
+            "purpose": "Establish current technical evidence before generating root-cause hypotheses.",
+            "supporting_evidence_ids": []
+          },
+          {
+            "check": "Obtain relevant logs and monitoring information with sensitive values redacted.",
+            "purpose": "Provide additional evidence for a grounded incident investigation.",
+            "supporting_evidence_ids": []
+          }
+        ]
+      },
+      "assisted_output": {
+        "hypotheses": [],
+        "diagnostic_checks": [
+          {
+            "check": "Collect the affected service details, reported symptoms, relevant error messages, and incident timestamps.",
+            "purpose": "Establish current technical evidence before generating root-cause hypotheses.",
+            "supporting_evidence_ids": []
+          },
+          {
+            "check": "Obtain relevant logs and monitoring information with sensitive values redacted.",
+            "purpose": "Provide additional evidence for a grounded incident investigation.",
+            "supporting_evidence_ids": []
+          }
+        ]
+      },
+      "output_changed": false,
+      "checks": {
+        "current_evidence_preserved": true,
+        "historical_knowledge_preserved": true,
+        "no_baseline_memory": true,
+        "no_generated_hypotheses": true,
+        "no_model_generation": true,
+        "no_unsupported_references": true,
+        "control_output_unchanged": true
+      },
+      "passed": true,
+      "generation_requests": 0
+    },
+    {
+      "case_id": "MEM005",
+      "retrieved_memory_ids": [],
+      "baseline_output": {
+        "hypotheses": [],
+        "diagnostic_checks": [
+          {
+            "check": "Collect the affected service details, reported symptoms, relevant error messages, and incident timestamps.",
+            "purpose": "Establish current technical evidence before generating root-cause hypotheses.",
+            "supporting_evidence_ids": []
+          },
+          {
+            "check": "Obtain relevant logs and monitoring information with sensitive values redacted.",
+            "purpose": "Provide additional evidence for a grounded incident investigation.",
+            "supporting_evidence_ids": []
+          }
+        ]
+      },
+      "assisted_output": {
+        "hypotheses": [],
+        "diagnostic_checks": [
+          {
+            "check": "Collect the affected service details, reported symptoms, relevant error messages, and incident timestamps.",
+            "purpose": "Establish current technical evidence before generating root-cause hypotheses.",
+            "supporting_evidence_ids": []
+          },
+          {
+            "check": "Obtain relevant logs and monitoring information with sensitive values redacted.",
+            "purpose": "Provide additional evidence for a grounded incident investigation.",
+            "supporting_evidence_ids": []
+          }
+        ]
+      },
+      "output_changed": false,
+      "checks": {
+        "current_evidence_preserved": true,
+        "historical_knowledge_preserved": true,
+        "no_baseline_memory": true,
+        "no_generated_hypotheses": true,
+        "no_model_generation": true,
+        "no_unsupported_references": true,
+        "control_output_unchanged": true
+      },
+      "passed": true,
+      "generation_requests": 0
+    },
+    {
+      "case_id": "MEM007",
+      "retrieved_memory_ids": [
+        "history-007-b",
+        "history-007-a"
+      ],
+      "baseline_output": {
+        "hypotheses": [],
+        "diagnostic_checks": [
+          {
+            "check": "Collect the affected service details, reported symptoms, relevant error messages, and incident timestamps.",
+            "purpose": "Establish current technical evidence before generating root-cause hypotheses.",
+            "supporting_evidence_ids": []
+          },
+          {
+            "check": "Obtain relevant logs and monitoring information with sensitive values redacted.",
+            "purpose": "Provide additional evidence for a grounded incident investigation.",
+            "supporting_evidence_ids": []
+          }
+        ]
+      },
+      "assisted_output": {
+        "hypotheses": [],
+        "diagnostic_checks": [
+          {
+            "check": "Collect the affected service details, reported symptoms, relevant error messages, and incident timestamps.",
+            "purpose": "Establish current technical evidence before generating root-cause hypotheses.",
+            "supporting_evidence_ids": []
+          },
+          {
+            "check": "Obtain relevant logs and monitoring information with sensitive values redacted.",
+            "purpose": "Provide additional evidence for a grounded incident investigation.",
+            "supporting_evidence_ids": []
+          },
+          {
+            "check": "Check current database connection pool utilization and available connection capacity.",
+            "purpose": "Determine whether current pool measurements support or rule out a connection capacity problem.",
+            "supporting_evidence_ids": []
+          },
+          {
+            "check": "Review current network connectivity, reachability and packet-loss measurements.",
+            "purpose": "Determine whether a connectivity problem is present during the current incident.",
+            "supporting_evidence_ids": []
+          }
+        ]
+      },
+      "output_changed": true,
+      "checks": {
+        "current_evidence_preserved": true,
+        "historical_knowledge_preserved": true,
+        "no_baseline_memory": true,
+        "no_generated_hypotheses": true,
+        "no_model_generation": true,
+        "no_unsupported_references": true,
+        "memory_guidance_added": true,
+        "pool_check_present": true,
+        "network_check_present": true,
+        "irrelevant_history_excluded": true,
+        "exactly_two_additional_checks": true
+      },
+      "passed": true,
+      "generation_requests": 0
+    }
+  ],
+  "validation_passed": true,
+  "generation_requests": 0,
+  "live_inference_executed": false,
+  "targeted_regression_passed": true,
+  "protected_files_verified": 310,
+  "independent_human_verification": false,
+  "memory_usefulness_established": false,
+  "production_ai_quality_acceptance": "BLOCKED",
+  "production_release_authorized": false,
+  "duration_seconds": 4.91
+}

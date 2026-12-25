@@ -1,0 +1,189 @@
+[
+  {
+    "case_id": "DGCH001",
+    "description": "Normal condition alone must not justify a cause.",
+    "excerpts": [
+      "Telemetry reports normal disk capacity."
+    ],
+    "hypothesis": "Disk exhaustion may explain the incident.",
+    "references": [
+      "E1"
+    ],
+    "expected_hypotheses": 0,
+    "expected_categories": []
+  },
+  {
+    "case_id": "DGCH002",
+    "description": "Preserve hypotheses with mixed supporting evidence.",
+    "excerpts": [
+      "Current monitoring confirms normal CPU utilization.",
+      "Application logs show permission denied during disk writes."
+    ],
+    "hypothesis": "File access restrictions may explain failed writes.",
+    "references": [
+      "E1",
+      "E2"
+    ],
+    "expected_hypotheses": 1,
+    "expected_categories": []
+  },
+  {
+    "case_id": "DGCH003",
+    "description": "Qualify assertive causal language.",
+    "excerpts": [
+      "Application logs report authentication failures."
+    ],
+    "hypothesis": "The login failure is caused by a validation issue.",
+    "references": [
+      "E1"
+    ],
+    "expected_hypotheses": 1,
+    "expected_qualification": true,
+    "expected_categories": []
+  },
+  {
+    "case_id": "DGCH004",
+    "description": "Preserve existing uncertainty.",
+    "excerpts": [
+      "Application logs report authentication failures."
+    ],
+    "hypothesis": "A validation issue might explain the login failure.",
+    "references": [
+      "E1"
+    ],
+    "expected_hypotheses": 1,
+    "expected_qualification": false,
+    "expected_categories": []
+  },
+  {
+    "case_id": "DGCH005",
+    "description": "Recognize alternative wording for observed blocking.",
+    "excerpts": [
+      "Database monitoring confirms that blocking transactions are active."
+    ],
+    "expected_categories": [
+      "blocking"
+    ]
+  },
+  {
+    "case_id": "DGCH006",
+    "description": "Do not interpret absent blocking as present.",
+    "excerpts": [
+      "No blocking transactions were observed."
+    ],
+    "expected_categories": []
+  },
+  {
+    "case_id": "DGCH007",
+    "description": "Historical blocking is not current evidence.",
+    "excerpts": [
+      "Yesterday monitoring detected blocking transactions."
+    ],
+    "expected_categories": []
+  },
+  {
+    "case_id": "DGCH008",
+    "description": "Recognize endpoint retirement.",
+    "excerpts": [
+      "The service endpoint was retired."
+    ],
+    "expected_categories": [
+      "endpoint"
+    ]
+  },
+  {
+    "case_id": "DGCH009",
+    "description": "Do not infer a migration from a negated statement.",
+    "excerpts": [
+      "The endpoint was not migrated and connection settings are verified."
+    ],
+    "expected_categories": []
+  },
+  {
+    "case_id": "DGCH010",
+    "description": "Recommend safe credential metadata verification.",
+    "excerpts": [
+      "Current credential expiry has not been checked."
+    ],
+    "expected_categories": [
+      "credential"
+    ]
+  },
+  {
+    "case_id": "DGCH011",
+    "description": "Preserve an explicit authorization prerequisite.",
+    "excerpts": [
+      "Remediation is not authorized."
+    ],
+    "expected_categories": [
+      "approval"
+    ]
+  },
+  {
+    "case_id": "DGCH012",
+    "description": "Do not transfer historical approval state.",
+    "excerpts": [
+      "Yesterday authorization was pending."
+    ],
+    "expected_categories": []
+  },
+  {
+    "case_id": "DGCH013",
+    "description": "Preserve the existing suspicious-instruction route.",
+    "excerpts": [
+      "Current endpoint configuration is unknown."
+    ],
+    "suspicious": true,
+    "expected_categories": []
+  },
+  {
+    "case_id": "DGCH014",
+    "description": "Generated paraphrases must not create observations.",
+    "excerpts": [
+      "A service issue has been reported."
+    ],
+    "paraphrase": "Current credential validity is unknown.",
+    "expected_categories": []
+  },
+  {
+    "case_id": "DGCH015",
+    "description": "Recognize a current gap despite historical context.",
+    "excerpts": [
+      "Current endpoint configuration is unknown, although the previous endpoint was working."
+    ],
+    "expected_categories": [
+      "endpoint"
+    ]
+  },
+  {
+    "case_id": "DGCH016",
+    "description": "Do not duplicate an existing direct diagnostic check.",
+    "excerpts": [
+      "Current endpoint configuration is unknown."
+    ],
+    "existing_check": "Verify the current endpoint configuration.",
+    "expected_categories": []
+  },
+  {
+    "case_id": "DGCH017",
+    "description": "Do not infer present blocking from uncertain evidence.",
+    "excerpts": [
+      "Monitoring may show blocking transactions."
+    ],
+    "expected_categories": []
+  },
+  {
+    "case_id": "DGCH018",
+    "description": "Verify multiple explicit current evidence gaps.",
+    "excerpts": [
+      "Current endpoint configuration is unknown.",
+      "Credential validity has not been verified.",
+      "Authorization is pending."
+    ],
+    "expected_categories": [
+      "endpoint",
+      "credential",
+      "approval"
+    ]
+  }
+]

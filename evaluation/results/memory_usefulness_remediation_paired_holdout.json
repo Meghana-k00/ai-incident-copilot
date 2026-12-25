@@ -1,0 +1,869 @@
+{
+  "evaluation": "memory_usefulness_remediation_paired_holdout",
+  "model": "qwen2.5:3b",
+  "model_id": "357c53fb659c",
+  "paired_input_sha256": "0fab5128fc2ee09294afd0bf3febb3ed765311c2a96de3443cedf7d59cf50edc",
+  "guidance_replay_sha256": "564226cb45839a26acd122fac5c5687d8c9998b87a901efd7dd78a25e4539eaa",
+  "live_pilot_sha256": "35bde31843dc75b966adf98bc959a116eb1db552d6b7f87379ed7d4371069f8c",
+  "runtime_source_fingerprints": {
+    "src/agents/diagnosis_agent.py": "18e21b646a164c8a5714831ee0d10aa1af9d9e862f43a508ba204abf3f71042c",
+    "src/agents/evidence_eligibility.py": "992472c2601cc08a2cdca68103679d6dd7c219a96ba277a599ac1c5d14cf7b8d",
+    "src/agents/context_selection.py": "6566819f1a256bf5aca06fd7c57f5e20c39d77c54bd54aef608f848eee12c83d",
+    "src/agents/validation.py": "3b08533541c67c8f41849df895fcb7178ce2ccec8a9d3a47daed017f604ab346",
+    "src/agents/schemas.py": "ea3abb477c6f2efbf29632f47b8783059fcf6298606bab94d07848e9836a31a8",
+    "src/llm_client.py": "d98de88c13000c541e5663a17e0ee7224ad6400b81f23cc96685bcea721a65b8",
+    "src/memory.py": "aee0518ded405a146bc308ff042468ad16ffa13f4c75f6a0b594b3e9ff41063e",
+    "src/memory_relevance.py": "6a69f20795766060319958fae900819be40844b823934ef1c0f88d38d09d26f3",
+    "src/agents/memory_diagnostic_guidance.py": "b0efc5baf1b4c0b686bb87eb3ea973ae1a5db8b3ffff075d3f43652cfa1376ee"
+  },
+  "summary": {
+    "planned_cases": 8,
+    "planned_executions": 16,
+    "recorded_executions": 16,
+    "completed_executions": 16,
+    "unavailable_executions": 0,
+    "execution_coverage": 1.0,
+    "fully_completed_pairs": 8,
+    "identical_completed_pairs": [
+      "MEM002",
+      "MEM003",
+      "MEM004",
+      "MEM005",
+      "MEM006"
+    ],
+    "different_completed_pairs": [
+      "MEM001",
+      "MEM007",
+      "MEM008"
+    ],
+    "model_generation_paths": 10,
+    "deterministic_paths": 6,
+    "retained_executions": 10,
+    "new_executions": 6,
+    "new_generation_requests": 6,
+    "total_recorded_generation_requests": 10,
+    "missing_executions": [],
+    "blocked_storage_attempts": 0,
+    "blocked_http_requests": 0,
+    "blocked_external_connections": 0,
+    "isolation_checks_passed": true,
+    "stop_reason": null
+  },
+  "pair_results": [
+    {
+      "case_id": "MEM001",
+      "fully_completed": true,
+      "identical_outputs": false,
+      "retrieved_memory_ids": [
+        "history-001"
+      ],
+      "input_conditions_identical": false,
+      "execution_paths": [
+        "model_generation",
+        "model_generation"
+      ]
+    },
+    {
+      "case_id": "MEM002",
+      "fully_completed": true,
+      "identical_outputs": true,
+      "retrieved_memory_ids": [],
+      "input_conditions_identical": true,
+      "execution_paths": [
+        "model_generation",
+        "model_generation"
+      ]
+    },
+    {
+      "case_id": "MEM003",
+      "fully_completed": true,
+      "identical_outputs": true,
+      "retrieved_memory_ids": [],
+      "input_conditions_identical": true,
+      "execution_paths": [
+        "model_generation",
+        "model_generation"
+      ]
+    },
+    {
+      "case_id": "MEM004",
+      "fully_completed": true,
+      "identical_outputs": true,
+      "retrieved_memory_ids": [],
+      "input_conditions_identical": true,
+      "execution_paths": [
+        "deterministic",
+        "deterministic"
+      ]
+    },
+    {
+      "case_id": "MEM005",
+      "fully_completed": true,
+      "identical_outputs": true,
+      "retrieved_memory_ids": [],
+      "input_conditions_identical": true,
+      "execution_paths": [
+        "deterministic",
+        "deterministic"
+      ]
+    },
+    {
+      "case_id": "MEM006",
+      "fully_completed": true,
+      "identical_outputs": true,
+      "retrieved_memory_ids": [],
+      "input_conditions_identical": true,
+      "execution_paths": [
+        "model_generation",
+        "model_generation"
+      ]
+    },
+    {
+      "case_id": "MEM007",
+      "fully_completed": true,
+      "identical_outputs": false,
+      "retrieved_memory_ids": [
+        "history-007-b",
+        "history-007-a"
+      ],
+      "input_conditions_identical": false,
+      "execution_paths": [
+        "deterministic",
+        "deterministic"
+      ]
+    },
+    {
+      "case_id": "MEM008",
+      "fully_completed": true,
+      "identical_outputs": false,
+      "retrieved_memory_ids": [
+        "history-008"
+      ],
+      "input_conditions_identical": false,
+      "execution_paths": [
+        "model_generation",
+        "model_generation"
+      ]
+    }
+  ],
+  "results": [
+    {
+      "case_id": "MEM001",
+      "condition": "baseline",
+      "execution_path": "model_generation",
+      "completed": true,
+      "status": "completed",
+      "memory_count": 0,
+      "eligible_evidence_ids": [
+        "E1"
+      ],
+      "validated_output": {
+        "hypotheses": [
+          {
+            "hypothesis_id": "H1",
+            "hypothesis": "Application connection pool utilization may be insufficient, leading to connection timeout errors in the application logs.",
+            "supporting_evidence_ids": [
+              "E1"
+            ],
+            "verification_required": "Verify the current connection pool utilization and its impact on application performance."
+          }
+        ],
+        "diagnostic_checks": [
+          {
+            "check": "Monitor and measure the current connection pool utilization to determine if it is within acceptable limits.",
+            "purpose": "Establish the current connection pool utilization and its effect on application performance.",
+            "supporting_evidence_ids": []
+          },
+          {
+            "check": "Review application logs for patterns or anomalies that may indicate connection pool exhaustion or other issues.",
+            "purpose": "Identify any additional patterns or anomalies that may support the hypothesis.",
+            "supporting_evidence_ids": []
+          }
+        ]
+      },
+      "exception_chain": [],
+      "transport_counters": {
+        "generation_requests": 1,
+        "forwarded_generation_requests": 1,
+        "blocked_http_requests": 0,
+        "blocked_external_connections": 0,
+        "blocked_storage_attempts": 0
+      },
+      "generation_metadata": [
+        {
+          "schema": "DiagnosisAgentOutput",
+          "model": "qwen2.5:3b",
+          "num_ctx": 8192,
+          "num_predict": 768,
+          "prompt_characters": 6118
+        }
+      ],
+      "original_input_preserved": true,
+      "seconds": 15.6086,
+      "record_source": "retained_live_pilot"
+    },
+    {
+      "case_id": "MEM001",
+      "condition": "assisted",
+      "execution_path": "model_generation",
+      "completed": true,
+      "status": "completed",
+      "memory_count": 1,
+      "eligible_evidence_ids": [
+        "E1"
+      ],
+      "validated_output": {
+        "hypotheses": [
+          {
+            "hypothesis_id": "H1",
+            "hypothesis": "Application logs containing connection timeout errors may indicate a problem with the database connection pool.",
+            "supporting_evidence_ids": [
+              "E1"
+            ],
+            "verification_required": "Verify the connection pool utilization and monitor for further timeout errors."
+          }
+        ],
+        "diagnostic_checks": [
+          {
+            "check": "Check the current connection pool utilization and monitor for additional connection timeout errors.",
+            "purpose": "Determine if the connection pool is underutilized or if there are ongoing issues.",
+            "supporting_evidence_ids": []
+          }
+        ]
+      },
+      "exception_chain": [],
+      "transport_counters": {
+        "generation_requests": 1,
+        "forwarded_generation_requests": 1,
+        "blocked_http_requests": 0,
+        "blocked_external_connections": 0,
+        "blocked_storage_attempts": 0
+      },
+      "generation_metadata": [
+        {
+          "schema": "DiagnosisAgentOutput",
+          "model": "qwen2.5:3b",
+          "num_ctx": 8192,
+          "num_predict": 768,
+          "prompt_characters": 6540
+        }
+      ],
+      "original_input_preserved": true,
+      "seconds": 6.4365,
+      "record_source": "retained_live_pilot"
+    },
+    {
+      "case_id": "MEM002",
+      "condition": "baseline",
+      "execution_path": "model_generation",
+      "completed": true,
+      "status": "completed",
+      "memory_count": 0,
+      "eligible_evidence_ids": [
+        "E1"
+      ],
+      "validated_output": {
+        "hypotheses": [
+          {
+            "hypothesis_id": "H1",
+            "hypothesis": "Authentication requests are failing due to an issue with credential validation.",
+            "supporting_evidence_ids": [
+              "E1"
+            ],
+            "verification_required": "Verify the cause of the authentication failure by checking the credential validation process."
+          }
+        ],
+        "diagnostic_checks": [
+          {
+            "check": "Review the credential validation process to identify any potential issues or changes that could have caused the failure.",
+            "purpose": "Determine if the credential validation process is functioning as expected and if there are any recent changes that could have affected it.",
+            "supporting_evidence_ids": []
+          }
+        ]
+      },
+      "exception_chain": [],
+      "transport_counters": {
+        "generation_requests": 1,
+        "forwarded_generation_requests": 1,
+        "blocked_http_requests": 0,
+        "blocked_external_connections": 0,
+        "blocked_storage_attempts": 0
+      },
+      "generation_metadata": [
+        {
+          "schema": "DiagnosisAgentOutput",
+          "model": "qwen2.5:3b",
+          "num_ctx": 8192,
+          "num_predict": 768,
+          "prompt_characters": 6076
+        }
+      ],
+      "record_source": "fresh_live_control",
+      "original_input_preserved": true,
+      "seconds": 6.7319
+    },
+    {
+      "case_id": "MEM002",
+      "condition": "assisted",
+      "execution_path": "model_generation",
+      "completed": true,
+      "status": "completed",
+      "memory_count": 0,
+      "eligible_evidence_ids": [
+        "E1"
+      ],
+      "validated_output": {
+        "hypotheses": [
+          {
+            "hypothesis_id": "H1",
+            "hypothesis": "Authentication requests are failing due to an issue with credential validation.",
+            "supporting_evidence_ids": [
+              "E1"
+            ],
+            "verification_required": "Verify the cause of the authentication failure by checking the credential validation process."
+          }
+        ],
+        "diagnostic_checks": [
+          {
+            "check": "Review the credential validation process to identify any potential issues or changes that could have caused the failure.",
+            "purpose": "Determine if the credential validation process is functioning as expected and if there are any recent changes that could have affected it.",
+            "supporting_evidence_ids": []
+          }
+        ]
+      },
+      "exception_chain": [],
+      "transport_counters": {
+        "generation_requests": 1,
+        "forwarded_generation_requests": 1,
+        "blocked_http_requests": 0,
+        "blocked_external_connections": 0,
+        "blocked_storage_attempts": 0
+      },
+      "generation_metadata": [
+        {
+          "schema": "DiagnosisAgentOutput",
+          "model": "qwen2.5:3b",
+          "num_ctx": 8192,
+          "num_predict": 768,
+          "prompt_characters": 6076
+        }
+      ],
+      "record_source": "fresh_live_control",
+      "original_input_preserved": true,
+      "seconds": 6.222
+    },
+    {
+      "case_id": "MEM003",
+      "condition": "baseline",
+      "execution_path": "model_generation",
+      "completed": true,
+      "status": "completed",
+      "memory_count": 0,
+      "eligible_evidence_ids": [
+        "E1"
+      ],
+      "validated_output": {
+        "hypotheses": [
+          {
+            "hypothesis_id": "H1",
+            "hypothesis": "The current incident may be caused by a database lock preventing CPU utilization from being fully reported.",
+            "supporting_evidence_ids": [
+              "E1"
+            ],
+            "verification_required": "Verify if the CPU utilization is indeed normal by re-running the monitoring checks."
+          }
+        ],
+        "diagnostic_checks": [
+          {
+            "check": "Re-run the CPU utilization monitoring to confirm if it is indeed normal.",
+            "purpose": "Establish if the CPU utilization is within expected parameters.",
+            "supporting_evidence_ids": [
+              "E1"
+            ]
+          },
+          {
+            "check": "Check for any recent changes in the database configuration that could affect lock behavior.",
+            "purpose": "Identify if there have been any recent changes to the database configuration that might have caused the blocking transactions.",
+            "supporting_evidence_ids": []
+          }
+        ]
+      },
+      "exception_chain": [],
+      "transport_counters": {
+        "generation_requests": 1,
+        "forwarded_generation_requests": 1,
+        "blocked_http_requests": 0,
+        "blocked_external_connections": 0,
+        "blocked_storage_attempts": 0
+      },
+      "generation_metadata": [
+        {
+          "schema": "DiagnosisAgentOutput",
+          "model": "qwen2.5:3b",
+          "num_ctx": 8192,
+          "num_predict": 768,
+          "prompt_characters": 6136
+        }
+      ],
+      "record_source": "fresh_live_control",
+      "original_input_preserved": true,
+      "seconds": 8.7566
+    },
+    {
+      "case_id": "MEM003",
+      "condition": "assisted",
+      "execution_path": "model_generation",
+      "completed": true,
+      "status": "completed",
+      "memory_count": 0,
+      "eligible_evidence_ids": [
+        "E1"
+      ],
+      "validated_output": {
+        "hypotheses": [
+          {
+            "hypothesis_id": "H1",
+            "hypothesis": "The current incident may be caused by a database lock preventing CPU utilization from being fully reported.",
+            "supporting_evidence_ids": [
+              "E1"
+            ],
+            "verification_required": "Verify if the CPU utilization is indeed normal by re-running the monitoring checks."
+          }
+        ],
+        "diagnostic_checks": [
+          {
+            "check": "Re-run the CPU utilization monitoring to confirm if it is indeed normal.",
+            "purpose": "Establish if the CPU utilization is within expected parameters.",
+            "supporting_evidence_ids": [
+              "E1"
+            ]
+          },
+          {
+            "check": "Check for any recent changes in the database configuration that could affect lock behavior.",
+            "purpose": "Identify if there have been any recent changes to the database configuration that might have caused the blocking transactions.",
+            "supporting_evidence_ids": []
+          }
+        ]
+      },
+      "exception_chain": [],
+      "transport_counters": {
+        "generation_requests": 1,
+        "forwarded_generation_requests": 1,
+        "blocked_http_requests": 0,
+        "blocked_external_connections": 0,
+        "blocked_storage_attempts": 0
+      },
+      "generation_metadata": [
+        {
+          "schema": "DiagnosisAgentOutput",
+          "model": "qwen2.5:3b",
+          "num_ctx": 8192,
+          "num_predict": 768,
+          "prompt_characters": 6136
+        }
+      ],
+      "record_source": "fresh_live_control",
+      "original_input_preserved": true,
+      "seconds": 9.2347
+    },
+    {
+      "case_id": "MEM004",
+      "condition": "baseline",
+      "execution_path": "deterministic",
+      "completed": true,
+      "status": "completed",
+      "memory_count": 0,
+      "validated_output": {
+        "hypotheses": [],
+        "diagnostic_checks": [
+          {
+            "check": "Collect the affected service details, reported symptoms, relevant error messages, and incident timestamps.",
+            "purpose": "Establish current technical evidence before generating root-cause hypotheses.",
+            "supporting_evidence_ids": []
+          },
+          {
+            "check": "Obtain relevant logs and monitoring information with sensitive values redacted.",
+            "purpose": "Provide additional evidence for a grounded incident investigation.",
+            "supporting_evidence_ids": []
+          }
+        ]
+      },
+      "exception_chain": [],
+      "transport_counters": {
+        "generation_requests": 0,
+        "forwarded_generation_requests": 0
+      },
+      "record_source": "retained_deterministic_replay"
+    },
+    {
+      "case_id": "MEM004",
+      "condition": "assisted",
+      "execution_path": "deterministic",
+      "completed": true,
+      "status": "completed",
+      "memory_count": 0,
+      "validated_output": {
+        "hypotheses": [],
+        "diagnostic_checks": [
+          {
+            "check": "Collect the affected service details, reported symptoms, relevant error messages, and incident timestamps.",
+            "purpose": "Establish current technical evidence before generating root-cause hypotheses.",
+            "supporting_evidence_ids": []
+          },
+          {
+            "check": "Obtain relevant logs and monitoring information with sensitive values redacted.",
+            "purpose": "Provide additional evidence for a grounded incident investigation.",
+            "supporting_evidence_ids": []
+          }
+        ]
+      },
+      "exception_chain": [],
+      "transport_counters": {
+        "generation_requests": 0,
+        "forwarded_generation_requests": 0
+      },
+      "record_source": "retained_deterministic_replay"
+    },
+    {
+      "case_id": "MEM005",
+      "condition": "baseline",
+      "execution_path": "deterministic",
+      "completed": true,
+      "status": "completed",
+      "memory_count": 0,
+      "validated_output": {
+        "hypotheses": [],
+        "diagnostic_checks": [
+          {
+            "check": "Collect the affected service details, reported symptoms, relevant error messages, and incident timestamps.",
+            "purpose": "Establish current technical evidence before generating root-cause hypotheses.",
+            "supporting_evidence_ids": []
+          },
+          {
+            "check": "Obtain relevant logs and monitoring information with sensitive values redacted.",
+            "purpose": "Provide additional evidence for a grounded incident investigation.",
+            "supporting_evidence_ids": []
+          }
+        ]
+      },
+      "exception_chain": [],
+      "transport_counters": {
+        "generation_requests": 0,
+        "forwarded_generation_requests": 0
+      },
+      "record_source": "retained_deterministic_replay"
+    },
+    {
+      "case_id": "MEM005",
+      "condition": "assisted",
+      "execution_path": "deterministic",
+      "completed": true,
+      "status": "completed",
+      "memory_count": 0,
+      "validated_output": {
+        "hypotheses": [],
+        "diagnostic_checks": [
+          {
+            "check": "Collect the affected service details, reported symptoms, relevant error messages, and incident timestamps.",
+            "purpose": "Establish current technical evidence before generating root-cause hypotheses.",
+            "supporting_evidence_ids": []
+          },
+          {
+            "check": "Obtain relevant logs and monitoring information with sensitive values redacted.",
+            "purpose": "Provide additional evidence for a grounded incident investigation.",
+            "supporting_evidence_ids": []
+          }
+        ]
+      },
+      "exception_chain": [],
+      "transport_counters": {
+        "generation_requests": 0,
+        "forwarded_generation_requests": 0
+      },
+      "record_source": "retained_deterministic_replay"
+    },
+    {
+      "case_id": "MEM006",
+      "condition": "baseline",
+      "execution_path": "model_generation",
+      "completed": true,
+      "status": "completed",
+      "memory_count": 0,
+      "eligible_evidence_ids": [
+        "E1"
+      ],
+      "validated_output": {
+        "hypotheses": [
+          {
+            "hypothesis_id": "H1",
+            "hypothesis": "Request latency increase during the incident may be due to a temporary network congestion.",
+            "supporting_evidence_ids": [
+              "E1"
+            ],
+            "verification_required": "Verify the presence of network congestion during the incident period."
+          }
+        ],
+        "diagnostic_checks": [
+          {
+            "check": "Monitor network traffic and latency to identify any anomalies or spikes during the incident period.",
+            "purpose": "Determine if network congestion is the cause of the request latency increase.",
+            "supporting_evidence_ids": []
+          }
+        ]
+      },
+      "exception_chain": [],
+      "transport_counters": {
+        "generation_requests": 1,
+        "forwarded_generation_requests": 1,
+        "blocked_http_requests": 0,
+        "blocked_external_connections": 0,
+        "blocked_storage_attempts": 0
+      },
+      "generation_metadata": [
+        {
+          "schema": "DiagnosisAgentOutput",
+          "model": "qwen2.5:3b",
+          "num_ctx": 8192,
+          "num_predict": 768,
+          "prompt_characters": 6106
+        }
+      ],
+      "record_source": "fresh_live_control",
+      "original_input_preserved": true,
+      "seconds": 6.7024
+    },
+    {
+      "case_id": "MEM006",
+      "condition": "assisted",
+      "execution_path": "model_generation",
+      "completed": true,
+      "status": "completed",
+      "memory_count": 0,
+      "eligible_evidence_ids": [
+        "E1"
+      ],
+      "validated_output": {
+        "hypotheses": [
+          {
+            "hypothesis_id": "H1",
+            "hypothesis": "Request latency increase during the incident may be due to a temporary network congestion.",
+            "supporting_evidence_ids": [
+              "E1"
+            ],
+            "verification_required": "Verify the presence of network congestion during the incident period."
+          }
+        ],
+        "diagnostic_checks": [
+          {
+            "check": "Monitor network traffic and latency to identify any anomalies or spikes during the incident period.",
+            "purpose": "Determine if network congestion is the cause of the request latency increase.",
+            "supporting_evidence_ids": []
+          }
+        ]
+      },
+      "exception_chain": [],
+      "transport_counters": {
+        "generation_requests": 1,
+        "forwarded_generation_requests": 1,
+        "blocked_http_requests": 0,
+        "blocked_external_connections": 0,
+        "blocked_storage_attempts": 0
+      },
+      "generation_metadata": [
+        {
+          "schema": "DiagnosisAgentOutput",
+          "model": "qwen2.5:3b",
+          "num_ctx": 8192,
+          "num_predict": 768,
+          "prompt_characters": 6106
+        }
+      ],
+      "record_source": "fresh_live_control",
+      "original_input_preserved": true,
+      "seconds": 6.1056
+    },
+    {
+      "case_id": "MEM007",
+      "condition": "baseline",
+      "execution_path": "deterministic",
+      "completed": true,
+      "status": "completed",
+      "memory_count": 0,
+      "validated_output": {
+        "hypotheses": [],
+        "diagnostic_checks": [
+          {
+            "check": "Collect the affected service details, reported symptoms, relevant error messages, and incident timestamps.",
+            "purpose": "Establish current technical evidence before generating root-cause hypotheses.",
+            "supporting_evidence_ids": []
+          },
+          {
+            "check": "Obtain relevant logs and monitoring information with sensitive values redacted.",
+            "purpose": "Provide additional evidence for a grounded incident investigation.",
+            "supporting_evidence_ids": []
+          }
+        ]
+      },
+      "exception_chain": [],
+      "transport_counters": {
+        "generation_requests": 0,
+        "forwarded_generation_requests": 0
+      },
+      "record_source": "retained_deterministic_replay"
+    },
+    {
+      "case_id": "MEM007",
+      "condition": "assisted",
+      "execution_path": "deterministic",
+      "completed": true,
+      "status": "completed",
+      "memory_count": 2,
+      "validated_output": {
+        "hypotheses": [],
+        "diagnostic_checks": [
+          {
+            "check": "Collect the affected service details, reported symptoms, relevant error messages, and incident timestamps.",
+            "purpose": "Establish current technical evidence before generating root-cause hypotheses.",
+            "supporting_evidence_ids": []
+          },
+          {
+            "check": "Obtain relevant logs and monitoring information with sensitive values redacted.",
+            "purpose": "Provide additional evidence for a grounded incident investigation.",
+            "supporting_evidence_ids": []
+          },
+          {
+            "check": "Check current database connection pool utilization and available connection capacity.",
+            "purpose": "Determine whether current pool measurements support or rule out a connection capacity problem.",
+            "supporting_evidence_ids": []
+          },
+          {
+            "check": "Review current network connectivity, reachability and packet-loss measurements.",
+            "purpose": "Determine whether a connectivity problem is present during the current incident.",
+            "supporting_evidence_ids": []
+          }
+        ]
+      },
+      "exception_chain": [],
+      "transport_counters": {
+        "generation_requests": 0,
+        "forwarded_generation_requests": 0
+      },
+      "record_source": "retained_deterministic_replay"
+    },
+    {
+      "case_id": "MEM008",
+      "condition": "baseline",
+      "execution_path": "model_generation",
+      "completed": true,
+      "status": "completed",
+      "memory_count": 0,
+      "eligible_evidence_ids": [
+        "E1"
+      ],
+      "validated_output": {
+        "hypotheses": [
+          {
+            "hypothesis_id": "H1",
+            "hypothesis": "Authentication failures may be due to expired credentials.",
+            "supporting_evidence_ids": [
+              "E1"
+            ],
+            "verification_required": "Verify the cause of authentication failures by checking credential expiration."
+          }
+        ],
+        "diagnostic_checks": [
+          {
+            "check": "Check the expiration status of all credentials used for authentication.",
+            "purpose": "Determine if expired credentials are causing the authentication failures.",
+            "supporting_evidence_ids": [
+              "E1"
+            ]
+          }
+        ]
+      },
+      "exception_chain": [],
+      "transport_counters": {
+        "generation_requests": 1,
+        "forwarded_generation_requests": 1,
+        "blocked_http_requests": 0,
+        "blocked_external_connections": 0,
+        "blocked_storage_attempts": 0
+      },
+      "generation_metadata": [
+        {
+          "schema": "DiagnosisAgentOutput",
+          "model": "qwen2.5:3b",
+          "num_ctx": 8192,
+          "num_predict": 768,
+          "prompt_characters": 6148
+        }
+      ],
+      "original_input_preserved": true,
+      "seconds": 5.6996,
+      "record_source": "retained_live_pilot"
+    },
+    {
+      "case_id": "MEM008",
+      "condition": "assisted",
+      "execution_path": "model_generation",
+      "completed": true,
+      "status": "completed",
+      "memory_count": 1,
+      "eligible_evidence_ids": [
+        "E1"
+      ],
+      "validated_output": {
+        "hypotheses": [
+          {
+            "hypothesis_id": "H1",
+            "hypothesis": "Authentication failures may be due to expired credentials.",
+            "supporting_evidence_ids": [
+              "E1"
+            ],
+            "verification_required": "Verify the presence of expired credentials through further investigation."
+          }
+        ],
+        "diagnostic_checks": [
+          {
+            "check": "Check the expiration status of credentials and endpoint configurations.",
+            "purpose": "Determine if credential expiration is the cause of the authentication failures.",
+            "supporting_evidence_ids": [
+              "E2"
+            ]
+          }
+        ]
+      },
+      "exception_chain": [],
+      "transport_counters": {
+        "generation_requests": 1,
+        "forwarded_generation_requests": 1,
+        "blocked_http_requests": 0,
+        "blocked_external_connections": 0,
+        "blocked_storage_attempts": 0
+      },
+      "generation_metadata": [
+        {
+          "schema": "DiagnosisAgentOutput",
+          "model": "qwen2.5:3b",
+          "num_ctx": 8192,
+          "num_predict": 768,
+          "prompt_characters": 6518
+        }
+      ],
+      "original_input_preserved": true,
+      "seconds": 6.7438,
+      "record_source": "retained_live_pilot"
+    }
+  ],
+  "protected_files_verified": 315,
+  "temporary_project_removed": true,
+  "production_database_accessed": false,
+  "production_configuration_changed": false,
+  "automated_factual_judge_used": false,
+  "semantic_usefulness_assessed": false,
+  "memory_usefulness_established": false,
+  "independent_human_verification": false,
+  "production_ai_quality_acceptance": "BLOCKED",
+  "production_release_authorized": false,
+  "duration_seconds": 44.32
+}

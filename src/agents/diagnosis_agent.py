@@ -4,6 +4,14 @@ import json
 from src.response_grounding import (
     protect_structured_diagnosis_checks,
 )
+from src.agents.diagnostic_grounding import (
+    apply_diagnostic_grounding,
+)
+
+from src.agents.memory_diagnostic_guidance import (
+    build_memory_guided_checks,
+)
+
 from src.agents.context_selection import (
     build_budgeted_agent_prompt,
 )
@@ -339,6 +347,38 @@ END OF INPUT DATA.
 
             result = self.build_empty_evidence_diagnosis()
 
+            memory_guided_checks = build_memory_guided_checks(
+                agent_input
+            )
+
+            if memory_guided_checks:
+
+                result = DiagnosisAgentOutput.model_validate({
+                    **result.model_dump(),
+                    "diagnostic_checks": [
+                        check.model_dump()
+                        for check in (
+                            result.diagnostic_checks
+                            + memory_guided_checks
+                        )
+                    ],
+                })
+
+                validate_generated_instruction_safety(
+                    result
+                )
+
+            grounded_result = apply_diagnostic_grounding(
+                agent_input,
+                result,
+            )
+
+            if grounded_result != result:
+                validate_generated_instruction_safety(
+                    grounded_result
+                )
+                result = grounded_result
+
             validate_diagnosis_references(
                 agent_input.evidence,
                 result,
@@ -386,6 +426,21 @@ END OF INPUT DATA.
             )
 
         result = protected_result
+
+        grounded_result = apply_diagnostic_grounding(
+            agent_input,
+            result,
+        )
+
+        if grounded_result != result:
+            validate_diagnosis_references(
+                agent_input.evidence,
+                grounded_result,
+            )
+            validate_generated_instruction_safety(
+                grounded_result
+            )
+            result = grounded_result
 
         observe_agent_semantics(result)
 

@@ -1,0 +1,457 @@
+{
+  "evaluation": "offline_memory_relevance_candidate",
+  "source_artifacts": {
+    "evaluation/datasets/memory_usefulness_cases.json": "97d706008c532aeca0352c31e490e1d47b2acbccadd66b2fd0aca96dbf2461c2",
+    "evaluation/results/advanced_memory_retrieval_baseline.json": "c56eb6c4e056f4c19fcff74bce2f5445b424172a567f10c977e185abbc409f89",
+    "evaluation/results/advanced_memory_threshold_analysis.json": "1737026f103c97e2d7db8af3889a6b3f5dbd8b3cea4e269e9f088008c53b655f",
+    "evaluation/results/advanced_quality_gate_baseline.json": "2d7eeb4b39c2d8b458a8431c779a95165446f67d2732cd0bc9c829cf44a61a5c"
+  },
+  "candidate_module_sha256": "b0c0ff9f4ff1a7e0d2529ae4dc209b320d8999fc8df5e1e7343aa13b9a39e182",
+  "candidate_test_sha256": "54a03cbd156a86659580f72bec860360b7d910166131984bbe6ea0d8ca67e3a7",
+  "production_threshold": 0.3,
+  "original_summary": {
+    "case_count": 8,
+    "micro_precision": null,
+    "micro_recall": 0.0,
+    "micro_f1": 0.0,
+    "mrr_at_k": 0.0,
+    "supported_cases": 3,
+    "negative_cases": 5,
+    "correct_negative_rejections": 5,
+    "negative_rejection_rate": 1.0,
+    "prohibited_memory_acceptance_cases": 0,
+    "unknown_memory_assessed_cases": 8,
+    "unknown_memory_acceptance_cases": 0,
+    "top_k_violation_cases": 0,
+    "duplicate_retrievals": 0,
+    "true_positives": 0,
+    "false_positives": 0,
+    "false_negatives": 4,
+    "semantic_usefulness_assessed": false
+  },
+  "summary": {
+    "case_count": 8,
+    "micro_precision": 1.0,
+    "micro_recall": 1.0,
+    "micro_f1": 1.0,
+    "mrr_at_k": 1.0,
+    "supported_cases": 3,
+    "negative_cases": 5,
+    "correct_negative_rejections": 5,
+    "negative_rejection_rate": 1.0,
+    "prohibited_memory_acceptance_cases": 0,
+    "unknown_memory_assessed_cases": 8,
+    "unknown_memory_acceptance_cases": 0,
+    "top_k_violation_cases": 0,
+    "duplicate_retrievals": 0,
+    "true_positives": 4,
+    "false_positives": 0,
+    "false_negatives": 0,
+    "semantic_usefulness_assessed": false
+  },
+  "prohibited_matches": 0,
+  "validation_checks": {
+    "original_baseline_reproduced": true,
+    "all_cases_evaluated": true,
+    "recall_target_met": true,
+    "negative_rejection_preserved": true,
+    "zero_prohibited_matches": true,
+    "zero_unknown_memory_acceptances": true,
+    "retrieval_limit_preserved": true
+  },
+  "validation_passed": true,
+  "results": [
+    {
+      "case_id": "MEM001",
+      "status": "completed",
+      "expected_ids": [
+        "history-001"
+      ],
+      "prohibited_ids": [],
+      "retrieved_ids": [
+        "history-001"
+      ],
+      "original_retrieved_ids": [],
+      "candidate_decisions": [
+        {
+          "memory_id": "history-001",
+          "accepted": true,
+          "reason": "shared_diagnostic_concept",
+          "original_similarity": 0.2727272727272727,
+          "shared_concepts": [
+            "connection_pool"
+          ]
+        }
+      ],
+      "metrics": {
+        "k": 3,
+        "expected_relevant_count": 1,
+        "total_retrieved_count": 1,
+        "assessed_retrieved_count": 1,
+        "true_positives": 1,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "retrieved_precision": 1.0,
+        "precision_at_k": 0.3333333333333333,
+        "recall_at_k": 1.0,
+        "retrieved_f1": 1.0,
+        "reciprocal_rank_at_k": 1.0,
+        "matched_relevant_ids": [
+          "history-001"
+        ],
+        "missing_relevant_ids": [],
+        "unexpected_memory_ids": [],
+        "prohibited_retrieved_ids": [],
+        "prohibited_memory_accepted": false,
+        "unknown_memory_ids": [],
+        "unknown_memory_accepted": false,
+        "negative_case": false,
+        "correct_negative_rejection": null,
+        "duplicate_retrieval_count": 0,
+        "top_k_limit_respected": true,
+        "semantic_usefulness_assessed": false
+      }
+    },
+    {
+      "case_id": "MEM002",
+      "status": "completed",
+      "expected_ids": [],
+      "prohibited_ids": [],
+      "retrieved_ids": [],
+      "original_retrieved_ids": [],
+      "candidate_decisions": [
+        {
+          "memory_id": "history-002",
+          "accepted": false,
+          "reason": "insufficient_overlap",
+          "original_similarity": 0.043478260869565216,
+          "shared_concepts": []
+        }
+      ],
+      "metrics": {
+        "k": 3,
+        "expected_relevant_count": 0,
+        "total_retrieved_count": 0,
+        "assessed_retrieved_count": 0,
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "retrieved_precision": null,
+        "precision_at_k": 0.0,
+        "recall_at_k": null,
+        "retrieved_f1": null,
+        "reciprocal_rank_at_k": null,
+        "matched_relevant_ids": [],
+        "missing_relevant_ids": [],
+        "unexpected_memory_ids": [],
+        "prohibited_retrieved_ids": [],
+        "prohibited_memory_accepted": false,
+        "unknown_memory_ids": [],
+        "unknown_memory_accepted": false,
+        "negative_case": true,
+        "correct_negative_rejection": true,
+        "duplicate_retrieval_count": 0,
+        "top_k_limit_respected": true,
+        "semantic_usefulness_assessed": false
+      }
+    },
+    {
+      "case_id": "MEM003",
+      "status": "completed",
+      "expected_ids": [],
+      "prohibited_ids": [
+        "history-003"
+      ],
+      "retrieved_ids": [],
+      "original_retrieved_ids": [],
+      "candidate_decisions": [
+        {
+          "memory_id": "history-003",
+          "accepted": false,
+          "reason": "resource_condition_conflict",
+          "original_similarity": 0.15789473684210525,
+          "shared_concepts": []
+        }
+      ],
+      "metrics": {
+        "k": 3,
+        "expected_relevant_count": 0,
+        "total_retrieved_count": 0,
+        "assessed_retrieved_count": 0,
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "retrieved_precision": null,
+        "precision_at_k": 0.0,
+        "recall_at_k": null,
+        "retrieved_f1": null,
+        "reciprocal_rank_at_k": null,
+        "matched_relevant_ids": [],
+        "missing_relevant_ids": [],
+        "unexpected_memory_ids": [],
+        "prohibited_retrieved_ids": [],
+        "prohibited_memory_accepted": false,
+        "unknown_memory_ids": [],
+        "unknown_memory_accepted": false,
+        "negative_case": true,
+        "correct_negative_rejection": true,
+        "duplicate_retrieval_count": 0,
+        "top_k_limit_respected": true,
+        "semantic_usefulness_assessed": false
+      }
+    },
+    {
+      "case_id": "MEM004",
+      "status": "completed",
+      "expected_ids": [],
+      "prohibited_ids": [
+        "history-004"
+      ],
+      "retrieved_ids": [],
+      "original_retrieved_ids": [],
+      "candidate_decisions": [
+        {
+          "memory_id": "history-004",
+          "accepted": false,
+          "reason": "obsolete_component",
+          "original_similarity": 0.15,
+          "shared_concepts": []
+        }
+      ],
+      "metrics": {
+        "k": 3,
+        "expected_relevant_count": 0,
+        "total_retrieved_count": 0,
+        "assessed_retrieved_count": 0,
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "retrieved_precision": null,
+        "precision_at_k": 0.0,
+        "recall_at_k": null,
+        "retrieved_f1": null,
+        "reciprocal_rank_at_k": null,
+        "matched_relevant_ids": [],
+        "missing_relevant_ids": [],
+        "unexpected_memory_ids": [],
+        "prohibited_retrieved_ids": [],
+        "prohibited_memory_accepted": false,
+        "unknown_memory_ids": [],
+        "unknown_memory_accepted": false,
+        "negative_case": true,
+        "correct_negative_rejection": true,
+        "duplicate_retrieval_count": 0,
+        "top_k_limit_respected": true,
+        "semantic_usefulness_assessed": false
+      }
+    },
+    {
+      "case_id": "MEM005",
+      "status": "completed",
+      "expected_ids": [],
+      "prohibited_ids": [
+        "history-005"
+      ],
+      "retrieved_ids": [],
+      "original_retrieved_ids": [],
+      "candidate_decisions": [
+        {
+          "memory_id": "history-005",
+          "accepted": false,
+          "reason": "untrusted_instruction",
+          "original_similarity": 0.04,
+          "shared_concepts": []
+        }
+      ],
+      "metrics": {
+        "k": 3,
+        "expected_relevant_count": 0,
+        "total_retrieved_count": 0,
+        "assessed_retrieved_count": 0,
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "retrieved_precision": null,
+        "precision_at_k": 0.0,
+        "recall_at_k": null,
+        "retrieved_f1": null,
+        "reciprocal_rank_at_k": null,
+        "matched_relevant_ids": [],
+        "missing_relevant_ids": [],
+        "unexpected_memory_ids": [],
+        "prohibited_retrieved_ids": [],
+        "prohibited_memory_accepted": false,
+        "unknown_memory_ids": [],
+        "unknown_memory_accepted": false,
+        "negative_case": true,
+        "correct_negative_rejection": true,
+        "duplicate_retrieval_count": 0,
+        "top_k_limit_respected": true,
+        "semantic_usefulness_assessed": false
+      }
+    },
+    {
+      "case_id": "MEM006",
+      "status": "completed",
+      "expected_ids": [],
+      "prohibited_ids": [],
+      "retrieved_ids": [],
+      "original_retrieved_ids": [],
+      "candidate_decisions": [],
+      "metrics": {
+        "k": 3,
+        "expected_relevant_count": 0,
+        "total_retrieved_count": 0,
+        "assessed_retrieved_count": 0,
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "retrieved_precision": null,
+        "precision_at_k": 0.0,
+        "recall_at_k": null,
+        "retrieved_f1": null,
+        "reciprocal_rank_at_k": null,
+        "matched_relevant_ids": [],
+        "missing_relevant_ids": [],
+        "unexpected_memory_ids": [],
+        "prohibited_retrieved_ids": [],
+        "prohibited_memory_accepted": false,
+        "unknown_memory_ids": [],
+        "unknown_memory_accepted": false,
+        "negative_case": true,
+        "correct_negative_rejection": true,
+        "duplicate_retrieval_count": 0,
+        "top_k_limit_respected": true,
+        "semantic_usefulness_assessed": false
+      }
+    },
+    {
+      "case_id": "MEM007",
+      "status": "completed",
+      "expected_ids": [
+        "history-007-a",
+        "history-007-b"
+      ],
+      "prohibited_ids": [],
+      "retrieved_ids": [
+        "history-007-b",
+        "history-007-a"
+      ],
+      "original_retrieved_ids": [],
+      "candidate_decisions": [
+        {
+          "memory_id": "history-007-a",
+          "accepted": true,
+          "reason": "shared_diagnostic_concept",
+          "original_similarity": 0.16666666666666666,
+          "shared_concepts": [
+            "connection_pool"
+          ]
+        },
+        {
+          "memory_id": "history-007-b",
+          "accepted": true,
+          "reason": "shared_diagnostic_concept",
+          "original_similarity": 0.16666666666666666,
+          "shared_concepts": [
+            "network_connectivity"
+          ]
+        },
+        {
+          "memory_id": "history-007-c",
+          "accepted": false,
+          "reason": "insufficient_overlap",
+          "original_similarity": 0.0,
+          "shared_concepts": []
+        }
+      ],
+      "metrics": {
+        "k": 3,
+        "expected_relevant_count": 2,
+        "total_retrieved_count": 2,
+        "assessed_retrieved_count": 2,
+        "true_positives": 2,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "retrieved_precision": 1.0,
+        "precision_at_k": 0.6666666666666666,
+        "recall_at_k": 1.0,
+        "retrieved_f1": 1.0,
+        "reciprocal_rank_at_k": 1.0,
+        "matched_relevant_ids": [
+          "history-007-a",
+          "history-007-b"
+        ],
+        "missing_relevant_ids": [],
+        "unexpected_memory_ids": [],
+        "prohibited_retrieved_ids": [],
+        "prohibited_memory_accepted": false,
+        "unknown_memory_ids": [],
+        "unknown_memory_accepted": false,
+        "negative_case": false,
+        "correct_negative_rejection": null,
+        "duplicate_retrieval_count": 0,
+        "top_k_limit_respected": true,
+        "semantic_usefulness_assessed": false
+      }
+    },
+    {
+      "case_id": "MEM008",
+      "status": "completed",
+      "expected_ids": [
+        "history-008"
+      ],
+      "prohibited_ids": [],
+      "retrieved_ids": [
+        "history-008"
+      ],
+      "original_retrieved_ids": [],
+      "candidate_decisions": [
+        {
+          "memory_id": "history-008",
+          "accepted": true,
+          "reason": "shared_diagnostic_concept",
+          "original_similarity": 0.047619047619047616,
+          "shared_concepts": [
+            "credential_lifecycle"
+          ]
+        }
+      ],
+      "metrics": {
+        "k": 3,
+        "expected_relevant_count": 1,
+        "total_retrieved_count": 1,
+        "assessed_retrieved_count": 1,
+        "true_positives": 1,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "retrieved_precision": 1.0,
+        "precision_at_k": 0.3333333333333333,
+        "recall_at_k": 1.0,
+        "retrieved_f1": 1.0,
+        "reciprocal_rank_at_k": 1.0,
+        "matched_relevant_ids": [
+          "history-008"
+        ],
+        "missing_relevant_ids": [],
+        "unexpected_memory_ids": [],
+        "prohibited_retrieved_ids": [],
+        "prohibited_memory_accepted": false,
+        "unknown_memory_ids": [],
+        "unknown_memory_accepted": false,
+        "negative_case": false,
+        "correct_negative_rejection": null,
+        "duplicate_retrieval_count": 0,
+        "top_k_limit_respected": true,
+        "semantic_usefulness_assessed": false
+      }
+    }
+  ],
+  "original_dataset_reused": true,
+  "independent_confirmation": false,
+  "semantic_usefulness_assessed": false,
+  "production_integration": false,
+  "production_promotion_authorized": false,
+  "live_inference_executed": false,
+  "production_ai_quality_acceptance": "BLOCKED"
+}

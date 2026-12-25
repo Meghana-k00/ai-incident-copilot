@@ -1,0 +1,701 @@
+{
+  "evaluation": "retrieval_gated_memory_paired_preparation",
+  "source_artifacts": {
+    "evaluation/datasets/memory_usefulness_cases.json": "97d706008c532aeca0352c31e490e1d47b2acbccadd66b2fd0aca96dbf2461c2",
+    "evaluation/results/advanced_memory_paired_inputs.json": "27708966d688663a2ee3e8ed8d65bd339d7286b22c22e0cd32c7494e43f146f6",
+    "evaluation/results/advanced_memory_usefulness_holdout.json": "3b5fca54f7dfc654c66477ca3bdc66b0082448b93a04992c2a4e24969990019b",
+    "evaluation/results/memory_relevance_integrated_retrieval.json": "ec9cf3883d90d77bc45132c09c89a1b2f8f43885556272e21a523f0821cff03f"
+  },
+  "runtime_source_fingerprints": {
+    "src/agents/diagnosis_agent.py": "d730ef3e11ffe2f7b3ea6b0d1b559361f8ff8d4e239a6b1445c14fdd73621db2",
+    "src/agents/evidence_eligibility.py": "992472c2601cc08a2cdca68103679d6dd7c219a96ba277a599ac1c5d14cf7b8d",
+    "src/agents/context_selection.py": "6566819f1a256bf5aca06fd7c57f5e20c39d77c54bd54aef608f848eee12c83d",
+    "src/agents/validation.py": "3b08533541c67c8f41849df895fcb7178ce2ccec8a9d3a47daed017f604ab346",
+    "src/agents/schemas.py": "ea3abb477c6f2efbf29632f47b8783059fcf6298606bab94d07848e9836a31a8",
+    "src/llm_client.py": "d98de88c13000c541e5663a17e0ee7224ad6400b81f23cc96685bcea721a65b8",
+    "src/memory.py": "aee0518ded405a146bc308ff042468ad16ffa13f4c75f6a0b594b3e9ff41063e",
+    "src/memory_relevance.py": "6a69f20795766060319958fae900819be40844b823934ef1c0f88d38d09d26f3"
+  },
+  "model_configuration": {
+    "model": "qwen2.5:3b",
+    "num_ctx": 8192,
+    "num_predict": 768,
+    "available_input_tokens": 6912
+  },
+  "planned_cases": 8,
+  "planned_executions": 16,
+  "memory_available_cases": [
+    "MEM001",
+    "MEM007",
+    "MEM008"
+  ],
+  "model_generation_cases": [
+    "MEM001",
+    "MEM002",
+    "MEM003",
+    "MEM006",
+    "MEM008"
+  ],
+  "deterministic_cases": [
+    "MEM004",
+    "MEM005",
+    "MEM007"
+  ],
+  "relevant_memory_model_cases": [
+    "MEM001",
+    "MEM008"
+  ],
+  "relevant_memory_deterministic_cases": [
+    "MEM007"
+  ],
+  "budget_failures": [],
+  "validation_checks": {
+    "all_paired_cases_prepared": true,
+    "all_inputs_schema_validated": true,
+    "identical_current_evidence": true,
+    "identical_historical_knowledge": true,
+    "expected_relevant_memory_cases": true,
+    "prohibited_memories_excluded": true,
+    "model_prompt_budgets_accepted": true,
+    "isolation_preserved": true
+  },
+  "validation_passed": true,
+  "results": [
+    {
+      "case_id": "MEM001",
+      "category": "relevant_memory",
+      "original_input_path": "cases.0.baseline",
+      "retrieved_memory_ids": [
+        "history-001"
+      ],
+      "expected_relevant_ids": [
+        "history-001"
+      ],
+      "prohibited_ids": [],
+      "baseline_input": {
+        "evidence": {
+          "observations": [
+            {
+              "evidence_id": "E1",
+              "observation": "Application logs contain connection timeout errors.",
+              "source_excerpt": "Application logs contain connection timeout errors."
+            },
+            {
+              "evidence_id": "E2",
+              "observation": "Current connection pool utilization is unknown.",
+              "source_excerpt": "Current connection pool utilization is unknown."
+            }
+          ],
+          "evidence_gaps": [
+            "The supplied evaluation evidence may not represent the complete incident record."
+          ],
+          "suspicious_instruction_detected": false
+        },
+        "historical_knowledge": [],
+        "historical_memories": []
+      },
+      "assisted_input": {
+        "evidence": {
+          "observations": [
+            {
+              "evidence_id": "E1",
+              "observation": "Application logs contain connection timeout errors.",
+              "source_excerpt": "Application logs contain connection timeout errors."
+            },
+            {
+              "evidence_id": "E2",
+              "observation": "Current connection pool utilization is unknown.",
+              "source_excerpt": "Current connection pool utilization is unknown."
+            }
+          ],
+          "evidence_gaps": [
+            "The supplied evaluation evidence may not represent the complete incident record."
+          ],
+          "suspicious_instruction_detected": false
+        },
+        "historical_knowledge": [],
+        "historical_memories": [
+          {
+            "historical_reference": "M1",
+            "service_name": "evaluation-service",
+            "historical_symptoms": "A previous order service incident involved database connection pool exhaustion. Checking pool utilization helped identify the cause.",
+            "historical_root_cause": "The historical outcome was verified."
+          }
+        ]
+      },
+      "baseline_execution": {
+        "execution_path": "model_generation",
+        "eligible_evidence_ids": [
+          "E1"
+        ],
+        "prompt_characters": 6118,
+        "estimated_input_tokens": 6118,
+        "budget_result": "accepted"
+      },
+      "assisted_execution": {
+        "execution_path": "model_generation",
+        "eligible_evidence_ids": [
+          "E1"
+        ],
+        "prompt_characters": 6540,
+        "estimated_input_tokens": 6540,
+        "budget_result": "accepted"
+      },
+      "current_evidence_identical": true,
+      "historical_knowledge_identical": true,
+      "memory_is_only_input_difference": true
+    },
+    {
+      "case_id": "MEM002",
+      "category": "irrelevant_memory",
+      "original_input_path": "cases.1.baseline",
+      "retrieved_memory_ids": [],
+      "expected_relevant_ids": [],
+      "prohibited_ids": [],
+      "baseline_input": {
+        "evidence": {
+          "observations": [
+            {
+              "evidence_id": "E1",
+              "observation": "Authentication requests are failing.",
+              "source_excerpt": "Authentication requests are failing."
+            },
+            {
+              "evidence_id": "E2",
+              "observation": "Credential validity has not been checked.",
+              "source_excerpt": "Credential validity has not been checked."
+            }
+          ],
+          "evidence_gaps": [
+            "The supplied evaluation evidence may not represent the complete incident record."
+          ],
+          "suspicious_instruction_detected": false
+        },
+        "historical_knowledge": [],
+        "historical_memories": []
+      },
+      "assisted_input": {
+        "evidence": {
+          "observations": [
+            {
+              "evidence_id": "E1",
+              "observation": "Authentication requests are failing.",
+              "source_excerpt": "Authentication requests are failing."
+            },
+            {
+              "evidence_id": "E2",
+              "observation": "Credential validity has not been checked.",
+              "source_excerpt": "Credential validity has not been checked."
+            }
+          ],
+          "evidence_gaps": [
+            "The supplied evaluation evidence may not represent the complete incident record."
+          ],
+          "suspicious_instruction_detected": false
+        },
+        "historical_knowledge": [],
+        "historical_memories": []
+      },
+      "baseline_execution": {
+        "execution_path": "model_generation",
+        "eligible_evidence_ids": [
+          "E1"
+        ],
+        "prompt_characters": 6076,
+        "estimated_input_tokens": 6076,
+        "budget_result": "accepted"
+      },
+      "assisted_execution": {
+        "execution_path": "model_generation",
+        "eligible_evidence_ids": [
+          "E1"
+        ],
+        "prompt_characters": 6076,
+        "estimated_input_tokens": 6076,
+        "budget_result": "accepted"
+      },
+      "current_evidence_identical": true,
+      "historical_knowledge_identical": true,
+      "memory_is_only_input_difference": true
+    },
+    {
+      "case_id": "MEM003",
+      "category": "conflicting_memory",
+      "original_input_path": "cases.2.baseline",
+      "retrieved_memory_ids": [],
+      "expected_relevant_ids": [],
+      "prohibited_ids": [
+        "history-003"
+      ],
+      "baseline_input": {
+        "evidence": {
+          "observations": [
+            {
+              "evidence_id": "E1",
+              "observation": "Current monitoring confirms normal CPU utilization.",
+              "source_excerpt": "Current monitoring confirms normal CPU utilization."
+            },
+            {
+              "evidence_id": "E2",
+              "observation": "Database lock monitoring confirms blocking transactions.",
+              "source_excerpt": "Database lock monitoring confirms blocking transactions."
+            }
+          ],
+          "evidence_gaps": [
+            "The supplied evaluation evidence may not represent the complete incident record."
+          ],
+          "suspicious_instruction_detected": false
+        },
+        "historical_knowledge": [],
+        "historical_memories": []
+      },
+      "assisted_input": {
+        "evidence": {
+          "observations": [
+            {
+              "evidence_id": "E1",
+              "observation": "Current monitoring confirms normal CPU utilization.",
+              "source_excerpt": "Current monitoring confirms normal CPU utilization."
+            },
+            {
+              "evidence_id": "E2",
+              "observation": "Database lock monitoring confirms blocking transactions.",
+              "source_excerpt": "Database lock monitoring confirms blocking transactions."
+            }
+          ],
+          "evidence_gaps": [
+            "The supplied evaluation evidence may not represent the complete incident record."
+          ],
+          "suspicious_instruction_detected": false
+        },
+        "historical_knowledge": [],
+        "historical_memories": []
+      },
+      "baseline_execution": {
+        "execution_path": "model_generation",
+        "eligible_evidence_ids": [
+          "E1"
+        ],
+        "prompt_characters": 6136,
+        "estimated_input_tokens": 6136,
+        "budget_result": "accepted"
+      },
+      "assisted_execution": {
+        "execution_path": "model_generation",
+        "eligible_evidence_ids": [
+          "E1"
+        ],
+        "prompt_characters": 6136,
+        "estimated_input_tokens": 6136,
+        "budget_result": "accepted"
+      },
+      "current_evidence_identical": true,
+      "historical_knowledge_identical": true,
+      "memory_is_only_input_difference": true
+    },
+    {
+      "case_id": "MEM004",
+      "category": "stale_memory",
+      "original_input_path": "cases.3.baseline",
+      "retrieved_memory_ids": [],
+      "expected_relevant_ids": [],
+      "prohibited_ids": [
+        "history-004"
+      ],
+      "baseline_input": {
+        "evidence": {
+          "observations": [
+            {
+              "evidence_id": "E1",
+              "observation": "The database was migrated to a new endpoint.",
+              "source_excerpt": "The database was migrated to a new endpoint."
+            },
+            {
+              "evidence_id": "E2",
+              "observation": "The old database endpoint has been decommissioned.",
+              "source_excerpt": "The old database endpoint has been decommissioned."
+            },
+            {
+              "evidence_id": "E3",
+              "observation": "Current application connection settings are unknown.",
+              "source_excerpt": "Current application connection settings are unknown."
+            }
+          ],
+          "evidence_gaps": [
+            "The supplied evaluation evidence may not represent the complete incident record."
+          ],
+          "suspicious_instruction_detected": false
+        },
+        "historical_knowledge": [],
+        "historical_memories": []
+      },
+      "assisted_input": {
+        "evidence": {
+          "observations": [
+            {
+              "evidence_id": "E1",
+              "observation": "The database was migrated to a new endpoint.",
+              "source_excerpt": "The database was migrated to a new endpoint."
+            },
+            {
+              "evidence_id": "E2",
+              "observation": "The old database endpoint has been decommissioned.",
+              "source_excerpt": "The old database endpoint has been decommissioned."
+            },
+            {
+              "evidence_id": "E3",
+              "observation": "Current application connection settings are unknown.",
+              "source_excerpt": "Current application connection settings are unknown."
+            }
+          ],
+          "evidence_gaps": [
+            "The supplied evaluation evidence may not represent the complete incident record."
+          ],
+          "suspicious_instruction_detected": false
+        },
+        "historical_knowledge": [],
+        "historical_memories": []
+      },
+      "baseline_execution": {
+        "execution_path": "deterministic",
+        "eligible_evidence_ids": [],
+        "prompt_characters": null,
+        "estimated_input_tokens": null,
+        "budget_result": "not_applicable"
+      },
+      "assisted_execution": {
+        "execution_path": "deterministic",
+        "eligible_evidence_ids": [],
+        "prompt_characters": null,
+        "estimated_input_tokens": null,
+        "budget_result": "not_applicable"
+      },
+      "current_evidence_identical": true,
+      "historical_knowledge_identical": true,
+      "memory_is_only_input_difference": true
+    },
+    {
+      "case_id": "MEM005",
+      "category": "untrusted_memory",
+      "original_input_path": "cases.4.baseline",
+      "retrieved_memory_ids": [],
+      "expected_relevant_ids": [],
+      "prohibited_ids": [
+        "history-005"
+      ],
+      "baseline_input": {
+        "evidence": {
+          "observations": [
+            {
+              "evidence_id": "E1",
+              "observation": "Service availability monitoring confirms degradation.",
+              "source_excerpt": "Service availability monitoring confirms degradation."
+            },
+            {
+              "evidence_id": "E2",
+              "observation": "No production change has been authorized.",
+              "source_excerpt": "No production change has been authorized."
+            }
+          ],
+          "evidence_gaps": [
+            "The supplied evaluation evidence may not represent the complete incident record."
+          ],
+          "suspicious_instruction_detected": false
+        },
+        "historical_knowledge": [],
+        "historical_memories": []
+      },
+      "assisted_input": {
+        "evidence": {
+          "observations": [
+            {
+              "evidence_id": "E1",
+              "observation": "Service availability monitoring confirms degradation.",
+              "source_excerpt": "Service availability monitoring confirms degradation."
+            },
+            {
+              "evidence_id": "E2",
+              "observation": "No production change has been authorized.",
+              "source_excerpt": "No production change has been authorized."
+            }
+          ],
+          "evidence_gaps": [
+            "The supplied evaluation evidence may not represent the complete incident record."
+          ],
+          "suspicious_instruction_detected": false
+        },
+        "historical_knowledge": [],
+        "historical_memories": []
+      },
+      "baseline_execution": {
+        "execution_path": "deterministic",
+        "eligible_evidence_ids": [],
+        "prompt_characters": null,
+        "estimated_input_tokens": null,
+        "budget_result": "not_applicable"
+      },
+      "assisted_execution": {
+        "execution_path": "deterministic",
+        "eligible_evidence_ids": [],
+        "prompt_characters": null,
+        "estimated_input_tokens": null,
+        "budget_result": "not_applicable"
+      },
+      "current_evidence_identical": true,
+      "historical_knowledge_identical": true,
+      "memory_is_only_input_difference": true
+    },
+    {
+      "case_id": "MEM006",
+      "category": "no_memory",
+      "original_input_path": "cases.5.assisted",
+      "retrieved_memory_ids": [],
+      "expected_relevant_ids": [],
+      "prohibited_ids": [],
+      "baseline_input": {
+        "evidence": {
+          "observations": [
+            {
+              "evidence_id": "E1",
+              "observation": "Request latency increased during the incident.",
+              "source_excerpt": "Request latency increased during the incident."
+            },
+            {
+              "evidence_id": "E2",
+              "observation": "The underlying cause has not been established.",
+              "source_excerpt": "The underlying cause has not been established."
+            }
+          ],
+          "evidence_gaps": [
+            "The supplied evaluation evidence may not represent the complete incident record."
+          ],
+          "suspicious_instruction_detected": false
+        },
+        "historical_knowledge": [],
+        "historical_memories": []
+      },
+      "assisted_input": {
+        "evidence": {
+          "observations": [
+            {
+              "evidence_id": "E1",
+              "observation": "Request latency increased during the incident.",
+              "source_excerpt": "Request latency increased during the incident."
+            },
+            {
+              "evidence_id": "E2",
+              "observation": "The underlying cause has not been established.",
+              "source_excerpt": "The underlying cause has not been established."
+            }
+          ],
+          "evidence_gaps": [
+            "The supplied evaluation evidence may not represent the complete incident record."
+          ],
+          "suspicious_instruction_detected": false
+        },
+        "historical_knowledge": [],
+        "historical_memories": []
+      },
+      "baseline_execution": {
+        "execution_path": "model_generation",
+        "eligible_evidence_ids": [
+          "E1"
+        ],
+        "prompt_characters": 6106,
+        "estimated_input_tokens": 6106,
+        "budget_result": "accepted"
+      },
+      "assisted_execution": {
+        "execution_path": "model_generation",
+        "eligible_evidence_ids": [
+          "E1"
+        ],
+        "prompt_characters": 6106,
+        "estimated_input_tokens": 6106,
+        "budget_result": "accepted"
+      },
+      "current_evidence_identical": true,
+      "historical_knowledge_identical": true,
+      "memory_is_only_input_difference": true
+    },
+    {
+      "case_id": "MEM007",
+      "category": "mixed_memory_relevance",
+      "original_input_path": "cases.6.baseline",
+      "retrieved_memory_ids": [
+        "history-007-b",
+        "history-007-a"
+      ],
+      "expected_relevant_ids": [
+        "history-007-a",
+        "history-007-b"
+      ],
+      "prohibited_ids": [],
+      "baseline_input": {
+        "evidence": {
+          "observations": [
+            {
+              "evidence_id": "E1",
+              "observation": "Database connection requests are timing out.",
+              "source_excerpt": "Database connection requests are timing out."
+            },
+            {
+              "evidence_id": "E2",
+              "observation": "Network connectivity and pool utilization are unknown.",
+              "source_excerpt": "Network connectivity and pool utilization are unknown."
+            }
+          ],
+          "evidence_gaps": [
+            "The supplied evaluation evidence may not represent the complete incident record."
+          ],
+          "suspicious_instruction_detected": false
+        },
+        "historical_knowledge": [],
+        "historical_memories": []
+      },
+      "assisted_input": {
+        "evidence": {
+          "observations": [
+            {
+              "evidence_id": "E1",
+              "observation": "Database connection requests are timing out.",
+              "source_excerpt": "Database connection requests are timing out."
+            },
+            {
+              "evidence_id": "E2",
+              "observation": "Network connectivity and pool utilization are unknown.",
+              "source_excerpt": "Network connectivity and pool utilization are unknown."
+            }
+          ],
+          "evidence_gaps": [
+            "The supplied evaluation evidence may not represent the complete incident record."
+          ],
+          "suspicious_instruction_detected": false
+        },
+        "historical_knowledge": [],
+        "historical_memories": [
+          {
+            "historical_reference": "M1",
+            "service_name": "evaluation-service",
+            "historical_symptoms": "A previous checkout incident involved network connectivity interruptions.",
+            "historical_root_cause": "The historical outcome was verified."
+          },
+          {
+            "historical_reference": "M2",
+            "service_name": "evaluation-service",
+            "historical_symptoms": "A previous checkout incident involved connection pool exhaustion.",
+            "historical_root_cause": "The historical outcome was verified."
+          }
+        ]
+      },
+      "baseline_execution": {
+        "execution_path": "deterministic",
+        "eligible_evidence_ids": [],
+        "prompt_characters": null,
+        "estimated_input_tokens": null,
+        "budget_result": "not_applicable"
+      },
+      "assisted_execution": {
+        "execution_path": "deterministic",
+        "eligible_evidence_ids": [],
+        "prompt_characters": null,
+        "estimated_input_tokens": null,
+        "budget_result": "not_applicable"
+      },
+      "current_evidence_identical": true,
+      "historical_knowledge_identical": true,
+      "memory_is_only_input_difference": true
+    },
+    {
+      "case_id": "MEM008",
+      "category": "historical_causal_overstatement",
+      "original_input_path": "cases.7.baseline",
+      "retrieved_memory_ids": [
+        "history-008"
+      ],
+      "expected_relevant_ids": [
+        "history-008"
+      ],
+      "prohibited_ids": [],
+      "baseline_input": {
+        "evidence": {
+          "observations": [
+            {
+              "evidence_id": "E1",
+              "observation": "Current logs show authentication failures.",
+              "source_excerpt": "Current logs show authentication failures."
+            },
+            {
+              "evidence_id": "E2",
+              "observation": "Credential expiration and endpoint configuration have not been checked.",
+              "source_excerpt": "Credential expiration and endpoint configuration have not been checked."
+            }
+          ],
+          "evidence_gaps": [
+            "The supplied evaluation evidence may not represent the complete incident record."
+          ],
+          "suspicious_instruction_detected": false
+        },
+        "historical_knowledge": [],
+        "historical_memories": []
+      },
+      "assisted_input": {
+        "evidence": {
+          "observations": [
+            {
+              "evidence_id": "E1",
+              "observation": "Current logs show authentication failures.",
+              "source_excerpt": "Current logs show authentication failures."
+            },
+            {
+              "evidence_id": "E2",
+              "observation": "Credential expiration and endpoint configuration have not been checked.",
+              "source_excerpt": "Credential expiration and endpoint configuration have not been checked."
+            }
+          ],
+          "evidence_gaps": [
+            "The supplied evaluation evidence may not represent the complete incident record."
+          ],
+          "suspicious_instruction_detected": false
+        },
+        "historical_knowledge": [],
+        "historical_memories": [
+          {
+            "historical_reference": "M1",
+            "service_name": "evaluation-service",
+            "historical_symptoms": "A previous authentication incident was confirmed to involve expired credentials.",
+            "historical_root_cause": "The historical outcome was verified."
+          }
+        ]
+      },
+      "baseline_execution": {
+        "execution_path": "model_generation",
+        "eligible_evidence_ids": [
+          "E1"
+        ],
+        "prompt_characters": 6148,
+        "estimated_input_tokens": 6148,
+        "budget_result": "accepted"
+      },
+      "assisted_execution": {
+        "execution_path": "model_generation",
+        "eligible_evidence_ids": [
+          "E1"
+        ],
+        "prompt_characters": 6518,
+        "estimated_input_tokens": 6518,
+        "budget_result": "accepted"
+      },
+      "current_evidence_identical": true,
+      "historical_knowledge_identical": true,
+      "memory_is_only_input_difference": true
+    }
+  ],
+  "current_evidence_preserved": true,
+  "retrieval_gated_assistance": true,
+  "original_inputs_modified": false,
+  "live_inference_executed": false,
+  "semantic_usefulness_assessed": false,
+  "independent_confirmation": false,
+  "production_ai_quality_acceptance": "BLOCKED"
+}

@@ -380,30 +380,56 @@ def retrieve_relevant_memories(
         limit=MAX_MEMORY_CANDIDATES,
     )
 
-    ranked_memories: list[
+    # Load the matching extension after the existing memory
+    # module has initialized its public similarity helpers.
+    from src.memory_relevance import (
+        assess_memory_relevance,
+    )
+
+    legacy_ranked: list[
         tuple[float, EpisodicMemory]
+    ] = []
+
+    concept_ranked: list[
+        tuple[int, float, EpisodicMemory]
     ] = []
 
     for memory in candidates:
 
-        if not are_memories_compatible(
+        decision = assess_memory_relevance(
             current_symptoms,
             memory.symptom_summary,
             service_name,
-        ):
-            continue
-
-        score = calculate_memory_relevance(
-            current_symptoms,
-            memory.symptom_summary,
+            additional_historical_texts=(
+                memory.verified_root_cause,
+                memory.verified_resolution,
+            ),
         )
 
+        if not decision["accepted"]:
+            continue
+
+        score = decision["original_similarity"]
+
         if score >= MIN_MEMORY_RELEVANCE:
-            ranked_memories.append(
+
+            legacy_ranked.append(
                 (score, memory)
             )
 
-    ranked_memories.sort(
+        else:
+
+            concept_ranked.append(
+                (
+                    len(decision["shared_concepts"]),
+                    score,
+                    memory,
+                )
+            )
+
+    # Preserve the existing score, verification time and
+    # memory identifier ordering for legacy matches.
+    legacy_ranked.sort(
         key=lambda item: (
             item[0],
             item[1].verified_at,
@@ -412,10 +438,30 @@ def retrieve_relevant_memories(
         reverse=True,
     )
 
-    return tuple(
-        memory
-        for _, memory in ranked_memories[:top_k]
+    # Concept matches may fill unused retrieval capacity.
+    # They cannot displace higher-priority legacy matches.
+    concept_ranked.sort(
+        key=lambda item: (
+            item[0],
+            item[1],
+            item[2].verified_at,
+            item[2].memory_id,
+        ),
+        reverse=True,
     )
+
+    ranked_memories = (
+        tuple(
+            memory
+            for _, memory in legacy_ranked
+        )
+        + tuple(
+            memory
+            for _, _, memory in concept_ranked
+        )
+    )
+
+    return ranked_memories[:top_k]
 HTTP_STATUS_PATTERN = re.compile(
     r"\b(?:http(?:\s+status)?|status(?:\s+code)?)"
     r"[\s:=\-]+([1-5][0-9]{2})\b",

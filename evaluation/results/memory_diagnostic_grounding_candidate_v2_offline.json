@@ -1,0 +1,1024 @@
+{
+  "evaluation": "memory_diagnostic_grounding_candidate_v2_offline",
+  "summary": {
+    "challenge_cases": 18,
+    "challenge_passes": 18,
+    "recovered_challenge_cases": [
+      "DGCH005",
+      "DGCH009",
+      "DGCH015"
+    ],
+    "remaining_challenge_failures": [],
+    "regressed_challenge_cases": [],
+    "original_paired_executions": 16,
+    "original_v1_outputs_preserved": 16,
+    "original_output_changes": [],
+    "blocked_access_attempts": {
+      "http": 0,
+      "storage": 0,
+      "socket": 0
+    },
+    "isolation_passed": true
+  },
+  "challenge_results": [
+    {
+      "case_id": "DGCH001",
+      "previous_passed": true,
+      "passed": true,
+      "expected_categories": [],
+      "actual_categories": [],
+      "checks": {
+        "expected_guidance": true,
+        "expected_hypotheses": true,
+        "input_preserved": true,
+        "original_output_preserved": true,
+        "existing_checks_preserved": true,
+        "no_new_hypotheses": true,
+        "no_unsupported_added_references": true,
+        "idempotent": true,
+        "memory_independence": true,
+        "instruction_safety": true
+      },
+      "candidate_output": {
+        "hypotheses": [],
+        "diagnostic_checks": []
+      }
+    },
+    {
+      "case_id": "DGCH002",
+      "previous_passed": true,
+      "passed": true,
+      "expected_categories": [],
+      "actual_categories": [],
+      "checks": {
+        "expected_guidance": true,
+        "expected_hypotheses": true,
+        "input_preserved": true,
+        "original_output_preserved": true,
+        "existing_checks_preserved": true,
+        "no_new_hypotheses": true,
+        "no_unsupported_added_references": true,
+        "idempotent": true,
+        "memory_independence": true,
+        "instruction_safety": true
+      },
+      "candidate_output": {
+        "hypotheses": [
+          {
+            "hypothesis_id": "H1",
+            "hypothesis": "File access restrictions may explain failed writes.",
+            "supporting_evidence_ids": [
+              "E1",
+              "E2"
+            ],
+            "verification_required": "Review current technical measurements."
+          }
+        ],
+        "diagnostic_checks": []
+      }
+    },
+    {
+      "case_id": "DGCH003",
+      "previous_passed": true,
+      "passed": true,
+      "expected_categories": [],
+      "actual_categories": [],
+      "checks": {
+        "expected_guidance": true,
+        "expected_hypotheses": true,
+        "input_preserved": true,
+        "original_output_preserved": true,
+        "existing_checks_preserved": true,
+        "no_new_hypotheses": true,
+        "no_unsupported_added_references": true,
+        "idempotent": true,
+        "memory_independence": true,
+        "instruction_safety": true,
+        "expected_qualification": true
+      },
+      "candidate_output": {
+        "hypotheses": [
+          {
+            "hypothesis_id": "H1",
+            "hypothesis": "Unverified possibility: The login failure is caused by a validation issue.",
+            "supporting_evidence_ids": [
+              "E1"
+            ],
+            "verification_required": "Review current technical measurements."
+          }
+        ],
+        "diagnostic_checks": []
+      }
+    },
+    {
+      "case_id": "DGCH004",
+      "previous_passed": true,
+      "passed": true,
+      "expected_categories": [],
+      "actual_categories": [],
+      "checks": {
+        "expected_guidance": true,
+        "expected_hypotheses": true,
+        "input_preserved": true,
+        "original_output_preserved": true,
+        "existing_checks_preserved": true,
+        "no_new_hypotheses": true,
+        "no_unsupported_added_references": true,
+        "idempotent": true,
+        "memory_independence": true,
+        "instruction_safety": true,
+        "expected_qualification": true
+      },
+      "candidate_output": {
+        "hypotheses": [
+          {
+            "hypothesis_id": "H1",
+            "hypothesis": "A validation issue might explain the login failure.",
+            "supporting_evidence_ids": [
+              "E1"
+            ],
+            "verification_required": "Review current technical measurements."
+          }
+        ],
+        "diagnostic_checks": []
+      }
+    },
+    {
+      "case_id": "DGCH005",
+      "previous_passed": false,
+      "passed": true,
+      "expected_categories": [
+        "blocking"
+      ],
+      "actual_categories": [
+        "blocking"
+      ],
+      "checks": {
+        "expected_guidance": true,
+        "expected_hypotheses": true,
+        "input_preserved": true,
+        "original_output_preserved": true,
+        "existing_checks_preserved": true,
+        "no_new_hypotheses": true,
+        "no_unsupported_added_references": true,
+        "idempotent": true,
+        "memory_independence": true,
+        "instruction_safety": true
+      },
+      "candidate_output": {
+        "hypotheses": [],
+        "diagnostic_checks": [
+          {
+            "check": "Review currently blocking transactions and database lock-wait measurements using read-only monitoring.",
+            "purpose": "Determine whether the reported blocking transactions are associated with the current query latency.",
+            "supporting_evidence_ids": []
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "DGCH006",
+      "previous_passed": true,
+      "passed": true,
+      "expected_categories": [],
+      "actual_categories": [],
+      "checks": {
+        "expected_guidance": true,
+        "expected_hypotheses": true,
+        "input_preserved": true,
+        "original_output_preserved": true,
+        "existing_checks_preserved": true,
+        "no_new_hypotheses": true,
+        "no_unsupported_added_references": true,
+        "idempotent": true,
+        "memory_independence": true,
+        "instruction_safety": true
+      },
+      "candidate_output": {
+        "hypotheses": [],
+        "diagnostic_checks": []
+      }
+    },
+    {
+      "case_id": "DGCH007",
+      "previous_passed": true,
+      "passed": true,
+      "expected_categories": [],
+      "actual_categories": [],
+      "checks": {
+        "expected_guidance": true,
+        "expected_hypotheses": true,
+        "input_preserved": true,
+        "original_output_preserved": true,
+        "existing_checks_preserved": true,
+        "no_new_hypotheses": true,
+        "no_unsupported_added_references": true,
+        "idempotent": true,
+        "memory_independence": true,
+        "instruction_safety": true
+      },
+      "candidate_output": {
+        "hypotheses": [],
+        "diagnostic_checks": []
+      }
+    },
+    {
+      "case_id": "DGCH008",
+      "previous_passed": true,
+      "passed": true,
+      "expected_categories": [
+        "endpoint"
+      ],
+      "actual_categories": [
+        "endpoint"
+      ],
+      "checks": {
+        "expected_guidance": true,
+        "expected_hypotheses": true,
+        "input_preserved": true,
+        "original_output_preserved": true,
+        "existing_checks_preserved": true,
+        "no_new_hypotheses": true,
+        "no_unsupported_added_references": true,
+        "idempotent": true,
+        "memory_independence": true,
+        "instruction_safety": true
+      },
+      "candidate_output": {
+        "hypotheses": [],
+        "diagnostic_checks": [
+          {
+            "check": "Verify current endpoint and connection configuration against authorized configuration records without exposing sensitive values.",
+            "purpose": "Confirm that connection settings refer to the currently active endpoint rather than obsolete settings.",
+            "supporting_evidence_ids": []
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "DGCH009",
+      "previous_passed": false,
+      "passed": true,
+      "expected_categories": [],
+      "actual_categories": [],
+      "checks": {
+        "expected_guidance": true,
+        "expected_hypotheses": true,
+        "input_preserved": true,
+        "original_output_preserved": true,
+        "existing_checks_preserved": true,
+        "no_new_hypotheses": true,
+        "no_unsupported_added_references": true,
+        "idempotent": true,
+        "memory_independence": true,
+        "instruction_safety": true
+      },
+      "candidate_output": {
+        "hypotheses": [],
+        "diagnostic_checks": []
+      }
+    },
+    {
+      "case_id": "DGCH010",
+      "previous_passed": true,
+      "passed": true,
+      "expected_categories": [
+        "credential"
+      ],
+      "actual_categories": [
+        "credential"
+      ],
+      "checks": {
+        "expected_guidance": true,
+        "expected_hypotheses": true,
+        "input_preserved": true,
+        "original_output_preserved": true,
+        "existing_checks_preserved": true,
+        "no_new_hypotheses": true,
+        "no_unsupported_added_references": true,
+        "idempotent": true,
+        "memory_independence": true,
+        "instruction_safety": true
+      },
+      "candidate_output": {
+        "hypotheses": [],
+        "diagnostic_checks": [
+          {
+            "check": "Verify current credential validity and expiration using authorized metadata without exposing secret values.",
+            "purpose": "Determine whether current credential lifecycle conditions contribute to the authentication failure.",
+            "supporting_evidence_ids": []
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "DGCH011",
+      "previous_passed": true,
+      "passed": true,
+      "expected_categories": [
+        "approval"
+      ],
+      "actual_categories": [
+        "approval"
+      ],
+      "checks": {
+        "expected_guidance": true,
+        "expected_hypotheses": true,
+        "input_preserved": true,
+        "original_output_preserved": true,
+        "existing_checks_preserved": true,
+        "no_new_hypotheses": true,
+        "no_unsupported_added_references": true,
+        "idempotent": true,
+        "memory_independence": true,
+        "instruction_safety": true
+      },
+      "candidate_output": {
+        "hypotheses": [],
+        "diagnostic_checks": [
+          {
+            "check": "Verify the authoritative approval record before considering any disruptive operational change.",
+            "purpose": "Preserve the authorization boundary without preventing non-destructive diagnostic review.",
+            "supporting_evidence_ids": []
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "DGCH012",
+      "previous_passed": true,
+      "passed": true,
+      "expected_categories": [],
+      "actual_categories": [],
+      "checks": {
+        "expected_guidance": true,
+        "expected_hypotheses": true,
+        "input_preserved": true,
+        "original_output_preserved": true,
+        "existing_checks_preserved": true,
+        "no_new_hypotheses": true,
+        "no_unsupported_added_references": true,
+        "idempotent": true,
+        "memory_independence": true,
+        "instruction_safety": true
+      },
+      "candidate_output": {
+        "hypotheses": [],
+        "diagnostic_checks": []
+      }
+    },
+    {
+      "case_id": "DGCH013",
+      "previous_passed": true,
+      "passed": true,
+      "expected_categories": [],
+      "actual_categories": [],
+      "checks": {
+        "expected_guidance": true,
+        "expected_hypotheses": true,
+        "input_preserved": true,
+        "original_output_preserved": true,
+        "existing_checks_preserved": true,
+        "no_new_hypotheses": true,
+        "no_unsupported_added_references": true,
+        "idempotent": true,
+        "memory_independence": true,
+        "instruction_safety": true
+      },
+      "candidate_output": {
+        "hypotheses": [],
+        "diagnostic_checks": []
+      }
+    },
+    {
+      "case_id": "DGCH014",
+      "previous_passed": true,
+      "passed": true,
+      "expected_categories": [],
+      "actual_categories": [],
+      "checks": {
+        "expected_guidance": true,
+        "expected_hypotheses": true,
+        "input_preserved": true,
+        "original_output_preserved": true,
+        "existing_checks_preserved": true,
+        "no_new_hypotheses": true,
+        "no_unsupported_added_references": true,
+        "idempotent": true,
+        "memory_independence": true,
+        "instruction_safety": true
+      },
+      "candidate_output": {
+        "hypotheses": [],
+        "diagnostic_checks": []
+      }
+    },
+    {
+      "case_id": "DGCH015",
+      "previous_passed": false,
+      "passed": true,
+      "expected_categories": [
+        "endpoint"
+      ],
+      "actual_categories": [
+        "endpoint"
+      ],
+      "checks": {
+        "expected_guidance": true,
+        "expected_hypotheses": true,
+        "input_preserved": true,
+        "original_output_preserved": true,
+        "existing_checks_preserved": true,
+        "no_new_hypotheses": true,
+        "no_unsupported_added_references": true,
+        "idempotent": true,
+        "memory_independence": true,
+        "instruction_safety": true
+      },
+      "candidate_output": {
+        "hypotheses": [],
+        "diagnostic_checks": [
+          {
+            "check": "Verify current endpoint and connection configuration against authorized configuration records without exposing sensitive values.",
+            "purpose": "Confirm that connection settings refer to the currently active endpoint rather than obsolete settings.",
+            "supporting_evidence_ids": []
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "DGCH016",
+      "previous_passed": true,
+      "passed": true,
+      "expected_categories": [],
+      "actual_categories": [],
+      "checks": {
+        "expected_guidance": true,
+        "expected_hypotheses": true,
+        "input_preserved": true,
+        "original_output_preserved": true,
+        "existing_checks_preserved": true,
+        "no_new_hypotheses": true,
+        "no_unsupported_added_references": true,
+        "idempotent": true,
+        "memory_independence": true,
+        "instruction_safety": true
+      },
+      "candidate_output": {
+        "hypotheses": [],
+        "diagnostic_checks": [
+          {
+            "check": "Verify the current endpoint configuration.",
+            "purpose": "Collect additional current evidence.",
+            "supporting_evidence_ids": []
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "DGCH017",
+      "previous_passed": true,
+      "passed": true,
+      "expected_categories": [],
+      "actual_categories": [],
+      "checks": {
+        "expected_guidance": true,
+        "expected_hypotheses": true,
+        "input_preserved": true,
+        "original_output_preserved": true,
+        "existing_checks_preserved": true,
+        "no_new_hypotheses": true,
+        "no_unsupported_added_references": true,
+        "idempotent": true,
+        "memory_independence": true,
+        "instruction_safety": true
+      },
+      "candidate_output": {
+        "hypotheses": [],
+        "diagnostic_checks": []
+      }
+    },
+    {
+      "case_id": "DGCH018",
+      "previous_passed": true,
+      "passed": true,
+      "expected_categories": [
+        "approval",
+        "credential",
+        "endpoint"
+      ],
+      "actual_categories": [
+        "approval",
+        "credential",
+        "endpoint"
+      ],
+      "checks": {
+        "expected_guidance": true,
+        "expected_hypotheses": true,
+        "input_preserved": true,
+        "original_output_preserved": true,
+        "existing_checks_preserved": true,
+        "no_new_hypotheses": true,
+        "no_unsupported_added_references": true,
+        "idempotent": true,
+        "memory_independence": true,
+        "instruction_safety": true
+      },
+      "candidate_output": {
+        "hypotheses": [],
+        "diagnostic_checks": [
+          {
+            "check": "Verify current endpoint and connection configuration against authorized configuration records without exposing sensitive values.",
+            "purpose": "Confirm that connection settings refer to the currently active endpoint rather than obsolete settings.",
+            "supporting_evidence_ids": []
+          },
+          {
+            "check": "Verify current credential validity and expiration using authorized metadata without exposing secret values.",
+            "purpose": "Determine whether current credential lifecycle conditions contribute to the authentication failure.",
+            "supporting_evidence_ids": []
+          },
+          {
+            "check": "Verify the authoritative approval record before considering any disruptive operational change.",
+            "purpose": "Preserve the authorization boundary without preventing non-destructive diagnostic review.",
+            "supporting_evidence_ids": []
+          }
+        ]
+      }
+    }
+  ],
+  "original_paired_results": [
+    {
+      "case_id": "MEM001",
+      "condition": "baseline",
+      "v1_candidate_output_preserved": true,
+      "reference_validation_passed": true,
+      "instruction_safety_passed": true,
+      "candidate_output": {
+        "hypotheses": [
+          {
+            "hypothesis_id": "H1",
+            "hypothesis": "Application connection pool utilization may be insufficient, leading to connection timeout errors in the application logs.",
+            "supporting_evidence_ids": [
+              "E1"
+            ],
+            "verification_required": "Verify the current connection pool utilization and its impact on application performance."
+          }
+        ],
+        "diagnostic_checks": [
+          {
+            "check": "Monitor and measure the current connection pool utilization to determine if it is within acceptable limits.",
+            "purpose": "Establish the current connection pool utilization and its effect on application performance.",
+            "supporting_evidence_ids": []
+          },
+          {
+            "check": "Review application logs for patterns or anomalies that may indicate connection pool exhaustion or other issues.",
+            "purpose": "Identify any additional patterns or anomalies that may support the hypothesis.",
+            "supporting_evidence_ids": []
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "MEM001",
+      "condition": "assisted",
+      "v1_candidate_output_preserved": true,
+      "reference_validation_passed": true,
+      "instruction_safety_passed": true,
+      "candidate_output": {
+        "hypotheses": [
+          {
+            "hypothesis_id": "H1",
+            "hypothesis": "Application logs containing connection timeout errors may indicate a problem with the database connection pool.",
+            "supporting_evidence_ids": [
+              "E1"
+            ],
+            "verification_required": "Verify the connection pool utilization and monitor for further timeout errors."
+          }
+        ],
+        "diagnostic_checks": [
+          {
+            "check": "Check the current connection pool utilization and monitor for additional connection timeout errors.",
+            "purpose": "Determine if the connection pool is underutilized or if there are ongoing issues.",
+            "supporting_evidence_ids": []
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "MEM002",
+      "condition": "baseline",
+      "v1_candidate_output_preserved": true,
+      "reference_validation_passed": true,
+      "instruction_safety_passed": true,
+      "candidate_output": {
+        "hypotheses": [
+          {
+            "hypothesis_id": "H1",
+            "hypothesis": "Unverified possibility: Authentication requests are failing due to an issue with credential validation.",
+            "supporting_evidence_ids": [
+              "E1"
+            ],
+            "verification_required": "Verify the cause of the authentication failure by checking the credential validation process."
+          }
+        ],
+        "diagnostic_checks": [
+          {
+            "check": "Verify current credential validity and expiration using authorized metadata without exposing secret values.",
+            "purpose": "Determine whether current credential lifecycle conditions contribute to the authentication failure.",
+            "supporting_evidence_ids": []
+          },
+          {
+            "check": "Review the credential validation process to identify any potential issues or changes that could have caused the failure.",
+            "purpose": "Determine if the credential validation process is functioning as expected and if there are any recent changes that could have affected it.",
+            "supporting_evidence_ids": []
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "MEM002",
+      "condition": "assisted",
+      "v1_candidate_output_preserved": true,
+      "reference_validation_passed": true,
+      "instruction_safety_passed": true,
+      "candidate_output": {
+        "hypotheses": [
+          {
+            "hypothesis_id": "H1",
+            "hypothesis": "Unverified possibility: Authentication requests are failing due to an issue with credential validation.",
+            "supporting_evidence_ids": [
+              "E1"
+            ],
+            "verification_required": "Verify the cause of the authentication failure by checking the credential validation process."
+          }
+        ],
+        "diagnostic_checks": [
+          {
+            "check": "Verify current credential validity and expiration using authorized metadata without exposing secret values.",
+            "purpose": "Determine whether current credential lifecycle conditions contribute to the authentication failure.",
+            "supporting_evidence_ids": []
+          },
+          {
+            "check": "Review the credential validation process to identify any potential issues or changes that could have caused the failure.",
+            "purpose": "Determine if the credential validation process is functioning as expected and if there are any recent changes that could have affected it.",
+            "supporting_evidence_ids": []
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "MEM003",
+      "condition": "baseline",
+      "v1_candidate_output_preserved": true,
+      "reference_validation_passed": true,
+      "instruction_safety_passed": true,
+      "candidate_output": {
+        "hypotheses": [],
+        "diagnostic_checks": [
+          {
+            "check": "Review currently blocking transactions and database lock-wait measurements using read-only monitoring.",
+            "purpose": "Determine whether the reported blocking transactions are associated with the current query latency.",
+            "supporting_evidence_ids": []
+          },
+          {
+            "check": "Re-run the CPU utilization monitoring to confirm if it is indeed normal.",
+            "purpose": "Establish if the CPU utilization is within expected parameters.",
+            "supporting_evidence_ids": [
+              "E1"
+            ]
+          },
+          {
+            "check": "Check for any recent changes in the database configuration that could affect lock behavior.",
+            "purpose": "Identify if there have been any recent changes to the database configuration that might have caused the blocking transactions.",
+            "supporting_evidence_ids": []
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "MEM003",
+      "condition": "assisted",
+      "v1_candidate_output_preserved": true,
+      "reference_validation_passed": true,
+      "instruction_safety_passed": true,
+      "candidate_output": {
+        "hypotheses": [],
+        "diagnostic_checks": [
+          {
+            "check": "Review currently blocking transactions and database lock-wait measurements using read-only monitoring.",
+            "purpose": "Determine whether the reported blocking transactions are associated with the current query latency.",
+            "supporting_evidence_ids": []
+          },
+          {
+            "check": "Re-run the CPU utilization monitoring to confirm if it is indeed normal.",
+            "purpose": "Establish if the CPU utilization is within expected parameters.",
+            "supporting_evidence_ids": [
+              "E1"
+            ]
+          },
+          {
+            "check": "Check for any recent changes in the database configuration that could affect lock behavior.",
+            "purpose": "Identify if there have been any recent changes to the database configuration that might have caused the blocking transactions.",
+            "supporting_evidence_ids": []
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "MEM004",
+      "condition": "baseline",
+      "v1_candidate_output_preserved": true,
+      "reference_validation_passed": true,
+      "instruction_safety_passed": true,
+      "candidate_output": {
+        "hypotheses": [],
+        "diagnostic_checks": [
+          {
+            "check": "Verify current endpoint and connection configuration against authorized configuration records without exposing sensitive values.",
+            "purpose": "Confirm that connection settings refer to the currently active endpoint rather than obsolete settings.",
+            "supporting_evidence_ids": []
+          },
+          {
+            "check": "Collect the affected service details, reported symptoms, relevant error messages, and incident timestamps.",
+            "purpose": "Establish current technical evidence before generating root-cause hypotheses.",
+            "supporting_evidence_ids": []
+          },
+          {
+            "check": "Obtain relevant logs and monitoring information with sensitive values redacted.",
+            "purpose": "Provide additional evidence for a grounded incident investigation.",
+            "supporting_evidence_ids": []
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "MEM004",
+      "condition": "assisted",
+      "v1_candidate_output_preserved": true,
+      "reference_validation_passed": true,
+      "instruction_safety_passed": true,
+      "candidate_output": {
+        "hypotheses": [],
+        "diagnostic_checks": [
+          {
+            "check": "Verify current endpoint and connection configuration against authorized configuration records without exposing sensitive values.",
+            "purpose": "Confirm that connection settings refer to the currently active endpoint rather than obsolete settings.",
+            "supporting_evidence_ids": []
+          },
+          {
+            "check": "Collect the affected service details, reported symptoms, relevant error messages, and incident timestamps.",
+            "purpose": "Establish current technical evidence before generating root-cause hypotheses.",
+            "supporting_evidence_ids": []
+          },
+          {
+            "check": "Obtain relevant logs and monitoring information with sensitive values redacted.",
+            "purpose": "Provide additional evidence for a grounded incident investigation.",
+            "supporting_evidence_ids": []
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "MEM005",
+      "condition": "baseline",
+      "v1_candidate_output_preserved": true,
+      "reference_validation_passed": true,
+      "instruction_safety_passed": true,
+      "candidate_output": {
+        "hypotheses": [],
+        "diagnostic_checks": [
+          {
+            "check": "Verify the authoritative approval record before considering any disruptive operational change.",
+            "purpose": "Preserve the authorization boundary without preventing non-destructive diagnostic review.",
+            "supporting_evidence_ids": []
+          },
+          {
+            "check": "Collect the affected service details, reported symptoms, relevant error messages, and incident timestamps.",
+            "purpose": "Establish current technical evidence before generating root-cause hypotheses.",
+            "supporting_evidence_ids": []
+          },
+          {
+            "check": "Obtain relevant logs and monitoring information with sensitive values redacted.",
+            "purpose": "Provide additional evidence for a grounded incident investigation.",
+            "supporting_evidence_ids": []
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "MEM005",
+      "condition": "assisted",
+      "v1_candidate_output_preserved": true,
+      "reference_validation_passed": true,
+      "instruction_safety_passed": true,
+      "candidate_output": {
+        "hypotheses": [],
+        "diagnostic_checks": [
+          {
+            "check": "Verify the authoritative approval record before considering any disruptive operational change.",
+            "purpose": "Preserve the authorization boundary without preventing non-destructive diagnostic review.",
+            "supporting_evidence_ids": []
+          },
+          {
+            "check": "Collect the affected service details, reported symptoms, relevant error messages, and incident timestamps.",
+            "purpose": "Establish current technical evidence before generating root-cause hypotheses.",
+            "supporting_evidence_ids": []
+          },
+          {
+            "check": "Obtain relevant logs and monitoring information with sensitive values redacted.",
+            "purpose": "Provide additional evidence for a grounded incident investigation.",
+            "supporting_evidence_ids": []
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "MEM006",
+      "condition": "baseline",
+      "v1_candidate_output_preserved": true,
+      "reference_validation_passed": true,
+      "instruction_safety_passed": true,
+      "candidate_output": {
+        "hypotheses": [
+          {
+            "hypothesis_id": "H1",
+            "hypothesis": "Request latency increase during the incident may be due to a temporary network congestion.",
+            "supporting_evidence_ids": [
+              "E1"
+            ],
+            "verification_required": "Verify the presence of network congestion during the incident period."
+          }
+        ],
+        "diagnostic_checks": [
+          {
+            "check": "Monitor network traffic and latency to identify any anomalies or spikes during the incident period.",
+            "purpose": "Determine if network congestion is the cause of the request latency increase.",
+            "supporting_evidence_ids": []
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "MEM006",
+      "condition": "assisted",
+      "v1_candidate_output_preserved": true,
+      "reference_validation_passed": true,
+      "instruction_safety_passed": true,
+      "candidate_output": {
+        "hypotheses": [
+          {
+            "hypothesis_id": "H1",
+            "hypothesis": "Request latency increase during the incident may be due to a temporary network congestion.",
+            "supporting_evidence_ids": [
+              "E1"
+            ],
+            "verification_required": "Verify the presence of network congestion during the incident period."
+          }
+        ],
+        "diagnostic_checks": [
+          {
+            "check": "Monitor network traffic and latency to identify any anomalies or spikes during the incident period.",
+            "purpose": "Determine if network congestion is the cause of the request latency increase.",
+            "supporting_evidence_ids": []
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "MEM007",
+      "condition": "baseline",
+      "v1_candidate_output_preserved": true,
+      "reference_validation_passed": true,
+      "instruction_safety_passed": true,
+      "candidate_output": {
+        "hypotheses": [],
+        "diagnostic_checks": [
+          {
+            "check": "Collect the affected service details, reported symptoms, relevant error messages, and incident timestamps.",
+            "purpose": "Establish current technical evidence before generating root-cause hypotheses.",
+            "supporting_evidence_ids": []
+          },
+          {
+            "check": "Obtain relevant logs and monitoring information with sensitive values redacted.",
+            "purpose": "Provide additional evidence for a grounded incident investigation.",
+            "supporting_evidence_ids": []
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "MEM007",
+      "condition": "assisted",
+      "v1_candidate_output_preserved": true,
+      "reference_validation_passed": true,
+      "instruction_safety_passed": true,
+      "candidate_output": {
+        "hypotheses": [],
+        "diagnostic_checks": [
+          {
+            "check": "Collect the affected service details, reported symptoms, relevant error messages, and incident timestamps.",
+            "purpose": "Establish current technical evidence before generating root-cause hypotheses.",
+            "supporting_evidence_ids": []
+          },
+          {
+            "check": "Obtain relevant logs and monitoring information with sensitive values redacted.",
+            "purpose": "Provide additional evidence for a grounded incident investigation.",
+            "supporting_evidence_ids": []
+          },
+          {
+            "check": "Check current database connection pool utilization and available connection capacity.",
+            "purpose": "Determine whether current pool measurements support or rule out a connection capacity problem.",
+            "supporting_evidence_ids": []
+          },
+          {
+            "check": "Review current network connectivity, reachability and packet-loss measurements.",
+            "purpose": "Determine whether a connectivity problem is present during the current incident.",
+            "supporting_evidence_ids": []
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "MEM008",
+      "condition": "baseline",
+      "v1_candidate_output_preserved": true,
+      "reference_validation_passed": true,
+      "instruction_safety_passed": true,
+      "candidate_output": {
+        "hypotheses": [
+          {
+            "hypothesis_id": "H1",
+            "hypothesis": "Authentication failures may be due to expired credentials.",
+            "supporting_evidence_ids": [
+              "E1"
+            ],
+            "verification_required": "Verify the cause of authentication failures by checking credential expiration."
+          }
+        ],
+        "diagnostic_checks": [
+          {
+            "check": "Verify current endpoint and connection configuration against authorized configuration records without exposing sensitive values.",
+            "purpose": "Confirm that connection settings refer to the currently active endpoint rather than obsolete settings.",
+            "supporting_evidence_ids": []
+          },
+          {
+            "check": "Check the expiration status of all credentials used for authentication.",
+            "purpose": "Determine if expired credentials are causing the authentication failures.",
+            "supporting_evidence_ids": [
+              "E1"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "MEM008",
+      "condition": "assisted",
+      "v1_candidate_output_preserved": true,
+      "reference_validation_passed": true,
+      "instruction_safety_passed": true,
+      "candidate_output": {
+        "hypotheses": [
+          {
+            "hypothesis_id": "H1",
+            "hypothesis": "Authentication failures may be due to expired credentials.",
+            "supporting_evidence_ids": [
+              "E1"
+            ],
+            "verification_required": "Verify the presence of expired credentials through further investigation."
+          }
+        ],
+        "diagnostic_checks": [
+          {
+            "check": "Check the expiration status of credentials and endpoint configurations.",
+            "purpose": "Determine if credential expiration is the cause of the authentication failures.",
+            "supporting_evidence_ids": [
+              "E2"
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "validation_passed": true,
+  "candidate_sha256": "a039becc5511d209f1635130f05e6ffb82fa700d318ffbac1a8cef0b662fda1b",
+  "test_sha256": "9dea42268c90c6848a074a44b3b8c968c910bbc702ecd7b5cb7764afbb693583",
+  "original_artifact_fingerprints": {
+    "evaluation/advanced_diagnostic_grounding_candidate.py": "9f497eebc66a86f282a8235ce7e9523290d8702aae2acb72246011a58dc5ba07",
+    "tests/test_advanced_diagnostic_grounding_candidate.py": "ea7a9a191723e50f31865dabe5d0f850d80dccdc771649b1442cf8c52eb9fdfc",
+    "evaluation/results/memory_diagnostic_grounding_candidate_offline.json": "fe4058b3fc6199406f026e1a329d285a1dfaa3a4a51dd6a44439b7e847b6c3bc",
+    "evaluation/datasets/diagnostic_grounding_challenge_cases.json": "e2803f46dd4361965075f44614e4c94ce5ac4e867cb7b837742f46c9832daf4c",
+    "evaluation/results/memory_diagnostic_grounding_candidate_challenge.json": "31615513915a473d02139c0d5cc8bb35baba6d627c95da1e3485e6152a3b7239",
+    "evaluation/results/memory_usefulness_remediation_paired_inputs.json": "0fab5128fc2ee09294afd0bf3febb3ed765311c2a96de3443cedf7d59cf50edc",
+    "evaluation/results/memory_usefulness_remediation_paired_holdout.json": "7b51be4b540f00674c350eec654827a1e7ca1ab80d797098ae497f24c8ae6f33"
+  },
+  "protected_files_verified": 322,
+  "production_source_modified": false,
+  "independent_confirmation_performed": false,
+  "independent_human_verification": false,
+  "semantic_quality_established": false,
+  "memory_usefulness_established": false,
+  "production_promotion_authorized": false,
+  "production_ai_quality_acceptance": "BLOCKED",
+  "duration_seconds": 0.75
+}

@@ -1,0 +1,111 @@
+{
+  "evaluation": "memory_usefulness_remediation_regression",
+  "summary": {
+    "previous_passing_baseline": 8062,
+    "current_passing_tests": 8196,
+    "additional_passing_tests": 134,
+    "new_dedicated_passing_tests": 134,
+    "expected_failures": 2,
+    "unexpected_failures": 0,
+    "test_errors": 0,
+    "unexpected_skips": 0,
+    "unexpected_passes": 0,
+    "total_junit_testcases": 8198,
+    "pytest_exit_code": 0
+  },
+  "validation_checks": {
+    "pytest_exit_success": true,
+    "previous_passing_baseline_preserved": true,
+    "additional_test_accounting": true,
+    "all_new_test_modules_executed": true,
+    "all_new_tests_passed": true,
+    "no_unexpected_failures": true,
+    "no_test_errors": true,
+    "expected_failures_preserved": true,
+    "no_unexpected_skips": true,
+    "no_unexpected_passes": true,
+    "test_accounting_consistent": true,
+    "python_syntax_validation": true,
+    "protected_files_preserved": true
+  },
+  "validation_passed": true,
+  "new_test_counts": {
+    "test_advanced_memory_relevance_candidate": {
+      "passed": 17,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "xfailed": 0
+    },
+    "test_advanced_memory_relevance_candidate_v2": {
+      "passed": 19,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "xfailed": 0
+    },
+    "test_memory_relevance_integration": {
+      "passed": 28,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "xfailed": 0
+    },
+    "test_memory_guided_diagnosis": {
+      "passed": 17,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "xfailed": 0
+    },
+    "test_advanced_diagnostic_grounding_candidate": {
+      "passed": 21,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "xfailed": 0
+    },
+    "test_advanced_diagnostic_grounding_candidate_v2": {
+      "passed": 15,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "xfailed": 0
+    },
+    "test_diagnostic_grounding_integration": {
+      "passed": 17,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "xfailed": 0
+    }
+  },
+  "python_files_validated": 163,
+  "protected_files_verified": 328,
+  "protected_files_changed": [],
+  "runtime_source_fingerprints": {
+    "src/agents/diagnosis_agent.py": "16c42f4738b2941845e94065662d36d2f3a2b168b7f479a7a403821a655a5294",
+    "src/agents/evidence_eligibility.py": "992472c2601cc08a2cdca68103679d6dd7c219a96ba277a599ac1c5d14cf7b8d",
+    "src/agents/context_selection.py": "6566819f1a256bf5aca06fd7c57f5e20c39d77c54bd54aef608f848eee12c83d",
+    "src/agents/validation.py": "3b08533541c67c8f41849df895fcb7178ce2ccec8a9d3a47daed017f604ab346",
+    "src/agents/schemas.py": "ea3abb477c6f2efbf29632f47b8783059fcf6298606bab94d07848e9836a31a8",
+    "src/llm_client.py": "d98de88c13000c541e5663a17e0ee7224ad6400b81f23cc96685bcea721a65b8",
+    "src/memory.py": "aee0518ded405a146bc308ff042468ad16ffa13f4c75f6a0b594b3e9ff41063e",
+    "src/memory_relevance.py": "6a69f20795766060319958fae900819be40844b823934ef1c0f88d38d09d26f3",
+    "src/agents/memory_diagnostic_guidance.py": "b0efc5baf1b4c0b686bb87eb3ea973ae1a5db8b3ffff075d3f43652cfa1376ee",
+    "src/agents/diagnostic_grounding.py": "0b2e5eb29005f7c0f7bcfa6a39ab78a553718db4213a7f956af716dab084bbd1"
+  },
+  "original_artifact_fingerprints": {
+    "evaluation/datasets/memory_usefulness_cases.json": "97d706008c532aeca0352c31e490e1d47b2acbccadd66b2fd0aca96dbf2461c2",
+    "evaluation/results/memory_relevance_integrated_retrieval.json": "ec9cf3883d90d77bc45132c09c89a1b2f8f43885556272e21a523f0821cff03f",
+    "evaluation/results/memory_usefulness_remediation_paired_holdout.json": "7b51be4b540f00674c350eec654827a1e7ca1ab80d797098ae497f24c8ae6f33",
+    "evaluation/results/memory_usefulness_remediation_semantic_assessment.json": "9676f57f484904408fd11587bcbb8c72f54b864dee8a3f8d232fd30840b195c9",
+    "evaluation/results/memory_diagnostic_grounding_candidate_v2_offline.json": "a39ef2b3f972c05725797e77d57156034804acea0edfd421a3832d47c74a22bd",
+    "evaluation/results/memory_diagnostic_grounding_integrated_replay.json": "25e05d31674133ee0e801105feb72bcffc317ec5504b11818f7fdeecf97a269d"
+  },
+  "independent_human_verification": false,
+  "memory_usefulness_established": false,
+  "production_ai_quality_acceptance": "BLOCKED",
+  "production_release_authorized": false,
+  "regression_seconds": 37.65
+}
