@@ -1,28 +1,56 @@
 # AI Incident Copilot
 
-An AI-powered incident investigation and human approval workflow application built with Python, FastAPI, LangGraph, Ollama, ChromaDB, SQLite, and Advanced Retrieval-Augmented Generation (RAG).
+An AI-powered incident investigation and human-in-the-loop
+decision-support system built with Python, FastAPI, LangGraph,
+Ollama, ChromaDB, SQLite, and Docker.
 
 ## Overview
 
-AI Incident Copilot is an AI engineering portfolio project designed to support service incident management, evidence-informed investigation, and human-reviewed operational decision-making through a REST API and a local Model Context Protocol (MCP) interface.
+AI Incident Copilot is an end-to-end AI engineering portfolio project
+that supports evidence-informed incident investigation, diagnostic
+reasoning, and human-reviewed operational decision-making.
 
-The application combines structured incident management with locally hosted language models, advanced information retrieval, multi-agent orchestration, and stateful human approval workflows.
+The system uses locally hosted language models and advanced RAG
+without requiring paid LLM API keys.
 
-Its Advanced RAG pipeline combines semantic retrieval, BM25 keyword search, Reciprocal Rank Fusion (RRF), weighted reranking, and relevance filtering to improve retrieval relevance and reduce unnecessary context.
+## Engineering Highlights
 
-The investigation system supports two architectures: a default single-agent architecture and an experimental multi-agent architecture. The multi-agent system introduces specialized evidence, diagnosis, and remediation agents coordinated by a LangGraph supervisor, with structured outputs, evidence grounding, cross-agent validation, and conditional execution.
+| Engineering Area | Implemented Capabilities |
+|---|---|
+| AI Application Development | REST APIs, incident management, local LLM integration, RAG, structured investigations |
+| Production AI Engineering | Output validation, observability, error recovery, persistent human approval workflows, automated testing |
+| Advanced RAG | Semantic retrieval, BM25, reciprocal rank fusion, weighted reranking, relevance and answerability filtering |
+| Multi-Agent Systems | Evidence, diagnosis, and remediation agents with LangGraph supervision and cross-agent validation |
+| Model Context Protocol | Controlled local MCP tools, resources, prompts, and security boundaries |
+| Agent Memory | Verified episodic memory, working memory, relevance filtering, and controlled agent access |
+| Advanced Model Engineering | Token budgeting, benchmarking, quantization, model routing, bounded fallback, and structured output reliability |
+| Scalable AI Architecture | Docker, Compose, secure configuration, persistent storage, network isolation, CI, concurrency and deadline controls |
+| Advanced AI Evaluation | Retrieval, response quality, agent reliability, memory usefulness, adversarial safety, and fail-closed quality gates |
 
-Safety controls include evidence eligibility checks, potential conflict detection, suspicious instruction detection, conditional remediation guardrails, and human approval guidance.
+## Latest Engineering Milestone
 
-LangGraph orchestrates investigation workflows and human approval processes. SQLite-backed checkpoint storage, durable decision claims, and resume leases support workflow persistence and concurrent request coordination.
+- Level 1 - AI Application Development: Completed.
+- Level 2 - Production AI Engineering: Completed.
+- Level 3 - Advanced AI Systems: All seven topic implementations completed.
+- Advanced evaluation: Nine milestones and seven remediation implementations completed.
+- Latest recorded full regression: **8,442 passed, 2 expected failures**.
+- Evidence reproducibility: Passed.
+- Independent quality verification: Pending.
 
-Comparative development and synthetic holdout evaluations assess investigation reliability, semantic quality, faithfulness, retrieval consistency, and latency. Based on the holdout results, the single-agent architecture remains the default, while multi-agent investigation is available through explicit REST API or MCP tool selection.
+Single-agent investigation remains the default architecture.
+Multi-agent investigation is available as an explicit experimental option.
 
-The application is supported by 1,772 passing automated tests, including 562 MCP tests, two documented expected failures, and live REST API and MCP integration testing.
+The automated factual judge remains unaccepted, broad memory usefulness
+has not been established, and production AI quality acceptance remains
+blocked. No production release is authorized.
 
-The application runs using local Ollama models without requiring paid LLM API keys.
+The application does not autonomously execute operational changes.
+AI-generated hypotheses and remediation suggestions require human
+verification and appropriate authorization.
 
-**Important:** AI-generated findings are not independently verified diagnoses. Human verification and appropriate authorization are required before applying remediation. The application does not autonomously execute operational changes and is not presented as a production-ready system.
+For detailed implementation evidence, see the
+[Advanced AI Evaluation Remediation Closure](#advanced-ai-evaluation-remediation-closure).
+
 ## Key Features
 
 ### Incident Management
@@ -2013,6 +2041,59 @@ Ignoring a file in Git does not remove previously committed copies from reposito
 
 ## Implementation Status
 
+### Level 1 - AI Application Development
+
+- [x] Python and FastAPI application development.
+- [x] Incident management and SQLite persistence.
+- [x] Local LLM and vector database integration.
+- [x] Retrieval-augmented generation.
+- [x] LangGraph investigation orchestration.
+
+### Level 2 - Production AI Engineering
+
+- [x] Structured investigation output and validation.
+- [x] Logging, observability, and performance diagnostics.
+- [x] Failure handling and reliability testing.
+- [x] Authenticated human approval workflow.
+- [x] Persistent checkpoints, decision claims, and resume leases.
+- [x] Automated evaluation and regression testing.
+
+### Level 3 - Advanced AI Systems
+
+- [x] Advanced RAG with hybrid retrieval and reranking.
+- [x] Multi-agent orchestration and evidence validation.
+- [x] Model Context Protocol integration.
+- [x] Verified agent memory architecture.
+- [x] Advanced model engineering and benchmarking.
+- [x] Context budgeting, model routing, and bounded fallback.
+- [x] Structured output reliability and runtime monitoring.
+- [x] Docker containerization and secure service orchestration.
+- [x] Persistent storage and network isolation.
+- [x] Container security and CI/CD readiness.
+- [x] Concurrency admission and execution deadline controls.
+- [x] All nine advanced evaluation implementation milestones.
+- [x] All seven evaluation remediation implementations.
+- [x] Integrated evaluation assessment and evidence reproducibility.
+- [x] Latest recorded regression: 8,442 passed, 2 expected failures.
+
+### Outstanding Quality and Release Requirements
+
+- [ ] Independent semantic verification.
+- [ ] Automated factual judge acceptance.
+- [ ] Broader evidence of incremental memory usefulness.
+- [ ] Production model and optimization acceptance.
+- [ ] Production AI quality acceptance.
+- [ ] Production release authorization.
+
+Implementation completion does not imply production quality acceptance.
+
+<details>
+<summary>Historical implementation checkpoints</summary>
+
+The following checklist preserves earlier development milestones.
+Test counts and incomplete items reflect historical checkpoints,
+not the current implementation status.
+
 - [x] REST API and incident management.
 - [x] SQLite persistence.
 - [x] Local Ollama LLM integration.
@@ -2126,52 +2207,46 @@ Ignoring a file in Git does not remove previously committed copies from reposito
 - [ ] End-to-end heterogeneous model pipeline validation.
 - [ ] Final production model selection.
 
+</details>
+
 ## Limitations
 
-- AI-generated findings require human verification.
-- Investigation generation depends on a running Ollama service and available local models.
-- Retrieval quality depends on the indexed knowledge and embedding configuration.
-- The knowledge base currently contains six incident documents.
-- BM25 indexes are rebuilt during retrieval, which may introduce scalability overhead for larger knowledge bases.
-- Reranking uses heuristic weighted scores rather than a trained cross-encoder.
-- Relevance scores are not calibrated confidence probabilities.
-- The health endpoint is not a comprehensive dependency health check.
-- Reviewer authentication is not applied uniformly across the entire API.
-- Automatic organizational assignment, enterprise role-based permissions, and escalation policies are not implemented.
-- Long-running approval workflows may require additional resume lease management.
-- MCP security controls are designed for trusted local STDIO use.
-- Pattern-based credential redaction is not comprehensive data-loss prevention.
-- MCP execution deadlines are cooperative rather than hard cancellation guarantees.
-- Process-local concurrency guards do not provide distributed rate limiting or comprehensive overload protection.
-- Production deployment, operational monitoring, and broader security validation require further work.
+- AI-generated findings require human verification and authorization.
+- Local inference depends on Ollama, available models, and hardware capacity.
+- Retrieval evaluation uses a small incident knowledge base.
+- Heuristic reranking and relevance scores do not establish factual confidence.
+- Multi-agent investigation remains experimental.
+- Historical memory must not be treated as proof of current incident causes.
+- Broad incremental memory usefulness has not been established.
+- Credential redaction is not comprehensive data-loss prevention.
+- Reviewer authentication is not uniformly applied across all API endpoints.
+- MCP is designed for trusted local STDIO use.
+- Cooperative deadlines do not guarantee immediate cancellation of running inference.
+- Process-local concurrency controls do not provide distributed rate limiting.
+- Enterprise authorization, escalation policies, and large-scale operational validation remain outside the demonstrated scope.
+- The automated factual judge has not met acceptance requirements.
+- Independent AI quality verification remains pending.
+- Production AI quality acceptance is blocked.
 
 ## Future Improvements
 
-- Expand the knowledge base and introduce document chunking and richer metadata.
-- Evaluate retrieval against larger and independently annotated incident datasets.
-- Optimize BM25 index management for larger knowledge collections.
-- Evaluate cross-encoder reranking and alternative retrieval strategies.
-- Improve evidence attribution and citation verification.
-- Introduce comprehensive API authentication and role-based authorization.
-- Strengthen dependency health checks, observability, and operational monitoring.
-- Improve recovery for long-running approval workflows and expired resume leases.
-- Introduce deployment automation and production-oriented infrastructure.
-
-- Improve multi-agent evidence extraction completeness and reliability.
-- Strengthen semantic validation beyond heuristic pattern matching.
-- Extend cooperative deadline protection beyond MCP and evaluate stronger cancellation mechanisms.
-- Evaluate alternative local models and agent execution strategies.
-- Expand comparative evaluation with independently annotated datasets.
-- Evaluate authenticated MCP deployment and stronger authorization boundaries before considering remote access.
-- Strengthen MCP credential protection and overload management.
-- Evaluate MCP performance under representative concurrent workloads.
-
+- Obtain independent semantic and factual quality verification.
+- Expand representative incident datasets and retrieval evaluations.
+- Establish broader memory usefulness through controlled comparative studies.
+- Evaluate inference performance under representative workloads.
+- Strengthen enterprise authentication and authorization boundaries.
+- Extend deployment, monitoring, recovery, and distributed scalability capabilities.
+- Reassess production readiness using the existing quality acceptance policy.
 
 ## Disclaimer
 
-AI Incident Copilot is intended for educational and portfolio demonstration purposes. It assists incident investigation and human-reviewed decision-making but does not independently verify root causes, guarantee remediation outcomes, or replace qualified human judgment.
+AI Incident Copilot is an educational and AI engineering portfolio project.
+It supports incident investigation and human-reviewed decision-making
+but does not independently verify root causes or execute operational changes.
 
-The application is not presented as a production-ready incident-management or enterprise change-approval platform.
+The project is not presented as a production-ready incident-management
+platform. Production AI quality acceptance remains blocked, and
+production release has not been authorized.
 
 <!-- structured-reliability:start -->
 
