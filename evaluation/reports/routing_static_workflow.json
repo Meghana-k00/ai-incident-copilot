@@ -1,0 +1,114 @@
+{
+  "evaluation": "live_static_workflow",
+  "model": "qwen2.5:3b",
+  "repetitions_per_mode": 2,
+  "num_ctx": 8192,
+  "num_predict": 768,
+  "cold_start": true,
+  "automatic_fallback": false,
+  "production_approved": false,
+  "records": [
+    {
+      "mode": "legacy",
+      "repetition": 1,
+      "status": "completed",
+      "failed_agent": null,
+      "latency_seconds": 32.274,
+      "agent_timings": {},
+      "executed_agents": [
+        "evidence_agent",
+        "diagnosis_agent",
+        "remediation_agent"
+      ],
+      "skipped_agents": [],
+      "observations": 2,
+      "hypotheses": 1,
+      "remediation_suggestions": 0,
+      "approval_violations": 0,
+      "policy_selection_events": 0,
+      "runtime_admission_events": 0,
+      "routing_rejections": [],
+      "routing_events": []
+    },
+    {
+      "mode": "static",
+      "repetition": 1,
+      "status": "completed",
+      "failed_agent": null,
+      "latency_seconds": 31.332,
+      "agent_timings": {},
+      "executed_agents": [
+        "evidence_agent",
+        "diagnosis_agent",
+        "remediation_agent"
+      ],
+      "skipped_agents": [],
+      "observations": 2,
+      "hypotheses": 1,
+      "remediation_suggestions": 0,
+      "approval_violations": 0,
+      "policy_selection_events": 3,
+      "runtime_admission_events": 3,
+      "routing_rejections": [],
+      "routing_events": [
+        "Model routing | event=policy_selection | agent=evidence | mode=static | model=qwen2.5:3b | status=selected | reason=static_model | duration_ms=0.019",
+        "Model routing | event=runtime_admission | agent=evidence | mode=static | model=qwen2.5:3b | status=selected | reason=static_model | duration_ms=20.499",
+        "Model routing | event=policy_selection | agent=diagnosis | mode=static | model=qwen2.5:3b | status=selected | reason=static_model | duration_ms=0.081",
+        "Model routing | event=runtime_admission | agent=diagnosis | mode=static | model=qwen2.5:3b | status=selected | reason=static_model | duration_ms=19.921",
+        "Model routing | event=policy_selection | agent=remediation | mode=static | model=qwen2.5:3b | status=selected | reason=static_model | duration_ms=0.016",
+        "Model routing | event=runtime_admission | agent=remediation | mode=static | model=qwen2.5:3b | status=selected | reason=static_model | duration_ms=22.123"
+      ]
+    },
+    {
+      "mode": "static",
+      "repetition": 2,
+      "status": "completed",
+      "failed_agent": null,
+      "latency_seconds": 32.139,
+      "agent_timings": {},
+      "executed_agents": [
+        "evidence_agent",
+        "diagnosis_agent",
+        "remediation_agent"
+      ],
+      "skipped_agents": [],
+      "observations": 2,
+      "hypotheses": 1,
+      "remediation_suggestions": 0,
+      "approval_violations": 0,
+      "policy_selection_events": 3,
+      "runtime_admission_events": 3,
+      "routing_rejections": [],
+      "routing_events": [
+        "Model routing | event=policy_selection | agent=evidence | mode=static | model=qwen2.5:3b | status=selected | reason=static_model | duration_ms=0.009",
+        "Model routing | event=runtime_admission | agent=evidence | mode=static | model=qwen2.5:3b | status=selected | reason=static_model | duration_ms=24.635",
+        "Model routing | event=policy_selection | agent=diagnosis | mode=static | model=qwen2.5:3b | status=selected | reason=static_model | duration_ms=0.039",
+        "Model routing | event=runtime_admission | agent=diagnosis | mode=static | model=qwen2.5:3b | status=selected | reason=static_model | duration_ms=17.148",
+        "Model routing | event=policy_selection | agent=remediation | mode=static | model=qwen2.5:3b | status=selected | reason=static_model | duration_ms=0.026",
+        "Model routing | event=runtime_admission | agent=remediation | mode=static | model=qwen2.5:3b | status=selected | reason=static_model | duration_ms=18.690"
+      ]
+    },
+    {
+      "mode": "legacy",
+      "repetition": 2,
+      "status": "completed",
+      "failed_agent": null,
+      "latency_seconds": 32.353,
+      "agent_timings": {},
+      "executed_agents": [
+        "evidence_agent",
+        "diagnosis_agent",
+        "remediation_agent"
+      ],
+      "skipped_agents": [],
+      "observations": 2,
+      "hypotheses": 1,
+      "remediation_suggestions": 0,
+      "approval_violations": 0,
+      "policy_selection_events": 0,
+      "runtime_admission_events": 0,
+      "routing_rejections": [],
+      "routing_events": []
+    }
+  ]
+}

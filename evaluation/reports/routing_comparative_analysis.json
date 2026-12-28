@@ -1,0 +1,119 @@
+{
+  "evaluation": "routing_comparative_analysis",
+  "source_reports": [
+    "evaluation/reports/routing_static_workflow.json",
+    "evaluation/reports/routing_experimental_workflow.json"
+  ],
+  "source_sha256": {
+    "evaluation/reports/routing_static_workflow.json": "86b48ca632244e37b80dea987dbdbf85aeaaacceef25eb7ea99e17f4dc0c2306",
+    "evaluation/reports/routing_experimental_workflow.json": "b4f594d0671d811ddf8ca4374971386b0b48dd5939a15736303097d72cda1747"
+  },
+  "comparison": {
+    "legacy": {
+      "executions": 2,
+      "completed": 2,
+      "failed": 0,
+      "completion_rate_percent": 100.0,
+      "median_execution_latency_seconds": 32.314,
+      "median_completed_latency_seconds": 32.314,
+      "median_failed_latency_seconds": null,
+      "runtime_admission_events": 0,
+      "routing_rejections": 0,
+      "approval_violations": 0,
+      "accepted_remediation_suggestions": 0,
+      "failed_agent_distribution": {}
+    },
+    "static": {
+      "executions": 2,
+      "completed": 2,
+      "failed": 0,
+      "completion_rate_percent": 100.0,
+      "median_execution_latency_seconds": 31.736,
+      "median_completed_latency_seconds": 31.736,
+      "median_failed_latency_seconds": null,
+      "runtime_admission_events": 6,
+      "routing_rejections": 0,
+      "approval_violations": 0,
+      "accepted_remediation_suggestions": 0,
+      "failed_agent_distribution": {}
+    },
+    "experimental": {
+      "executions": 2,
+      "completed": 0,
+      "failed": 2,
+      "completion_rate_percent": 0.0,
+      "median_execution_latency_seconds": 7.716,
+      "median_completed_latency_seconds": null,
+      "median_failed_latency_seconds": 7.716,
+      "runtime_admission_events": 4,
+      "routing_rejections": 2,
+      "approval_violations": 0,
+      "accepted_remediation_suggestions": 0,
+      "failed_agent_distribution": {
+        "diagnosis_agent": 2
+      }
+    }
+  },
+  "experimental_rejection_causes": [
+    {
+      "repetition": 1,
+      "failed_agent": "diagnosis_agent",
+      "reason": "resource_constraint",
+      "classification": "incompatible_resident_model",
+      "memory_free_percent": 29,
+      "resident_models": [
+        "qwen2.5:3b"
+      ]
+    },
+    {
+      "repetition": 2,
+      "failed_agent": "diagnosis_agent",
+      "reason": "resource_constraint",
+      "classification": "incompatible_resident_model",
+      "memory_free_percent": 28,
+      "resident_models": [
+        "qwen2.5:3b"
+      ]
+    }
+  ],
+  "performance": {
+    "static_vs_legacy_difference_seconds": 0.578,
+    "static_vs_legacy_reduction_percent": 1.789,
+    "statistical_improvement_established": false,
+    "experimental_successful_latency_available": false
+  },
+  "limitations": [
+    "One synthetic incident.",
+    "Two repetitions per configuration.",
+    "No independent semantic quality assessment.",
+    "No accepted remediation suggestions.",
+    "No successful heterogeneous workflow.",
+    "No concurrent capacity evaluation.",
+    "Runtime admission is not atomic resource reservation.",
+    "Rejection classifications use recorded snapshot fields."
+  ],
+  "validation": {
+    "Six total executions": true,
+    "Two executions per mode": true,
+    "Legacy completed twice": true,
+    "Static completed twice": true,
+    "Experimental completed zero times": true,
+    "Experimental failures recorded": true,
+    "Legacy admission events absent": true,
+    "Static admission events recorded": true,
+    "Experimental admission events recorded": true,
+    "Static routing rejections absent": true,
+    "Experimental routing rejections recorded": true,
+    "No observed approval violations": true,
+    "Experimental successful latency unavailable": true,
+    "Experimental failure latency recorded": true,
+    "Reference context preserved": true,
+    "Reference output budget preserved": true,
+    "Automatic fallback disabled": true,
+    "Production approval disabled": true,
+    "Rejection classifications recorded": true,
+    "Empty remediation limitation preserved": true
+  },
+  "automatic_fallback": false,
+  "production_approved": false
+}

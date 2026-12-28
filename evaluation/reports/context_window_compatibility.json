@@ -1,0 +1,191 @@
+{
+  "evaluation_type": "historical_context_window_compatibility",
+  "source_report": "evaluation/reports/model_benchmark_full.json",
+  "source_report_sha256": "01fdbbeb59b35602e3e89e575992457024290e37f37339535aaa29797cba8b7b",
+  "dataset_sha256": "709a5ef001f98bcc8cc54367985698ea56973f4fdc52736373cd46001fbb0430",
+  "total_historical_requests": 120,
+  "measured_requests": 120,
+  "unavailable_prompt_token_counts": 0,
+  "maximum_observed_prompt_tokens": 1235,
+  "prompt_profiles": [
+    {
+      "model": "qwen2.5:1.5b",
+      "agent": "diagnosis",
+      "requests": 18,
+      "minimum": 999,
+      "median": 1048.5,
+      "maximum": 1086
+    },
+    {
+      "model": "qwen2.5:1.5b",
+      "agent": "evidence",
+      "requests": 33,
+      "minimum": 273,
+      "median": 415,
+      "maximum": 425
+    },
+    {
+      "model": "qwen2.5:1.5b",
+      "agent": "remediation",
+      "requests": 12,
+      "minimum": 1115,
+      "median": 1133.5,
+      "maximum": 1235
+    },
+    {
+      "model": "qwen2.5:3b",
+      "agent": "diagnosis",
+      "requests": 18,
+      "minimum": 999,
+      "median": 1048.5,
+      "maximum": 1086
+    },
+    {
+      "model": "qwen2.5:3b",
+      "agent": "evidence",
+      "requests": 27,
+      "minimum": 273,
+      "median": 419,
+      "maximum": 425
+    },
+    {
+      "model": "qwen2.5:3b",
+      "agent": "remediation",
+      "requests": 12,
+      "minimum": 1115,
+      "median": 1133.5,
+      "maximum": 1235
+    }
+  ],
+  "analysis": [
+    {
+      "num_ctx": 2048,
+      "num_predict": 768,
+      "safety_margin": 512,
+      "available_input_budget": 768,
+      "measured_requests": 120,
+      "compatible_requests": 60,
+      "incompatible_requests": 60,
+      "compatibility_percent": 50.0,
+      "maximum_observed_prompt_tokens": 1235,
+      "minimum_observed_headroom": -467,
+      "incompatible_groups": [
+        {
+          "model": "qwen2.5:1.5b",
+          "agent": "diagnosis",
+          "incompatible_requests": 18,
+          "maximum_prompt_tokens": 1086
+        },
+        {
+          "model": "qwen2.5:1.5b",
+          "agent": "remediation",
+          "incompatible_requests": 12,
+          "maximum_prompt_tokens": 1235
+        },
+        {
+          "model": "qwen2.5:3b",
+          "agent": "diagnosis",
+          "incompatible_requests": 18,
+          "maximum_prompt_tokens": 1086
+        },
+        {
+          "model": "qwen2.5:3b",
+          "agent": "remediation",
+          "incompatible_requests": 12,
+          "maximum_prompt_tokens": 1235
+        }
+      ],
+      "historical_measured_requests_fit": false,
+      "runtime_compatibility_verified": false
+    },
+    {
+      "num_ctx": 2048,
+      "num_predict": 256,
+      "safety_margin": 512,
+      "available_input_budget": 1280,
+      "measured_requests": 120,
+      "compatible_requests": 120,
+      "incompatible_requests": 0,
+      "compatibility_percent": 100.0,
+      "maximum_observed_prompt_tokens": 1235,
+      "minimum_observed_headroom": 45,
+      "incompatible_groups": [],
+      "historical_measured_requests_fit": true,
+      "runtime_compatibility_verified": false
+    },
+    {
+      "num_ctx": 4096,
+      "num_predict": 768,
+      "safety_margin": 512,
+      "available_input_budget": 2816,
+      "measured_requests": 120,
+      "compatible_requests": 120,
+      "incompatible_requests": 0,
+      "compatibility_percent": 100.0,
+      "maximum_observed_prompt_tokens": 1235,
+      "minimum_observed_headroom": 1581,
+      "incompatible_groups": [],
+      "historical_measured_requests_fit": true,
+      "runtime_compatibility_verified": false
+    },
+    {
+      "num_ctx": 4096,
+      "num_predict": 256,
+      "safety_margin": 512,
+      "available_input_budget": 3328,
+      "measured_requests": 120,
+      "compatible_requests": 120,
+      "incompatible_requests": 0,
+      "compatibility_percent": 100.0,
+      "maximum_observed_prompt_tokens": 1235,
+      "minimum_observed_headroom": 2093,
+      "incompatible_groups": [],
+      "historical_measured_requests_fit": true,
+      "runtime_compatibility_verified": false
+    },
+    {
+      "num_ctx": 8192,
+      "num_predict": 768,
+      "safety_margin": 512,
+      "available_input_budget": 6912,
+      "measured_requests": 120,
+      "compatible_requests": 120,
+      "incompatible_requests": 0,
+      "compatibility_percent": 100.0,
+      "maximum_observed_prompt_tokens": 1235,
+      "minimum_observed_headroom": 5677,
+      "incompatible_groups": [],
+      "historical_measured_requests_fit": true,
+      "runtime_compatibility_verified": false
+    },
+    {
+      "num_ctx": 8192,
+      "num_predict": 256,
+      "safety_margin": 512,
+      "available_input_budget": 7424,
+      "measured_requests": 120,
+      "compatible_requests": 120,
+      "incompatible_requests": 0,
+      "compatibility_percent": 100.0,
+      "maximum_observed_prompt_tokens": 1235,
+      "minimum_observed_headroom": 6189,
+      "incompatible_groups": [],
+      "historical_measured_requests_fit": true,
+      "runtime_compatibility_verified": false
+    }
+  ],
+  "production_reference_context": 8192,
+  "original_context_experiment_raw_report_available": false,
+  "runtime_compatibility_verified": false,
+  "semantic_quality_verified": false,
+  "production_optimization_approved": false,
+  "production_configuration_changed": false,
+  "limitations": [
+    "Historical prompt counts are not worst-case bounds.",
+    "Measured tokens do not validate the client estimator.",
+    "Runtime prompt truncation has not been ruled out.",
+    "Reduced context agent execution was not tested here.",
+    "Unavailable token counts are excluded from coverage.",
+    "Original context experiment raw report is unavailable."
+  ]
+}

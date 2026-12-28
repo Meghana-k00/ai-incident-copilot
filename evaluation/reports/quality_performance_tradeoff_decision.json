@@ -1,0 +1,284 @@
+{
+  "evaluation_type": "quality_performance_tradeoff_decision",
+  "phase": "147.4.8",
+  "phase_name": "Quality-Performance Trade-off Evaluation",
+  "status": "COMPLETED",
+  "decision_status": "PROVISIONAL",
+  "source_reports": {
+    "weight_performance": "evaluation/reports/weight_quantization_experiment.json",
+    "weight_structured_comparison": "evaluation/reports/weight_quantization_structured_comparison.json",
+    "weight_semantic_review": "evaluation/reports/weight_quantization_semantic_review.json",
+    "remaining_optimization": "evaluation/reports/remaining_optimization_quality_closure.json",
+    "generation_decision": "evaluation/reports/generation_parameter_optimization_decision.json",
+    "context": "evaluation/reports/context_window_compatibility.json",
+    "kv_cache": "evaluation/reports/kv_cache_historical_assessment.json",
+    "lifecycle": "evaluation/reports/lifecycle_quality_assessment.json"
+  },
+  "source_sha256": {
+    "weight_performance": "4da522c47445ed26d632460e2d8840bda6cbb5a3997ee7abf4c0efdccb8b776d",
+    "weight_structured_comparison": "946ff1f6099b2da67bb99fe3f63528b450f8c5b6e608bfab4619695d6d72a0a4",
+    "weight_semantic_review": "e7ab757a444137f352689098db301495daf19b4d3d048e70563ead7808d04860",
+    "remaining_optimization": "5c4a02e119a148eb5e82fec03eedfbbb25c583a2cbe9f1868f4078fda1d589d2",
+    "generation_decision": "8ad108a91cc0b1e6f6c70c40878f81f2ec385fa6301c920e0cce92538867df27",
+    "context": "35633426e4d5aab375bf5dacdfad3532abc86bc95931636686570e305d8b2afc",
+    "kv_cache": "755723a485e21ba12f37ab800c3095e75f235498315dcc8f00fe280a78954629",
+    "lifecycle": "ae489d43f8195434591540f583d0c4bb5fcd617ef80c8b748f9ca71a5da0319f"
+  },
+  "evidence_coverage": {
+    "weight_performance_executions": 12,
+    "weight_structured_executions": 54,
+    "historical_prompt_measurements": 120,
+    "historical_kv_cache_executions": 24,
+    "lifecycle_experiments": 5
+  },
+  "recommendations": {
+    "weight_quantization": {
+      "preferred_efficiency_candidate": "Q4_K_M",
+      "alternative_candidate": "Q5_K_M",
+      "deprioritized_candidate": "Q8_0",
+      "production_selection_approved": false
+    },
+    "generation": {
+      "preferred_experimental_num_predict": 256,
+      "reference_temperature": 0,
+      "alternative_temperature": 0.1,
+      "seed": 42,
+      "automatic_temperature_fallback_approved": false
+    },
+    "context": {
+      "production_reference": 8192,
+      "alternative_candidate": 4096,
+      "2048_context_preferred": false
+    },
+    "kv_cache": {
+      "reference_precision": "f16",
+      "alternative_precision": "q8_0",
+      "model_specific_decisions": {
+        "qwen2.5:1.5b": {
+          "f16": "RETAIN_REFERENCE",
+          "q8_0": "RETAIN_FOR_FURTHER_EVALUATION",
+          "q4_0": "EXCLUDE_CURRENT_CANDIDATE"
+        },
+        "qwen2.5:3b": {
+          "f16": "RETAIN_REFERENCE",
+          "q8_0": "RETAIN_FOR_FURTHER_EVALUATION",
+          "q4_0": "DEFER_PENDING_QUALITY_EVIDENCE"
+        }
+      }
+    },
+    "lifecycle": {
+      "reference_keep_alive": "5m",
+      "prefer_resident_models_when_appropriate": true,
+      "mandatory_triple_residency": false,
+      "concurrent_inference_approved": false
+    }
+  },
+  "pending_validation": {
+    "generation_semantic_review_independent_audit": true,
+    "cross_seed_stability": true,
+    "joint_parameter_configuration": true,
+    "reduced_context_runtime_compatibility": true,
+    "reduced_context_semantic_quality": true,
+    "quantized_kv_structured_agent_quality": true,
+    "quantized_kv_semantic_quality": true,
+    "heterogeneous_agent_workflow": true,
+    "concurrent_inference_capacity": true,
+    "peak_physical_memory": true,
+    "optimal_idle_timeout": true,
+    "weight_quantization_independent_semantic_audit": true,
+    "combined_optimization_configuration": true,
+    "independent_holdout_quality_evaluation": true
+  },
+  "validation": {
+    "checks_passed": 42,
+    "checks_total": 42,
+    "status": "PASS",
+    "details": [
+      {
+        "name": "weight_performance: valid JSON object",
+        "passed": true
+      },
+      {
+        "name": "weight_structured_comparison: valid JSON object",
+        "passed": true
+      },
+      {
+        "name": "weight_semantic_review: valid JSON object",
+        "passed": true
+      },
+      {
+        "name": "remaining_optimization: valid JSON object",
+        "passed": true
+      },
+      {
+        "name": "generation_decision: valid JSON object",
+        "passed": true
+      },
+      {
+        "name": "context: valid JSON object",
+        "passed": true
+      },
+      {
+        "name": "kv_cache: valid JSON object",
+        "passed": true
+      },
+      {
+        "name": "lifecycle: valid JSON object",
+        "passed": true
+      },
+      {
+        "name": "Weight quantization performance coverage",
+        "passed": true
+      },
+      {
+        "name": "Weight quantization phase completed",
+        "passed": true
+      },
+      {
+        "name": "Weight quantization reference",
+        "passed": true
+      },
+      {
+        "name": "Structured quantization coverage",
+        "passed": true
+      },
+      {
+        "name": "Remaining optimization phase completed",
+        "passed": true
+      },
+      {
+        "name": "Remaining optimization closure validation",
+        "passed": true
+      },
+      {
+        "name": "Four optimization assessment areas completed",
+        "passed": true
+      },
+      {
+        "name": "Eleven outstanding validation requirements",
+        "passed": true
+      },
+      {
+        "name": "Outstanding requirements preserved",
+        "passed": true
+      },
+      {
+        "name": "generation: closure source hash matches",
+        "passed": true
+      },
+      {
+        "name": "generation_decision: closure source hash matches",
+        "passed": true
+      },
+      {
+        "name": "context: closure source hash matches",
+        "passed": true
+      },
+      {
+        "name": "kv_cache: closure source hash matches",
+        "passed": true
+      },
+      {
+        "name": "lifecycle: closure source hash matches",
+        "passed": true
+      },
+      {
+        "name": "Preferred experimental output budget",
+        "passed": true
+      },
+      {
+        "name": "Reference temperature",
+        "passed": true
+      },
+      {
+        "name": "Reference context",
+        "passed": true
+      },
+      {
+        "name": "Controlled experimental seed",
+        "passed": true
+      },
+      {
+        "name": "Historical context coverage",
+        "passed": true
+      },
+      {
+        "name": "Context runtime compatibility pending",
+        "passed": true
+      },
+      {
+        "name": "KV cache evidence classification",
+        "passed": true
+      },
+      {
+        "name": "KV cache semantic validation pending",
+        "passed": true
+      },
+      {
+        "name": "Lifecycle evidence validation",
+        "passed": true
+      },
+      {
+        "name": "Heterogeneous workflow validation pending",
+        "passed": true
+      },
+      {
+        "name": "remaining_optimization: production unchanged",
+        "passed": true
+      },
+      {
+        "name": "remaining_optimization: production optimization not approved",
+        "passed": true
+      },
+      {
+        "name": "context: production unchanged",
+        "passed": true
+      },
+      {
+        "name": "context: production optimization not approved",
+        "passed": true
+      },
+      {
+        "name": "kv_cache: production unchanged",
+        "passed": true
+      },
+      {
+        "name": "kv_cache: production optimization not approved",
+        "passed": true
+      },
+      {
+        "name": "lifecycle: production unchanged",
+        "passed": true
+      },
+      {
+        "name": "lifecycle: production optimization not approved",
+        "passed": true
+      },
+      {
+        "name": "All outstanding requirements retained",
+        "passed": true
+      },
+      {
+        "name": "Combined configuration not yet validated",
+        "passed": true
+      }
+    ]
+  },
+  "combined_configuration_verified": false,
+  "independent_semantic_audit_completed": false,
+  "production_optimization_approved": false,
+  "production_configuration_changed": false,
+  "new_inference_executions": 0,
+  "next_phase": "147.4.9",
+  "next_phase_name": "Optimization Configuration and Recommendations",
+  "limitations": [
+    "Evidence coverage categories may overlap.",
+    "Semantic review reports are referenced but their individual judgments are not independently audited.",
+    "Weight quantization comparisons use limited repetitions.",
+    "Context compatibility is based on historical prompts.",
+    "KV cache evidence is a reconstructed summary.",
+    "Lifecycle experiments do not establish concurrent capacity.",
+    "Individual candidates are not a validated joint configuration.",
+    "No production optimization is approved."
+  ]
+}

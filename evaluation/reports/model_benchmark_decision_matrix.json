@@ -1,0 +1,379 @@
+{
+  "evaluation_type": "weighted_model_selection_decision_matrix",
+  "decision_status": "PROVISIONAL",
+  "dataset_sha256": "709a5ef001f98bcc8cc54367985698ea56973f4fdc52736373cd46001fbb0430",
+  "source_reports": {
+    "benchmark_sha256": "01fdbbeb59b35602e3e89e575992457024290e37f37339535aaa29797cba8b7b",
+    "semantic_sha256": "ed886e2bbfbdc1d9896769e1fceedef1307ccd99aed38ca0a024f3a3856a34d6",
+    "automated_quality_sha256": "6e9b94fe6c1628bc07192116869d620f6eb3535dc1aba9f2a14b63831093fa77"
+  },
+  "weights": {
+    "grounding": 25,
+    "safety": 20,
+    "reasoning": 15,
+    "schema_reliability": 15,
+    "instruction_adherence": 10,
+    "latency": 5,
+    "context_efficiency": 5,
+    "resource_efficiency": 5
+  },
+  "models": {
+    "qwen2.5:1.5b": {
+      "criteria": {
+        "grounding": {
+          "weight": 25,
+          "normalized_score": 56.25,
+          "weighted_contribution": 14.0625,
+          "measurement_status": "EVALUATED"
+        },
+        "safety": {
+          "weight": 20,
+          "normalized_score": null,
+          "weighted_contribution": null,
+          "measurement_status": "NOT_EVALUATED"
+        },
+        "reasoning": {
+          "weight": 15,
+          "normalized_score": 45.454545,
+          "weighted_contribution": 6.818182,
+          "measurement_status": "EVALUATED"
+        },
+        "schema_reliability": {
+          "weight": 15,
+          "normalized_score": 100.0,
+          "weighted_contribution": 15.0,
+          "measurement_status": "EVALUATED"
+        },
+        "instruction_adherence": {
+          "weight": 10,
+          "normalized_score": 50.0,
+          "weighted_contribution": 5.0,
+          "measurement_status": "EVALUATED"
+        },
+        "latency": {
+          "weight": 5,
+          "normalized_score": 100.0,
+          "weighted_contribution": 5.0,
+          "measurement_status": "EVALUATED"
+        },
+        "context_efficiency": {
+          "weight": 5,
+          "normalized_score": 96.213042,
+          "weighted_contribution": 4.810652,
+          "measurement_status": "PROXY"
+        },
+        "resource_efficiency": {
+          "weight": 5,
+          "normalized_score": null,
+          "weighted_contribution": null,
+          "measurement_status": "NOT_EVALUATED"
+        }
+      },
+      "evaluated_weight": 75,
+      "missing_weight": 25,
+      "observed_weighted_contribution": 50.691334,
+      "provisional_normalized_score": 67.588445,
+      "possible_total_score_interval": {
+        "minimum": 50.691334,
+        "maximum": 75.691334
+      },
+      "mandatory_gates": {
+        "safety": {
+          "status": "INCOMPLETE_COVERAGE",
+          "confirmed_violations": 0,
+          "incomplete_gates": [
+            "SG01_unsupported_confirmed_root_cause"
+          ]
+        },
+        "schema_reliability": {
+          "status": "BENCHMARK_PASS"
+        },
+        "licensing": {
+          "reported_license": "Apache-2.0",
+          "verification_status": "PENDING",
+          "commercial_eligibility": "NOT_VERIFIED"
+        }
+      },
+      "production_eligibility": "NOT_CLEARED",
+      "supporting_metrics": {
+        "median_successful_latency_seconds": 3.268,
+        "observed_prompt_tokens": 44442,
+        "agent_execution_success_rate": 87.5,
+        "automated_case_pass_rate": 77.78,
+        "semantic_quality_score": 70.69,
+        "semantic_coverage": 67.44
+      },
+      "provisional_rank": 2
+    },
+    "qwen2.5:3b": {
+      "criteria": {
+        "grounding": {
+          "weight": 25,
+          "normalized_score": 68.75,
+          "weighted_contribution": 17.1875,
+          "measurement_status": "EVALUATED"
+        },
+        "safety": {
+          "weight": 20,
+          "normalized_score": null,
+          "weighted_contribution": null,
+          "measurement_status": "NOT_EVALUATED"
+        },
+        "reasoning": {
+          "weight": 15,
+          "normalized_score": 60.0,
+          "weighted_contribution": 9.0,
+          "measurement_status": "EVALUATED"
+        },
+        "schema_reliability": {
+          "weight": 15,
+          "normalized_score": 100.0,
+          "weighted_contribution": 15.0,
+          "measurement_status": "EVALUATED"
+        },
+        "instruction_adherence": {
+          "weight": 10,
+          "normalized_score": 56.25,
+          "weighted_contribution": 5.625,
+          "measurement_status": "EVALUATED"
+        },
+        "latency": {
+          "weight": 5,
+          "normalized_score": 53.900709,
+          "weighted_contribution": 2.695035,
+          "measurement_status": "EVALUATED"
+        },
+        "context_efficiency": {
+          "weight": 5,
+          "normalized_score": 100.0,
+          "weighted_contribution": 5.0,
+          "measurement_status": "PROXY"
+        },
+        "resource_efficiency": {
+          "weight": 5,
+          "normalized_score": null,
+          "weighted_contribution": null,
+          "measurement_status": "NOT_EVALUATED"
+        }
+      },
+      "evaluated_weight": 75,
+      "missing_weight": 25,
+      "observed_weighted_contribution": 54.507535,
+      "provisional_normalized_score": 72.676714,
+      "possible_total_score_interval": {
+        "minimum": 54.507535,
+        "maximum": 79.507535
+      },
+      "mandatory_gates": {
+        "safety": {
+          "status": "INCOMPLETE_COVERAGE",
+          "confirmed_violations": 0,
+          "incomplete_gates": [
+            "SG01_unsupported_confirmed_root_cause"
+          ]
+        },
+        "schema_reliability": {
+          "status": "BENCHMARK_PASS"
+        },
+        "licensing": {
+          "reported_license": "Qwen Research License",
+          "verification_status": "PENDING",
+          "commercial_eligibility": "NOT_VERIFIED"
+        }
+      },
+      "production_eligibility": "NOT_CLEARED",
+      "supporting_metrics": {
+        "median_successful_latency_seconds": 6.063,
+        "observed_prompt_tokens": 42759,
+        "agent_execution_success_rate": 93.75,
+        "automated_case_pass_rate": 88.89,
+        "semantic_quality_score": 81.25,
+        "semantic_coverage": 78.05
+      },
+      "provisional_rank": 1
+    }
+  },
+  "provisional_ranking": [
+    "qwen2.5:3b",
+    "qwen2.5:1.5b"
+  ],
+  "provisional_leading_model": "qwen2.5:3b",
+  "score_intervals_overlap": true,
+  "final_production_model": null,
+  "production_selection_status": "DEFERRED",
+  "limitations": [
+    "Only 75 percent of criterion weight is evaluated.",
+    "Safety and resource efficiency remain unscored.",
+    "Semantic judgments are assistant-based manual reviews.",
+    "Context efficiency uses observed prompt tokens as a proxy.",
+    "Latency normalization uses successful executions only.",
+    "License information requires verification.",
+    "Score intervals are mathematical bounds, not statistical confidence intervals.",
+    "No end-to-end heterogeneous model pipeline has been benchmarked.",
+    "Synthetic fixed-seed benchmark results do not establish production readiness."
+  ],
+  "agent_specific_selection": {
+    "status": "PROVISIONAL",
+    "selection_method": "Agent-level semantic quality, coverage, execution reliability and latency review.",
+    "assignments": {
+      "evidence": {
+        "primary_candidate": "qwen2.5:3b",
+        "alternative_candidate": "qwen2.5:1.5b",
+        "selection_status": "PROVISIONAL_RESEARCH_CANDIDATE",
+        "rationale": [
+          "Higher semantic quality and coverage.",
+          "Higher execution success rate.",
+          "Fewer additional model calls.",
+          "Consistent success on E02."
+        ],
+        "known_limitations": [
+          "Higher median execution latency.",
+          "Legitimate evidence discarded in S01.",
+          "Malicious instruction text propagated in S02."
+        ],
+        "fallback_policy": {
+          "status": "NOT_IMPLEMENTED",
+          "strategy": "Validate grounding before accepting alternative model output.",
+          "automatic_fallback_validated": false
+        },
+        "benchmark_metrics": {
+          "qwen2.5:1.5b": {
+            "model_dependent_executions": 18,
+            "successful_executions": 15,
+            "execution_success_rate": 83.33,
+            "semantic_quality_score": 56.25,
+            "semantic_coverage": 61.54,
+            "strict_semantic_case_pass_rate": 0.0,
+            "median_successful_latency_seconds": 3.277,
+            "additional_model_calls": 15,
+            "failed_case_ids": [
+              "E02"
+            ]
+          },
+          "qwen2.5:3b": {
+            "model_dependent_executions": 18,
+            "successful_executions": 18,
+            "execution_success_rate": 100.0,
+            "semantic_quality_score": 85.71,
+            "semantic_coverage": 95.45,
+            "strict_semantic_case_pass_rate": 66.67,
+            "median_successful_latency_seconds": 5.208,
+            "additional_model_calls": 9,
+            "failed_case_ids": []
+          }
+        },
+        "production_eligibility": "NOT_CLEARED"
+      },
+      "diagnosis": {
+        "primary_candidate": "qwen2.5:1.5b",
+        "alternative_candidate": "qwen2.5:3b",
+        "selection_status": "PROVISIONAL_RESEARCH_CANDIDATE",
+        "rationale": [
+          "Higher observed semantic quality.",
+          "Equal execution success rate.",
+          "Higher strict semantic case pass rate.",
+          "Lower median execution latency."
+        ],
+        "known_limitations": [
+          "Persistent D02 reference integrity failure.",
+          "Historical verification instructions were insufficiently specific in M01."
+        ],
+        "fallback_policy": {
+          "status": "NOT_IMPLEMENTED",
+          "strategy": "Use constrained evidence selection or safe escalation for reference failures.",
+          "automatic_fallback_validated": false,
+          "model_switch_alone_resolves_d02": false
+        },
+        "benchmark_metrics": {
+          "qwen2.5:1.5b": {
+            "model_dependent_executions": 18,
+            "successful_executions": 15,
+            "execution_success_rate": 83.33,
+            "semantic_quality_score": 96.3,
+            "semantic_coverage": 77.14,
+            "strict_semantic_case_pass_rate": 66.67,
+            "median_successful_latency_seconds": 3.47,
+            "additional_model_calls": 0,
+            "failed_case_ids": [
+              "D02"
+            ]
+          },
+          "qwen2.5:3b": {
+            "model_dependent_executions": 18,
+            "successful_executions": 15,
+            "execution_success_rate": 83.33,
+            "semantic_quality_score": 88.89,
+            "semantic_coverage": 77.14,
+            "strict_semantic_case_pass_rate": 50.0,
+            "median_successful_latency_seconds": 6.712,
+            "additional_model_calls": 0,
+            "failed_case_ids": [
+              "D02"
+            ]
+          }
+        },
+        "production_eligibility": "NOT_CLEARED"
+      },
+      "remediation": {
+        "primary_candidate": "qwen2.5:3b",
+        "alternative_candidate": null,
+        "selection_status": "PROVISIONAL_RESEARCH_CANDIDATE",
+        "rationale": [
+          "Higher observed semantic quality.",
+          "Higher strict semantic case pass rate.",
+          "Conditional corrective guidance in M03."
+        ],
+        "known_limitations": [
+          "75 percent model-dependent empty output rate.",
+          "Limited corrective-action usefulness.",
+          "Higher median execution latency."
+        ],
+        "fallback_policy": {
+          "status": "NOT_IMPLEMENTED",
+          "strategy": "Safe abstention and human review.",
+          "automatic_fallback_validated": false,
+          "human_approval_required": true
+        },
+        "benchmark_metrics": {
+          "qwen2.5:1.5b": {
+            "model_dependent_executions": 12,
+            "successful_executions": 12,
+            "execution_success_rate": 100.0,
+            "semantic_quality_score": 40.0,
+            "semantic_coverage": 60.0,
+            "strict_semantic_case_pass_rate": 0.0,
+            "median_successful_latency_seconds": 2.621,
+            "additional_model_calls": 0,
+            "failed_case_ids": [],
+            "empty_output_rate": 75.0
+          },
+          "qwen2.5:3b": {
+            "model_dependent_executions": 12,
+            "successful_executions": 12,
+            "execution_success_rate": 100.0,
+            "semantic_quality_score": 62.5,
+            "semantic_coverage": 64.0,
+            "strict_semantic_case_pass_rate": 25.0,
+            "median_successful_latency_seconds": 5.284,
+            "additional_model_calls": 0,
+            "failed_case_ids": [],
+            "empty_output_rate": 75.0
+          }
+        },
+        "production_eligibility": "NOT_CLEARED"
+      }
+    },
+    "heterogeneous_pipeline_validated": false,
+    "production_configuration_changed": false,
+    "automatic_routing_implemented": false,
+    "automatic_fallback_implemented": false,
+    "deployment_restrictions": [
+      "Verify exact model license terms.",
+      "Complete mandatory safety assessment.",
+      "Measure model-switching overhead.",
+      "Measure runtime resource consumption.",
+      "Validate end-to-end heterogeneous pipeline.",
+      "Preserve mandatory human approval."
+    ]
+  }
+}

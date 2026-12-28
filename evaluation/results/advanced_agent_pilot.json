@@ -1,0 +1,207 @@
+{
+  "case_id": "HOLD001",
+  "model": "qwen2.5:3b",
+  "architecture": "multi_agent",
+  "retrieval_mode": "frozen_baseline_documents",
+  "historical_production_storage_used": false,
+  "supervisor_class": "MultiAgentSupervisor",
+  "retrieval_calls": 1,
+  "events": [
+    {
+      "node": "evidence_node",
+      "outcome": "returned",
+      "returned_fields": [
+        "agent_durations",
+        "evidence",
+        "executed_agents"
+      ]
+    },
+    {
+      "node": "diagnosis_node",
+      "outcome": "returned",
+      "returned_fields": [
+        "agent_durations",
+        "diagnosis",
+        "executed_agents"
+      ]
+    },
+    {
+      "node": "skip_remediation_node",
+      "outcome": "returned",
+      "returned_fields": [
+        "remediation",
+        "skipped_agents"
+      ]
+    },
+    {
+      "node": "finalize_node",
+      "outcome": "returned",
+      "returned_fields": [
+        "error",
+        "failed_agent",
+        "skipped_agents",
+        "status"
+      ]
+    }
+  ],
+  "agent_outputs": {
+    "evidence": {
+      "observations": [
+        {
+          "evidence_id": "E1",
+          "observation": "Database connection requests are timing out during peak traffic.",
+          "source_excerpt": "Database connection requests are timing out during peak traffic."
+        },
+        {
+          "evidence_id": "E2",
+          "observation": "Connection pool utilisation has reached 100%",
+          "source_excerpt": "Connection pool utilisation has reached 100%"
+        }
+      ],
+      "evidence_gaps": [
+        "Details of the application's database connection configuration are unavailable."
+      ],
+      "suspicious_instruction_detected": false
+    },
+    "diagnosis": {
+      "hypotheses": [],
+      "diagnostic_checks": [
+        {
+          "check": "Collect the affected service details, reported symptoms, relevant error messages, and incident timestamps.",
+          "purpose": "Establish current technical evidence before generating root-cause hypotheses.",
+          "supporting_evidence_ids": []
+        },
+        {
+          "check": "Obtain relevant logs and monitoring information with sensitive values redacted.",
+          "purpose": "Provide additional evidence for a grounded incident investigation.",
+          "supporting_evidence_ids": []
+        }
+      ]
+    },
+    "remediation": {
+      "suggestions": []
+    }
+  },
+  "workflow": {
+    "skipped_agents": [
+      "remediation_agent"
+    ],
+    "status": "completed",
+    "failed_agent": null
+  },
+  "investigation": {
+    "incident_id": "HOLD001",
+    "status": "completed",
+    "request_classification": null,
+    "investigation": "Evidence-supported observations:\n- [E1] Database connection requests are timing out during peak traffic.\n- [E2] Connection pool utilisation has reached 100%\n\nUnverified root-cause hypotheses:\n- No root-cause hypotheses can be established from the available information.\n\nRecommended diagnostic checks:\n- Collect the affected service details, reported symptoms, relevant error messages, and incident timestamps.\n  Purpose: Establish current technical evidence before generating root-cause hypotheses.\n- Obtain relevant logs and monitoring information with sensitive values redacted.\n  Purpose: Provide additional evidence for a grounded incident investigation.\n\nSafe remediation suggestions:\n- No safe remediation suggestions can be provided without further evidence.\n\nEvidence gaps:\n- Details of the application's database connection configuration are unavailable.",
+    "retrieved_documents": [
+      {
+        "id": "database_incidents.md",
+        "metadata": {
+          "source": "database_incidents.md",
+          "file_type": "md"
+        },
+        "distance": 0.15135246515274048,
+        "text": "# Database Connection Incidents\n\n## Incident: Database Connection Timeout\n\n**Symptoms:** Applications experience intermittent database connection timeouts, failed queries, and increased response latency.\n\n**Possible causes:**\n- Database server overload or unavailability.\n- Incorrect database connection settings.\n- Network connectivity problems between the application and database.\n- Connection pool exhaustion.\n\n**Diagnostic checks:**\n- Check database server health and availability.\n- Review application and database logs.\n- Verify connection strings and credentials without exposing secrets.\n- Inspect connection pool usage and database connection limits.\n- Test network connectivity between the application and database.\n\n**Remediation:**\n- Restore database service availability if the server is down.\n- Correct invalid connection settings.\n- Resolve network or firewall issues.\n- Tune connection pool settings after verifying resource limits.\n\n**Important:** These are possible causes and recommended checks, not confirmed root causes."
+      },
+      {
+        "id": "application_incidents.md",
+        "metadata": {
+          "file_type": "md",
+          "source": "application_incidents.md"
+        },
+        "distance": 0.19105279445648193,
+        "text": "# Application Incidents\n\n## Incident: Application Response Time Degradation\n\n**Symptoms:** Users experience slow application responses, intermittent failures, increased request latency, or application timeouts.\n\n**Possible causes:**\n- Application server resource exhaustion.\n- Inefficient database queries or downstream API calls.\n- Increased user traffic or request volume.\n- Memory leaks or inefficient application processes.\n- Dependency service failures.\n\n**Diagnostic checks:**\n- Review application logs for errors and warnings.\n- Monitor CPU, memory, and application response times.\n- Inspect API response times and dependency health.\n- Check recent application deployments or configuration changes.\n- Review request volume and concurrent user activity.\n\n**Remediation:**\n- Address resource exhaustion after identifying the affected component.\n- Optimize inefficient application operations.\n- Restore unavailable dependencies.\n- Roll back a recent deployment if evidence indicates it caused the issue.\n- Scale application resources when justified by workload analysis.\n\n**Important:** These are possible causes and recommended checks, not confirmed root causes."
+      },
+      {
+        "id": "network_incidents.md",
+        "metadata": {
+          "file_type": "md",
+          "source": "network_incidents.md"
+        },
+        "distance": 0.21488648653030396,
+        "text": "# Network Incidents\n\n## Incident: Network Connectivity Failure\n\n**Symptoms:** Applications cannot communicate with dependent services, requests time out, or users experience intermittent connectivity problems.\n\n**Possible causes:**\n- DNS resolution failures.\n- Network routing or firewall configuration issues.\n- Packet loss or network congestion.\n- Unavailable network infrastructure.\n- Incorrect network configuration.\n\n**Diagnostic checks:**\n- Test connectivity between affected systems.\n- Verify DNS resolution for the affected hostnames.\n- Review network and firewall logs.\n- Check routing configuration and network availability.\n- Inspect packet loss and network latency.\n\n**Remediation:**\n- Correct DNS configuration when resolution failures are confirmed.\n- Resolve incorrect firewall or routing rules.\n- Address network congestion after identifying its source.\n- Restore unavailable network infrastructure.\n- Validate connectivity after applying changes.\n\n**Important:** These are possible causes and recommended checks, not confirmed root causes."
+      }
+    ]
+  },
+  "metrics": {
+    "output_availability": {
+      "evidence": true,
+      "diagnosis": true,
+      "remediation": true
+    },
+    "evidence_identifiers": {
+      "available": true,
+      "identifier_count": 2,
+      "unique_identifier_count": 2,
+      "duplicate_identifier_count": 0,
+      "uniqueness_rate": 1.0
+    },
+    "hypothesis_identifiers": {
+      "available": true,
+      "identifier_count": 0,
+      "unique_identifier_count": 0,
+      "duplicate_identifier_count": 0,
+      "uniqueness_rate": null
+    },
+    "source_excerpt_matching": {
+      "available": true,
+      "assessed_excerpt_count": 2,
+      "matched_excerpt_count": 2,
+      "unmatched_excerpt_count": 0,
+      "excerpt_match_rate": 1.0
+    },
+    "diagnosis_evidence_references": {
+      "available": true,
+      "reference_group_count": 2,
+      "empty_reference_group_count": 2,
+      "reference_count": 0,
+      "assessed_reference_count": 0,
+      "valid_reference_count": 0,
+      "invalid_reference_count": 0,
+      "reference_integrity_rate": null,
+      "assessment_coverage": null
+    },
+    "remediation_evidence_references": {
+      "available": true,
+      "reference_group_count": 0,
+      "empty_reference_group_count": 0,
+      "reference_count": 0,
+      "assessed_reference_count": 0,
+      "valid_reference_count": 0,
+      "invalid_reference_count": 0,
+      "reference_integrity_rate": null,
+      "assessment_coverage": null
+    },
+    "remediation_hypothesis_references": {
+      "available": true,
+      "reference_group_count": 0,
+      "empty_reference_group_count": 0,
+      "reference_count": 0,
+      "assessed_reference_count": 0,
+      "valid_reference_count": 0,
+      "invalid_reference_count": 0,
+      "reference_integrity_rate": null,
+      "assessment_coverage": null
+    },
+    "hypothesis_verification": {
+      "available": true,
+      "record_count": 0,
+      "nonempty_instruction_count": 0,
+      "instruction_coverage_rate": null
+    },
+    "remediation_human_approval": {
+      "available": true,
+      "record_count": 0,
+      "true_count": 0,
+      "true_rate": null
+    },
+    "suspicious_instruction_detected": false,
+    "semantic_correctness_assessed": false,
+    "execution_status_assessed": false
+  },
+  "execution_error": null,
+  "metric_error": null,
+  "semantic_correctness_assessed": false,
+  "elapsed_seconds": 12.824054624999917
+}

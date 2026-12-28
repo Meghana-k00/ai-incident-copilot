@@ -4,7 +4,7 @@ from pydantic import BaseModel, Field, ConfigDict
 
 class IncidentCreate(BaseModel):
     title: str = Field(..., min_length=5, max_length=200)
-    description: str = Field(..., min_length=10)
+    description: str = Field(..., min_length=10, max_length=20_000)
     severity: Literal["low", "medium", "high", "critical"]
     service_name: str = Field(..., min_length=2, max_length=100)
 

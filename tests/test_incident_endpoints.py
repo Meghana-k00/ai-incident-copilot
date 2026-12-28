@@ -51,10 +51,15 @@ def test_list_incidents():
     ]
 
     with patch(
-        "src.main.database.get_all_incidents",
+        "src.main.database.get_incidents_page",
         return_value=incidents,
-    ):
+    ) as mocked_page:
         response = client.get("/incidents")
+
+    mocked_page.assert_called_once_with(
+        limit=20,
+        offset=0,
+    )
 
     assert response.status_code == 200
     assert response.json() == incidents

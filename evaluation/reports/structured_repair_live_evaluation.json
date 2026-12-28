@@ -1,0 +1,179 @@
+{
+  "report_version": 1,
+  "phase": "Level 3.5.7",
+  "evaluation": "structured_output_reliability",
+  "generated_at_utc": "2026-12-15T10:59:51.359187+00:00",
+  "evidence_source": "User-reported local terminal evaluation summaries",
+  "environment": {
+    "os": "Darwin",
+    "architecture": "arm64",
+    "memory_bytes": 8589934592,
+    "ollama_version": "ollama version is 0.40.22",
+    "metadata_collection": "Collected at report generation time"
+  },
+  "configuration": {
+    "model": "qwen2.5:3b",
+    "num_ctx": 8192,
+    "num_predict": 768,
+    "temperature": 0,
+    "seed": 42,
+    "standard_retries": 0,
+    "deadline_seconds": 120,
+    "maximum_repair_attempts": 1,
+    "repair_enabled_by_default": false,
+    "model_fallback_enabled": false,
+    "routing_mode": "static",
+    "synthetic_incidents": 1,
+    "sequential_execution": true
+  },
+  "natural_evaluation": {
+    "investigations": 4,
+    "modes": {
+      "baseline": {
+        "investigations": 2,
+        "completed": 1,
+        "failed": 1,
+        "completion_rate": 0.5,
+        "median_latency_seconds": 12.873,
+        "request_method_failures": 1,
+        "repair_attempts": 0
+      },
+      "repair_enabled": {
+        "investigations": 2,
+        "completed": 2,
+        "failed": 0,
+        "completion_rate": 1.0,
+        "median_latency_seconds": 21.815,
+        "request_method_failures": 0,
+        "repair_attempts": 0
+      }
+    },
+    "natural_repair_attempts": 0,
+    "repair_effectiveness_evaluable": false,
+    "schema_failure_metric_reliable": false,
+    "excluded_schema_failure_counts": {
+      "baseline": 4,
+      "repair_enabled": 6
+    },
+    "measurement_limitation": "Earlier instrumentation validated the request return value rather than the confirmed structured answer boundary.",
+    "conclusion": "Completion differences cannot be attributed to structured repair because no repair was triggered."
+  },
+  "controlled_evaluation": {
+    "investigations": 4,
+    "runs": [
+      {
+        "run": 1,
+        "repair_enabled": false,
+        "target": "evidence",
+        "status": "failed",
+        "injections": 0,
+        "repair_attempts": 0,
+        "repair_state": "not_enabled",
+        "valid_repaired_responses": 0,
+        "latency_seconds": 0.022
+      },
+      {
+        "run": 2,
+        "repair_enabled": true,
+        "target": "evidence",
+        "status": "failed",
+        "injections": 1,
+        "repair_attempts": 1,
+        "repair_state": "succeeded",
+        "valid_repaired_responses": 1,
+        "latency_seconds": 17.767
+      },
+      {
+        "run": 3,
+        "repair_enabled": true,
+        "target": "diagnosis",
+        "status": "failed",
+        "injections": 1,
+        "repair_attempts": 1,
+        "repair_state": "succeeded",
+        "valid_repaired_responses": 1,
+        "latency_seconds": 20.784
+      },
+      {
+        "run": 4,
+        "repair_enabled": true,
+        "target": "remediation",
+        "status": "completed",
+        "injections": 1,
+        "repair_attempts": 1,
+        "repair_state": "succeeded",
+        "valid_repaired_responses": 1,
+        "latency_seconds": 22.911
+      }
+    ],
+    "controlled_failures_injected": 3,
+    "natural_schema_failures_observed": 0,
+    "repair_attempts": 3,
+    "structured_repair_successes": 3,
+    "structured_repair_failures": 0,
+    "structured_repair_success_rate": 1.0,
+    "repair_enabled_investigations": 3,
+    "repair_enabled_completed": 1,
+    "repair_enabled_completion_rate": 0.3333333333333333,
+    "repair_enabled_median_latency_seconds": 20.784,
+    "target_agents_reached": 3,
+    "target_agents_total": 3,
+    "disabled_baseline_injection_reached": false,
+    "matched_live_baseline_established": false,
+    "mocked_http_transport": false,
+    "failure_injection": "controlled",
+    "downstream_failure_causes": "Not established from summary evidence"
+  },
+  "regression": {
+    "baseline_passed": 3584,
+    "final_passed": 4680,
+    "expected_failures": 2,
+    "new_passing_tests": 1096,
+    "duration_seconds": 32.51,
+    "full_regression_passed": true,
+    "git_whitespace_validation_passed": true
+  },
+  "adversarial_assessment": {
+    "targeted_schema_valid_cases": 8,
+    "cases_addressed_before_hardening": 1,
+    "cases_addressed_after_hardening": 6,
+    "residual_cases": [
+      {
+        "id": "SV02",
+        "description": "Unsupported observation despite a valid source excerpt"
+      },
+      {
+        "id": "SV04",
+        "description": "Unsupported causal certainty despite valid references"
+      }
+    ],
+    "stale_scope_replay_protection": true,
+    "concurrent_scope_isolation": true,
+    "admission_guard_identity_protection": true,
+    "malformed_response_isolation": true,
+    "deadline_transition_validation": true,
+    "post_snapshot_closure_protection": true,
+    "atomic_admission_to_transport": "NOT_ESTABLISHED",
+    "in_flight_request_cancellation": "NOT_TESTED"
+  },
+  "limitations": [
+    "One synthetic incident and a small sample.",
+    "No naturally triggered repair observed.",
+    "No matched live disabled-repair injection.",
+    "Structured repair success does not imply investigation success.",
+    "Independent semantic correctness not established.",
+    "Exact downstream failure causes unknown.",
+    "Lexical safety checks are not exhaustive.",
+    "Advisory semantic checks have false-positive and false-negative limitations.",
+    "Atomic resource admission not established.",
+    "In-flight cancellation not tested.",
+    "Actual concurrent live inference not tested.",
+    "Natural evaluation schema-failure metric excluded from conclusions."
+  ],
+  "conclusion": {
+    "bounded_repair_mechanism": "Demonstrated in controlled live evaluation",
+    "natural_reliability_improvement": "NOT_ESTABLISHED",
+    "production_approved": false,
+    "recommended_mode": "Experimental opt-in only"
+  }
+}

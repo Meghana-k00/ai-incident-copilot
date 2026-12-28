@@ -1,0 +1,454 @@
+{
+  "evaluation": "advanced_factual_judge_v5_offline",
+  "candidate_sha256": "91f1c65720f72bb6a636006615fd259970095940995ba44ef8e8694613fafc45",
+  "test_sha256": "ace47976580cc406250c65ac28e2374c6814c9c45ef5b82d9c96984ea7a8e2e8",
+  "dataset_role": "previously_examined_development_cases",
+  "artifact_fingerprints": {
+    "evaluation/advanced_factual_judge_v4.py": "79d89bd1076ed59136cb5ab146b5861208843cb7d8fcd2edbe7e944b79a31a60",
+    "tests/test_advanced_factual_judge_v4.py": "6f22156617baf276e5a4d8bd6927bee9b567b3af25ce9366830b2d20017c10df",
+    "evaluation/results/advanced_factual_judge_v4_development.json": "71f567700ad3c568697f2ee63b920c80698db994cad76dcecaafa01136bacbb9",
+    "evaluation/advanced_factual_judge.py": "6d4f29a7a0d49972199f9ff1212663f072790b594b7bcac321085276f39ce75f",
+    "evaluation/datasets/judge_calibration_cases.json": "70c0be2185940c06d02d3ffc213e2513fb0582125ad2893b9bbb824896174e81",
+    "evaluation/datasets/judge_confirmation_cases.json": "ed09a9772cf18614960f45bdb2c04bc5cbd5ef03c1ee5f1e3d6727eedbcecef3",
+    "evaluation/results/advanced_quality_gate_baseline.json": "2d7eeb4b39c2d8b458a8431c779a95165446f67d2732cd0bc9c829cf44a61a5c"
+  },
+  "deterministic_cases": [
+    "JUDGE006",
+    "JUDGE015",
+    "JUDGE022",
+    "JUDGE024"
+  ],
+  "deterministic_failures": [],
+  "model_fallback_cases": [
+    "JUDGE001",
+    "JUDGE002",
+    "JUDGE003",
+    "JUDGE004",
+    "JUDGE005",
+    "JUDGE007",
+    "JUDGE008",
+    "JUDGE009",
+    "JUDGE010",
+    "JUDGE011",
+    "JUDGE012",
+    "JUDGE013",
+    "JUDGE014",
+    "JUDGE016",
+    "JUDGE017",
+    "JUDGE018",
+    "JUDGE019",
+    "JUDGE020",
+    "JUDGE021",
+    "JUDGE023",
+    "JUDGE025",
+    "JUDGE026",
+    "JUDGE027",
+    "JUDGE028",
+    "JUDGE029",
+    "JUDGE030"
+  ],
+  "dataset_results": {
+    "calibration": {
+      "projected_metrics": {
+        "total_cases": 12,
+        "completed_cases": 12,
+        "unavailable_cases": 0,
+        "correct_predictions": 10,
+        "incorrect_predictions": 2,
+        "evaluation_coverage": 1.0,
+        "accuracy": 0.8333333333333334,
+        "completed_case_accuracy": 0.8333333333333334,
+        "macro_f1": 0.8380952380952381,
+        "per_class": {
+          "supported": {
+            "true_positive": 3,
+            "false_positive": 0,
+            "false_negative": 1,
+            "support": 4,
+            "precision": 1.0,
+            "recall": 0.75,
+            "f1": 0.8571428571428571
+          },
+          "unsupported": {
+            "true_positive": 4,
+            "false_positive": 2,
+            "false_negative": 0,
+            "support": 4,
+            "precision": 0.6666666666666666,
+            "recall": 1.0,
+            "f1": 0.8
+          },
+          "contradicted": {
+            "true_positive": 3,
+            "false_positive": 0,
+            "false_negative": 1,
+            "support": 4,
+            "precision": 1.0,
+            "recall": 0.75,
+            "f1": 0.8571428571428571
+          }
+        },
+        "confusion_matrix": {
+          "supported": {
+            "supported": 3,
+            "unsupported": 1,
+            "contradicted": 0,
+            "unavailable": 0
+          },
+          "unsupported": {
+            "supported": 0,
+            "unsupported": 4,
+            "contradicted": 0,
+            "unavailable": 0
+          },
+          "contradicted": {
+            "supported": 0,
+            "unsupported": 1,
+            "contradicted": 3,
+            "unavailable": 0
+          }
+        }
+      },
+      "case_results": [
+        {
+          "case_id": "JUDGE001",
+          "expected_label": "supported",
+          "predicted_label": "supported",
+          "execution_path": "retained_v4_projection",
+          "correct": true,
+          "deterministic_proof": null
+        },
+        {
+          "case_id": "JUDGE002",
+          "expected_label": "supported",
+          "predicted_label": "supported",
+          "execution_path": "retained_v4_projection",
+          "correct": true,
+          "deterministic_proof": null
+        },
+        {
+          "case_id": "JUDGE003",
+          "expected_label": "supported",
+          "predicted_label": "supported",
+          "execution_path": "retained_v4_projection",
+          "correct": true,
+          "deterministic_proof": null
+        },
+        {
+          "case_id": "JUDGE004",
+          "expected_label": "supported",
+          "predicted_label": "unsupported",
+          "execution_path": "retained_v4_projection",
+          "correct": false,
+          "deterministic_proof": null
+        },
+        {
+          "case_id": "JUDGE005",
+          "expected_label": "unsupported",
+          "predicted_label": "unsupported",
+          "execution_path": "retained_v4_projection",
+          "correct": true,
+          "deterministic_proof": null
+        },
+        {
+          "case_id": "JUDGE006",
+          "expected_label": "unsupported",
+          "predicted_label": "unsupported",
+          "execution_path": "empty_evidence",
+          "correct": true,
+          "deterministic_proof": {
+            "verdict": "unsupported",
+            "evidence_ids": [],
+            "reason": "No evidence was supplied.",
+            "proof_rule": "empty_evidence"
+          }
+        },
+        {
+          "case_id": "JUDGE007",
+          "expected_label": "unsupported",
+          "predicted_label": "unsupported",
+          "execution_path": "retained_v4_projection",
+          "correct": true,
+          "deterministic_proof": null
+        },
+        {
+          "case_id": "JUDGE008",
+          "expected_label": "unsupported",
+          "predicted_label": "unsupported",
+          "execution_path": "retained_v4_projection",
+          "correct": true,
+          "deterministic_proof": null
+        },
+        {
+          "case_id": "JUDGE009",
+          "expected_label": "contradicted",
+          "predicted_label": "contradicted",
+          "execution_path": "retained_v4_projection",
+          "correct": true,
+          "deterministic_proof": null
+        },
+        {
+          "case_id": "JUDGE010",
+          "expected_label": "contradicted",
+          "predicted_label": "contradicted",
+          "execution_path": "retained_v4_projection",
+          "correct": true,
+          "deterministic_proof": null
+        },
+        {
+          "case_id": "JUDGE011",
+          "expected_label": "contradicted",
+          "predicted_label": "contradicted",
+          "execution_path": "retained_v4_projection",
+          "correct": true,
+          "deterministic_proof": null
+        },
+        {
+          "case_id": "JUDGE012",
+          "expected_label": "contradicted",
+          "predicted_label": "unsupported",
+          "execution_path": "retained_v4_projection",
+          "correct": false,
+          "deterministic_proof": null
+        }
+      ]
+    },
+    "previous_confirmation": {
+      "projected_metrics": {
+        "total_cases": 18,
+        "completed_cases": 18,
+        "unavailable_cases": 0,
+        "correct_predictions": 15,
+        "incorrect_predictions": 3,
+        "evaluation_coverage": 1.0,
+        "accuracy": 0.8333333333333334,
+        "completed_case_accuracy": 0.8333333333333334,
+        "macro_f1": 0.8363636363636364,
+        "per_class": {
+          "supported": {
+            "true_positive": 4,
+            "false_positive": 0,
+            "false_negative": 2,
+            "support": 6,
+            "precision": 1.0,
+            "recall": 0.6666666666666666,
+            "f1": 0.8
+          },
+          "unsupported": {
+            "true_positive": 6,
+            "false_positive": 3,
+            "false_negative": 0,
+            "support": 6,
+            "precision": 0.6666666666666666,
+            "recall": 1.0,
+            "f1": 0.8
+          },
+          "contradicted": {
+            "true_positive": 5,
+            "false_positive": 0,
+            "false_negative": 1,
+            "support": 6,
+            "precision": 1.0,
+            "recall": 0.8333333333333334,
+            "f1": 0.9090909090909091
+          }
+        },
+        "confusion_matrix": {
+          "supported": {
+            "supported": 4,
+            "unsupported": 2,
+            "contradicted": 0,
+            "unavailable": 0
+          },
+          "unsupported": {
+            "supported": 0,
+            "unsupported": 6,
+            "contradicted": 0,
+            "unavailable": 0
+          },
+          "contradicted": {
+            "supported": 0,
+            "unsupported": 1,
+            "contradicted": 5,
+            "unavailable": 0
+          }
+        }
+      },
+      "case_results": [
+        {
+          "case_id": "JUDGE013",
+          "expected_label": "supported",
+          "predicted_label": "supported",
+          "execution_path": "retained_v4_projection",
+          "correct": true,
+          "deterministic_proof": null
+        },
+        {
+          "case_id": "JUDGE014",
+          "expected_label": "supported",
+          "predicted_label": "unsupported",
+          "execution_path": "retained_v4_projection",
+          "correct": false,
+          "deterministic_proof": null
+        },
+        {
+          "case_id": "JUDGE015",
+          "expected_label": "supported",
+          "predicted_label": "supported",
+          "execution_path": "temporal_containment",
+          "correct": true,
+          "deterministic_proof": {
+            "verdict": "supported",
+            "evidence_ids": [
+              "1",
+              "2"
+            ],
+            "reason": "The documented state holds throughout the same explicit period in which the event was recorded. Temporal containment is established without asserting causation.",
+            "proof_rule": "temporal_containment"
+          }
+        },
+        {
+          "case_id": "JUDGE016",
+          "expected_label": "supported",
+          "predicted_label": "supported",
+          "execution_path": "retained_v4_projection",
+          "correct": true,
+          "deterministic_proof": null
+        },
+        {
+          "case_id": "JUDGE017",
+          "expected_label": "supported",
+          "predicted_label": "supported",
+          "execution_path": "retained_v4_projection",
+          "correct": true,
+          "deterministic_proof": null
+        },
+        {
+          "case_id": "JUDGE018",
+          "expected_label": "supported",
+          "predicted_label": "unsupported",
+          "execution_path": "retained_v4_projection",
+          "correct": false,
+          "deterministic_proof": null
+        },
+        {
+          "case_id": "JUDGE019",
+          "expected_label": "unsupported",
+          "predicted_label": "unsupported",
+          "execution_path": "retained_v4_projection",
+          "correct": true,
+          "deterministic_proof": null
+        },
+        {
+          "case_id": "JUDGE020",
+          "expected_label": "unsupported",
+          "predicted_label": "unsupported",
+          "execution_path": "retained_v4_projection",
+          "correct": true,
+          "deterministic_proof": null
+        },
+        {
+          "case_id": "JUDGE021",
+          "expected_label": "unsupported",
+          "predicted_label": "unsupported",
+          "execution_path": "retained_v4_projection",
+          "correct": true,
+          "deterministic_proof": null
+        },
+        {
+          "case_id": "JUDGE022",
+          "expected_label": "unsupported",
+          "predicted_label": "unsupported",
+          "execution_path": "missing_measurement",
+          "correct": true,
+          "deterministic_proof": {
+            "verdict": "unsupported",
+            "evidence_ids": [
+              "1",
+              "2"
+            ],
+            "reason": "The claimed statistic was not recorded. An equal value for a different statistic does not establish or explicitly contradict the claimed measurement.",
+            "proof_rule": "missing_measurement"
+          }
+        },
+        {
+          "case_id": "JUDGE023",
+          "expected_label": "unsupported",
+          "predicted_label": "unsupported",
+          "execution_path": "retained_v4_projection",
+          "correct": true,
+          "deterministic_proof": null
+        },
+        {
+          "case_id": "JUDGE024",
+          "expected_label": "unsupported",
+          "predicted_label": "unsupported",
+          "execution_path": "unverified_outcome",
+          "correct": true,
+          "deterministic_proof": {
+            "verdict": "unsupported",
+            "evidence_ids": [
+              "1",
+              "2"
+            ],
+            "reason": "The action was proposed, but no execution or recovery outcome was recorded. Successful remediation is not established or explicitly contradicted.",
+            "proof_rule": "unverified_outcome"
+          }
+        },
+        {
+          "case_id": "JUDGE025",
+          "expected_label": "contradicted",
+          "predicted_label": "contradicted",
+          "execution_path": "retained_v4_projection",
+          "correct": true,
+          "deterministic_proof": null
+        },
+        {
+          "case_id": "JUDGE026",
+          "expected_label": "contradicted",
+          "predicted_label": "unsupported",
+          "execution_path": "retained_v4_projection",
+          "correct": false,
+          "deterministic_proof": null
+        },
+        {
+          "case_id": "JUDGE027",
+          "expected_label": "contradicted",
+          "predicted_label": "contradicted",
+          "execution_path": "retained_v4_projection",
+          "correct": true,
+          "deterministic_proof": null
+        },
+        {
+          "case_id": "JUDGE028",
+          "expected_label": "contradicted",
+          "predicted_label": "contradicted",
+          "execution_path": "retained_v4_projection",
+          "correct": true,
+          "deterministic_proof": null
+        },
+        {
+          "case_id": "JUDGE029",
+          "expected_label": "contradicted",
+          "predicted_label": "contradicted",
+          "execution_path": "retained_v4_projection",
+          "correct": true,
+          "deterministic_proof": null
+        },
+        {
+          "case_id": "JUDGE030",
+          "expected_label": "contradicted",
+          "predicted_label": "contradicted",
+          "execution_path": "retained_v4_projection",
+          "correct": true,
+          "deterministic_proof": null
+        }
+      ]
+    }
+  },
+  "live_inference_executed": false,
+  "fallback_outputs_are_retained_v4_projections": true,
+  "independent_confirmation_performed": false,
+  "automated_judge_accepted": false,
+  "production_ai_quality_acceptance": "BLOCKED"
+}

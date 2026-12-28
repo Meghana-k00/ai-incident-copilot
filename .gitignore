@@ -17,3 +17,16 @@ data/
 # Virtual environments and Python caches
 .venv/
 __pycache__/
+
+# Generated evaluation reports
+evaluation/reports/
+
+# Environment configuration and secret protection
+.env
+.env.*
+!.env.example
+secrets/
+*.pem
+*.key
+*.p12
+*.pfx

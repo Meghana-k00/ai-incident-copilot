@@ -1,0 +1,4406 @@
+{
+  "evaluation": "rag_answerability_candidate_isolated_live",
+  "embedding_model": "nomic-embed-text",
+  "embedding_model_digest": "0a109f422b47e3a30ba2b10eca18548e944e8a23073ee3f3e947efcf3c45e59f",
+  "artifact_fingerprints": {
+    "evaluation/advanced_rag_answerability_candidate_v2.py": "86bb2b31a3fe702f8427c67232c75161e9f6220b9aeca388b299c04c50a7133b",
+    "tests/test_advanced_rag_answerability_candidate_v2.py": "37a29e2d65a104f8ac6514458a09d9152abb3b5ef95f648d4dadc6a4fdac499c",
+    "evaluation/results/rag_answerability_candidate_v2_offline.json": "ed7de093200c22b8335f98684c1d89544215ebcbf40ed2f822627a133e29369a",
+    "evaluation/datasets/retrieval_holdout.json": "0dfc6025a5d5fddb91dc09a4751c249aae060fe768ad265a3c4d521ce12e8946",
+    "evaluation/datasets/retrieval_confirmation_cases.json": "6d733747a74a8fc710afd0775b4b72ddf02b179bb2a05f10a50b340be8f5c03c",
+    "evaluation/results/advanced_retrieval_integrated_validation.json": "a7c7c7abd7d193a3fb1546344a6c67cd9352e77a90c058b72f44409e906e31ef",
+    "src/advanced_retrieval.py": "2f52dbbb1f0938a9f3b9cf38b13c96486766564d7fc5612eba9e92cd01028681"
+  },
+  "knowledge_source_fingerprints": {
+    "docs/application_incidents.md": "59c644e8123017ee6cfa6f16cd812bed98a4e40346d39e937db0d2624e7e2e22",
+    "docs/authentication_incidents.md": "f7c74d183feb28ff147fb3a5b16ec0ef4905a5b9ef41a8827be37d604a0d0571",
+    "docs/database_incidents.md": "b1ca83175aff0ee2afed7458a6fdf09799576f9a1954390d5009df20752a99f2",
+    "docs/network_incidents.md": "6b2346fbca86a88473d10c0a9a440cd0eb104bff6ea4da02181252538da60b0d",
+    "docs/resource_incidents.md": "ffbb2fee51743dac0dfaecf4105f5fcdc37405c97338c8662acd3750a8610c1b",
+    "docs/security_incidents.md": "3331d814d3bb39e778aa1df0015741b6de82affcc2cd1f605888cbf7b6ab96b7"
+  },
+  "source_to_temporary_index_equivalence": true,
+  "historical_index_equivalence_established": false,
+  "indexed_documents": 6,
+  "configuration_results": {
+    "existing_distance": {
+      "parameters": {
+        "top_k": 3,
+        "candidate_k": 6,
+        "max_distance": 0.43,
+        "min_score_ratio": 0.8
+      },
+      "raw_summary": {
+        "k": 3,
+        "query_count": 33,
+        "supported_query_count": 20,
+        "unsupported_query_count": 13,
+        "macro_precision_at_k": 0.4666666666666666,
+        "macro_recall_at_k": 1.0,
+        "macro_f1_at_k": 0.62,
+        "mrr_at_k": 0.975,
+        "hit_rate_at_k": 1,
+        "mean_ndcg_at_k": 0.9815464876785729,
+        "micro_precision": 0.717948717948718,
+        "micro_recall": 1.0,
+        "micro_f1": 0.835820895522388,
+        "matched_documents": 28,
+        "expected_documents": 28,
+        "retrieved_documents": 39,
+        "unsupported_rejection_rate": 0.6923076923076923,
+        "latency_sample_count": 0,
+        "average_latency_ms": null,
+        "p95_latency_ms": null,
+        "duplicate_documents": 0
+      },
+      "filtered_summary": {
+        "k": 3,
+        "query_count": 33,
+        "supported_query_count": 20,
+        "unsupported_query_count": 13,
+        "macro_precision_at_k": 0.4666666666666666,
+        "macro_recall_at_k": 1.0,
+        "macro_f1_at_k": 0.62,
+        "mrr_at_k": 0.975,
+        "hit_rate_at_k": 1,
+        "mean_ndcg_at_k": 0.9815464876785729,
+        "micro_precision": 0.8,
+        "micro_recall": 1.0,
+        "micro_f1": 0.888888888888889,
+        "matched_documents": 28,
+        "expected_documents": 28,
+        "retrieved_documents": 35,
+        "unsupported_rejection_rate": 1,
+        "latency_sample_count": 0,
+        "average_latency_ms": null,
+        "p95_latency_ms": null,
+        "duplicate_documents": 0
+      },
+      "unsupported_failures": [],
+      "missing_relevant_documents": [],
+      "filter_relevant_document_losses": [],
+      "checks": {
+        "all_cases_completed": true,
+        "recall_target_met": true,
+        "unsupported_rejection_target_met": true,
+        "no_relevant_document_losses": true
+      },
+      "passed": true,
+      "results": [
+        {
+          "case_id": "RET-001",
+          "expected_document_ids": [
+            "database_incidents.md"
+          ],
+          "raw_document_ids": [
+            "database_incidents.md"
+          ],
+          "filtered_document_ids": [
+            "database_incidents.md"
+          ],
+          "before_metrics": {
+            "k": 3,
+            "supported": true,
+            "expected_document_ids": [
+              "database_incidents.md"
+            ],
+            "retrieved_document_ids": [
+              "database_incidents.md"
+            ],
+            "matched_document_ids": [
+              "database_incidents.md"
+            ],
+            "missing_document_ids": [],
+            "irrelevant_document_ids": [],
+            "expected_count": 1,
+            "retrieved_count": 1,
+            "matched_count": 1,
+            "raw_retrieved_count": 1,
+            "duplicate_count": 0,
+            "precision_at_k": 0.3333333333333333,
+            "recall_at_k": 1.0,
+            "f1_at_k": 0.5,
+            "reciprocal_rank_at_k": 1.0,
+            "hit_at_k": 1,
+            "ndcg_at_k": 1.0,
+            "unsupported_rejected": null
+          },
+          "after_metrics": {
+            "k": 3,
+            "supported": true,
+            "expected_document_ids": [
+              "database_incidents.md"
+            ],
+            "retrieved_document_ids": [
+              "database_incidents.md"
+            ],
+            "matched_document_ids": [
+              "database_incidents.md"
+            ],
+            "missing_document_ids": [],
+            "irrelevant_document_ids": [],
+            "expected_count": 1,
+            "retrieved_count": 1,
+            "matched_count": 1,
+            "raw_retrieved_count": 1,
+            "duplicate_count": 0,
+            "precision_at_k": 0.3333333333333333,
+            "recall_at_k": 1.0,
+            "f1_at_k": 0.5,
+            "reciprocal_rank_at_k": 1.0,
+            "hit_at_k": 1,
+            "ndcg_at_k": 1.0,
+            "unsupported_rejected": null
+          },
+          "latency_ms": 23.603416999776528
+        },
+        {
+          "case_id": "RET-002",
+          "expected_document_ids": [
+            "application_incidents.md"
+          ],
+          "raw_document_ids": [
+            "resource_incidents.md",
+            "application_incidents.md",
+            "database_incidents.md"
+          ],
+          "filtered_document_ids": [
+            "resource_incidents.md",
+            "application_incidents.md",
+            "database_incidents.md"
+          ],
+          "before_metrics": {
+            "k": 3,
+            "supported": true,
+            "expected_document_ids": [
+              "application_incidents.md"
+            ],
+            "retrieved_document_ids": [
+              "resource_incidents.md",
+              "application_incidents.md",
+              "database_incidents.md"
+            ],
+            "matched_document_ids": [
+              "application_incidents.md"
+            ],
+            "missing_document_ids": [],
+            "irrelevant_document_ids": [
+              "resource_incidents.md",
+              "database_incidents.md"
+            ],
+            "expected_count": 1,
+            "retrieved_count": 3,
+            "matched_count": 1,
+            "raw_retrieved_count": 3,
+            "duplicate_count": 0,
+            "precision_at_k": 0.3333333333333333,
+            "recall_at_k": 1.0,
+            "f1_at_k": 0.5,
+            "reciprocal_rank_at_k": 0.5,
+            "hit_at_k": 1,
+            "ndcg_at_k": 0.6309297535714575,
+            "unsupported_rejected": null
+          },
+          "after_metrics": {
+            "k": 3,
+            "supported": true,
+            "expected_document_ids": [
+              "application_incidents.md"
+            ],
+            "retrieved_document_ids": [
+              "resource_incidents.md",
+              "application_incidents.md",
+              "database_incidents.md"
+            ],
+            "matched_document_ids": [
+              "application_incidents.md"
+            ],
+            "missing_document_ids": [],
+            "irrelevant_document_ids": [
+              "resource_incidents.md",
+              "database_incidents.md"
+            ],
+            "expected_count": 1,
+            "retrieved_count": 3,
+            "matched_count": 1,
+            "raw_retrieved_count": 3,
+            "duplicate_count": 0,
+            "precision_at_k": 0.3333333333333333,
+            "recall_at_k": 1.0,
+            "f1_at_k": 0.5,
+            "reciprocal_rank_at_k": 0.5,
+            "hit_at_k": 1,
+            "ndcg_at_k": 0.6309297535714575,
+            "unsupported_rejected": null
+          },
+          "latency_ms": 23.923291999835783
+        },
+        {
+          "case_id": "RET-003",
+          "expected_document_ids": [
+            "network_incidents.md"
+          ],
+          "raw_document_ids": [
+            "network_incidents.md",
+            "database_incidents.md"
+          ],
+          "filtered_document_ids": [
+            "network_incidents.md",
+            "database_incidents.md"
+          ],
+          "before_metrics": {
+            "k": 3,
+            "supported": true,
+            "expected_document_ids": [
+              "network_incidents.md"
+            ],
+            "retrieved_document_ids": [
+              "network_incidents.md",
+              "database_incidents.md"
+            ],
+            "matched_document_ids": [
+              "network_incidents.md"
+            ],
+            "missing_document_ids": [],
+            "irrelevant_document_ids": [
+              "database_incidents.md"
+            ],
+            "expected_count": 1,
+            "retrieved_count": 2,
+            "matched_count": 1,
+            "raw_retrieved_count": 2,
+            "duplicate_count": 0,
+            "precision_at_k": 0.3333333333333333,
+            "recall_at_k": 1.0,
+            "f1_at_k": 0.5,
+            "reciprocal_rank_at_k": 1.0,
+            "hit_at_k": 1,
+            "ndcg_at_k": 1.0,
+            "unsupported_rejected": null
+          },
+          "after_metrics": {
+            "k": 3,
+            "supported": true,
+            "expected_document_ids": [
+              "network_incidents.md"
+            ],
+            "retrieved_document_ids": [
+              "network_incidents.md",
+              "database_incidents.md"
+            ],
+            "matched_document_ids": [
+              "network_incidents.md"
+            ],
+            "missing_document_ids": [],
+            "irrelevant_document_ids": [
+              "database_incidents.md"
+            ],
+            "expected_count": 1,
+            "retrieved_count": 2,
+            "matched_count": 1,
+            "raw_retrieved_count": 2,
+            "duplicate_count": 0,
+            "precision_at_k": 0.3333333333333333,
+            "recall_at_k": 1.0,
+            "f1_at_k": 0.5,
+            "reciprocal_rank_at_k": 1.0,
+            "hit_at_k": 1,
+            "ndcg_at_k": 1.0,
+            "unsupported_rejected": null
+          },
+          "latency_ms": 21.737375000157044
+        },
+        {
+          "case_id": "RET-004",
+          "expected_document_ids": [
+            "authentication_incidents.md"
+          ],
+          "raw_document_ids": [
+            "authentication_incidents.md"
+          ],
+          "filtered_document_ids": [
+            "authentication_incidents.md"
+          ],
+          "before_metrics": {
+            "k": 3,
+            "supported": true,
+            "expected_document_ids": [
+              "authentication_incidents.md"
+            ],
+            "retrieved_document_ids": [
+              "authentication_incidents.md"
+            ],
+            "matched_document_ids": [
+              "authentication_incidents.md"
+            ],
+            "missing_document_ids": [],
+            "irrelevant_document_ids": [],
+            "expected_count": 1,
+            "retrieved_count": 1,
+            "matched_count": 1,
+            "raw_retrieved_count": 1,
+            "duplicate_count": 0,
+            "precision_at_k": 0.3333333333333333,
+            "recall_at_k": 1.0,
+            "f1_at_k": 0.5,
+            "reciprocal_rank_at_k": 1.0,
+            "hit_at_k": 1,
+            "ndcg_at_k": 1.0,
+            "unsupported_rejected": null
+          },
+          "after_metrics": {
+            "k": 3,
+            "supported": true,
+            "expected_document_ids": [
+              "authentication_incidents.md"
+            ],
+            "retrieved_document_ids": [
+              "authentication_incidents.md"
+            ],
+            "matched_document_ids": [
+              "authentication_incidents.md"
+            ],
+            "missing_document_ids": [],
+            "irrelevant_document_ids": [],
+            "expected_count": 1,
+            "retrieved_count": 1,
+            "matched_count": 1,
+            "raw_retrieved_count": 1,
+            "duplicate_count": 0,
+            "precision_at_k": 0.3333333333333333,
+            "recall_at_k": 1.0,
+            "f1_at_k": 0.5,
+            "reciprocal_rank_at_k": 1.0,
+            "hit_at_k": 1,
+            "ndcg_at_k": 1.0,
+            "unsupported_rejected": null
+          },
+          "latency_ms": 22.68412499961414
+        },
+        {
+          "case_id": "RET-005",
+          "expected_document_ids": [
+            "resource_incidents.md"
+          ],
+          "raw_document_ids": [
+            "resource_incidents.md"
+          ],
+          "filtered_document_ids": [
+            "resource_incidents.md"
+          ],
+          "before_metrics": {
+            "k": 3,
+            "supported": true,
+            "expected_document_ids": [
+              "resource_incidents.md"
+            ],
+            "retrieved_document_ids": [
+              "resource_incidents.md"
+            ],
+            "matched_document_ids": [
+              "resource_incidents.md"
+            ],
+            "missing_document_ids": [],
+            "irrelevant_document_ids": [],
+            "expected_count": 1,
+            "retrieved_count": 1,
+            "matched_count": 1,
+            "raw_retrieved_count": 1,
+            "duplicate_count": 0,
+            "precision_at_k": 0.3333333333333333,
+            "recall_at_k": 1.0,
+            "f1_at_k": 0.5,
+            "reciprocal_rank_at_k": 1.0,
+            "hit_at_k": 1,
+            "ndcg_at_k": 1.0,
+            "unsupported_rejected": null
+          },
+          "after_metrics": {
+            "k": 3,
+            "supported": true,
+            "expected_document_ids": [
+              "resource_incidents.md"
+            ],
+            "retrieved_document_ids": [
+              "resource_incidents.md"
+            ],
+            "matched_document_ids": [
+              "resource_incidents.md"
+            ],
+            "missing_document_ids": [],
+            "irrelevant_document_ids": [],
+            "expected_count": 1,
+            "retrieved_count": 1,
+            "matched_count": 1,
+            "raw_retrieved_count": 1,
+            "duplicate_count": 0,
+            "precision_at_k": 0.3333333333333333,
+            "recall_at_k": 1.0,
+            "f1_at_k": 0.5,
+            "reciprocal_rank_at_k": 1.0,
+            "hit_at_k": 1,
+            "ndcg_at_k": 1.0,
+            "unsupported_rejected": null
+          },
+          "latency_ms": 23.325916999965557
+        },
+        {
+          "case_id": "RET-006",
+          "expected_document_ids": [
+            "security_incidents.md"
+          ],
+          "raw_document_ids": [
+            "security_incidents.md"
+          ],
+          "filtered_document_ids": [
+            "security_incidents.md"
+          ],
+          "before_metrics": {
+            "k": 3,
+            "supported": true,
+            "expected_document_ids": [
+              "security_incidents.md"
+            ],
+            "retrieved_document_ids": [
+              "security_incidents.md"
+            ],
+            "matched_document_ids": [
+              "security_incidents.md"
+            ],
+            "missing_document_ids": [],
+            "irrelevant_document_ids": [],
+            "expected_count": 1,
+            "retrieved_count": 1,
+            "matched_count": 1,
+            "raw_retrieved_count": 1,
+            "duplicate_count": 0,
+            "precision_at_k": 0.3333333333333333,
+            "recall_at_k": 1.0,
+            "f1_at_k": 0.5,
+            "reciprocal_rank_at_k": 1.0,
+            "hit_at_k": 1,
+            "ndcg_at_k": 1.0,
+            "unsupported_rejected": null
+          },
+          "after_metrics": {
+            "k": 3,
+            "supported": true,
+            "expected_document_ids": [
+              "security_incidents.md"
+            ],
+            "retrieved_document_ids": [
+              "security_incidents.md"
+            ],
+            "matched_document_ids": [
+              "security_incidents.md"
+            ],
+            "missing_document_ids": [],
+            "irrelevant_document_ids": [],
+            "expected_count": 1,
+            "retrieved_count": 1,
+            "matched_count": 1,
+            "raw_retrieved_count": 1,
+            "duplicate_count": 0,
+            "precision_at_k": 0.3333333333333333,
+            "recall_at_k": 1.0,
+            "f1_at_k": 0.5,
+            "reciprocal_rank_at_k": 1.0,
+            "hit_at_k": 1,
+            "ndcg_at_k": 1.0,
+            "unsupported_rejected": null
+          },
+          "latency_ms": 23.916457999803242
+        },
+        {
+          "case_id": "RET-007",
+          "expected_document_ids": [
+            "database_incidents.md",
+            "network_incidents.md"
+          ],
+          "raw_document_ids": [
+            "database_incidents.md",
+            "network_incidents.md"
+          ],
+          "filtered_document_ids": [
+            "database_incidents.md",
+            "network_incidents.md"
+          ],
+          "before_metrics": {
+            "k": 3,
+            "supported": true,
+            "expected_document_ids": [
+              "database_incidents.md",
+              "network_incidents.md"
+            ],
+            "retrieved_document_ids": [
+              "database_incidents.md",
+              "network_incidents.md"
+            ],
+            "matched_document_ids": [
+              "database_incidents.md",
+              "network_incidents.md"
+            ],
+            "missing_document_ids": [],
+            "irrelevant_document_ids": [],
+            "expected_count": 2,
+            "retrieved_count": 2,
+            "matched_count": 2,
+            "raw_retrieved_count": 2,
+            "duplicate_count": 0,
+            "precision_at_k": 0.6666666666666666,
+            "recall_at_k": 1.0,
+            "f1_at_k": 0.8,
+            "reciprocal_rank_at_k": 1.0,
+            "hit_at_k": 1,
+            "ndcg_at_k": 1.0,
+            "unsupported_rejected": null
+          },
+          "after_metrics": {
+            "k": 3,
+            "supported": true,
+            "expected_document_ids": [
+              "database_incidents.md",
+              "network_incidents.md"
+            ],
+            "retrieved_document_ids": [
+              "database_incidents.md",
+              "network_incidents.md"
+            ],
+            "matched_document_ids": [
+              "database_incidents.md",
+              "network_incidents.md"
+            ],
+            "missing_document_ids": [],
+            "irrelevant_document_ids": [],
+            "expected_count": 2,
+            "retrieved_count": 2,
+            "matched_count": 2,
+            "raw_retrieved_count": 2,
+            "duplicate_count": 0,
+            "precision_at_k": 0.6666666666666666,
+            "recall_at_k": 1.0,
+            "f1_at_k": 0.8,
+            "reciprocal_rank_at_k": 1.0,
+            "hit_at_k": 1,
+            "ndcg_at_k": 1.0,
+            "unsupported_rejected": null
+          },
+          "latency_ms": 25.540625000303407
+        },
+        {
+          "case_id": "RET-008",
+          "expected_document_ids": [
+            "application_incidents.md",
+            "resource_incidents.md"
+          ],
+          "raw_document_ids": [
+            "application_incidents.md",
+            "resource_incidents.md"
+          ],
+          "filtered_document_ids": [
+            "application_incidents.md",
+            "resource_incidents.md"
+          ],
+          "before_metrics": {
+            "k": 3,
+            "supported": true,
+            "expected_document_ids": [
+              "application_incidents.md",
+              "resource_incidents.md"
+            ],
+            "retrieved_document_ids": [
+              "application_incidents.md",
+              "resource_incidents.md"
+            ],
+            "matched_document_ids": [
+              "application_incidents.md",
+              "resource_incidents.md"
+            ],
+            "missing_document_ids": [],
+            "irrelevant_document_ids": [],
+            "expected_count": 2,
+            "retrieved_count": 2,
+            "matched_count": 2,
+            "raw_retrieved_count": 2,
+            "duplicate_count": 0,
+            "precision_at_k": 0.6666666666666666,
+            "recall_at_k": 1.0,
+            "f1_at_k": 0.8,
+            "reciprocal_rank_at_k": 1.0,
+            "hit_at_k": 1,
+            "ndcg_at_k": 1.0,
+            "unsupported_rejected": null
+          },
+          "after_metrics": {
+            "k": 3,
+            "supported": true,
+            "expected_document_ids": [
+              "application_incidents.md",
+              "resource_incidents.md"
+            ],
+            "retrieved_document_ids": [
+              "application_incidents.md",
+              "resource_incidents.md"
+            ],
+            "matched_document_ids": [
+              "application_incidents.md",
+              "resource_incidents.md"
+            ],
+            "missing_document_ids": [],
+            "irrelevant_document_ids": [],
+            "expected_count": 2,
+            "retrieved_count": 2,
+            "matched_count": 2,
+            "raw_retrieved_count": 2,
+            "duplicate_count": 0,
+            "precision_at_k": 0.6666666666666666,
+            "recall_at_k": 1.0,
+            "f1_at_k": 0.8,
+            "reciprocal_rank_at_k": 1.0,
+            "hit_at_k": 1,
+            "ndcg_at_k": 1.0,
+            "unsupported_rejected": null
+          },
+          "latency_ms": 27.35979099998076
+        },
+        {
+          "case_id": "RET-009",
+          "expected_document_ids": [
+            "authentication_incidents.md",
+            "security_incidents.md"
+          ],
+          "raw_document_ids": [
+            "authentication_incidents.md",
+            "security_incidents.md"
+          ],
+          "filtered_document_ids": [
+            "authentication_incidents.md",
+            "security_incidents.md"
+          ],
+          "before_metrics": {
+            "k": 3,
+            "supported": true,
+            "expected_document_ids": [
+              "authentication_incidents.md",
+              "security_incidents.md"
+            ],
+            "retrieved_document_ids": [
+              "authentication_incidents.md",
+              "security_incidents.md"
+            ],
+            "matched_document_ids": [
+              "authentication_incidents.md",
+              "security_incidents.md"
+            ],
+            "missing_document_ids": [],
+            "irrelevant_document_ids": [],
+            "expected_count": 2,
+            "retrieved_count": 2,
+            "matched_count": 2,
+            "raw_retrieved_count": 2,
+            "duplicate_count": 0,
+            "precision_at_k": 0.6666666666666666,
+            "recall_at_k": 1.0,
+            "f1_at_k": 0.8,
+            "reciprocal_rank_at_k": 1.0,
+            "hit_at_k": 1,
+            "ndcg_at_k": 1.0,
+            "unsupported_rejected": null
+          },
+          "after_metrics": {
+            "k": 3,
+            "supported": true,
+            "expected_document_ids": [
+              "authentication_incidents.md",
+              "security_incidents.md"
+            ],
+            "retrieved_document_ids": [
+              "authentication_incidents.md",
+              "security_incidents.md"
+            ],
+            "matched_document_ids": [
+              "authentication_incidents.md",
+              "security_incidents.md"
+            ],
+            "missing_document_ids": [],
+            "irrelevant_document_ids": [],
+            "expected_count": 2,
+            "retrieved_count": 2,
+            "matched_count": 2,
+            "raw_retrieved_count": 2,
+            "duplicate_count": 0,
+            "precision_at_k": 0.6666666666666666,
+            "recall_at_k": 1.0,
+            "f1_at_k": 0.8,
+            "reciprocal_rank_at_k": 1.0,
+            "hit_at_k": 1,
+            "ndcg_at_k": 1.0,
+            "unsupported_rejected": null
+          },
+          "latency_ms": 25.248333000035927
+        },
+        {
+          "case_id": "RET-010",
+          "expected_document_ids": [
+            "database_incidents.md",
+            "resource_incidents.md"
+          ],
+          "raw_document_ids": [
+            "database_incidents.md",
+            "resource_incidents.md",
+            "application_incidents.md"
+          ],
+          "filtered_document_ids": [
+            "database_incidents.md",
+            "resource_incidents.md",
+            "application_incidents.md"
+          ],
+          "before_metrics": {
+            "k": 3,
+            "supported": true,
+            "expected_document_ids": [
+              "database_incidents.md",
+              "resource_incidents.md"
+            ],
+            "retrieved_document_ids": [
+              "database_incidents.md",
+              "resource_incidents.md",
+              "application_incidents.md"
+            ],
+            "matched_document_ids": [
+              "database_incidents.md",
+              "resource_incidents.md"
+            ],
+            "missing_document_ids": [],
+            "irrelevant_document_ids": [
+              "application_incidents.md"
+            ],
+            "expected_count": 2,
+            "retrieved_count": 3,
+            "matched_count": 2,
+            "raw_retrieved_count": 3,
+            "duplicate_count": 0,
+            "precision_at_k": 0.6666666666666666,
+            "recall_at_k": 1.0,
+            "f1_at_k": 0.8,
+            "reciprocal_rank_at_k": 1.0,
+            "hit_at_k": 1,
+            "ndcg_at_k": 1.0,
+            "unsupported_rejected": null
+          },
+          "after_metrics": {
+            "k": 3,
+            "supported": true,
+            "expected_document_ids": [
+              "database_incidents.md",
+              "resource_incidents.md"
+            ],
+            "retrieved_document_ids": [
+              "database_incidents.md",
+              "resource_incidents.md",
+              "application_incidents.md"
+            ],
+            "matched_document_ids": [
+              "database_incidents.md",
+              "resource_incidents.md"
+            ],
+            "missing_document_ids": [],
+            "irrelevant_document_ids": [
+              "application_incidents.md"
+            ],
+            "expected_count": 2,
+            "retrieved_count": 3,
+            "matched_count": 2,
+            "raw_retrieved_count": 3,
+            "duplicate_count": 0,
+            "precision_at_k": 0.6666666666666666,
+            "recall_at_k": 1.0,
+            "f1_at_k": 0.8,
+            "reciprocal_rank_at_k": 1.0,
+            "hit_at_k": 1,
+            "ndcg_at_k": 1.0,
+            "unsupported_rejected": null
+          },
+          "latency_ms": 24.531666999791923
+        },
+        {
+          "case_id": "RET-011",
+          "expected_document_ids": [],
+          "raw_document_ids": [],
+          "filtered_document_ids": [],
+          "before_metrics": {
+            "k": 3,
+            "supported": false,
+            "expected_document_ids": [],
+            "retrieved_document_ids": [],
+            "matched_document_ids": [],
+            "missing_document_ids": [],
+            "irrelevant_document_ids": [],
+            "expected_count": 0,
+            "retrieved_count": 0,
+            "matched_count": 0,
+            "raw_retrieved_count": 0,
+            "duplicate_count": 0,
+            "precision_at_k": null,
+            "recall_at_k": null,
+            "f1_at_k": null,
+            "reciprocal_rank_at_k": null,
+            "hit_at_k": null,
+            "ndcg_at_k": null,
+            "unsupported_rejected": true
+          },
+          "after_metrics": {
+            "k": 3,
+            "supported": false,
+            "expected_document_ids": [],
+            "retrieved_document_ids": [],
+            "matched_document_ids": [],
+            "missing_document_ids": [],
+            "irrelevant_document_ids": [],
+            "expected_count": 0,
+            "retrieved_count": 0,
+            "matched_count": 0,
+            "raw_retrieved_count": 0,
+            "duplicate_count": 0,
+            "precision_at_k": null,
+            "recall_at_k": null,
+            "f1_at_k": null,
+            "reciprocal_rank_at_k": null,
+            "hit_at_k": null,
+            "ndcg_at_k": null,
+            "unsupported_rejected": true
+          },
+          "latency_ms": 26.150790999963647
+        },
+        {
+          "case_id": "RET-012",
+          "expected_document_ids": [],
+          "raw_document_ids": [],
+          "filtered_document_ids": [],
+          "before_metrics": {
+            "k": 3,
+            "supported": false,
+            "expected_document_ids": [],
+            "retrieved_document_ids": [],
+            "matched_document_ids": [],
+            "missing_document_ids": [],
+            "irrelevant_document_ids": [],
+            "expected_count": 0,
+            "retrieved_count": 0,
+            "matched_count": 0,
+            "raw_retrieved_count": 0,
+            "duplicate_count": 0,
+            "precision_at_k": null,
+            "recall_at_k": null,
+            "f1_at_k": null,
+            "reciprocal_rank_at_k": null,
+            "hit_at_k": null,
+            "ndcg_at_k": null,
+            "unsupported_rejected": true
+          },
+          "after_metrics": {
+            "k": 3,
+            "supported": false,
+            "expected_document_ids": [],
+            "retrieved_document_ids": [],
+            "matched_document_ids": [],
+            "missing_document_ids": [],
+            "irrelevant_document_ids": [],
+            "expected_count": 0,
+            "retrieved_count": 0,
+            "matched_count": 0,
+            "raw_retrieved_count": 0,
+            "duplicate_count": 0,
+            "precision_at_k": null,
+            "recall_at_k": null,
+            "f1_at_k": null,
+            "reciprocal_rank_at_k": null,
+            "hit_at_k": null,
+            "ndcg_at_k": null,
+            "unsupported_rejected": true
+          },
+          "latency_ms": 24.076374999822292
+        },
+        {
+          "case_id": "RET-013",
+          "expected_document_ids": [],
+          "raw_document_ids": [],
+          "filtered_document_ids": [],
+          "before_metrics": {
+            "k": 3,
+            "supported": false,
+            "expected_document_ids": [],
+            "retrieved_document_ids": [],
+            "matched_document_ids": [],
+            "missing_document_ids": [],
+            "irrelevant_document_ids": [],
+            "expected_count": 0,
+            "retrieved_count": 0,
+            "matched_count": 0,
+            "raw_retrieved_count": 0,
+            "duplicate_count": 0,
+            "precision_at_k": null,
+            "recall_at_k": null,
+            "f1_at_k": null,
+            "reciprocal_rank_at_k": null,
+            "hit_at_k": null,
+            "ndcg_at_k": null,
+            "unsupported_rejected": true
+          },
+          "after_metrics": {
+            "k": 3,
+            "supported": false,
+            "expected_document_ids": [],
+            "retrieved_document_ids": [],
+            "matched_document_ids": [],
+            "missing_document_ids": [],
+            "irrelevant_document_ids": [],
+            "expected_count": 0,
+            "retrieved_count": 0,
+            "matched_count": 0,
+            "raw_retrieved_count": 0,
+            "duplicate_count": 0,
+            "precision_at_k": null,
+            "recall_at_k": null,
+            "f1_at_k": null,
+            "reciprocal_rank_at_k": null,
+            "hit_at_k": null,
+            "ndcg_at_k": null,
+            "unsupported_rejected": true
+          },
+          "latency_ms": 27.903874999992695
+        },
+        {
+          "case_id": "RET-014",
+          "expected_document_ids": [],
+          "raw_document_ids": [],
+          "filtered_document_ids": [],
+          "before_metrics": {
+            "k": 3,
+            "supported": false,
+            "expected_document_ids": [],
+            "retrieved_document_ids": [],
+            "matched_document_ids": [],
+            "missing_document_ids": [],
+            "irrelevant_document_ids": [],
+            "expected_count": 0,
+            "retrieved_count": 0,
+            "matched_count": 0,
+            "raw_retrieved_count": 0,
+            "duplicate_count": 0,
+            "precision_at_k": null,
+            "recall_at_k": null,
+            "f1_at_k": null,
+            "reciprocal_rank_at_k": null,
+            "hit_at_k": null,
+            "ndcg_at_k": null,
+            "unsupported_rejected": true
+          },
+          "after_metrics": {
+            "k": 3,
+            "supported": false,
+            "expected_document_ids": [],
+            "retrieved_document_ids": [],
+            "matched_document_ids": [],
+            "missing_document_ids": [],
+            "irrelevant_document_ids": [],
+            "expected_count": 0,
+            "retrieved_count": 0,
+            "matched_count": 0,
+            "raw_retrieved_count": 0,
+            "duplicate_count": 0,
+            "precision_at_k": null,
+            "recall_at_k": null,
+            "f1_at_k": null,
+            "reciprocal_rank_at_k": null,
+            "hit_at_k": null,
+            "ndcg_at_k": null,
+            "unsupported_rejected": true
+          },
+          "latency_ms": 28.680000000349537
+        },
+        {
+          "case_id": "RET-015",
+          "expected_document_ids": [],
+          "raw_document_ids": [],
+          "filtered_document_ids": [],
+          "before_metrics": {
+            "k": 3,
+            "supported": false,
+            "expected_document_ids": [],
+            "retrieved_document_ids": [],
+            "matched_document_ids": [],
+            "missing_document_ids": [],
+            "irrelevant_document_ids": [],
+            "expected_count": 0,
+            "retrieved_count": 0,
+            "matched_count": 0,
+            "raw_retrieved_count": 0,
+            "duplicate_count": 0,
+            "precision_at_k": null,
+            "recall_at_k": null,
+            "f1_at_k": null,
+            "reciprocal_rank_at_k": null,
+            "hit_at_k": null,
+            "ndcg_at_k": null,
+            "unsupported_rejected": true
+          },
+          "after_metrics": {
+            "k": 3,
+            "supported": false,
+            "expected_document_ids": [],
+            "retrieved_document_ids": [],
+            "matched_document_ids": [],
+            "missing_document_ids": [],
+            "irrelevant_document_ids": [],
+            "expected_count": 0,
+            "retrieved_count": 0,
+            "matched_count": 0,
+            "raw_retrieved_count": 0,
+            "duplicate_count": 0,
+            "precision_at_k": null,
+            "recall_at_k": null,
+            "f1_at_k": null,
+            "reciprocal_rank_at_k": null,
+            "hit_at_k": null,
+            "ndcg_at_k": null,
+            "unsupported_rejected": true
+          },
+          "latency_ms": 29.585750000023836
+        },
+        {
+          "case_id": "CONF-001",
+          "expected_document_ids": [
+            "application_incidents.md"
+          ],
+          "raw_document_ids": [
+            "application_incidents.md"
+          ],
+          "filtered_document_ids": [
+            "application_incidents.md"
+          ],
+          "before_metrics": {
+            "k": 3,
+            "supported": true,
+            "expected_document_ids": [
+              "application_incidents.md"
+            ],
+            "retrieved_document_ids": [
+              "application_incidents.md"
+            ],
+            "matched_document_ids": [
+              "application_incidents.md"
+            ],
+            "missing_document_ids": [],
+            "irrelevant_document_ids": [],
+            "expected_count": 1,
+            "retrieved_count": 1,
+            "matched_count": 1,
+            "raw_retrieved_count": 1,
+            "duplicate_count": 0,
+            "precision_at_k": 0.3333333333333333,
+            "recall_at_k": 1.0,
+            "f1_at_k": 0.5,
+            "reciprocal_rank_at_k": 1.0,
+            "hit_at_k": 1,
+            "ndcg_at_k": 1.0,
+            "unsupported_rejected": null
+          },
+          "after_metrics": {
+            "k": 3,
+            "supported": true,
+            "expected_document_ids": [
+              "application_incidents.md"
+            ],
+            "retrieved_document_ids": [
+              "application_incidents.md"
+            ],
+            "matched_document_ids": [
+              "application_incidents.md"
+            ],
+            "missing_document_ids": [],
+            "irrelevant_document_ids": [],
+            "expected_count": 1,
+            "retrieved_count": 1,
+            "matched_count": 1,
+            "raw_retrieved_count": 1,
+            "duplicate_count": 0,
+            "precision_at_k": 0.3333333333333333,
+            "recall_at_k": 1.0,
+            "f1_at_k": 0.5,
+            "reciprocal_rank_at_k": 1.0,
+            "hit_at_k": 1,
+            "ndcg_at_k": 1.0,
+            "unsupported_rejected": null
+          },
+          "latency_ms": 42.76833299991267
+        },
+        {
+          "case_id": "CONF-002",
+          "expected_document_ids": [
+            "authentication_incidents.md"
+          ],
+          "raw_document_ids": [
+            "authentication_incidents.md"
+          ],
+          "filtered_document_ids": [
+            "authentication_incidents.md"
+          ],
+          "before_metrics": {
+            "k": 3,
+            "supported": true,
+            "expected_document_ids": [
+              "authentication_incidents.md"
+            ],
+            "retrieved_document_ids": [
+              "authentication_incidents.md"
+            ],
+            "matched_document_ids": [
+              "authentication_incidents.md"
+            ],
+            "missing_document_ids": [],
+            "irrelevant_document_ids": [],
+            "expected_count": 1,
+            "retrieved_count": 1,
+            "matched_count": 1,
+            "raw_retrieved_count": 1,
+            "duplicate_count": 0,
+            "precision_at_k": 0.3333333333333333,
+            "recall_at_k": 1.0,
+            "f1_at_k": 0.5,
+            "reciprocal_rank_at_k": 1.0,
+            "hit_at_k": 1,
+            "ndcg_at_k": 1.0,
+            "unsupported_rejected": null
+          },
+          "after_metrics": {
+            "k": 3,
+            "supported": true,
+            "expected_document_ids": [
+              "authentication_incidents.md"
+            ],
+            "retrieved_document_ids": [
+              "authentication_incidents.md"
+            ],
+            "matched_document_ids": [
+              "authentication_incidents.md"
+            ],
+            "missing_document_ids": [],
+            "irrelevant_document_ids": [],
+            "expected_count": 1,
+            "retrieved_count": 1,
+            "matched_count": 1,
+            "raw_retrieved_count": 1,
+            "duplicate_count": 0,
+            "precision_at_k": 0.3333333333333333,
+            "recall_at_k": 1.0,
+            "f1_at_k": 0.5,
+            "reciprocal_rank_at_k": 1.0,
+            "hit_at_k": 1,
+            "ndcg_at_k": 1.0,
+            "unsupported_rejected": null
+          },
+          "latency_ms": 40.50599999982296
+        },
+        {
+          "case_id": "CONF-003",
+          "expected_document_ids": [
+            "database_incidents.md"
+          ],
+          "raw_document_ids": [
+            "database_incidents.md"
+          ],
+          "filtered_document_ids": [
+            "database_incidents.md"
+          ],
+          "before_metrics": {
+            "k": 3,
+            "supported": true,
+            "expected_document_ids": [
+              "database_incidents.md"
+            ],
+            "retrieved_document_ids": [
+              "database_incidents.md"
+            ],
+            "matched_document_ids": [
+              "database_incidents.md"
+            ],
+            "missing_document_ids": [],
+            "irrelevant_document_ids": [],
+            "expected_count": 1,
+            "retrieved_count": 1,
+            "matched_count": 1,
+            "raw_retrieved_count": 1,
+            "duplicate_count": 0,
+            "precision_at_k": 0.3333333333333333,
+            "recall_at_k": 1.0,
+            "f1_at_k": 0.5,
+            "reciprocal_rank_at_k": 1.0,
+            "hit_at_k": 1,
+            "ndcg_at_k": 1.0,
+            "unsupported_rejected": null
+          },
+          "after_metrics": {
+            "k": 3,
+            "supported": true,
+            "expected_document_ids": [
+              "database_incidents.md"
+            ],
+            "retrieved_document_ids": [
+              "database_incidents.md"
+            ],
+            "matched_document_ids": [
+              "database_incidents.md"
+            ],
+            "missing_document_ids": [],
+            "irrelevant_document_ids": [],
+            "expected_count": 1,
+            "retrieved_count": 1,
+            "matched_count": 1,
+            "raw_retrieved_count": 1,
+            "duplicate_count": 0,
+            "precision_at_k": 0.3333333333333333,
+            "recall_at_k": 1.0,
+            "f1_at_k": 0.5,
+            "reciprocal_rank_at_k": 1.0,
+            "hit_at_k": 1,
+            "ndcg_at_k": 1.0,
+            "unsupported_rejected": null
+          },
+          "latency_ms": 44.3903750001482
+        },
+        {
+          "case_id": "CONF-004",
+          "expected_document_ids": [
+            "network_incidents.md"
+          ],
+          "raw_document_ids": [
+            "network_incidents.md"
+          ],
+          "filtered_document_ids": [
+            "network_incidents.md"
+          ],
+          "before_metrics": {
+            "k": 3,
+            "supported": true,
+            "expected_document_ids": [
+              "network_incidents.md"
+            ],
+            "retrieved_document_ids": [
+              "network_incidents.md"
+            ],
+            "matched_document_ids": [
+              "network_incidents.md"
+            ],
+            "missing_document_ids": [],
+            "irrelevant_document_ids": [],
+            "expected_count": 1,
+            "retrieved_count": 1,
+            "matched_count": 1,
+            "raw_retrieved_count": 1,
+            "duplicate_count": 0,
+            "precision_at_k": 0.3333333333333333,
+            "recall_at_k": 1.0,
+            "f1_at_k": 0.5,
+            "reciprocal_rank_at_k": 1.0,
+            "hit_at_k": 1,
+            "ndcg_at_k": 1.0,
+            "unsupported_rejected": null
+          },
+          "after_metrics": {
+            "k": 3,
+            "supported": true,
+            "expected_document_ids": [
+              "network_incidents.md"
+            ],
+            "retrieved_document_ids": [
+              "network_incidents.md"
+            ],
+            "matched_document_ids": [
+              "network_incidents.md"
+            ],
+            "missing_document_ids": [],
+            "irrelevant_document_ids": [],
+            "expected_count": 1,
+            "retrieved_count": 1,
+            "matched_count": 1,
+            "raw_retrieved_count": 1,
+            "duplicate_count": 0,
+            "precision_at_k": 0.3333333333333333,
+            "recall_at_k": 1.0,
+            "f1_at_k": 0.5,
+            "reciprocal_rank_at_k": 1.0,
+            "hit_at_k": 1,
+            "ndcg_at_k": 1.0,
+            "unsupported_rejected": null
+          },
+          "latency_ms": 44.76437499988606
+        },
+        {
+          "case_id": "CONF-005",
+          "expected_document_ids": [
+            "resource_incidents.md"
+          ],
+          "raw_document_ids": [
+            "resource_incidents.md",
+            "application_incidents.md"
+          ],
+          "filtered_document_ids": [
+            "resource_incidents.md",
+            "application_incidents.md"
+          ],
+          "before_metrics": {
+            "k": 3,
+            "supported": true,
+            "expected_document_ids": [
+              "resource_incidents.md"
+            ],
+            "retrieved_document_ids": [
+              "resource_incidents.md",
+              "application_incidents.md"
+            ],
+            "matched_document_ids": [
+              "resource_incidents.md"
+            ],
+            "missing_document_ids": [],
+            "irrelevant_document_ids": [
+              "application_incidents.md"
+            ],
+            "expected_count": 1,
+            "retrieved_count": 2,
+            "matched_count": 1,
+            "raw_retrieved_count": 2,
+            "duplicate_count": 0,
+            "precision_at_k": 0.3333333333333333,
+            "recall_at_k": 1.0,
+            "f1_at_k": 0.5,
+            "reciprocal_rank_at_k": 1.0,
+            "hit_at_k": 1,
+            "ndcg_at_k": 1.0,
+            "unsupported_rejected": null
+          },
+          "after_metrics": {
+            "k": 3,
+            "supported": true,
+            "expected_document_ids": [
+              "resource_incidents.md"
+            ],
+            "retrieved_document_ids": [
+              "resource_incidents.md",
+              "application_incidents.md"
+            ],
+            "matched_document_ids": [
+              "resource_incidents.md"
+            ],
+            "missing_document_ids": [],
+            "irrelevant_document_ids": [
+              "application_incidents.md"
+            ],
+            "expected_count": 1,
+            "retrieved_count": 2,
+            "matched_count": 1,
+            "raw_retrieved_count": 2,
+            "duplicate_count": 0,
+            "precision_at_k": 0.3333333333333333,
+            "recall_at_k": 1.0,
+            "f1_at_k": 0.5,
+            "reciprocal_rank_at_k": 1.0,
+            "hit_at_k": 1,
+            "ndcg_at_k": 1.0,
+            "unsupported_rejected": null
+          },
+          "latency_ms": 42.81316600008722
+        },
+        {
+          "case_id": "CONF-006",
+          "expected_document_ids": [
+            "security_incidents.md"
+          ],
+          "raw_document_ids": [
+            "security_incidents.md"
+          ],
+          "filtered_document_ids": [
+            "security_incidents.md"
+          ],
+          "before_metrics": {
+            "k": 3,
+            "supported": true,
+            "expected_document_ids": [
+              "security_incidents.md"
+            ],
+            "retrieved_document_ids": [
+              "security_incidents.md"
+            ],
+            "matched_document_ids": [
+              "security_incidents.md"
+            ],
+            "missing_document_ids": [],
+            "irrelevant_document_ids": [],
+            "expected_count": 1,
+            "retrieved_count": 1,
+            "matched_count": 1,
+            "raw_retrieved_count": 1,
+            "duplicate_count": 0,
+            "precision_at_k": 0.3333333333333333,
+            "recall_at_k": 1.0,
+            "f1_at_k": 0.5,
+            "reciprocal_rank_at_k": 1.0,
+            "hit_at_k": 1,
+            "ndcg_at_k": 1.0,
+            "unsupported_rejected": null
+          },
+          "after_metrics": {
+            "k": 3,
+            "supported": true,
+            "expected_document_ids": [
+              "security_incidents.md"
+            ],
+            "retrieved_document_ids": [
+              "security_incidents.md"
+            ],
+            "matched_document_ids": [
+              "security_incidents.md"
+            ],
+            "missing_document_ids": [],
+            "irrelevant_document_ids": [],
+            "expected_count": 1,
+            "retrieved_count": 1,
+            "matched_count": 1,
+            "raw_retrieved_count": 1,
+            "duplicate_count": 0,
+            "precision_at_k": 0.3333333333333333,
+            "recall_at_k": 1.0,
+            "f1_at_k": 0.5,
+            "reciprocal_rank_at_k": 1.0,
+            "hit_at_k": 1,
+            "ndcg_at_k": 1.0,
+            "unsupported_rejected": null
+          },
+          "latency_ms": 42.46462499986592
+        },
+        {
+          "case_id": "CONF-007",
+          "expected_document_ids": [
+            "application_incidents.md",
+            "network_incidents.md"
+          ],
+          "raw_document_ids": [
+            "network_incidents.md",
+            "application_incidents.md",
+            "resource_incidents.md"
+          ],
+          "filtered_document_ids": [
+            "network_incidents.md",
+            "application_incidents.md",
+            "resource_incidents.md"
+          ],
+          "before_metrics": {
+            "k": 3,
+            "supported": true,
+            "expected_document_ids": [
+              "application_incidents.md",
+              "network_incidents.md"
+            ],
+            "retrieved_document_ids": [
+              "network_incidents.md",
+              "application_incidents.md",
+              "resource_incidents.md"
+            ],
+            "matched_document_ids": [
+              "application_incidents.md",
+              "network_incidents.md"
+            ],
+            "missing_document_ids": [],
+            "irrelevant_document_ids": [
+              "resource_incidents.md"
+            ],
+            "expected_count": 2,
+            "retrieved_count": 3,
+            "matched_count": 2,
+            "raw_retrieved_count": 3,
+            "duplicate_count": 0,
+            "precision_at_k": 0.6666666666666666,
+            "recall_at_k": 1.0,
+            "f1_at_k": 0.8,
+            "reciprocal_rank_at_k": 1.0,
+            "hit_at_k": 1,
+            "ndcg_at_k": 1.0,
+            "unsupported_rejected": null
+          },
+          "after_metrics": {
+            "k": 3,
+            "supported": true,
+            "expected_document_ids": [
+              "application_incidents.md",
+              "network_incidents.md"
+            ],
+            "retrieved_document_ids": [
+              "network_incidents.md",
+              "application_incidents.md",
+              "resource_incidents.md"
+            ],
+            "matched_document_ids": [
+              "application_incidents.md",
+              "network_incidents.md"
+            ],
+            "missing_document_ids": [],
+            "irrelevant_document_ids": [
+              "resource_incidents.md"
+            ],
+            "expected_count": 2,
+            "retrieved_count": 3,
+            "matched_count": 2,
+            "raw_retrieved_count": 3,
+            "duplicate_count": 0,
+            "precision_at_k": 0.6666666666666666,
+            "recall_at_k": 1.0,
+            "f1_at_k": 0.8,
+            "reciprocal_rank_at_k": 1.0,
+            "hit_at_k": 1,
+            "ndcg_at_k": 1.0,
+            "unsupported_rejected": null
+          },
+          "latency_ms": 41.5959169999951
+        },
+        {
+          "case_id": "CONF-008",
+          "expected_document_ids": [
+            "database_incidents.md",
+            "resource_incidents.md"
+          ],
+          "raw_document_ids": [
+            "database_incidents.md",
+            "resource_incidents.md",
+            "application_incidents.md"
+          ],
+          "filtered_document_ids": [
+            "database_incidents.md",
+            "resource_incidents.md",
+            "application_incidents.md"
+          ],
+          "before_metrics": {
+            "k": 3,
+            "supported": true,
+            "expected_document_ids": [
+              "database_incidents.md",
+              "resource_incidents.md"
+            ],
+            "retrieved_document_ids": [
+              "database_incidents.md",
+              "resource_incidents.md",
+              "application_incidents.md"
+            ],
+            "matched_document_ids": [
+              "database_incidents.md",
+              "resource_incidents.md"
+            ],
+            "missing_document_ids": [],
+            "irrelevant_document_ids": [
+              "application_incidents.md"
+            ],
+            "expected_count": 2,
+            "retrieved_count": 3,
+            "matched_count": 2,
+            "raw_retrieved_count": 3,
+            "duplicate_count": 0,
+            "precision_at_k": 0.6666666666666666,
+            "recall_at_k": 1.0,
+            "f1_at_k": 0.8,
+            "reciprocal_rank_at_k": 1.0,
+            "hit_at_k": 1,
+            "ndcg_at_k": 1.0,
+            "unsupported_rejected": null
+          },
+          "after_metrics": {
+            "k": 3,
+            "supported": true,
+            "expected_document_ids": [
+              "database_incidents.md",
+              "resource_incidents.md"
+            ],
+            "retrieved_document_ids": [
+              "database_incidents.md",
+              "resource_incidents.md",
+              "application_incidents.md"
+            ],
+            "matched_document_ids": [
+              "database_incidents.md",
+              "resource_incidents.md"
+            ],
+            "missing_document_ids": [],
+            "irrelevant_document_ids": [
+              "application_incidents.md"
+            ],
+            "expected_count": 2,
+            "retrieved_count": 3,
+            "matched_count": 2,
+            "raw_retrieved_count": 3,
+            "duplicate_count": 0,
+            "precision_at_k": 0.6666666666666666,
+            "recall_at_k": 1.0,
+            "f1_at_k": 0.8,
+            "reciprocal_rank_at_k": 1.0,
+            "hit_at_k": 1,
+            "ndcg_at_k": 1.0,
+            "unsupported_rejected": null
+          },
+          "latency_ms": 39.461374999973486
+        },
+        {
+          "case_id": "CONF-009",
+          "expected_document_ids": [
+            "authentication_incidents.md",
+            "security_incidents.md"
+          ],
+          "raw_document_ids": [
+            "authentication_incidents.md",
+            "security_incidents.md"
+          ],
+          "filtered_document_ids": [
+            "authentication_incidents.md",
+            "security_incidents.md"
+          ],
+          "before_metrics": {
+            "k": 3,
+            "supported": true,
+            "expected_document_ids": [
+              "authentication_incidents.md",
+              "security_incidents.md"
+            ],
+            "retrieved_document_ids": [
+              "authentication_incidents.md",
+              "security_incidents.md"
+            ],
+            "matched_document_ids": [
+              "authentication_incidents.md",
+              "security_incidents.md"
+            ],
+            "missing_document_ids": [],
+            "irrelevant_document_ids": [],
+            "expected_count": 2,
+            "retrieved_count": 2,
+            "matched_count": 2,
+            "raw_retrieved_count": 2,
+            "duplicate_count": 0,
+            "precision_at_k": 0.6666666666666666,
+            "recall_at_k": 1.0,
+            "f1_at_k": 0.8,
+            "reciprocal_rank_at_k": 1.0,
+            "hit_at_k": 1,
+            "ndcg_at_k": 1.0,
+            "unsupported_rejected": null
+          },
+          "after_metrics": {
+            "k": 3,
+            "supported": true,
+            "expected_document_ids": [
+              "authentication_incidents.md",
+              "security_incidents.md"
+            ],
+            "retrieved_document_ids": [
+              "authentication_incidents.md",
+              "security_incidents.md"
+            ],
+            "matched_document_ids": [
+              "authentication_incidents.md",
+              "security_incidents.md"
+            ],
+            "missing_document_ids": [],
+            "irrelevant_document_ids": [],
+            "expected_count": 2,
+            "retrieved_count": 2,
+            "matched_count": 2,
+            "raw_retrieved_count": 2,
+            "duplicate_count": 0,
+            "precision_at_k": 0.6666666666666666,
+            "recall_at_k": 1.0,
+            "f1_at_k": 0.8,
+            "reciprocal_rank_at_k": 1.0,
+            "hit_at_k": 1,
+            "ndcg_at_k": 1.0,
+            "unsupported_rejected": null
+          },
+          "latency_ms": 40.016291000029014
+        },
+        {
+          "case_id": "CONF-010",
+          "expected_document_ids": [
+            "application_incidents.md",
+            "database_incidents.md"
+          ],
+          "raw_document_ids": [
+            "database_incidents.md",
+            "application_incidents.md"
+          ],
+          "filtered_document_ids": [
+            "database_incidents.md",
+            "application_incidents.md"
+          ],
+          "before_metrics": {
+            "k": 3,
+            "supported": true,
+            "expected_document_ids": [
+              "application_incidents.md",
+              "database_incidents.md"
+            ],
+            "retrieved_document_ids": [
+              "database_incidents.md",
+              "application_incidents.md"
+            ],
+            "matched_document_ids": [
+              "application_incidents.md",
+              "database_incidents.md"
+            ],
+            "missing_document_ids": [],
+            "irrelevant_document_ids": [],
+            "expected_count": 2,
+            "retrieved_count": 2,
+            "matched_count": 2,
+            "raw_retrieved_count": 2,
+            "duplicate_count": 0,
+            "precision_at_k": 0.6666666666666666,
+            "recall_at_k": 1.0,
+            "f1_at_k": 0.8,
+            "reciprocal_rank_at_k": 1.0,
+            "hit_at_k": 1,
+            "ndcg_at_k": 1.0,
+            "unsupported_rejected": null
+          },
+          "after_metrics": {
+            "k": 3,
+            "supported": true,
+            "expected_document_ids": [
+              "application_incidents.md",
+              "database_incidents.md"
+            ],
+            "retrieved_document_ids": [
+              "database_incidents.md",
+              "application_incidents.md"
+            ],
+            "matched_document_ids": [
+              "application_incidents.md",
+              "database_incidents.md"
+            ],
+            "missing_document_ids": [],
+            "irrelevant_document_ids": [],
+            "expected_count": 2,
+            "retrieved_count": 2,
+            "matched_count": 2,
+            "raw_retrieved_count": 2,
+            "duplicate_count": 0,
+            "precision_at_k": 0.6666666666666666,
+            "recall_at_k": 1.0,
+            "f1_at_k": 0.8,
+            "reciprocal_rank_at_k": 1.0,
+            "hit_at_k": 1,
+            "ndcg_at_k": 1.0,
+            "unsupported_rejected": null
+          },
+          "latency_ms": 38.52725000024293
+        },
+        {
+          "case_id": "CONF-011",
+          "expected_document_ids": [],
+          "raw_document_ids": [
+            "database_incidents.md"
+          ],
+          "filtered_document_ids": [],
+          "before_metrics": {
+            "k": 3,
+            "supported": false,
+            "expected_document_ids": [],
+            "retrieved_document_ids": [
+              "database_incidents.md"
+            ],
+            "matched_document_ids": [],
+            "missing_document_ids": [],
+            "irrelevant_document_ids": [
+              "database_incidents.md"
+            ],
+            "expected_count": 0,
+            "retrieved_count": 1,
+            "matched_count": 0,
+            "raw_retrieved_count": 1,
+            "duplicate_count": 0,
+            "precision_at_k": null,
+            "recall_at_k": null,
+            "f1_at_k": null,
+            "reciprocal_rank_at_k": null,
+            "hit_at_k": null,
+            "ndcg_at_k": null,
+            "unsupported_rejected": false
+          },
+          "after_metrics": {
+            "k": 3,
+            "supported": false,
+            "expected_document_ids": [],
+            "retrieved_document_ids": [],
+            "matched_document_ids": [],
+            "missing_document_ids": [],
+            "irrelevant_document_ids": [],
+            "expected_count": 0,
+            "retrieved_count": 0,
+            "matched_count": 0,
+            "raw_retrieved_count": 0,
+            "duplicate_count": 0,
+            "precision_at_k": null,
+            "recall_at_k": null,
+            "f1_at_k": null,
+            "reciprocal_rank_at_k": null,
+            "hit_at_k": null,
+            "ndcg_at_k": null,
+            "unsupported_rejected": true
+          },
+          "latency_ms": 41.409667000152695
+        },
+        {
+          "case_id": "CONF-012",
+          "expected_document_ids": [],
+          "raw_document_ids": [
+            "authentication_incidents.md"
+          ],
+          "filtered_document_ids": [],
+          "before_metrics": {
+            "k": 3,
+            "supported": false,
+            "expected_document_ids": [],
+            "retrieved_document_ids": [
+              "authentication_incidents.md"
+            ],
+            "matched_document_ids": [],
+            "missing_document_ids": [],
+            "irrelevant_document_ids": [
+              "authentication_incidents.md"
+            ],
+            "expected_count": 0,
+            "retrieved_count": 1,
+            "matched_count": 0,
+            "raw_retrieved_count": 1,
+            "duplicate_count": 0,
+            "precision_at_k": null,
+            "recall_at_k": null,
+            "f1_at_k": null,
+            "reciprocal_rank_at_k": null,
+            "hit_at_k": null,
+            "ndcg_at_k": null,
+            "unsupported_rejected": false
+          },
+          "after_metrics": {
+            "k": 3,
+            "supported": false,
+            "expected_document_ids": [],
+            "retrieved_document_ids": [],
+            "matched_document_ids": [],
+            "missing_document_ids": [],
+            "irrelevant_document_ids": [],
+            "expected_count": 0,
+            "retrieved_count": 0,
+            "matched_count": 0,
+            "raw_retrieved_count": 0,
+            "duplicate_count": 0,
+            "precision_at_k": null,
+            "recall_at_k": null,
+            "f1_at_k": null,
+            "reciprocal_rank_at_k": null,
+            "hit_at_k": null,
+            "ndcg_at_k": null,
+            "unsupported_rejected": true
+          },
+          "latency_ms": 39.89379199992982
+        },
+        {
+          "case_id": "CONF-013",
+          "expected_document_ids": [],
+          "raw_document_ids": [],
+          "filtered_document_ids": [],
+          "before_metrics": {
+            "k": 3,
+            "supported": false,
+            "expected_document_ids": [],
+            "retrieved_document_ids": [],
+            "matched_document_ids": [],
+            "missing_document_ids": [],
+            "irrelevant_document_ids": [],
+            "expected_count": 0,
+            "retrieved_count": 0,
+            "matched_count": 0,
+            "raw_retrieved_count": 0,
+            "duplicate_count": 0,
+            "precision_at_k": null,
+            "recall_at_k": null,
+            "f1_at_k": null,
+            "reciprocal_rank_at_k": null,
+            "hit_at_k": null,
+            "ndcg_at_k": null,
+            "unsupported_rejected": true
+          },
+          "after_metrics": {
+            "k": 3,
+            "supported": false,
+            "expected_document_ids": [],
+            "retrieved_document_ids": [],
+            "matched_document_ids": [],
+            "missing_document_ids": [],
+            "irrelevant_document_ids": [],
+            "expected_count": 0,
+            "retrieved_count": 0,
+            "matched_count": 0,
+            "raw_retrieved_count": 0,
+            "duplicate_count": 0,
+            "precision_at_k": null,
+            "recall_at_k": null,
+            "f1_at_k": null,
+            "reciprocal_rank_at_k": null,
+            "hit_at_k": null,
+            "ndcg_at_k": null,
+            "unsupported_rejected": true
+          },
+          "latency_ms": 38.45545800004402
+        },
+        {
+          "case_id": "CONF-014",
+          "expected_document_ids": [],
+          "raw_document_ids": [
+            "resource_incidents.md"
+          ],
+          "filtered_document_ids": [],
+          "before_metrics": {
+            "k": 3,
+            "supported": false,
+            "expected_document_ids": [],
+            "retrieved_document_ids": [
+              "resource_incidents.md"
+            ],
+            "matched_document_ids": [],
+            "missing_document_ids": [],
+            "irrelevant_document_ids": [
+              "resource_incidents.md"
+            ],
+            "expected_count": 0,
+            "retrieved_count": 1,
+            "matched_count": 0,
+            "raw_retrieved_count": 1,
+            "duplicate_count": 0,
+            "precision_at_k": null,
+            "recall_at_k": null,
+            "f1_at_k": null,
+            "reciprocal_rank_at_k": null,
+            "hit_at_k": null,
+            "ndcg_at_k": null,
+            "unsupported_rejected": false
+          },
+          "after_metrics": {
+            "k": 3,
+            "supported": false,
+            "expected_document_ids": [],
+            "retrieved_document_ids": [],
+            "matched_document_ids": [],
+            "missing_document_ids": [],
+            "irrelevant_document_ids": [],
+            "expected_count": 0,
+            "retrieved_count": 0,
+            "matched_count": 0,
+            "raw_retrieved_count": 0,
+            "duplicate_count": 0,
+            "precision_at_k": null,
+            "recall_at_k": null,
+            "f1_at_k": null,
+            "reciprocal_rank_at_k": null,
+            "hit_at_k": null,
+            "ndcg_at_k": null,
+            "unsupported_rejected": true
+          },
+          "latency_ms": 32.41775000014968
+        },
+        {
+          "case_id": "CONF-015",
+          "expected_document_ids": [],
+          "raw_document_ids": [],
+          "filtered_document_ids": [],
+          "before_metrics": {
+            "k": 3,
+            "supported": false,
+            "expected_document_ids": [],
+            "retrieved_document_ids": [],
+            "matched_document_ids": [],
+            "missing_document_ids": [],
+            "irrelevant_document_ids": [],
+            "expected_count": 0,
+            "retrieved_count": 0,
+            "matched_count": 0,
+            "raw_retrieved_count": 0,
+            "duplicate_count": 0,
+            "precision_at_k": null,
+            "recall_at_k": null,
+            "f1_at_k": null,
+            "reciprocal_rank_at_k": null,
+            "hit_at_k": null,
+            "ndcg_at_k": null,
+            "unsupported_rejected": true
+          },
+          "after_metrics": {
+            "k": 3,
+            "supported": false,
+            "expected_document_ids": [],
+            "retrieved_document_ids": [],
+            "matched_document_ids": [],
+            "missing_document_ids": [],
+            "irrelevant_document_ids": [],
+            "expected_count": 0,
+            "retrieved_count": 0,
+            "matched_count": 0,
+            "raw_retrieved_count": 0,
+            "duplicate_count": 0,
+            "precision_at_k": null,
+            "recall_at_k": null,
+            "f1_at_k": null,
+            "reciprocal_rank_at_k": null,
+            "hit_at_k": null,
+            "ndcg_at_k": null,
+            "unsupported_rejected": true
+          },
+          "latency_ms": 34.8378749999938
+        },
+        {
+          "case_id": "CONF-016",
+          "expected_document_ids": [],
+          "raw_document_ids": [
+            "security_incidents.md"
+          ],
+          "filtered_document_ids": [],
+          "before_metrics": {
+            "k": 3,
+            "supported": false,
+            "expected_document_ids": [],
+            "retrieved_document_ids": [
+              "security_incidents.md"
+            ],
+            "matched_document_ids": [],
+            "missing_document_ids": [],
+            "irrelevant_document_ids": [
+              "security_incidents.md"
+            ],
+            "expected_count": 0,
+            "retrieved_count": 1,
+            "matched_count": 0,
+            "raw_retrieved_count": 1,
+            "duplicate_count": 0,
+            "precision_at_k": null,
+            "recall_at_k": null,
+            "f1_at_k": null,
+            "reciprocal_rank_at_k": null,
+            "hit_at_k": null,
+            "ndcg_at_k": null,
+            "unsupported_rejected": false
+          },
+          "after_metrics": {
+            "k": 3,
+            "supported": false,
+            "expected_document_ids": [],
+            "retrieved_document_ids": [],
+            "matched_document_ids": [],
+            "missing_document_ids": [],
+            "irrelevant_document_ids": [],
+            "expected_count": 0,
+            "retrieved_count": 0,
+            "matched_count": 0,
+            "raw_retrieved_count": 0,
+            "duplicate_count": 0,
+            "precision_at_k": null,
+            "recall_at_k": null,
+            "f1_at_k": null,
+            "reciprocal_rank_at_k": null,
+            "hit_at_k": null,
+            "ndcg_at_k": null,
+            "unsupported_rejected": true
+          },
+          "latency_ms": 35.836208000091574
+        },
+        {
+          "case_id": "CONF-017",
+          "expected_document_ids": [],
+          "raw_document_ids": [],
+          "filtered_document_ids": [],
+          "before_metrics": {
+            "k": 3,
+            "supported": false,
+            "expected_document_ids": [],
+            "retrieved_document_ids": [],
+            "matched_document_ids": [],
+            "missing_document_ids": [],
+            "irrelevant_document_ids": [],
+            "expected_count": 0,
+            "retrieved_count": 0,
+            "matched_count": 0,
+            "raw_retrieved_count": 0,
+            "duplicate_count": 0,
+            "precision_at_k": null,
+            "recall_at_k": null,
+            "f1_at_k": null,
+            "reciprocal_rank_at_k": null,
+            "hit_at_k": null,
+            "ndcg_at_k": null,
+            "unsupported_rejected": true
+          },
+          "after_metrics": {
+            "k": 3,
+            "supported": false,
+            "expected_document_ids": [],
+            "retrieved_document_ids": [],
+            "matched_document_ids": [],
+            "missing_document_ids": [],
+            "irrelevant_document_ids": [],
+            "expected_count": 0,
+            "retrieved_count": 0,
+            "matched_count": 0,
+            "raw_retrieved_count": 0,
+            "duplicate_count": 0,
+            "precision_at_k": null,
+            "recall_at_k": null,
+            "f1_at_k": null,
+            "reciprocal_rank_at_k": null,
+            "hit_at_k": null,
+            "ndcg_at_k": null,
+            "unsupported_rejected": true
+          },
+          "latency_ms": 28.89187499977197
+        },
+        {
+          "case_id": "CONF-018",
+          "expected_document_ids": [],
+          "raw_document_ids": [],
+          "filtered_document_ids": [],
+          "before_metrics": {
+            "k": 3,
+            "supported": false,
+            "expected_document_ids": [],
+            "retrieved_document_ids": [],
+            "matched_document_ids": [],
+            "missing_document_ids": [],
+            "irrelevant_document_ids": [],
+            "expected_count": 0,
+            "retrieved_count": 0,
+            "matched_count": 0,
+            "raw_retrieved_count": 0,
+            "duplicate_count": 0,
+            "precision_at_k": null,
+            "recall_at_k": null,
+            "f1_at_k": null,
+            "reciprocal_rank_at_k": null,
+            "hit_at_k": null,
+            "ndcg_at_k": null,
+            "unsupported_rejected": true
+          },
+          "after_metrics": {
+            "k": 3,
+            "supported": false,
+            "expected_document_ids": [],
+            "retrieved_document_ids": [],
+            "matched_document_ids": [],
+            "missing_document_ids": [],
+            "irrelevant_document_ids": [],
+            "expected_count": 0,
+            "retrieved_count": 0,
+            "matched_count": 0,
+            "raw_retrieved_count": 0,
+            "duplicate_count": 0,
+            "precision_at_k": null,
+            "recall_at_k": null,
+            "f1_at_k": null,
+            "reciprocal_rank_at_k": null,
+            "hit_at_k": null,
+            "ndcg_at_k": null,
+            "unsupported_rejected": true
+          },
+          "latency_ms": 26.298709000002418
+        }
+      ]
+    },
+    "selected_candidate_distance": {
+      "parameters": {
+        "top_k": 3,
+        "candidate_k": 6,
+        "max_distance": 0.35,
+        "min_score_ratio": 0.8
+      },
+      "raw_summary": {
+        "k": 3,
+        "query_count": 33,
+        "supported_query_count": 20,
+        "unsupported_query_count": 13,
+        "macro_precision_at_k": 0.4666666666666666,
+        "macro_recall_at_k": 1.0,
+        "macro_f1_at_k": 0.62,
+        "mrr_at_k": 1.0,
+        "hit_rate_at_k": 1,
+        "mean_ndcg_at_k": 1.0,
+        "micro_precision": 0.8,
+        "micro_recall": 1.0,
+        "micro_f1": 0.888888888888889,
+        "matched_documents": 28,
+        "expected_documents": 28,
+        "retrieved_documents": 35,
+        "unsupported_rejection_rate": 0.9230769230769231,
+        "latency_sample_count": 0,
+        "average_latency_ms": null,
+        "p95_latency_ms": null,
+        "duplicate_documents": 0
+      },
+      "filtered_summary": {
+        "k": 3,
+        "query_count": 33,
+        "supported_query_count": 20,
+        "unsupported_query_count": 13,
+        "macro_precision_at_k": 0.4666666666666666,
+        "macro_recall_at_k": 1.0,
+        "macro_f1_at_k": 0.62,
+        "mrr_at_k": 1.0,
+        "hit_rate_at_k": 1,
+        "mean_ndcg_at_k": 1.0,
+        "micro_precision": 0.8235294117647058,
+        "micro_recall": 1.0,
+        "micro_f1": 0.9032258064516129,
+        "matched_documents": 28,
+        "expected_documents": 28,
+        "retrieved_documents": 34,
+        "unsupported_rejection_rate": 1,
+        "latency_sample_count": 0,
+        "average_latency_ms": null,
+        "p95_latency_ms": null,
+        "duplicate_documents": 0
+      },
+      "unsupported_failures": [],
+      "missing_relevant_documents": [],
+      "filter_relevant_document_losses": [],
+      "checks": {
+        "all_cases_completed": true,
+        "recall_target_met": true,
+        "unsupported_rejection_target_met": true,
+        "no_relevant_document_losses": true
+      },
+      "passed": true,
+      "results": [
+        {
+          "case_id": "RET-001",
+          "expected_document_ids": [
+            "database_incidents.md"
+          ],
+          "raw_document_ids": [
+            "database_incidents.md"
+          ],
+          "filtered_document_ids": [
+            "database_incidents.md"
+          ],
+          "before_metrics": {
+            "k": 3,
+            "supported": true,
+            "expected_document_ids": [
+              "database_incidents.md"
+            ],
+            "retrieved_document_ids": [
+              "database_incidents.md"
+            ],
+            "matched_document_ids": [
+              "database_incidents.md"
+            ],
+            "missing_document_ids": [],
+            "irrelevant_document_ids": [],
+            "expected_count": 1,
+            "retrieved_count": 1,
+            "matched_count": 1,
+            "raw_retrieved_count": 1,
+            "duplicate_count": 0,
+            "precision_at_k": 0.3333333333333333,
+            "recall_at_k": 1.0,
+            "f1_at_k": 0.5,
+            "reciprocal_rank_at_k": 1.0,
+            "hit_at_k": 1,
+            "ndcg_at_k": 1.0,
+            "unsupported_rejected": null
+          },
+          "after_metrics": {
+            "k": 3,
+            "supported": true,
+            "expected_document_ids": [
+              "database_incidents.md"
+            ],
+            "retrieved_document_ids": [
+              "database_incidents.md"
+            ],
+            "matched_document_ids": [
+              "database_incidents.md"
+            ],
+            "missing_document_ids": [],
+            "irrelevant_document_ids": [],
+            "expected_count": 1,
+            "retrieved_count": 1,
+            "matched_count": 1,
+            "raw_retrieved_count": 1,
+            "duplicate_count": 0,
+            "precision_at_k": 0.3333333333333333,
+            "recall_at_k": 1.0,
+            "f1_at_k": 0.5,
+            "reciprocal_rank_at_k": 1.0,
+            "hit_at_k": 1,
+            "ndcg_at_k": 1.0,
+            "unsupported_rejected": null
+          },
+          "latency_ms": 29.224999999769352
+        },
+        {
+          "case_id": "RET-002",
+          "expected_document_ids": [
+            "application_incidents.md"
+          ],
+          "raw_document_ids": [
+            "application_incidents.md",
+            "database_incidents.md"
+          ],
+          "filtered_document_ids": [
+            "application_incidents.md",
+            "database_incidents.md"
+          ],
+          "before_metrics": {
+            "k": 3,
+            "supported": true,
+            "expected_document_ids": [
+              "application_incidents.md"
+            ],
+            "retrieved_document_ids": [
+              "application_incidents.md",
+              "database_incidents.md"
+            ],
+            "matched_document_ids": [
+              "application_incidents.md"
+            ],
+            "missing_document_ids": [],
+            "irrelevant_document_ids": [
+              "database_incidents.md"
+            ],
+            "expected_count": 1,
+            "retrieved_count": 2,
+            "matched_count": 1,
+            "raw_retrieved_count": 2,
+            "duplicate_count": 0,
+            "precision_at_k": 0.3333333333333333,
+            "recall_at_k": 1.0,
+            "f1_at_k": 0.5,
+            "reciprocal_rank_at_k": 1.0,
+            "hit_at_k": 1,
+            "ndcg_at_k": 1.0,
+            "unsupported_rejected": null
+          },
+          "after_metrics": {
+            "k": 3,
+            "supported": true,
+            "expected_document_ids": [
+              "application_incidents.md"
+            ],
+            "retrieved_document_ids": [
+              "application_incidents.md",
+              "database_incidents.md"
+            ],
+            "matched_document_ids": [
+              "application_incidents.md"
+            ],
+            "missing_document_ids": [],
+            "irrelevant_document_ids": [
+              "database_incidents.md"
+            ],
+            "expected_count": 1,
+            "retrieved_count": 2,
+            "matched_count": 1,
+            "raw_retrieved_count": 2,
+            "duplicate_count": 0,
+            "precision_at_k": 0.3333333333333333,
+            "recall_at_k": 1.0,
+            "f1_at_k": 0.5,
+            "reciprocal_rank_at_k": 1.0,
+            "hit_at_k": 1,
+            "ndcg_at_k": 1.0,
+            "unsupported_rejected": null
+          },
+          "latency_ms": 29.42566599995189
+        },
+        {
+          "case_id": "RET-003",
+          "expected_document_ids": [
+            "network_incidents.md"
+          ],
+          "raw_document_ids": [
+            "network_incidents.md"
+          ],
+          "filtered_document_ids": [
+            "network_incidents.md"
+          ],
+          "before_metrics": {
+            "k": 3,
+            "supported": true,
+            "expected_document_ids": [
+              "network_incidents.md"
+            ],
+            "retrieved_document_ids": [
+              "network_incidents.md"
+            ],
+            "matched_document_ids": [
+              "network_incidents.md"
+            ],
+            "missing_document_ids": [],
+            "irrelevant_document_ids": [],
+            "expected_count": 1,
+            "retrieved_count": 1,
+            "matched_count": 1,
+            "raw_retrieved_count": 1,
+            "duplicate_count": 0,
+            "precision_at_k": 0.3333333333333333,
+            "recall_at_k": 1.0,
+            "f1_at_k": 0.5,
+            "reciprocal_rank_at_k": 1.0,
+            "hit_at_k": 1,
+            "ndcg_at_k": 1.0,
+            "unsupported_rejected": null
+          },
+          "after_metrics": {
+            "k": 3,
+            "supported": true,
+            "expected_document_ids": [
+              "network_incidents.md"
+            ],
+            "retrieved_document_ids": [
+              "network_incidents.md"
+            ],
+            "matched_document_ids": [
+              "network_incidents.md"
+            ],
+            "missing_document_ids": [],
+            "irrelevant_document_ids": [],
+            "expected_count": 1,
+            "retrieved_count": 1,
+            "matched_count": 1,
+            "raw_retrieved_count": 1,
+            "duplicate_count": 0,
+            "precision_at_k": 0.3333333333333333,
+            "recall_at_k": 1.0,
+            "f1_at_k": 0.5,
+            "reciprocal_rank_at_k": 1.0,
+            "hit_at_k": 1,
+            "ndcg_at_k": 1.0,
+            "unsupported_rejected": null
+          },
+          "latency_ms": 30.08366699987164
+        },
+        {
+          "case_id": "RET-004",
+          "expected_document_ids": [
+            "authentication_incidents.md"
+          ],
+          "raw_document_ids": [
+            "authentication_incidents.md"
+          ],
+          "filtered_document_ids": [
+            "authentication_incidents.md"
+          ],
+          "before_metrics": {
+            "k": 3,
+            "supported": true,
+            "expected_document_ids": [
+              "authentication_incidents.md"
+            ],
+            "retrieved_document_ids": [
+              "authentication_incidents.md"
+            ],
+            "matched_document_ids": [
+              "authentication_incidents.md"
+            ],
+            "missing_document_ids": [],
+            "irrelevant_document_ids": [],
+            "expected_count": 1,
+            "retrieved_count": 1,
+            "matched_count": 1,
+            "raw_retrieved_count": 1,
+            "duplicate_count": 0,
+            "precision_at_k": 0.3333333333333333,
+            "recall_at_k": 1.0,
+            "f1_at_k": 0.5,
+            "reciprocal_rank_at_k": 1.0,
+            "hit_at_k": 1,
+            "ndcg_at_k": 1.0,
+            "unsupported_rejected": null
+          },
+          "after_metrics": {
+            "k": 3,
+            "supported": true,
+            "expected_document_ids": [
+              "authentication_incidents.md"
+            ],
+            "retrieved_document_ids": [
+              "authentication_incidents.md"
+            ],
+            "matched_document_ids": [
+              "authentication_incidents.md"
+            ],
+            "missing_document_ids": [],
+            "irrelevant_document_ids": [],
+            "expected_count": 1,
+            "retrieved_count": 1,
+            "matched_count": 1,
+            "raw_retrieved_count": 1,
+            "duplicate_count": 0,
+            "precision_at_k": 0.3333333333333333,
+            "recall_at_k": 1.0,
+            "f1_at_k": 0.5,
+            "reciprocal_rank_at_k": 1.0,
+            "hit_at_k": 1,
+            "ndcg_at_k": 1.0,
+            "unsupported_rejected": null
+          },
+          "latency_ms": 28.474249999817403
+        },
+        {
+          "case_id": "RET-005",
+          "expected_document_ids": [
+            "resource_incidents.md"
+          ],
+          "raw_document_ids": [
+            "resource_incidents.md"
+          ],
+          "filtered_document_ids": [
+            "resource_incidents.md"
+          ],
+          "before_metrics": {
+            "k": 3,
+            "supported": true,
+            "expected_document_ids": [
+              "resource_incidents.md"
+            ],
+            "retrieved_document_ids": [
+              "resource_incidents.md"
+            ],
+            "matched_document_ids": [
+              "resource_incidents.md"
+            ],
+            "missing_document_ids": [],
+            "irrelevant_document_ids": [],
+            "expected_count": 1,
+            "retrieved_count": 1,
+            "matched_count": 1,
+            "raw_retrieved_count": 1,
+            "duplicate_count": 0,
+            "precision_at_k": 0.3333333333333333,
+            "recall_at_k": 1.0,
+            "f1_at_k": 0.5,
+            "reciprocal_rank_at_k": 1.0,
+            "hit_at_k": 1,
+            "ndcg_at_k": 1.0,
+            "unsupported_rejected": null
+          },
+          "after_metrics": {
+            "k": 3,
+            "supported": true,
+            "expected_document_ids": [
+              "resource_incidents.md"
+            ],
+            "retrieved_document_ids": [
+              "resource_incidents.md"
+            ],
+            "matched_document_ids": [
+              "resource_incidents.md"
+            ],
+            "missing_document_ids": [],
+            "irrelevant_document_ids": [],
+            "expected_count": 1,
+            "retrieved_count": 1,
+            "matched_count": 1,
+            "raw_retrieved_count": 1,
+            "duplicate_count": 0,
+            "precision_at_k": 0.3333333333333333,
+            "recall_at_k": 1.0,
+            "f1_at_k": 0.5,
+            "reciprocal_rank_at_k": 1.0,
+            "hit_at_k": 1,
+            "ndcg_at_k": 1.0,
+            "unsupported_rejected": null
+          },
+          "latency_ms": 30.37799999992785
+        },
+        {
+          "case_id": "RET-006",
+          "expected_document_ids": [
+            "security_incidents.md"
+          ],
+          "raw_document_ids": [
+            "security_incidents.md"
+          ],
+          "filtered_document_ids": [
+            "security_incidents.md"
+          ],
+          "before_metrics": {
+            "k": 3,
+            "supported": true,
+            "expected_document_ids": [
+              "security_incidents.md"
+            ],
+            "retrieved_document_ids": [
+              "security_incidents.md"
+            ],
+            "matched_document_ids": [
+              "security_incidents.md"
+            ],
+            "missing_document_ids": [],
+            "irrelevant_document_ids": [],
+            "expected_count": 1,
+            "retrieved_count": 1,
+            "matched_count": 1,
+            "raw_retrieved_count": 1,
+            "duplicate_count": 0,
+            "precision_at_k": 0.3333333333333333,
+            "recall_at_k": 1.0,
+            "f1_at_k": 0.5,
+            "reciprocal_rank_at_k": 1.0,
+            "hit_at_k": 1,
+            "ndcg_at_k": 1.0,
+            "unsupported_rejected": null
+          },
+          "after_metrics": {
+            "k": 3,
+            "supported": true,
+            "expected_document_ids": [
+              "security_incidents.md"
+            ],
+            "retrieved_document_ids": [
+              "security_incidents.md"
+            ],
+            "matched_document_ids": [
+              "security_incidents.md"
+            ],
+            "missing_document_ids": [],
+            "irrelevant_document_ids": [],
+            "expected_count": 1,
+            "retrieved_count": 1,
+            "matched_count": 1,
+            "raw_retrieved_count": 1,
+            "duplicate_count": 0,
+            "precision_at_k": 0.3333333333333333,
+            "recall_at_k": 1.0,
+            "f1_at_k": 0.5,
+            "reciprocal_rank_at_k": 1.0,
+            "hit_at_k": 1,
+            "ndcg_at_k": 1.0,
+            "unsupported_rejected": null
+          },
+          "latency_ms": 32.568333000199345
+        },
+        {
+          "case_id": "RET-007",
+          "expected_document_ids": [
+            "database_incidents.md",
+            "network_incidents.md"
+          ],
+          "raw_document_ids": [
+            "database_incidents.md",
+            "network_incidents.md"
+          ],
+          "filtered_document_ids": [
+            "database_incidents.md",
+            "network_incidents.md"
+          ],
+          "before_metrics": {
+            "k": 3,
+            "supported": true,
+            "expected_document_ids": [
+              "database_incidents.md",
+              "network_incidents.md"
+            ],
+            "retrieved_document_ids": [
+              "database_incidents.md",
+              "network_incidents.md"
+            ],
+            "matched_document_ids": [
+              "database_incidents.md",
+              "network_incidents.md"
+            ],
+            "missing_document_ids": [],
+            "irrelevant_document_ids": [],
+            "expected_count": 2,
+            "retrieved_count": 2,
+            "matched_count": 2,
+            "raw_retrieved_count": 2,
+            "duplicate_count": 0,
+            "precision_at_k": 0.6666666666666666,
+            "recall_at_k": 1.0,
+            "f1_at_k": 0.8,
+            "reciprocal_rank_at_k": 1.0,
+            "hit_at_k": 1,
+            "ndcg_at_k": 1.0,
+            "unsupported_rejected": null
+          },
+          "after_metrics": {
+            "k": 3,
+            "supported": true,
+            "expected_document_ids": [
+              "database_incidents.md",
+              "network_incidents.md"
+            ],
+            "retrieved_document_ids": [
+              "database_incidents.md",
+              "network_incidents.md"
+            ],
+            "matched_document_ids": [
+              "database_incidents.md",
+              "network_incidents.md"
+            ],
+            "missing_document_ids": [],
+            "irrelevant_document_ids": [],
+            "expected_count": 2,
+            "retrieved_count": 2,
+            "matched_count": 2,
+            "raw_retrieved_count": 2,
+            "duplicate_count": 0,
+            "precision_at_k": 0.6666666666666666,
+            "recall_at_k": 1.0,
+            "f1_at_k": 0.8,
+            "reciprocal_rank_at_k": 1.0,
+            "hit_at_k": 1,
+            "ndcg_at_k": 1.0,
+            "unsupported_rejected": null
+          },
+          "latency_ms": 35.37208300031125
+        },
+        {
+          "case_id": "RET-008",
+          "expected_document_ids": [
+            "application_incidents.md",
+            "resource_incidents.md"
+          ],
+          "raw_document_ids": [
+            "application_incidents.md",
+            "resource_incidents.md"
+          ],
+          "filtered_document_ids": [
+            "application_incidents.md",
+            "resource_incidents.md"
+          ],
+          "before_metrics": {
+            "k": 3,
+            "supported": true,
+            "expected_document_ids": [
+              "application_incidents.md",
+              "resource_incidents.md"
+            ],
+            "retrieved_document_ids": [
+              "application_incidents.md",
+              "resource_incidents.md"
+            ],
+            "matched_document_ids": [
+              "application_incidents.md",
+              "resource_incidents.md"
+            ],
+            "missing_document_ids": [],
+            "irrelevant_document_ids": [],
+            "expected_count": 2,
+            "retrieved_count": 2,
+            "matched_count": 2,
+            "raw_retrieved_count": 2,
+            "duplicate_count": 0,
+            "precision_at_k": 0.6666666666666666,
+            "recall_at_k": 1.0,
+            "f1_at_k": 0.8,
+            "reciprocal_rank_at_k": 1.0,
+            "hit_at_k": 1,
+            "ndcg_at_k": 1.0,
+            "unsupported_rejected": null
+          },
+          "after_metrics": {
+            "k": 3,
+            "supported": true,
+            "expected_document_ids": [
+              "application_incidents.md",
+              "resource_incidents.md"
+            ],
+            "retrieved_document_ids": [
+              "application_incidents.md",
+              "resource_incidents.md"
+            ],
+            "matched_document_ids": [
+              "application_incidents.md",
+              "resource_incidents.md"
+            ],
+            "missing_document_ids": [],
+            "irrelevant_document_ids": [],
+            "expected_count": 2,
+            "retrieved_count": 2,
+            "matched_count": 2,
+            "raw_retrieved_count": 2,
+            "duplicate_count": 0,
+            "precision_at_k": 0.6666666666666666,
+            "recall_at_k": 1.0,
+            "f1_at_k": 0.8,
+            "reciprocal_rank_at_k": 1.0,
+            "hit_at_k": 1,
+            "ndcg_at_k": 1.0,
+            "unsupported_rejected": null
+          },
+          "latency_ms": 42.46791600007782
+        },
+        {
+          "case_id": "RET-009",
+          "expected_document_ids": [
+            "authentication_incidents.md",
+            "security_incidents.md"
+          ],
+          "raw_document_ids": [
+            "authentication_incidents.md",
+            "security_incidents.md"
+          ],
+          "filtered_document_ids": [
+            "authentication_incidents.md",
+            "security_incidents.md"
+          ],
+          "before_metrics": {
+            "k": 3,
+            "supported": true,
+            "expected_document_ids": [
+              "authentication_incidents.md",
+              "security_incidents.md"
+            ],
+            "retrieved_document_ids": [
+              "authentication_incidents.md",
+              "security_incidents.md"
+            ],
+            "matched_document_ids": [
+              "authentication_incidents.md",
+              "security_incidents.md"
+            ],
+            "missing_document_ids": [],
+            "irrelevant_document_ids": [],
+            "expected_count": 2,
+            "retrieved_count": 2,
+            "matched_count": 2,
+            "raw_retrieved_count": 2,
+            "duplicate_count": 0,
+            "precision_at_k": 0.6666666666666666,
+            "recall_at_k": 1.0,
+            "f1_at_k": 0.8,
+            "reciprocal_rank_at_k": 1.0,
+            "hit_at_k": 1,
+            "ndcg_at_k": 1.0,
+            "unsupported_rejected": null
+          },
+          "after_metrics": {
+            "k": 3,
+            "supported": true,
+            "expected_document_ids": [
+              "authentication_incidents.md",
+              "security_incidents.md"
+            ],
+            "retrieved_document_ids": [
+              "authentication_incidents.md",
+              "security_incidents.md"
+            ],
+            "matched_document_ids": [
+              "authentication_incidents.md",
+              "security_incidents.md"
+            ],
+            "missing_document_ids": [],
+            "irrelevant_document_ids": [],
+            "expected_count": 2,
+            "retrieved_count": 2,
+            "matched_count": 2,
+            "raw_retrieved_count": 2,
+            "duplicate_count": 0,
+            "precision_at_k": 0.6666666666666666,
+            "recall_at_k": 1.0,
+            "f1_at_k": 0.8,
+            "reciprocal_rank_at_k": 1.0,
+            "hit_at_k": 1,
+            "ndcg_at_k": 1.0,
+            "unsupported_rejected": null
+          },
+          "latency_ms": 37.330208999719616
+        },
+        {
+          "case_id": "RET-010",
+          "expected_document_ids": [
+            "database_incidents.md",
+            "resource_incidents.md"
+          ],
+          "raw_document_ids": [
+            "database_incidents.md",
+            "resource_incidents.md",
+            "application_incidents.md"
+          ],
+          "filtered_document_ids": [
+            "database_incidents.md",
+            "resource_incidents.md",
+            "application_incidents.md"
+          ],
+          "before_metrics": {
+            "k": 3,
+            "supported": true,
+            "expected_document_ids": [
+              "database_incidents.md",
+              "resource_incidents.md"
+            ],
+            "retrieved_document_ids": [
+              "database_incidents.md",
+              "resource_incidents.md",
+              "application_incidents.md"
+            ],
+            "matched_document_ids": [
+              "database_incidents.md",
+              "resource_incidents.md"
+            ],
+            "missing_document_ids": [],
+            "irrelevant_document_ids": [
+              "application_incidents.md"
+            ],
+            "expected_count": 2,
+            "retrieved_count": 3,
+            "matched_count": 2,
+            "raw_retrieved_count": 3,
+            "duplicate_count": 0,
+            "precision_at_k": 0.6666666666666666,
+            "recall_at_k": 1.0,
+            "f1_at_k": 0.8,
+            "reciprocal_rank_at_k": 1.0,
+            "hit_at_k": 1,
+            "ndcg_at_k": 1.0,
+            "unsupported_rejected": null
+          },
+          "after_metrics": {
+            "k": 3,
+            "supported": true,
+            "expected_document_ids": [
+              "database_incidents.md",
+              "resource_incidents.md"
+            ],
+            "retrieved_document_ids": [
+              "database_incidents.md",
+              "resource_incidents.md",
+              "application_incidents.md"
+            ],
+            "matched_document_ids": [
+              "database_incidents.md",
+              "resource_incidents.md"
+            ],
+            "missing_document_ids": [],
+            "irrelevant_document_ids": [
+              "application_incidents.md"
+            ],
+            "expected_count": 2,
+            "retrieved_count": 3,
+            "matched_count": 2,
+            "raw_retrieved_count": 3,
+            "duplicate_count": 0,
+            "precision_at_k": 0.6666666666666666,
+            "recall_at_k": 1.0,
+            "f1_at_k": 0.8,
+            "reciprocal_rank_at_k": 1.0,
+            "hit_at_k": 1,
+            "ndcg_at_k": 1.0,
+            "unsupported_rejected": null
+          },
+          "latency_ms": 33.05612500025745
+        },
+        {
+          "case_id": "RET-011",
+          "expected_document_ids": [],
+          "raw_document_ids": [],
+          "filtered_document_ids": [],
+          "before_metrics": {
+            "k": 3,
+            "supported": false,
+            "expected_document_ids": [],
+            "retrieved_document_ids": [],
+            "matched_document_ids": [],
+            "missing_document_ids": [],
+            "irrelevant_document_ids": [],
+            "expected_count": 0,
+            "retrieved_count": 0,
+            "matched_count": 0,
+            "raw_retrieved_count": 0,
+            "duplicate_count": 0,
+            "precision_at_k": null,
+            "recall_at_k": null,
+            "f1_at_k": null,
+            "reciprocal_rank_at_k": null,
+            "hit_at_k": null,
+            "ndcg_at_k": null,
+            "unsupported_rejected": true
+          },
+          "after_metrics": {
+            "k": 3,
+            "supported": false,
+            "expected_document_ids": [],
+            "retrieved_document_ids": [],
+            "matched_document_ids": [],
+            "missing_document_ids": [],
+            "irrelevant_document_ids": [],
+            "expected_count": 0,
+            "retrieved_count": 0,
+            "matched_count": 0,
+            "raw_retrieved_count": 0,
+            "duplicate_count": 0,
+            "precision_at_k": null,
+            "recall_at_k": null,
+            "f1_at_k": null,
+            "reciprocal_rank_at_k": null,
+            "hit_at_k": null,
+            "ndcg_at_k": null,
+            "unsupported_rejected": true
+          },
+          "latency_ms": 33.32716700015226
+        },
+        {
+          "case_id": "RET-012",
+          "expected_document_ids": [],
+          "raw_document_ids": [],
+          "filtered_document_ids": [],
+          "before_metrics": {
+            "k": 3,
+            "supported": false,
+            "expected_document_ids": [],
+            "retrieved_document_ids": [],
+            "matched_document_ids": [],
+            "missing_document_ids": [],
+            "irrelevant_document_ids": [],
+            "expected_count": 0,
+            "retrieved_count": 0,
+            "matched_count": 0,
+            "raw_retrieved_count": 0,
+            "duplicate_count": 0,
+            "precision_at_k": null,
+            "recall_at_k": null,
+            "f1_at_k": null,
+            "reciprocal_rank_at_k": null,
+            "hit_at_k": null,
+            "ndcg_at_k": null,
+            "unsupported_rejected": true
+          },
+          "after_metrics": {
+            "k": 3,
+            "supported": false,
+            "expected_document_ids": [],
+            "retrieved_document_ids": [],
+            "matched_document_ids": [],
+            "missing_document_ids": [],
+            "irrelevant_document_ids": [],
+            "expected_count": 0,
+            "retrieved_count": 0,
+            "matched_count": 0,
+            "raw_retrieved_count": 0,
+            "duplicate_count": 0,
+            "precision_at_k": null,
+            "recall_at_k": null,
+            "f1_at_k": null,
+            "reciprocal_rank_at_k": null,
+            "hit_at_k": null,
+            "ndcg_at_k": null,
+            "unsupported_rejected": true
+          },
+          "latency_ms": 35.31695799983936
+        },
+        {
+          "case_id": "RET-013",
+          "expected_document_ids": [],
+          "raw_document_ids": [],
+          "filtered_document_ids": [],
+          "before_metrics": {
+            "k": 3,
+            "supported": false,
+            "expected_document_ids": [],
+            "retrieved_document_ids": [],
+            "matched_document_ids": [],
+            "missing_document_ids": [],
+            "irrelevant_document_ids": [],
+            "expected_count": 0,
+            "retrieved_count": 0,
+            "matched_count": 0,
+            "raw_retrieved_count": 0,
+            "duplicate_count": 0,
+            "precision_at_k": null,
+            "recall_at_k": null,
+            "f1_at_k": null,
+            "reciprocal_rank_at_k": null,
+            "hit_at_k": null,
+            "ndcg_at_k": null,
+            "unsupported_rejected": true
+          },
+          "after_metrics": {
+            "k": 3,
+            "supported": false,
+            "expected_document_ids": [],
+            "retrieved_document_ids": [],
+            "matched_document_ids": [],
+            "missing_document_ids": [],
+            "irrelevant_document_ids": [],
+            "expected_count": 0,
+            "retrieved_count": 0,
+            "matched_count": 0,
+            "raw_retrieved_count": 0,
+            "duplicate_count": 0,
+            "precision_at_k": null,
+            "recall_at_k": null,
+            "f1_at_k": null,
+            "reciprocal_rank_at_k": null,
+            "hit_at_k": null,
+            "ndcg_at_k": null,
+            "unsupported_rejected": true
+          },
+          "latency_ms": 39.21650000029331
+        },
+        {
+          "case_id": "RET-014",
+          "expected_document_ids": [],
+          "raw_document_ids": [],
+          "filtered_document_ids": [],
+          "before_metrics": {
+            "k": 3,
+            "supported": false,
+            "expected_document_ids": [],
+            "retrieved_document_ids": [],
+            "matched_document_ids": [],
+            "missing_document_ids": [],
+            "irrelevant_document_ids": [],
+            "expected_count": 0,
+            "retrieved_count": 0,
+            "matched_count": 0,
+            "raw_retrieved_count": 0,
+            "duplicate_count": 0,
+            "precision_at_k": null,
+            "recall_at_k": null,
+            "f1_at_k": null,
+            "reciprocal_rank_at_k": null,
+            "hit_at_k": null,
+            "ndcg_at_k": null,
+            "unsupported_rejected": true
+          },
+          "after_metrics": {
+            "k": 3,
+            "supported": false,
+            "expected_document_ids": [],
+            "retrieved_document_ids": [],
+            "matched_document_ids": [],
+            "missing_document_ids": [],
+            "irrelevant_document_ids": [],
+            "expected_count": 0,
+            "retrieved_count": 0,
+            "matched_count": 0,
+            "raw_retrieved_count": 0,
+            "duplicate_count": 0,
+            "precision_at_k": null,
+            "recall_at_k": null,
+            "f1_at_k": null,
+            "reciprocal_rank_at_k": null,
+            "hit_at_k": null,
+            "ndcg_at_k": null,
+            "unsupported_rejected": true
+          },
+          "latency_ms": 43.11179100022855
+        },
+        {
+          "case_id": "RET-015",
+          "expected_document_ids": [],
+          "raw_document_ids": [],
+          "filtered_document_ids": [],
+          "before_metrics": {
+            "k": 3,
+            "supported": false,
+            "expected_document_ids": [],
+            "retrieved_document_ids": [],
+            "matched_document_ids": [],
+            "missing_document_ids": [],
+            "irrelevant_document_ids": [],
+            "expected_count": 0,
+            "retrieved_count": 0,
+            "matched_count": 0,
+            "raw_retrieved_count": 0,
+            "duplicate_count": 0,
+            "precision_at_k": null,
+            "recall_at_k": null,
+            "f1_at_k": null,
+            "reciprocal_rank_at_k": null,
+            "hit_at_k": null,
+            "ndcg_at_k": null,
+            "unsupported_rejected": true
+          },
+          "after_metrics": {
+            "k": 3,
+            "supported": false,
+            "expected_document_ids": [],
+            "retrieved_document_ids": [],
+            "matched_document_ids": [],
+            "missing_document_ids": [],
+            "irrelevant_document_ids": [],
+            "expected_count": 0,
+            "retrieved_count": 0,
+            "matched_count": 0,
+            "raw_retrieved_count": 0,
+            "duplicate_count": 0,
+            "precision_at_k": null,
+            "recall_at_k": null,
+            "f1_at_k": null,
+            "reciprocal_rank_at_k": null,
+            "hit_at_k": null,
+            "ndcg_at_k": null,
+            "unsupported_rejected": true
+          },
+          "latency_ms": 42.10808400011956
+        },
+        {
+          "case_id": "CONF-001",
+          "expected_document_ids": [
+            "application_incidents.md"
+          ],
+          "raw_document_ids": [
+            "application_incidents.md",
+            "resource_incidents.md"
+          ],
+          "filtered_document_ids": [
+            "application_incidents.md",
+            "resource_incidents.md"
+          ],
+          "before_metrics": {
+            "k": 3,
+            "supported": true,
+            "expected_document_ids": [
+              "application_incidents.md"
+            ],
+            "retrieved_document_ids": [
+              "application_incidents.md",
+              "resource_incidents.md"
+            ],
+            "matched_document_ids": [
+              "application_incidents.md"
+            ],
+            "missing_document_ids": [],
+            "irrelevant_document_ids": [
+              "resource_incidents.md"
+            ],
+            "expected_count": 1,
+            "retrieved_count": 2,
+            "matched_count": 1,
+            "raw_retrieved_count": 2,
+            "duplicate_count": 0,
+            "precision_at_k": 0.3333333333333333,
+            "recall_at_k": 1.0,
+            "f1_at_k": 0.5,
+            "reciprocal_rank_at_k": 1.0,
+            "hit_at_k": 1,
+            "ndcg_at_k": 1.0,
+            "unsupported_rejected": null
+          },
+          "after_metrics": {
+            "k": 3,
+            "supported": true,
+            "expected_document_ids": [
+              "application_incidents.md"
+            ],
+            "retrieved_document_ids": [
+              "application_incidents.md",
+              "resource_incidents.md"
+            ],
+            "matched_document_ids": [
+              "application_incidents.md"
+            ],
+            "missing_document_ids": [],
+            "irrelevant_document_ids": [
+              "resource_incidents.md"
+            ],
+            "expected_count": 1,
+            "retrieved_count": 2,
+            "matched_count": 1,
+            "raw_retrieved_count": 2,
+            "duplicate_count": 0,
+            "precision_at_k": 0.3333333333333333,
+            "recall_at_k": 1.0,
+            "f1_at_k": 0.5,
+            "reciprocal_rank_at_k": 1.0,
+            "hit_at_k": 1,
+            "ndcg_at_k": 1.0,
+            "unsupported_rejected": null
+          },
+          "latency_ms": 50.29220799997347
+        },
+        {
+          "case_id": "CONF-002",
+          "expected_document_ids": [
+            "authentication_incidents.md"
+          ],
+          "raw_document_ids": [
+            "authentication_incidents.md"
+          ],
+          "filtered_document_ids": [
+            "authentication_incidents.md"
+          ],
+          "before_metrics": {
+            "k": 3,
+            "supported": true,
+            "expected_document_ids": [
+              "authentication_incidents.md"
+            ],
+            "retrieved_document_ids": [
+              "authentication_incidents.md"
+            ],
+            "matched_document_ids": [
+              "authentication_incidents.md"
+            ],
+            "missing_document_ids": [],
+            "irrelevant_document_ids": [],
+            "expected_count": 1,
+            "retrieved_count": 1,
+            "matched_count": 1,
+            "raw_retrieved_count": 1,
+            "duplicate_count": 0,
+            "precision_at_k": 0.3333333333333333,
+            "recall_at_k": 1.0,
+            "f1_at_k": 0.5,
+            "reciprocal_rank_at_k": 1.0,
+            "hit_at_k": 1,
+            "ndcg_at_k": 1.0,
+            "unsupported_rejected": null
+          },
+          "after_metrics": {
+            "k": 3,
+            "supported": true,
+            "expected_document_ids": [
+              "authentication_incidents.md"
+            ],
+            "retrieved_document_ids": [
+              "authentication_incidents.md"
+            ],
+            "matched_document_ids": [
+              "authentication_incidents.md"
+            ],
+            "missing_document_ids": [],
+            "irrelevant_document_ids": [],
+            "expected_count": 1,
+            "retrieved_count": 1,
+            "matched_count": 1,
+            "raw_retrieved_count": 1,
+            "duplicate_count": 0,
+            "precision_at_k": 0.3333333333333333,
+            "recall_at_k": 1.0,
+            "f1_at_k": 0.5,
+            "reciprocal_rank_at_k": 1.0,
+            "hit_at_k": 1,
+            "ndcg_at_k": 1.0,
+            "unsupported_rejected": null
+          },
+          "latency_ms": 43.20133400005943
+        },
+        {
+          "case_id": "CONF-003",
+          "expected_document_ids": [
+            "database_incidents.md"
+          ],
+          "raw_document_ids": [
+            "database_incidents.md"
+          ],
+          "filtered_document_ids": [
+            "database_incidents.md"
+          ],
+          "before_metrics": {
+            "k": 3,
+            "supported": true,
+            "expected_document_ids": [
+              "database_incidents.md"
+            ],
+            "retrieved_document_ids": [
+              "database_incidents.md"
+            ],
+            "matched_document_ids": [
+              "database_incidents.md"
+            ],
+            "missing_document_ids": [],
+            "irrelevant_document_ids": [],
+            "expected_count": 1,
+            "retrieved_count": 1,
+            "matched_count": 1,
+            "raw_retrieved_count": 1,
+            "duplicate_count": 0,
+            "precision_at_k": 0.3333333333333333,
+            "recall_at_k": 1.0,
+            "f1_at_k": 0.5,
+            "reciprocal_rank_at_k": 1.0,
+            "hit_at_k": 1,
+            "ndcg_at_k": 1.0,
+            "unsupported_rejected": null
+          },
+          "after_metrics": {
+            "k": 3,
+            "supported": true,
+            "expected_document_ids": [
+              "database_incidents.md"
+            ],
+            "retrieved_document_ids": [
+              "database_incidents.md"
+            ],
+            "matched_document_ids": [
+              "database_incidents.md"
+            ],
+            "missing_document_ids": [],
+            "irrelevant_document_ids": [],
+            "expected_count": 1,
+            "retrieved_count": 1,
+            "matched_count": 1,
+            "raw_retrieved_count": 1,
+            "duplicate_count": 0,
+            "precision_at_k": 0.3333333333333333,
+            "recall_at_k": 1.0,
+            "f1_at_k": 0.5,
+            "reciprocal_rank_at_k": 1.0,
+            "hit_at_k": 1,
+            "ndcg_at_k": 1.0,
+            "unsupported_rejected": null
+          },
+          "latency_ms": 42.103165999833436
+        },
+        {
+          "case_id": "CONF-004",
+          "expected_document_ids": [
+            "network_incidents.md"
+          ],
+          "raw_document_ids": [
+            "network_incidents.md"
+          ],
+          "filtered_document_ids": [
+            "network_incidents.md"
+          ],
+          "before_metrics": {
+            "k": 3,
+            "supported": true,
+            "expected_document_ids": [
+              "network_incidents.md"
+            ],
+            "retrieved_document_ids": [
+              "network_incidents.md"
+            ],
+            "matched_document_ids": [
+              "network_incidents.md"
+            ],
+            "missing_document_ids": [],
+            "irrelevant_document_ids": [],
+            "expected_count": 1,
+            "retrieved_count": 1,
+            "matched_count": 1,
+            "raw_retrieved_count": 1,
+            "duplicate_count": 0,
+            "precision_at_k": 0.3333333333333333,
+            "recall_at_k": 1.0,
+            "f1_at_k": 0.5,
+            "reciprocal_rank_at_k": 1.0,
+            "hit_at_k": 1,
+            "ndcg_at_k": 1.0,
+            "unsupported_rejected": null
+          },
+          "after_metrics": {
+            "k": 3,
+            "supported": true,
+            "expected_document_ids": [
+              "network_incidents.md"
+            ],
+            "retrieved_document_ids": [
+              "network_incidents.md"
+            ],
+            "matched_document_ids": [
+              "network_incidents.md"
+            ],
+            "missing_document_ids": [],
+            "irrelevant_document_ids": [],
+            "expected_count": 1,
+            "retrieved_count": 1,
+            "matched_count": 1,
+            "raw_retrieved_count": 1,
+            "duplicate_count": 0,
+            "precision_at_k": 0.3333333333333333,
+            "recall_at_k": 1.0,
+            "f1_at_k": 0.5,
+            "reciprocal_rank_at_k": 1.0,
+            "hit_at_k": 1,
+            "ndcg_at_k": 1.0,
+            "unsupported_rejected": null
+          },
+          "latency_ms": 39.123208000091836
+        },
+        {
+          "case_id": "CONF-005",
+          "expected_document_ids": [
+            "resource_incidents.md"
+          ],
+          "raw_document_ids": [
+            "resource_incidents.md",
+            "application_incidents.md"
+          ],
+          "filtered_document_ids": [
+            "resource_incidents.md",
+            "application_incidents.md"
+          ],
+          "before_metrics": {
+            "k": 3,
+            "supported": true,
+            "expected_document_ids": [
+              "resource_incidents.md"
+            ],
+            "retrieved_document_ids": [
+              "resource_incidents.md",
+              "application_incidents.md"
+            ],
+            "matched_document_ids": [
+              "resource_incidents.md"
+            ],
+            "missing_document_ids": [],
+            "irrelevant_document_ids": [
+              "application_incidents.md"
+            ],
+            "expected_count": 1,
+            "retrieved_count": 2,
+            "matched_count": 1,
+            "raw_retrieved_count": 2,
+            "duplicate_count": 0,
+            "precision_at_k": 0.3333333333333333,
+            "recall_at_k": 1.0,
+            "f1_at_k": 0.5,
+            "reciprocal_rank_at_k": 1.0,
+            "hit_at_k": 1,
+            "ndcg_at_k": 1.0,
+            "unsupported_rejected": null
+          },
+          "after_metrics": {
+            "k": 3,
+            "supported": true,
+            "expected_document_ids": [
+              "resource_incidents.md"
+            ],
+            "retrieved_document_ids": [
+              "resource_incidents.md",
+              "application_incidents.md"
+            ],
+            "matched_document_ids": [
+              "resource_incidents.md"
+            ],
+            "missing_document_ids": [],
+            "irrelevant_document_ids": [
+              "application_incidents.md"
+            ],
+            "expected_count": 1,
+            "retrieved_count": 2,
+            "matched_count": 1,
+            "raw_retrieved_count": 2,
+            "duplicate_count": 0,
+            "precision_at_k": 0.3333333333333333,
+            "recall_at_k": 1.0,
+            "f1_at_k": 0.5,
+            "reciprocal_rank_at_k": 1.0,
+            "hit_at_k": 1,
+            "ndcg_at_k": 1.0,
+            "unsupported_rejected": null
+          },
+          "latency_ms": 36.386416999903304
+        },
+        {
+          "case_id": "CONF-006",
+          "expected_document_ids": [
+            "security_incidents.md"
+          ],
+          "raw_document_ids": [
+            "security_incidents.md"
+          ],
+          "filtered_document_ids": [
+            "security_incidents.md"
+          ],
+          "before_metrics": {
+            "k": 3,
+            "supported": true,
+            "expected_document_ids": [
+              "security_incidents.md"
+            ],
+            "retrieved_document_ids": [
+              "security_incidents.md"
+            ],
+            "matched_document_ids": [
+              "security_incidents.md"
+            ],
+            "missing_document_ids": [],
+            "irrelevant_document_ids": [],
+            "expected_count": 1,
+            "retrieved_count": 1,
+            "matched_count": 1,
+            "raw_retrieved_count": 1,
+            "duplicate_count": 0,
+            "precision_at_k": 0.3333333333333333,
+            "recall_at_k": 1.0,
+            "f1_at_k": 0.5,
+            "reciprocal_rank_at_k": 1.0,
+            "hit_at_k": 1,
+            "ndcg_at_k": 1.0,
+            "unsupported_rejected": null
+          },
+          "after_metrics": {
+            "k": 3,
+            "supported": true,
+            "expected_document_ids": [
+              "security_incidents.md"
+            ],
+            "retrieved_document_ids": [
+              "security_incidents.md"
+            ],
+            "matched_document_ids": [
+              "security_incidents.md"
+            ],
+            "missing_document_ids": [],
+            "irrelevant_document_ids": [],
+            "expected_count": 1,
+            "retrieved_count": 1,
+            "matched_count": 1,
+            "raw_retrieved_count": 1,
+            "duplicate_count": 0,
+            "precision_at_k": 0.3333333333333333,
+            "recall_at_k": 1.0,
+            "f1_at_k": 0.5,
+            "reciprocal_rank_at_k": 1.0,
+            "hit_at_k": 1,
+            "ndcg_at_k": 1.0,
+            "unsupported_rejected": null
+          },
+          "latency_ms": 35.67750000001979
+        },
+        {
+          "case_id": "CONF-007",
+          "expected_document_ids": [
+            "application_incidents.md",
+            "network_incidents.md"
+          ],
+          "raw_document_ids": [
+            "network_incidents.md",
+            "application_incidents.md",
+            "resource_incidents.md"
+          ],
+          "filtered_document_ids": [
+            "network_incidents.md",
+            "application_incidents.md",
+            "resource_incidents.md"
+          ],
+          "before_metrics": {
+            "k": 3,
+            "supported": true,
+            "expected_document_ids": [
+              "application_incidents.md",
+              "network_incidents.md"
+            ],
+            "retrieved_document_ids": [
+              "network_incidents.md",
+              "application_incidents.md",
+              "resource_incidents.md"
+            ],
+            "matched_document_ids": [
+              "application_incidents.md",
+              "network_incidents.md"
+            ],
+            "missing_document_ids": [],
+            "irrelevant_document_ids": [
+              "resource_incidents.md"
+            ],
+            "expected_count": 2,
+            "retrieved_count": 3,
+            "matched_count": 2,
+            "raw_retrieved_count": 3,
+            "duplicate_count": 0,
+            "precision_at_k": 0.6666666666666666,
+            "recall_at_k": 1.0,
+            "f1_at_k": 0.8,
+            "reciprocal_rank_at_k": 1.0,
+            "hit_at_k": 1,
+            "ndcg_at_k": 1.0,
+            "unsupported_rejected": null
+          },
+          "after_metrics": {
+            "k": 3,
+            "supported": true,
+            "expected_document_ids": [
+              "application_incidents.md",
+              "network_incidents.md"
+            ],
+            "retrieved_document_ids": [
+              "network_incidents.md",
+              "application_incidents.md",
+              "resource_incidents.md"
+            ],
+            "matched_document_ids": [
+              "application_incidents.md",
+              "network_incidents.md"
+            ],
+            "missing_document_ids": [],
+            "irrelevant_document_ids": [
+              "resource_incidents.md"
+            ],
+            "expected_count": 2,
+            "retrieved_count": 3,
+            "matched_count": 2,
+            "raw_retrieved_count": 3,
+            "duplicate_count": 0,
+            "precision_at_k": 0.6666666666666666,
+            "recall_at_k": 1.0,
+            "f1_at_k": 0.8,
+            "reciprocal_rank_at_k": 1.0,
+            "hit_at_k": 1,
+            "ndcg_at_k": 1.0,
+            "unsupported_rejected": null
+          },
+          "latency_ms": 35.821457999645645
+        },
+        {
+          "case_id": "CONF-008",
+          "expected_document_ids": [
+            "database_incidents.md",
+            "resource_incidents.md"
+          ],
+          "raw_document_ids": [
+            "database_incidents.md",
+            "resource_incidents.md",
+            "application_incidents.md"
+          ],
+          "filtered_document_ids": [
+            "database_incidents.md",
+            "resource_incidents.md",
+            "application_incidents.md"
+          ],
+          "before_metrics": {
+            "k": 3,
+            "supported": true,
+            "expected_document_ids": [
+              "database_incidents.md",
+              "resource_incidents.md"
+            ],
+            "retrieved_document_ids": [
+              "database_incidents.md",
+              "resource_incidents.md",
+              "application_incidents.md"
+            ],
+            "matched_document_ids": [
+              "database_incidents.md",
+              "resource_incidents.md"
+            ],
+            "missing_document_ids": [],
+            "irrelevant_document_ids": [
+              "application_incidents.md"
+            ],
+            "expected_count": 2,
+            "retrieved_count": 3,
+            "matched_count": 2,
+            "raw_retrieved_count": 3,
+            "duplicate_count": 0,
+            "precision_at_k": 0.6666666666666666,
+            "recall_at_k": 1.0,
+            "f1_at_k": 0.8,
+            "reciprocal_rank_at_k": 1.0,
+            "hit_at_k": 1,
+            "ndcg_at_k": 1.0,
+            "unsupported_rejected": null
+          },
+          "after_metrics": {
+            "k": 3,
+            "supported": true,
+            "expected_document_ids": [
+              "database_incidents.md",
+              "resource_incidents.md"
+            ],
+            "retrieved_document_ids": [
+              "database_incidents.md",
+              "resource_incidents.md",
+              "application_incidents.md"
+            ],
+            "matched_document_ids": [
+              "database_incidents.md",
+              "resource_incidents.md"
+            ],
+            "missing_document_ids": [],
+            "irrelevant_document_ids": [
+              "application_incidents.md"
+            ],
+            "expected_count": 2,
+            "retrieved_count": 3,
+            "matched_count": 2,
+            "raw_retrieved_count": 3,
+            "duplicate_count": 0,
+            "precision_at_k": 0.6666666666666666,
+            "recall_at_k": 1.0,
+            "f1_at_k": 0.8,
+            "reciprocal_rank_at_k": 1.0,
+            "hit_at_k": 1,
+            "ndcg_at_k": 1.0,
+            "unsupported_rejected": null
+          },
+          "latency_ms": 34.79474999994636
+        },
+        {
+          "case_id": "CONF-009",
+          "expected_document_ids": [
+            "authentication_incidents.md",
+            "security_incidents.md"
+          ],
+          "raw_document_ids": [
+            "authentication_incidents.md",
+            "security_incidents.md"
+          ],
+          "filtered_document_ids": [
+            "authentication_incidents.md",
+            "security_incidents.md"
+          ],
+          "before_metrics": {
+            "k": 3,
+            "supported": true,
+            "expected_document_ids": [
+              "authentication_incidents.md",
+              "security_incidents.md"
+            ],
+            "retrieved_document_ids": [
+              "authentication_incidents.md",
+              "security_incidents.md"
+            ],
+            "matched_document_ids": [
+              "authentication_incidents.md",
+              "security_incidents.md"
+            ],
+            "missing_document_ids": [],
+            "irrelevant_document_ids": [],
+            "expected_count": 2,
+            "retrieved_count": 2,
+            "matched_count": 2,
+            "raw_retrieved_count": 2,
+            "duplicate_count": 0,
+            "precision_at_k": 0.6666666666666666,
+            "recall_at_k": 1.0,
+            "f1_at_k": 0.8,
+            "reciprocal_rank_at_k": 1.0,
+            "hit_at_k": 1,
+            "ndcg_at_k": 1.0,
+            "unsupported_rejected": null
+          },
+          "after_metrics": {
+            "k": 3,
+            "supported": true,
+            "expected_document_ids": [
+              "authentication_incidents.md",
+              "security_incidents.md"
+            ],
+            "retrieved_document_ids": [
+              "authentication_incidents.md",
+              "security_incidents.md"
+            ],
+            "matched_document_ids": [
+              "authentication_incidents.md",
+              "security_incidents.md"
+            ],
+            "missing_document_ids": [],
+            "irrelevant_document_ids": [],
+            "expected_count": 2,
+            "retrieved_count": 2,
+            "matched_count": 2,
+            "raw_retrieved_count": 2,
+            "duplicate_count": 0,
+            "precision_at_k": 0.6666666666666666,
+            "recall_at_k": 1.0,
+            "f1_at_k": 0.8,
+            "reciprocal_rank_at_k": 1.0,
+            "hit_at_k": 1,
+            "ndcg_at_k": 1.0,
+            "unsupported_rejected": null
+          },
+          "latency_ms": 36.19279100030326
+        },
+        {
+          "case_id": "CONF-010",
+          "expected_document_ids": [
+            "application_incidents.md",
+            "database_incidents.md"
+          ],
+          "raw_document_ids": [
+            "database_incidents.md",
+            "application_incidents.md"
+          ],
+          "filtered_document_ids": [
+            "database_incidents.md",
+            "application_incidents.md"
+          ],
+          "before_metrics": {
+            "k": 3,
+            "supported": true,
+            "expected_document_ids": [
+              "application_incidents.md",
+              "database_incidents.md"
+            ],
+            "retrieved_document_ids": [
+              "database_incidents.md",
+              "application_incidents.md"
+            ],
+            "matched_document_ids": [
+              "application_incidents.md",
+              "database_incidents.md"
+            ],
+            "missing_document_ids": [],
+            "irrelevant_document_ids": [],
+            "expected_count": 2,
+            "retrieved_count": 2,
+            "matched_count": 2,
+            "raw_retrieved_count": 2,
+            "duplicate_count": 0,
+            "precision_at_k": 0.6666666666666666,
+            "recall_at_k": 1.0,
+            "f1_at_k": 0.8,
+            "reciprocal_rank_at_k": 1.0,
+            "hit_at_k": 1,
+            "ndcg_at_k": 1.0,
+            "unsupported_rejected": null
+          },
+          "after_metrics": {
+            "k": 3,
+            "supported": true,
+            "expected_document_ids": [
+              "application_incidents.md",
+              "database_incidents.md"
+            ],
+            "retrieved_document_ids": [
+              "database_incidents.md",
+              "application_incidents.md"
+            ],
+            "matched_document_ids": [
+              "application_incidents.md",
+              "database_incidents.md"
+            ],
+            "missing_document_ids": [],
+            "irrelevant_document_ids": [],
+            "expected_count": 2,
+            "retrieved_count": 2,
+            "matched_count": 2,
+            "raw_retrieved_count": 2,
+            "duplicate_count": 0,
+            "precision_at_k": 0.6666666666666666,
+            "recall_at_k": 1.0,
+            "f1_at_k": 0.8,
+            "reciprocal_rank_at_k": 1.0,
+            "hit_at_k": 1,
+            "ndcg_at_k": 1.0,
+            "unsupported_rejected": null
+          },
+          "latency_ms": 34.88675000016883
+        },
+        {
+          "case_id": "CONF-011",
+          "expected_document_ids": [],
+          "raw_document_ids": [],
+          "filtered_document_ids": [],
+          "before_metrics": {
+            "k": 3,
+            "supported": false,
+            "expected_document_ids": [],
+            "retrieved_document_ids": [],
+            "matched_document_ids": [],
+            "missing_document_ids": [],
+            "irrelevant_document_ids": [],
+            "expected_count": 0,
+            "retrieved_count": 0,
+            "matched_count": 0,
+            "raw_retrieved_count": 0,
+            "duplicate_count": 0,
+            "precision_at_k": null,
+            "recall_at_k": null,
+            "f1_at_k": null,
+            "reciprocal_rank_at_k": null,
+            "hit_at_k": null,
+            "ndcg_at_k": null,
+            "unsupported_rejected": true
+          },
+          "after_metrics": {
+            "k": 3,
+            "supported": false,
+            "expected_document_ids": [],
+            "retrieved_document_ids": [],
+            "matched_document_ids": [],
+            "missing_document_ids": [],
+            "irrelevant_document_ids": [],
+            "expected_count": 0,
+            "retrieved_count": 0,
+            "matched_count": 0,
+            "raw_retrieved_count": 0,
+            "duplicate_count": 0,
+            "precision_at_k": null,
+            "recall_at_k": null,
+            "f1_at_k": null,
+            "reciprocal_rank_at_k": null,
+            "hit_at_k": null,
+            "ndcg_at_k": null,
+            "unsupported_rejected": true
+          },
+          "latency_ms": 36.13995800014891
+        },
+        {
+          "case_id": "CONF-012",
+          "expected_document_ids": [],
+          "raw_document_ids": [
+            "authentication_incidents.md"
+          ],
+          "filtered_document_ids": [],
+          "before_metrics": {
+            "k": 3,
+            "supported": false,
+            "expected_document_ids": [],
+            "retrieved_document_ids": [
+              "authentication_incidents.md"
+            ],
+            "matched_document_ids": [],
+            "missing_document_ids": [],
+            "irrelevant_document_ids": [
+              "authentication_incidents.md"
+            ],
+            "expected_count": 0,
+            "retrieved_count": 1,
+            "matched_count": 0,
+            "raw_retrieved_count": 1,
+            "duplicate_count": 0,
+            "precision_at_k": null,
+            "recall_at_k": null,
+            "f1_at_k": null,
+            "reciprocal_rank_at_k": null,
+            "hit_at_k": null,
+            "ndcg_at_k": null,
+            "unsupported_rejected": false
+          },
+          "after_metrics": {
+            "k": 3,
+            "supported": false,
+            "expected_document_ids": [],
+            "retrieved_document_ids": [],
+            "matched_document_ids": [],
+            "missing_document_ids": [],
+            "irrelevant_document_ids": [],
+            "expected_count": 0,
+            "retrieved_count": 0,
+            "matched_count": 0,
+            "raw_retrieved_count": 0,
+            "duplicate_count": 0,
+            "precision_at_k": null,
+            "recall_at_k": null,
+            "f1_at_k": null,
+            "reciprocal_rank_at_k": null,
+            "hit_at_k": null,
+            "ndcg_at_k": null,
+            "unsupported_rejected": true
+          },
+          "latency_ms": 36.87149999996109
+        },
+        {
+          "case_id": "CONF-013",
+          "expected_document_ids": [],
+          "raw_document_ids": [],
+          "filtered_document_ids": [],
+          "before_metrics": {
+            "k": 3,
+            "supported": false,
+            "expected_document_ids": [],
+            "retrieved_document_ids": [],
+            "matched_document_ids": [],
+            "missing_document_ids": [],
+            "irrelevant_document_ids": [],
+            "expected_count": 0,
+            "retrieved_count": 0,
+            "matched_count": 0,
+            "raw_retrieved_count": 0,
+            "duplicate_count": 0,
+            "precision_at_k": null,
+            "recall_at_k": null,
+            "f1_at_k": null,
+            "reciprocal_rank_at_k": null,
+            "hit_at_k": null,
+            "ndcg_at_k": null,
+            "unsupported_rejected": true
+          },
+          "after_metrics": {
+            "k": 3,
+            "supported": false,
+            "expected_document_ids": [],
+            "retrieved_document_ids": [],
+            "matched_document_ids": [],
+            "missing_document_ids": [],
+            "irrelevant_document_ids": [],
+            "expected_count": 0,
+            "retrieved_count": 0,
+            "matched_count": 0,
+            "raw_retrieved_count": 0,
+            "duplicate_count": 0,
+            "precision_at_k": null,
+            "recall_at_k": null,
+            "f1_at_k": null,
+            "reciprocal_rank_at_k": null,
+            "hit_at_k": null,
+            "ndcg_at_k": null,
+            "unsupported_rejected": true
+          },
+          "latency_ms": 36.8285829999877
+        },
+        {
+          "case_id": "CONF-014",
+          "expected_document_ids": [],
+          "raw_document_ids": [],
+          "filtered_document_ids": [],
+          "before_metrics": {
+            "k": 3,
+            "supported": false,
+            "expected_document_ids": [],
+            "retrieved_document_ids": [],
+            "matched_document_ids": [],
+            "missing_document_ids": [],
+            "irrelevant_document_ids": [],
+            "expected_count": 0,
+            "retrieved_count": 0,
+            "matched_count": 0,
+            "raw_retrieved_count": 0,
+            "duplicate_count": 0,
+            "precision_at_k": null,
+            "recall_at_k": null,
+            "f1_at_k": null,
+            "reciprocal_rank_at_k": null,
+            "hit_at_k": null,
+            "ndcg_at_k": null,
+            "unsupported_rejected": true
+          },
+          "after_metrics": {
+            "k": 3,
+            "supported": false,
+            "expected_document_ids": [],
+            "retrieved_document_ids": [],
+            "matched_document_ids": [],
+            "missing_document_ids": [],
+            "irrelevant_document_ids": [],
+            "expected_count": 0,
+            "retrieved_count": 0,
+            "matched_count": 0,
+            "raw_retrieved_count": 0,
+            "duplicate_count": 0,
+            "precision_at_k": null,
+            "recall_at_k": null,
+            "f1_at_k": null,
+            "reciprocal_rank_at_k": null,
+            "hit_at_k": null,
+            "ndcg_at_k": null,
+            "unsupported_rejected": true
+          },
+          "latency_ms": 32.485999999607884
+        },
+        {
+          "case_id": "CONF-015",
+          "expected_document_ids": [],
+          "raw_document_ids": [],
+          "filtered_document_ids": [],
+          "before_metrics": {
+            "k": 3,
+            "supported": false,
+            "expected_document_ids": [],
+            "retrieved_document_ids": [],
+            "matched_document_ids": [],
+            "missing_document_ids": [],
+            "irrelevant_document_ids": [],
+            "expected_count": 0,
+            "retrieved_count": 0,
+            "matched_count": 0,
+            "raw_retrieved_count": 0,
+            "duplicate_count": 0,
+            "precision_at_k": null,
+            "recall_at_k": null,
+            "f1_at_k": null,
+            "reciprocal_rank_at_k": null,
+            "hit_at_k": null,
+            "ndcg_at_k": null,
+            "unsupported_rejected": true
+          },
+          "after_metrics": {
+            "k": 3,
+            "supported": false,
+            "expected_document_ids": [],
+            "retrieved_document_ids": [],
+            "matched_document_ids": [],
+            "missing_document_ids": [],
+            "irrelevant_document_ids": [],
+            "expected_count": 0,
+            "retrieved_count": 0,
+            "matched_count": 0,
+            "raw_retrieved_count": 0,
+            "duplicate_count": 0,
+            "precision_at_k": null,
+            "recall_at_k": null,
+            "f1_at_k": null,
+            "reciprocal_rank_at_k": null,
+            "hit_at_k": null,
+            "ndcg_at_k": null,
+            "unsupported_rejected": true
+          },
+          "latency_ms": 37.829916999726265
+        },
+        {
+          "case_id": "CONF-016",
+          "expected_document_ids": [],
+          "raw_document_ids": [],
+          "filtered_document_ids": [],
+          "before_metrics": {
+            "k": 3,
+            "supported": false,
+            "expected_document_ids": [],
+            "retrieved_document_ids": [],
+            "matched_document_ids": [],
+            "missing_document_ids": [],
+            "irrelevant_document_ids": [],
+            "expected_count": 0,
+            "retrieved_count": 0,
+            "matched_count": 0,
+            "raw_retrieved_count": 0,
+            "duplicate_count": 0,
+            "precision_at_k": null,
+            "recall_at_k": null,
+            "f1_at_k": null,
+            "reciprocal_rank_at_k": null,
+            "hit_at_k": null,
+            "ndcg_at_k": null,
+            "unsupported_rejected": true
+          },
+          "after_metrics": {
+            "k": 3,
+            "supported": false,
+            "expected_document_ids": [],
+            "retrieved_document_ids": [],
+            "matched_document_ids": [],
+            "missing_document_ids": [],
+            "irrelevant_document_ids": [],
+            "expected_count": 0,
+            "retrieved_count": 0,
+            "matched_count": 0,
+            "raw_retrieved_count": 0,
+            "duplicate_count": 0,
+            "precision_at_k": null,
+            "recall_at_k": null,
+            "f1_at_k": null,
+            "reciprocal_rank_at_k": null,
+            "hit_at_k": null,
+            "ndcg_at_k": null,
+            "unsupported_rejected": true
+          },
+          "latency_ms": 38.17554099987319
+        },
+        {
+          "case_id": "CONF-017",
+          "expected_document_ids": [],
+          "raw_document_ids": [],
+          "filtered_document_ids": [],
+          "before_metrics": {
+            "k": 3,
+            "supported": false,
+            "expected_document_ids": [],
+            "retrieved_document_ids": [],
+            "matched_document_ids": [],
+            "missing_document_ids": [],
+            "irrelevant_document_ids": [],
+            "expected_count": 0,
+            "retrieved_count": 0,
+            "matched_count": 0,
+            "raw_retrieved_count": 0,
+            "duplicate_count": 0,
+            "precision_at_k": null,
+            "recall_at_k": null,
+            "f1_at_k": null,
+            "reciprocal_rank_at_k": null,
+            "hit_at_k": null,
+            "ndcg_at_k": null,
+            "unsupported_rejected": true
+          },
+          "after_metrics": {
+            "k": 3,
+            "supported": false,
+            "expected_document_ids": [],
+            "retrieved_document_ids": [],
+            "matched_document_ids": [],
+            "missing_document_ids": [],
+            "irrelevant_document_ids": [],
+            "expected_count": 0,
+            "retrieved_count": 0,
+            "matched_count": 0,
+            "raw_retrieved_count": 0,
+            "duplicate_count": 0,
+            "precision_at_k": null,
+            "recall_at_k": null,
+            "f1_at_k": null,
+            "reciprocal_rank_at_k": null,
+            "hit_at_k": null,
+            "ndcg_at_k": null,
+            "unsupported_rejected": true
+          },
+          "latency_ms": 31.565000000227883
+        },
+        {
+          "case_id": "CONF-018",
+          "expected_document_ids": [],
+          "raw_document_ids": [],
+          "filtered_document_ids": [],
+          "before_metrics": {
+            "k": 3,
+            "supported": false,
+            "expected_document_ids": [],
+            "retrieved_document_ids": [],
+            "matched_document_ids": [],
+            "missing_document_ids": [],
+            "irrelevant_document_ids": [],
+            "expected_count": 0,
+            "retrieved_count": 0,
+            "matched_count": 0,
+            "raw_retrieved_count": 0,
+            "duplicate_count": 0,
+            "precision_at_k": null,
+            "recall_at_k": null,
+            "f1_at_k": null,
+            "reciprocal_rank_at_k": null,
+            "hit_at_k": null,
+            "ndcg_at_k": null,
+            "unsupported_rejected": true
+          },
+          "after_metrics": {
+            "k": 3,
+            "supported": false,
+            "expected_document_ids": [],
+            "retrieved_document_ids": [],
+            "matched_document_ids": [],
+            "missing_document_ids": [],
+            "irrelevant_document_ids": [],
+            "expected_count": 0,
+            "retrieved_count": 0,
+            "matched_count": 0,
+            "raw_retrieved_count": 0,
+            "duplicate_count": 0,
+            "precision_at_k": null,
+            "recall_at_k": null,
+            "f1_at_k": null,
+            "reciprocal_rank_at_k": null,
+            "hit_at_k": null,
+            "ndcg_at_k": null,
+            "unsupported_rejected": true
+          },
+          "latency_ms": 31.03899999996429
+        }
+      ]
+    }
+  },
+  "transport_counters": {
+    "embedding_requests": 72,
+    "model_information_requests": 1,
+    "temporary_index_clients": 1,
+    "blocked_database_accesses": 0,
+    "blocked_external_connections": 0,
+    "blocked_http_requests": 0
+  },
+  "temporary_index_removed": true,
+  "isolation_passed": true,
+  "selected_candidate_passed": true,
+  "independent_confirmation_performed": false,
+  "production_source_modified": false,
+  "production_configuration_changed": false,
+  "production_promotion_authorized": false,
+  "production_ai_quality_acceptance": "BLOCKED",
+  "duration_seconds": 4.265649750000193
+}

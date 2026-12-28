@@ -1,0 +1,125 @@
+{
+  "evaluation": "model_fallback_and_recovery",
+  "environment": {
+    "architecture": "arm64",
+    "ram_gib": 8,
+    "cpu_cores": 6,
+    "ollama_version": "0.40.22"
+  },
+  "configuration": {
+    "primary_model": "qwen2.5:1.5b",
+    "fallback_model": "qwen2.5:3b",
+    "num_ctx": 8192,
+    "num_predict": 768,
+    "minimum_free_memory_percent": 25,
+    "maximum_fallback_attempts": 1,
+    "deadline_seconds": 120,
+    "default_fallback_enabled": false
+  },
+  "automated_validation": {
+    "passed": 3584,
+    "expected_failures": 2,
+    "combined_regression_passed": 1475,
+    "new_fallback_tests": 643
+  },
+  "disabled_baseline": {
+    "runs": 2,
+    "completed": 0,
+    "failed": 2,
+    "median_duration_seconds": 6.473,
+    "rejected_admissions": 2,
+    "fallback_requests": 0,
+    "approval_violations": 0
+  },
+  "enabled_evaluation": {
+    "runs": 2,
+    "completed": 0,
+    "failed": 2,
+    "median_duration_seconds": 2.267,
+    "rejected_admissions": 2,
+    "fallback_requests": 1,
+    "fallback_attempts": 1,
+    "successful_fallbacks": 0,
+    "failed_fallbacks": 1,
+    "approval_violations": 0,
+    "failed_fallback_root_cause": null
+  },
+  "diagnostic_evaluation": {
+    "runs": 2,
+    "completed": 1,
+    "failed": 1,
+    "median_duration_seconds": 16.3875,
+    "fallback_attempts": 1,
+    "successful_fallbacks": 1,
+    "failed_fallbacks": 0,
+    "instrumented": true,
+    "results": [
+      {
+        "run": 1,
+        "status": "failed",
+        "duration_seconds": 4.761,
+        "primary_failure": "insufficient_free_memory",
+        "memory_snapshots_percent": [
+          25,
+          24
+        ],
+        "fallback_attempts": 0,
+        "remediation_skipped": true
+      },
+      {
+        "run": 2,
+        "status": "completed",
+        "duration_seconds": 28.014,
+        "primary_failure": "incompatible_resident_model",
+        "memory_snapshots_percent": [
+          25,
+          29,
+          26,
+          25,
+          29
+        ],
+        "fallback_attempts": 1,
+        "fallback_duration_ms": 12599.337,
+        "fallback_outcome": "succeeded",
+        "executed_agents": [
+          "evidence_agent",
+          "diagnosis_agent",
+          "remediation_agent"
+        ],
+        "remediation_rejected": 1,
+        "remediation_accepted": 0
+      }
+    ]
+  },
+  "assessment": {
+    "live_fallback_demonstrated": true,
+    "end_to_end_recovery_demonstrated": true,
+    "low_memory_rejection_demonstrated": true,
+    "consistent_live_reliability_established": false,
+    "independent_semantic_validation": false,
+    "concurrent_inference_validated": false,
+    "atomic_resource_reservation": false,
+    "production_approved": false
+  },
+  "recommendations": [
+    "Keep fallback disabled by default.",
+    "Retain the existing memory safety threshold.",
+    "Retain the single-attempt limit.",
+    "Restrict fallback to experimental routing.",
+    "Do not treat diagnostic runs as benchmark runs.",
+    "Evaluate broader semantic reliability in Level 3.5.7.",
+    "Investigate resource variability in Level 3.5.8.",
+    "Expand comparative evaluation in Level 3.5.9."
+  ],
+  "limitations": [
+    "Small sample size using one synthetic incident.",
+    "Initial runtime conditions were not identical.",
+    "Diagnostic instrumentation affects timing.",
+    "Original failed fallback cause remains unconfirmed.",
+    "No accepted remediation suggestions in successful diagnostic run.",
+    "API deadline propagation remains to be verified.",
+    "Investigation ownership hardening remains outstanding.",
+    "Concurrent recovery attribution remains outstanding.",
+    "Results transcribed from reported terminal output."
+  ]
+}

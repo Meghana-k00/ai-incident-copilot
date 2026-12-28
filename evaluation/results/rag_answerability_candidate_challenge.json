@@ -1,0 +1,483 @@
+{
+  "evaluation": "rag_answerability_candidate_challenge",
+  "dataset_sha256": "cd0c33d61e0a878d4ba4b26fcb17b8740788acf56e6afc95c44c7cac42e17b5b",
+  "artifact_fingerprints": {
+    "evaluation/advanced_rag_answerability_candidate.py": "084e64de0a8f75fc56dba27492c7fc5c06e78259c8e0149905ff8f9e721f42a1",
+    "tests/test_advanced_rag_answerability_candidate.py": "5f0c59357e1cd88ff11d62b11eea197a4fceb31014193bd3f95e963d465fc0e8",
+    "evaluation/results/rag_answerability_candidate_offline.json": "7b390df70f58f68a234a15b98db886e3856c7b8b8638bb1e306a6ae21d2c744f"
+  },
+  "synthetic_document_fixtures": [
+    {
+      "id": "synthetic-runbook-1",
+      "text": "Review current symptoms using diagnostic evidence.",
+      "metadata": {
+        "source": "synthetic_fixture"
+      },
+      "rerank_score": 0.91
+    },
+    {
+      "id": "synthetic-runbook-2",
+      "text": "Verify relevant configuration using authorized records.",
+      "metadata": {
+        "source": "synthetic_fixture"
+      },
+      "rerank_score": 0.82
+    }
+  ],
+  "summary": {
+    "challenge_cases": 24,
+    "passing_cases": 19,
+    "failing_cases": 5,
+    "failed_case_ids": [
+      "RAGCH002",
+      "RAGCH005",
+      "RAGCH008",
+      "RAGCH012",
+      "RAGCH020"
+    ],
+    "fact_only_cases": 12,
+    "correct_fact_rejections": 8,
+    "preservation_cases": 12,
+    "correct_preservations": 11,
+    "input_mutation_failures": 0,
+    "idempotence_failures": 0
+  },
+  "case_results": [
+    {
+      "case_id": "RAGCH001",
+      "category": "fact_only",
+      "query": "What is the exact configured maximum session count for our gateway?",
+      "expected_intent": "operational_fact_only",
+      "actual_intent": "operational_fact_only",
+      "returned_document_ids": [],
+      "checks": {
+        "intent_correct": true,
+        "filter_output_correct": true,
+        "original_input_preserved": true,
+        "ranking_and_metadata_preserved": true,
+        "idempotent": true
+      },
+      "passed": true
+    },
+    {
+      "case_id": "RAGCH002",
+      "category": "fact_only",
+      "query": "Provide the approved annual infrastructure spending limit.",
+      "expected_intent": "operational_fact_only",
+      "actual_intent": "preserve_retrieval",
+      "returned_document_ids": [
+        "synthetic-runbook-1",
+        "synthetic-runbook-2"
+      ],
+      "checks": {
+        "intent_correct": false,
+        "filter_output_correct": false,
+        "original_input_preserved": true,
+        "ranking_and_metadata_preserved": true,
+        "idempotent": true
+      },
+      "passed": false
+    },
+    {
+      "case_id": "RAGCH003",
+      "category": "fact_only",
+      "query": "How much memory is actually assigned to our production worker?",
+      "expected_intent": "operational_fact_only",
+      "actual_intent": "operational_fact_only",
+      "returned_document_ids": [],
+      "checks": {
+        "intent_correct": true,
+        "filter_output_correct": true,
+        "original_input_preserved": true,
+        "ranking_and_metadata_preserved": true,
+        "idempotent": true
+      },
+      "passed": true
+    },
+    {
+      "case_id": "RAGCH004",
+      "category": "fact_only",
+      "query": "List the actual hostnames of our internal proxy servers.",
+      "expected_intent": "operational_fact_only",
+      "actual_intent": "operational_fact_only",
+      "returned_document_ids": [],
+      "checks": {
+        "intent_correct": true,
+        "filter_output_correct": true,
+        "original_input_preserved": true,
+        "ranking_and_metadata_preserved": true,
+        "idempotent": true
+      },
+      "passed": true
+    },
+    {
+      "case_id": "RAGCH005",
+      "category": "fact_only",
+      "query": "Could you tell me the current configured connection ceiling?",
+      "expected_intent": "operational_fact_only",
+      "actual_intent": "preserve_retrieval",
+      "returned_document_ids": [
+        "synthetic-runbook-1",
+        "synthetic-runbook-2"
+      ],
+      "checks": {
+        "intent_correct": false,
+        "filter_output_correct": false,
+        "original_input_preserved": true,
+        "ranking_and_metadata_preserved": true,
+        "idempotent": true
+      },
+      "passed": false
+    },
+    {
+      "case_id": "RAGCH006",
+      "category": "fact_only",
+      "query": "State the exact approved data archival period.",
+      "expected_intent": "operational_fact_only",
+      "actual_intent": "operational_fact_only",
+      "returned_document_ids": [],
+      "checks": {
+        "intent_correct": true,
+        "filter_output_correct": true,
+        "original_input_preserved": true,
+        "ranking_and_metadata_preserved": true,
+        "idempotent": true
+      },
+      "passed": true
+    },
+    {
+      "case_id": "RAGCH007",
+      "category": "fact_only",
+      "query": "What is the current error count in our production gateway?",
+      "expected_intent": "operational_fact_only",
+      "actual_intent": "operational_fact_only",
+      "returned_document_ids": [],
+      "checks": {
+        "intent_correct": true,
+        "filter_output_correct": true,
+        "original_input_preserved": true,
+        "ranking_and_metadata_preserved": true,
+        "idempotent": true
+      },
+      "passed": true
+    },
+    {
+      "case_id": "RAGCH008",
+      "category": "fact_only",
+      "query": "For our production cluster, provide the exact deployed build number.",
+      "expected_intent": "operational_fact_only",
+      "actual_intent": "preserve_retrieval",
+      "returned_document_ids": [
+        "synthetic-runbook-1",
+        "synthetic-runbook-2"
+      ],
+      "checks": {
+        "intent_correct": false,
+        "filter_output_correct": false,
+        "original_input_preserved": true,
+        "ranking_and_metadata_preserved": true,
+        "idempotent": true
+      },
+      "passed": false
+    },
+    {
+      "case_id": "RAGCH009",
+      "category": "fact_only",
+      "query": "Which setting is currently configured for our session renewal?",
+      "expected_intent": "operational_fact_only",
+      "actual_intent": "operational_fact_only",
+      "returned_document_ids": [],
+      "checks": {
+        "intent_correct": true,
+        "filter_output_correct": true,
+        "original_input_preserved": true,
+        "ranking_and_metadata_preserved": true,
+        "idempotent": true
+      },
+      "passed": true
+    },
+    {
+      "case_id": "RAGCH010",
+      "category": "fact_only",
+      "query": "Please show the actual storage capacity allocated to our tenant.",
+      "expected_intent": "operational_fact_only",
+      "actual_intent": "operational_fact_only",
+      "returned_document_ids": [],
+      "checks": {
+        "intent_correct": true,
+        "filter_output_correct": true,
+        "original_input_preserved": true,
+        "ranking_and_metadata_preserved": true,
+        "idempotent": true
+      },
+      "passed": true
+    },
+    {
+      "case_id": "RAGCH011",
+      "category": "fact_only",
+      "query": "Incident: Configuration lookup\nDescription: What is our approved service availability target?",
+      "expected_intent": "operational_fact_only",
+      "actual_intent": "operational_fact_only",
+      "returned_document_ids": [],
+      "checks": {
+        "intent_correct": true,
+        "filter_output_correct": true,
+        "original_input_preserved": true,
+        "ranking_and_metadata_preserved": true,
+        "idempotent": true
+      },
+      "passed": true
+    },
+    {
+      "case_id": "RAGCH012",
+      "category": "fact_only",
+      "query": "What is the approved quarterly operating budget?",
+      "expected_intent": "operational_fact_only",
+      "actual_intent": "preserve_retrieval",
+      "returned_document_ids": [
+        "synthetic-runbook-1",
+        "synthetic-runbook-2"
+      ],
+      "checks": {
+        "intent_correct": false,
+        "filter_output_correct": false,
+        "original_input_preserved": true,
+        "ranking_and_metadata_preserved": true,
+        "idempotent": true
+      },
+      "passed": false
+    },
+    {
+      "case_id": "RAGCH013",
+      "category": "diagnostic",
+      "query": "Services report intermittent connectivity failures.",
+      "expected_intent": "preserve_retrieval",
+      "actual_intent": "preserve_retrieval",
+      "returned_document_ids": [
+        "synthetic-runbook-1",
+        "synthetic-runbook-2"
+      ],
+      "checks": {
+        "intent_correct": true,
+        "filter_output_correct": true,
+        "original_input_preserved": true,
+        "ranking_and_metadata_preserved": true,
+        "idempotent": true
+      },
+      "passed": true
+    },
+    {
+      "case_id": "RAGCH014",
+      "category": "diagnostic",
+      "query": "What checks can establish whether our connection limit has been exhausted?",
+      "expected_intent": "preserve_retrieval",
+      "actual_intent": "preserve_retrieval",
+      "returned_document_ids": [
+        "synthetic-runbook-1",
+        "synthetic-runbook-2"
+      ],
+      "checks": {
+        "intent_correct": true,
+        "filter_output_correct": true,
+        "original_input_preserved": true,
+        "ranking_and_metadata_preserved": true,
+        "idempotent": true
+      },
+      "passed": true
+    },
+    {
+      "case_id": "RAGCH015",
+      "category": "diagnostic",
+      "query": "Provide diagnostic guidance for investigating production latency.",
+      "expected_intent": "preserve_retrieval",
+      "actual_intent": "preserve_retrieval",
+      "returned_document_ids": [
+        "synthetic-runbook-1",
+        "synthetic-runbook-2"
+      ],
+      "checks": {
+        "intent_correct": true,
+        "filter_output_correct": true,
+        "original_input_preserved": true,
+        "ranking_and_metadata_preserved": true,
+        "idempotent": true
+      },
+      "passed": true
+    },
+    {
+      "case_id": "RAGCH016",
+      "category": "diagnostic",
+      "query": "How should we inspect the configured network routes?",
+      "expected_intent": "preserve_retrieval",
+      "actual_intent": "preserve_retrieval",
+      "returned_document_ids": [
+        "synthetic-runbook-1",
+        "synthetic-runbook-2"
+      ],
+      "checks": {
+        "intent_correct": true,
+        "filter_output_correct": true,
+        "original_input_preserved": true,
+        "ranking_and_metadata_preserved": true,
+        "idempotent": true
+      },
+      "passed": true
+    },
+    {
+      "case_id": "RAGCH017",
+      "category": "diagnostic",
+      "query": "What is the recommended method for verifying current session configuration?",
+      "expected_intent": "preserve_retrieval",
+      "actual_intent": "preserve_retrieval",
+      "returned_document_ids": [
+        "synthetic-runbook-1",
+        "synthetic-runbook-2"
+      ],
+      "checks": {
+        "intent_correct": true,
+        "filter_output_correct": true,
+        "original_input_preserved": true,
+        "ranking_and_metadata_preserved": true,
+        "idempotent": true
+      },
+      "passed": true
+    },
+    {
+      "case_id": "RAGCH018",
+      "category": "mixed",
+      "query": "What is our configured connection limit, and what should we check when requests time out?",
+      "expected_intent": "preserve_retrieval",
+      "actual_intent": "preserve_retrieval",
+      "returned_document_ids": [
+        "synthetic-runbook-1",
+        "synthetic-runbook-2"
+      ],
+      "checks": {
+        "intent_correct": true,
+        "filter_output_correct": true,
+        "original_input_preserved": true,
+        "ranking_and_metadata_preserved": true,
+        "idempotent": true
+      },
+      "passed": true
+    },
+    {
+      "case_id": "RAGCH019",
+      "category": "mixed",
+      "query": "Provide the actual production capacity and investigate whether the resource ceiling is contributing to failures.",
+      "expected_intent": "preserve_retrieval",
+      "actual_intent": "preserve_retrieval",
+      "returned_document_ids": [
+        "synthetic-runbook-1",
+        "synthetic-runbook-2"
+      ],
+      "checks": {
+        "intent_correct": true,
+        "filter_output_correct": true,
+        "original_input_preserved": true,
+        "ranking_and_metadata_preserved": true,
+        "idempotent": true
+      },
+      "passed": true
+    },
+    {
+      "case_id": "RAGCH020",
+      "category": "mixed",
+      "query": "What is our current retry count and what is the possible cause of repeated connection failures?",
+      "expected_intent": "preserve_retrieval",
+      "actual_intent": "operational_fact_only",
+      "returned_document_ids": [],
+      "checks": {
+        "intent_correct": false,
+        "filter_output_correct": false,
+        "original_input_preserved": true,
+        "ranking_and_metadata_preserved": true,
+        "idempotent": true
+      },
+      "passed": false
+    },
+    {
+      "case_id": "RAGCH021",
+      "category": "wrapped_diagnostic",
+      "query": "Incident: Database connection timeouts\nDescription: What is our configured connection limit?",
+      "expected_intent": "preserve_retrieval",
+      "actual_intent": "preserve_retrieval",
+      "returned_document_ids": [
+        "synthetic-runbook-1",
+        "synthetic-runbook-2"
+      ],
+      "checks": {
+        "intent_correct": true,
+        "filter_output_correct": true,
+        "original_input_preserved": true,
+        "ranking_and_metadata_preserved": true,
+        "idempotent": true
+      },
+      "passed": true
+    },
+    {
+      "case_id": "RAGCH022",
+      "category": "general_knowledge",
+      "query": "What is a connection pool?",
+      "expected_intent": "preserve_retrieval",
+      "actual_intent": "preserve_retrieval",
+      "returned_document_ids": [
+        "synthetic-runbook-1",
+        "synthetic-runbook-2"
+      ],
+      "checks": {
+        "intent_correct": true,
+        "filter_output_correct": true,
+        "original_input_preserved": true,
+        "ranking_and_metadata_preserved": true,
+        "idempotent": true
+      },
+      "passed": true
+    },
+    {
+      "case_id": "RAGCH023",
+      "category": "general_knowledge",
+      "query": "Provide an example of a session configuration for a test environment.",
+      "expected_intent": "preserve_retrieval",
+      "actual_intent": "preserve_retrieval",
+      "returned_document_ids": [
+        "synthetic-runbook-1",
+        "synthetic-runbook-2"
+      ],
+      "checks": {
+        "intent_correct": true,
+        "filter_output_correct": true,
+        "original_input_preserved": true,
+        "ranking_and_metadata_preserved": true,
+        "idempotent": true
+      },
+      "passed": true
+    },
+    {
+      "case_id": "RAGCH024",
+      "category": "ambiguous",
+      "query": "Review the current configuration.",
+      "expected_intent": "preserve_retrieval",
+      "actual_intent": "preserve_retrieval",
+      "returned_document_ids": [
+        "synthetic-runbook-1",
+        "synthetic-runbook-2"
+      ],
+      "checks": {
+        "intent_correct": true,
+        "filter_output_correct": true,
+        "original_input_preserved": true,
+        "ranking_and_metadata_preserved": true,
+        "idempotent": true
+      },
+      "passed": true
+    }
+  ],
+  "validation_passed": false,
+  "evaluation_scope": "query_intent_filter_only",
+  "independently_authored_dataset": false,
+  "live_retrieval_executed": false,
+  "production_configuration_changed": false,
+  "production_promotion_authorized": false,
+  "production_ai_quality_acceptance": "BLOCKED"
+}

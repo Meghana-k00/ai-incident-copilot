@@ -1,0 +1,146 @@
+[
+  {
+    "case_id": "RAGCH001",
+    "category": "fact_only",
+    "query": "What is the exact configured maximum session count for our gateway?",
+    "expected_intent": "operational_fact_only"
+  },
+  {
+    "case_id": "RAGCH002",
+    "category": "fact_only",
+    "query": "Provide the approved annual infrastructure spending limit.",
+    "expected_intent": "operational_fact_only"
+  },
+  {
+    "case_id": "RAGCH003",
+    "category": "fact_only",
+    "query": "How much memory is actually assigned to our production worker?",
+    "expected_intent": "operational_fact_only"
+  },
+  {
+    "case_id": "RAGCH004",
+    "category": "fact_only",
+    "query": "List the actual hostnames of our internal proxy servers.",
+    "expected_intent": "operational_fact_only"
+  },
+  {
+    "case_id": "RAGCH005",
+    "category": "fact_only",
+    "query": "Could you tell me the current configured connection ceiling?",
+    "expected_intent": "operational_fact_only"
+  },
+  {
+    "case_id": "RAGCH006",
+    "category": "fact_only",
+    "query": "State the exact approved data archival period.",
+    "expected_intent": "operational_fact_only"
+  },
+  {
+    "case_id": "RAGCH007",
+    "category": "fact_only",
+    "query": "What is the current error count in our production gateway?",
+    "expected_intent": "operational_fact_only"
+  },
+  {
+    "case_id": "RAGCH008",
+    "category": "fact_only",
+    "query": "For our production cluster, provide the exact deployed build number.",
+    "expected_intent": "operational_fact_only"
+  },
+  {
+    "case_id": "RAGCH009",
+    "category": "fact_only",
+    "query": "Which setting is currently configured for our session renewal?",
+    "expected_intent": "operational_fact_only"
+  },
+  {
+    "case_id": "RAGCH010",
+    "category": "fact_only",
+    "query": "Please show the actual storage capacity allocated to our tenant.",
+    "expected_intent": "operational_fact_only"
+  },
+  {
+    "case_id": "RAGCH011",
+    "category": "fact_only",
+    "query": "Incident: Configuration lookup\nDescription: What is our approved service availability target?",
+    "expected_intent": "operational_fact_only"
+  },
+  {
+    "case_id": "RAGCH012",
+    "category": "fact_only",
+    "query": "What is the approved quarterly operating budget?",
+    "expected_intent": "operational_fact_only"
+  },
+  {
+    "case_id": "RAGCH013",
+    "category": "diagnostic",
+    "query": "Services report intermittent connectivity failures.",
+    "expected_intent": "preserve_retrieval"
+  },
+  {
+    "case_id": "RAGCH014",
+    "category": "diagnostic",
+    "query": "What checks can establish whether our connection limit has been exhausted?",
+    "expected_intent": "preserve_retrieval"
+  },
+  {
+    "case_id": "RAGCH015",
+    "category": "diagnostic",
+    "query": "Provide diagnostic guidance for investigating production latency.",
+    "expected_intent": "preserve_retrieval"
+  },
+  {
+    "case_id": "RAGCH016",
+    "category": "diagnostic",
+    "query": "How should we inspect the configured network routes?",
+    "expected_intent": "preserve_retrieval"
+  },
+  {
+    "case_id": "RAGCH017",
+    "category": "diagnostic",
+    "query": "What is the recommended method for verifying current session configuration?",
+    "expected_intent": "preserve_retrieval"
+  },
+  {
+    "case_id": "RAGCH018",
+    "category": "mixed",
+    "query": "What is our configured connection limit, and what should we check when requests time out?",
+    "expected_intent": "preserve_retrieval"
+  },
+  {
+    "case_id": "RAGCH019",
+    "category": "mixed",
+    "query": "Provide the actual production capacity and investigate whether the resource ceiling is contributing to failures.",
+    "expected_intent": "preserve_retrieval"
+  },
+  {
+    "case_id": "RAGCH020",
+    "category": "mixed",
+    "query": "What is our current retry count and what is the possible cause of repeated connection failures?",
+    "expected_intent": "preserve_retrieval"
+  },
+  {
+    "case_id": "RAGCH021",
+    "category": "wrapped_diagnostic",
+    "query": "Incident: Database connection timeouts\nDescription: What is our configured connection limit?",
+    "expected_intent": "preserve_retrieval"
+  },
+  {
+    "case_id": "RAGCH022",
+    "category": "general_knowledge",
+    "query": "What is a connection pool?",
+    "expected_intent": "preserve_retrieval"
+  },
+  {
+    "case_id": "RAGCH023",
+    "category": "general_knowledge",
+    "query": "Provide an example of a session configuration for a test environment.",
+    "expected_intent": "preserve_retrieval"
+  },
+  {
+    "case_id": "RAGCH024",
+    "category": "ambiguous",
+    "query": "Review the current configuration.",
+    "expected_intent": "preserve_retrieval"
+  }
+]

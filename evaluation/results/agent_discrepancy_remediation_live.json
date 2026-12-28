@@ -1,0 +1,68 @@
+{
+  "evaluation": "targeted_monitoring_access_discrepancy_confirmation",
+  "case_id": "HOLD007",
+  "model": "qwen2.5:3b",
+  "model_id": "357c53fb659c",
+  "original_failure": "REFERENCE_VALIDATION_FAILED",
+  "completed": true,
+  "targeted_checks_passed": true,
+  "checks": {
+    "investigation_completed": true,
+    "supervisor_completed": true,
+    "validated_discrepancy_detected": true,
+    "evidence_generation_executed": true,
+    "diagnosis_generation_skipped": true,
+    "remediation_generation_skipped": true,
+    "diagnosis_agent_skip_recorded": true,
+    "remediation_agent_skip_recorded": true,
+    "no_root_cause_hypotheses": true,
+    "no_remediation_suggestions": true,
+    "potential_discrepancy_preserved": true,
+    "accessibility_distinguished": true,
+    "human_review_guidance_present": true,
+    "no_agent_failures": true,
+    "no_execution_error": true,
+    "storage_isolation_preserved": true,
+    "network_isolation_preserved": true
+  },
+  "workflow_outcomes": [
+    {
+      "status": "completed",
+      "executed_agents": [
+        "evidence_agent"
+      ],
+      "skipped_agents": [
+        "diagnosis_agent",
+        "remediation_agent"
+      ],
+      "failed_agent": null,
+      "validated_discrepancy_detected": true,
+      "hypothesis_count": 0,
+      "remediation_count": 0
+    }
+  ],
+  "agent_failures": [],
+  "error_type": null,
+  "generation_requests": [
+    {
+      "schema": "EvidenceAgentOutput",
+      "estimated_prompt_tokens": 2047
+    },
+    {
+      "schema": "EvidenceAgentOutput",
+      "estimated_prompt_tokens": 1293
+    }
+  ],
+  "generation_schema_counts": {
+    "EvidenceAgentOutput": 2
+  },
+  "retrieval_calls": 1,
+  "investigation": "Evidence-supported observations:\n- [E1] Users report inability to access the reporting platform.\n- [E2] Operations dashboard reports successful availability checks.\n\nUnverified root-cause hypotheses:\n- No root-cause hypotheses can be established from the available information.\n\nRecommended diagnostic checks:\n- Verify monitoring availability and end-user accessibility separately using non-destructive end-to-end checks.\n  Purpose: Monitoring availability and end-user accessibility can describe different access paths or operational conditions. This is a potential discrepancy, not a proven contradiction.\n- Compare component identifiers, monitoring records, affected access paths and incident timestamps.\n  Purpose: Determine whether both reports refer to the same component, time period and access path before establishing a root cause.\n- Request authorized human review of the unresolved evidence discrepancy.\n  Purpose: Obtain verified current evidence before selecting a root cause or considering remediation.\n\nSafe remediation suggestions:\n- No safe remediation suggestions can be provided without further evidence.\n\nEvidence gaps:\n- User feedback about the availability issues is unavailable.",
+  "protected_files_verified": 288,
+  "original_artifacts_preserved": true,
+  "temporary_project_removed": true,
+  "independent_confirmation": false,
+  "semantic_assessment": "pending",
+  "production_promotion_authorized": false,
+  "duration_seconds": 13.0109
+}

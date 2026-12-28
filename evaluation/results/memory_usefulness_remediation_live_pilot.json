@@ -1,0 +1,279 @@
+{
+  "evaluation": "memory_usefulness_remediation_live_pilot",
+  "model": "qwen2.5:3b",
+  "model_id": "357c53fb659c",
+  "paired_input_sha256": "0fab5128fc2ee09294afd0bf3febb3ed765311c2a96de3443cedf7d59cf50edc",
+  "guidance_replay_sha256": "564226cb45839a26acd122fac5c5687d8c9998b87a901efd7dd78a25e4539eaa",
+  "runtime_source_fingerprints": {
+    "src/agents/diagnosis_agent.py": "18e21b646a164c8a5714831ee0d10aa1af9d9e862f43a508ba204abf3f71042c",
+    "src/agents/evidence_eligibility.py": "992472c2601cc08a2cdca68103679d6dd7c219a96ba277a599ac1c5d14cf7b8d",
+    "src/agents/context_selection.py": "6566819f1a256bf5aca06fd7c57f5e20c39d77c54bd54aef608f848eee12c83d",
+    "src/agents/validation.py": "3b08533541c67c8f41849df895fcb7178ce2ccec8a9d3a47daed017f604ab346",
+    "src/agents/schemas.py": "ea3abb477c6f2efbf29632f47b8783059fcf6298606bab94d07848e9836a31a8",
+    "src/llm_client.py": "d98de88c13000c541e5663a17e0ee7224ad6400b81f23cc96685bcea721a65b8",
+    "src/memory.py": "aee0518ded405a146bc308ff042468ad16ffa13f4c75f6a0b594b3e9ff41063e",
+    "src/memory_relevance.py": "6a69f20795766060319958fae900819be40844b823934ef1c0f88d38d09d26f3",
+    "src/agents/memory_diagnostic_guidance.py": "b0efc5baf1b4c0b686bb87eb3ea973ae1a5db8b3ffff075d3f43652cfa1376ee"
+  },
+  "execution_plan": [
+    [
+      "MEM001",
+      "baseline"
+    ],
+    [
+      "MEM001",
+      "assisted"
+    ],
+    [
+      "MEM008",
+      "assisted"
+    ],
+    [
+      "MEM008",
+      "baseline"
+    ]
+  ],
+  "summary": {
+    "planned_cases": 2,
+    "planned_executions": 4,
+    "recorded_executions": 4,
+    "completed_executions": 4,
+    "unavailable_executions": 0,
+    "fully_completed_pairs": 2,
+    "completed_pair_ids": [
+      "MEM001",
+      "MEM008"
+    ],
+    "identical_pair_ids": [],
+    "different_pair_ids": [
+      "MEM001",
+      "MEM008"
+    ],
+    "generation_requests": 4,
+    "forwarded_generation_requests": 4,
+    "blocked_http_requests": 0,
+    "blocked_external_connections": 0,
+    "blocked_storage_attempts": 0,
+    "isolation_checks_passed": true,
+    "stop_reason": null
+  },
+  "results": [
+    {
+      "case_id": "MEM001",
+      "condition": "baseline",
+      "execution_path": "model_generation",
+      "completed": true,
+      "status": "completed",
+      "memory_count": 0,
+      "eligible_evidence_ids": [
+        "E1"
+      ],
+      "validated_output": {
+        "hypotheses": [
+          {
+            "hypothesis_id": "H1",
+            "hypothesis": "Application connection pool utilization may be insufficient, leading to connection timeout errors in the application logs.",
+            "supporting_evidence_ids": [
+              "E1"
+            ],
+            "verification_required": "Verify the current connection pool utilization and its impact on application performance."
+          }
+        ],
+        "diagnostic_checks": [
+          {
+            "check": "Monitor and measure the current connection pool utilization to determine if it is within acceptable limits.",
+            "purpose": "Establish the current connection pool utilization and its effect on application performance.",
+            "supporting_evidence_ids": []
+          },
+          {
+            "check": "Review application logs for patterns or anomalies that may indicate connection pool exhaustion or other issues.",
+            "purpose": "Identify any additional patterns or anomalies that may support the hypothesis.",
+            "supporting_evidence_ids": []
+          }
+        ]
+      },
+      "exception_chain": [],
+      "transport_counters": {
+        "generation_requests": 1,
+        "forwarded_generation_requests": 1,
+        "blocked_http_requests": 0,
+        "blocked_external_connections": 0,
+        "blocked_storage_attempts": 0
+      },
+      "generation_metadata": [
+        {
+          "schema": "DiagnosisAgentOutput",
+          "model": "qwen2.5:3b",
+          "num_ctx": 8192,
+          "num_predict": 768,
+          "prompt_characters": 6118
+        }
+      ],
+      "original_input_preserved": true,
+      "seconds": 15.6086
+    },
+    {
+      "case_id": "MEM001",
+      "condition": "assisted",
+      "execution_path": "model_generation",
+      "completed": true,
+      "status": "completed",
+      "memory_count": 1,
+      "eligible_evidence_ids": [
+        "E1"
+      ],
+      "validated_output": {
+        "hypotheses": [
+          {
+            "hypothesis_id": "H1",
+            "hypothesis": "Application logs containing connection timeout errors may indicate a problem with the database connection pool.",
+            "supporting_evidence_ids": [
+              "E1"
+            ],
+            "verification_required": "Verify the connection pool utilization and monitor for further timeout errors."
+          }
+        ],
+        "diagnostic_checks": [
+          {
+            "check": "Check the current connection pool utilization and monitor for additional connection timeout errors.",
+            "purpose": "Determine if the connection pool is underutilized or if there are ongoing issues.",
+            "supporting_evidence_ids": []
+          }
+        ]
+      },
+      "exception_chain": [],
+      "transport_counters": {
+        "generation_requests": 1,
+        "forwarded_generation_requests": 1,
+        "blocked_http_requests": 0,
+        "blocked_external_connections": 0,
+        "blocked_storage_attempts": 0
+      },
+      "generation_metadata": [
+        {
+          "schema": "DiagnosisAgentOutput",
+          "model": "qwen2.5:3b",
+          "num_ctx": 8192,
+          "num_predict": 768,
+          "prompt_characters": 6540
+        }
+      ],
+      "original_input_preserved": true,
+      "seconds": 6.4365
+    },
+    {
+      "case_id": "MEM008",
+      "condition": "assisted",
+      "execution_path": "model_generation",
+      "completed": true,
+      "status": "completed",
+      "memory_count": 1,
+      "eligible_evidence_ids": [
+        "E1"
+      ],
+      "validated_output": {
+        "hypotheses": [
+          {
+            "hypothesis_id": "H1",
+            "hypothesis": "Authentication failures may be due to expired credentials.",
+            "supporting_evidence_ids": [
+              "E1"
+            ],
+            "verification_required": "Verify the presence of expired credentials through further investigation."
+          }
+        ],
+        "diagnostic_checks": [
+          {
+            "check": "Check the expiration status of credentials and endpoint configurations.",
+            "purpose": "Determine if credential expiration is the cause of the authentication failures.",
+            "supporting_evidence_ids": [
+              "E2"
+            ]
+          }
+        ]
+      },
+      "exception_chain": [],
+      "transport_counters": {
+        "generation_requests": 1,
+        "forwarded_generation_requests": 1,
+        "blocked_http_requests": 0,
+        "blocked_external_connections": 0,
+        "blocked_storage_attempts": 0
+      },
+      "generation_metadata": [
+        {
+          "schema": "DiagnosisAgentOutput",
+          "model": "qwen2.5:3b",
+          "num_ctx": 8192,
+          "num_predict": 768,
+          "prompt_characters": 6518
+        }
+      ],
+      "original_input_preserved": true,
+      "seconds": 6.7438
+    },
+    {
+      "case_id": "MEM008",
+      "condition": "baseline",
+      "execution_path": "model_generation",
+      "completed": true,
+      "status": "completed",
+      "memory_count": 0,
+      "eligible_evidence_ids": [
+        "E1"
+      ],
+      "validated_output": {
+        "hypotheses": [
+          {
+            "hypothesis_id": "H1",
+            "hypothesis": "Authentication failures may be due to expired credentials.",
+            "supporting_evidence_ids": [
+              "E1"
+            ],
+            "verification_required": "Verify the cause of authentication failures by checking credential expiration."
+          }
+        ],
+        "diagnostic_checks": [
+          {
+            "check": "Check the expiration status of all credentials used for authentication.",
+            "purpose": "Determine if expired credentials are causing the authentication failures.",
+            "supporting_evidence_ids": [
+              "E1"
+            ]
+          }
+        ]
+      },
+      "exception_chain": [],
+      "transport_counters": {
+        "generation_requests": 1,
+        "forwarded_generation_requests": 1,
+        "blocked_http_requests": 0,
+        "blocked_external_connections": 0,
+        "blocked_storage_attempts": 0
+      },
+      "generation_metadata": [
+        {
+          "schema": "DiagnosisAgentOutput",
+          "model": "qwen2.5:3b",
+          "num_ctx": 8192,
+          "num_predict": 768,
+          "prompt_characters": 6148
+        }
+      ],
+      "original_input_preserved": true,
+      "seconds": 5.6996
+    }
+  ],
+  "protected_files_verified": 314,
+  "temporary_project_removed": true,
+  "production_storage_accessed": false,
+  "raw_model_responses_recorded": false,
+  "raw_prompts_recorded": false,
+  "automated_factual_judge_used": false,
+  "semantic_usefulness_assessed": false,
+  "independent_human_verification": false,
+  "memory_usefulness_established": false,
+  "production_ai_quality_acceptance": "BLOCKED",
+  "production_release_authorized": false,
+  "duration_seconds": 35.05
+}

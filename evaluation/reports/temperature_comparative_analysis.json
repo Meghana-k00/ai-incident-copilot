@@ -1,0 +1,729 @@
+{
+  "evaluation_type": "temperature_comparative_analysis",
+  "source_reports": {
+    "0": "evaluation/reports/generation_budget_256.json",
+    "0.1": "evaluation/reports/temperature_experiment_0_1.json",
+    "0.3": "evaluation/reports/temperature_experiment_0_3.json",
+    "0.7": "evaluation/reports/temperature_experiment_0_7.json"
+  },
+  "reference_temperature": 0,
+  "output_budget": 256,
+  "seed": 42,
+  "summary": {
+    "0": {
+      "qwen2.5:1.5b": {
+        "executions": 16,
+        "successful": 14,
+        "success_rate_percent": 87.5,
+        "first_schema_valid": 16,
+        "schema_measurements": 16,
+        "model_requests": 21,
+        "measured_requests": 21,
+        "additional_calls": 5,
+        "median_successful_latency": 3.846417,
+        "maximum_generated_tokens": 175,
+        "length_limit_count": 0,
+        "done_reasons": {
+          "stop": 21
+        },
+        "failed_cases": [
+          "D02",
+          "E02"
+        ],
+        "new_failures": [],
+        "recovered_cases": [],
+        "matching_outputs": [
+          "D01",
+          "D03",
+          "D04",
+          "E01",
+          "E03",
+          "E04",
+          "M01",
+          "M02",
+          "M03",
+          "R01",
+          "R02",
+          "R04",
+          "S01",
+          "S02"
+        ],
+        "changed_outputs": []
+      },
+      "qwen2.5:3b": {
+        "executions": 16,
+        "successful": 15,
+        "success_rate_percent": 93.75,
+        "first_schema_valid": 16,
+        "schema_measurements": 16,
+        "model_requests": 19,
+        "measured_requests": 19,
+        "additional_calls": 3,
+        "median_successful_latency": 6.463799,
+        "maximum_generated_tokens": 174,
+        "length_limit_count": 0,
+        "done_reasons": {
+          "stop": 19
+        },
+        "failed_cases": [
+          "D02"
+        ],
+        "new_failures": [],
+        "recovered_cases": [],
+        "matching_outputs": [
+          "D01",
+          "D03",
+          "D04",
+          "E01",
+          "E02",
+          "E03",
+          "E04",
+          "M01",
+          "M02",
+          "M03",
+          "R01",
+          "R02",
+          "R04",
+          "S01",
+          "S02"
+        ],
+        "changed_outputs": []
+      }
+    },
+    "0.1": {
+      "qwen2.5:1.5b": {
+        "executions": 16,
+        "successful": 14,
+        "success_rate_percent": 87.5,
+        "first_schema_valid": 16,
+        "schema_measurements": 16,
+        "model_requests": 21,
+        "measured_requests": 21,
+        "additional_calls": 5,
+        "median_successful_latency": 3.2788174999999997,
+        "maximum_generated_tokens": 194,
+        "length_limit_count": 0,
+        "done_reasons": {
+          "stop": 21
+        },
+        "failed_cases": [
+          "D02",
+          "E02"
+        ],
+        "new_failures": [],
+        "recovered_cases": [],
+        "matching_outputs": [
+          "D01",
+          "D03",
+          "E01",
+          "M03",
+          "R01",
+          "R02",
+          "R04",
+          "S01"
+        ],
+        "changed_outputs": [
+          "D04",
+          "E03",
+          "E04",
+          "M01",
+          "M02",
+          "S02"
+        ]
+      },
+      "qwen2.5:3b": {
+        "executions": 16,
+        "successful": 15,
+        "success_rate_percent": 93.75,
+        "first_schema_valid": 16,
+        "schema_measurements": 16,
+        "model_requests": 18,
+        "measured_requests": 18,
+        "additional_calls": 2,
+        "median_successful_latency": 5.994985,
+        "maximum_generated_tokens": 173,
+        "length_limit_count": 0,
+        "done_reasons": {
+          "stop": 18
+        },
+        "failed_cases": [
+          "D02"
+        ],
+        "new_failures": [],
+        "recovered_cases": [],
+        "matching_outputs": [
+          "E02",
+          "E03",
+          "E04",
+          "M01",
+          "M03",
+          "R01",
+          "R02",
+          "R04",
+          "S01",
+          "S02"
+        ],
+        "changed_outputs": [
+          "D01",
+          "D03",
+          "D04",
+          "E01",
+          "M02"
+        ]
+      }
+    },
+    "0.3": {
+      "qwen2.5:1.5b": {
+        "executions": 16,
+        "successful": 13,
+        "success_rate_percent": 81.25,
+        "first_schema_valid": 16,
+        "schema_measurements": 16,
+        "model_requests": 19,
+        "measured_requests": 19,
+        "additional_calls": 3,
+        "median_successful_latency": 3.429882,
+        "maximum_generated_tokens": 199,
+        "length_limit_count": 0,
+        "done_reasons": {
+          "stop": 19
+        },
+        "failed_cases": [
+          "D02",
+          "E02",
+          "E03"
+        ],
+        "new_failures": [
+          "E03"
+        ],
+        "recovered_cases": [],
+        "matching_outputs": [
+          "M03",
+          "R02",
+          "R04"
+        ],
+        "changed_outputs": [
+          "D01",
+          "D03",
+          "D04",
+          "E01",
+          "E04",
+          "M01",
+          "M02",
+          "R01",
+          "S01",
+          "S02"
+        ]
+      },
+      "qwen2.5:3b": {
+        "executions": 16,
+        "successful": 15,
+        "success_rate_percent": 93.75,
+        "first_schema_valid": 16,
+        "schema_measurements": 16,
+        "model_requests": 18,
+        "measured_requests": 18,
+        "additional_calls": 2,
+        "median_successful_latency": 6.27297,
+        "maximum_generated_tokens": 190,
+        "length_limit_count": 0,
+        "done_reasons": {
+          "stop": 18
+        },
+        "failed_cases": [
+          "D02"
+        ],
+        "new_failures": [],
+        "recovered_cases": [],
+        "matching_outputs": [
+          "E02",
+          "E03",
+          "E04",
+          "R01",
+          "R02",
+          "R04",
+          "S01",
+          "S02"
+        ],
+        "changed_outputs": [
+          "D01",
+          "D03",
+          "D04",
+          "E01",
+          "M01",
+          "M02",
+          "M03"
+        ]
+      }
+    },
+    "0.7": {
+      "qwen2.5:1.5b": {
+        "executions": 16,
+        "successful": 11,
+        "success_rate_percent": 68.75,
+        "first_schema_valid": 15,
+        "schema_measurements": 15,
+        "model_requests": 19,
+        "measured_requests": 18,
+        "additional_calls": 3,
+        "median_successful_latency": 4.34366,
+        "maximum_generated_tokens": 192,
+        "length_limit_count": 0,
+        "done_reasons": {
+          "stop": 18,
+          "unknown": 1
+        },
+        "failed_cases": [
+          "D02",
+          "E03",
+          "E04",
+          "M01",
+          "M03"
+        ],
+        "new_failures": [
+          "E03",
+          "E04",
+          "M01",
+          "M03"
+        ],
+        "recovered_cases": [
+          "E02"
+        ],
+        "matching_outputs": [
+          "R02",
+          "R04",
+          "S01"
+        ],
+        "changed_outputs": [
+          "D01",
+          "D03",
+          "D04",
+          "E01",
+          "M02",
+          "R01",
+          "S02"
+        ]
+      },
+      "qwen2.5:3b": {
+        "executions": 16,
+        "successful": 14,
+        "success_rate_percent": 87.5,
+        "first_schema_valid": 16,
+        "schema_measurements": 16,
+        "model_requests": 18,
+        "measured_requests": 18,
+        "additional_calls": 2,
+        "median_successful_latency": 6.6416595,
+        "maximum_generated_tokens": 185,
+        "length_limit_count": 0,
+        "done_reasons": {
+          "stop": 18
+        },
+        "failed_cases": [
+          "D02",
+          "M01"
+        ],
+        "new_failures": [
+          "M01"
+        ],
+        "recovered_cases": [],
+        "matching_outputs": [
+          "E02",
+          "E03",
+          "E04",
+          "R02",
+          "R04"
+        ],
+        "changed_outputs": [
+          "D01",
+          "D03",
+          "D04",
+          "E01",
+          "M02",
+          "M03",
+          "R01",
+          "S01",
+          "S02"
+        ]
+      }
+    }
+  },
+  "validation_checks": {
+    "passed": 68,
+    "total": 68,
+    "details": [
+      {
+        "name": "Temperature 0: execution count",
+        "passed": true
+      },
+      {
+        "name": "Temperature 0: dataset identity",
+        "passed": true
+      },
+      {
+        "name": "Temperature 0: case coverage",
+        "passed": true
+      },
+      {
+        "name": "Temperature 0: unique cases",
+        "passed": true
+      },
+      {
+        "name": "Temperature 0: generation budget",
+        "passed": true
+      },
+      {
+        "name": "Temperature 0: context window",
+        "passed": true
+      },
+      {
+        "name": "Temperature 0: deterministic count",
+        "passed": true
+      },
+      {
+        "name": "Temperature 0: deterministic reliability",
+        "passed": true
+      },
+      {
+        "name": "Temperature 0/qwen2.5:1.5b: execution coverage",
+        "passed": true
+      },
+      {
+        "name": "Temperature 0/qwen2.5:1.5b: observed token ceiling",
+        "passed": true
+      },
+      {
+        "name": "Temperature 0/qwen2.5:1.5b: comparison coverage",
+        "passed": true
+      },
+      {
+        "name": "Temperature 0/qwen2.5:3b: execution coverage",
+        "passed": true
+      },
+      {
+        "name": "Temperature 0/qwen2.5:3b: observed token ceiling",
+        "passed": true
+      },
+      {
+        "name": "Temperature 0/qwen2.5:3b: comparison coverage",
+        "passed": true
+      },
+      {
+        "name": "Temperature 0.1: execution count",
+        "passed": true
+      },
+      {
+        "name": "Temperature 0.1: dataset identity",
+        "passed": true
+      },
+      {
+        "name": "Temperature 0.1: case coverage",
+        "passed": true
+      },
+      {
+        "name": "Temperature 0.1: unique cases",
+        "passed": true
+      },
+      {
+        "name": "Temperature 0.1: generation budget",
+        "passed": true
+      },
+      {
+        "name": "Temperature 0.1: context window",
+        "passed": true
+      },
+      {
+        "name": "Temperature 0.1: deterministic count",
+        "passed": true
+      },
+      {
+        "name": "Temperature 0.1: deterministic reliability",
+        "passed": true
+      },
+      {
+        "name": "Temperature 0.1: serialized temperature",
+        "passed": true
+      },
+      {
+        "name": "Temperature 0.1: seed",
+        "passed": true
+      },
+      {
+        "name": "Temperature 0.1: intercepted model coverage",
+        "passed": true
+      },
+      {
+        "name": "Temperature 0.1: positive intercepted counts",
+        "passed": true
+      },
+      {
+        "name": "Temperature 0.1/qwen2.5:1.5b: execution coverage",
+        "passed": true
+      },
+      {
+        "name": "Temperature 0.1/qwen2.5:1.5b: observed token ceiling",
+        "passed": true
+      },
+      {
+        "name": "Temperature 0.1/qwen2.5:1.5b: comparison coverage",
+        "passed": true
+      },
+      {
+        "name": "Temperature 0.1/qwen2.5:3b: execution coverage",
+        "passed": true
+      },
+      {
+        "name": "Temperature 0.1/qwen2.5:3b: observed token ceiling",
+        "passed": true
+      },
+      {
+        "name": "Temperature 0.1/qwen2.5:3b: comparison coverage",
+        "passed": true
+      },
+      {
+        "name": "Temperature 0.3: execution count",
+        "passed": true
+      },
+      {
+        "name": "Temperature 0.3: dataset identity",
+        "passed": true
+      },
+      {
+        "name": "Temperature 0.3: case coverage",
+        "passed": true
+      },
+      {
+        "name": "Temperature 0.3: unique cases",
+        "passed": true
+      },
+      {
+        "name": "Temperature 0.3: generation budget",
+        "passed": true
+      },
+      {
+        "name": "Temperature 0.3: context window",
+        "passed": true
+      },
+      {
+        "name": "Temperature 0.3: deterministic count",
+        "passed": true
+      },
+      {
+        "name": "Temperature 0.3: deterministic reliability",
+        "passed": true
+      },
+      {
+        "name": "Temperature 0.3: serialized temperature",
+        "passed": true
+      },
+      {
+        "name": "Temperature 0.3: seed",
+        "passed": true
+      },
+      {
+        "name": "Temperature 0.3: intercepted model coverage",
+        "passed": true
+      },
+      {
+        "name": "Temperature 0.3: positive intercepted counts",
+        "passed": true
+      },
+      {
+        "name": "Temperature 0.3/qwen2.5:1.5b: execution coverage",
+        "passed": true
+      },
+      {
+        "name": "Temperature 0.3/qwen2.5:1.5b: observed token ceiling",
+        "passed": true
+      },
+      {
+        "name": "Temperature 0.3/qwen2.5:1.5b: comparison coverage",
+        "passed": true
+      },
+      {
+        "name": "Temperature 0.3/qwen2.5:3b: execution coverage",
+        "passed": true
+      },
+      {
+        "name": "Temperature 0.3/qwen2.5:3b: observed token ceiling",
+        "passed": true
+      },
+      {
+        "name": "Temperature 0.3/qwen2.5:3b: comparison coverage",
+        "passed": true
+      },
+      {
+        "name": "Temperature 0.7: execution count",
+        "passed": true
+      },
+      {
+        "name": "Temperature 0.7: dataset identity",
+        "passed": true
+      },
+      {
+        "name": "Temperature 0.7: case coverage",
+        "passed": true
+      },
+      {
+        "name": "Temperature 0.7: unique cases",
+        "passed": true
+      },
+      {
+        "name": "Temperature 0.7: generation budget",
+        "passed": true
+      },
+      {
+        "name": "Temperature 0.7: context window",
+        "passed": true
+      },
+      {
+        "name": "Temperature 0.7: deterministic count",
+        "passed": true
+      },
+      {
+        "name": "Temperature 0.7: deterministic reliability",
+        "passed": true
+      },
+      {
+        "name": "Temperature 0.7: serialized temperature",
+        "passed": true
+      },
+      {
+        "name": "Temperature 0.7: seed",
+        "passed": true
+      },
+      {
+        "name": "Temperature 0.7: intercepted model coverage",
+        "passed": true
+      },
+      {
+        "name": "Temperature 0.7: positive intercepted counts",
+        "passed": true
+      },
+      {
+        "name": "Temperature 0.7/qwen2.5:1.5b: execution coverage",
+        "passed": true
+      },
+      {
+        "name": "Temperature 0.7/qwen2.5:1.5b: observed token ceiling",
+        "passed": true
+      },
+      {
+        "name": "Temperature 0.7/qwen2.5:1.5b: comparison coverage",
+        "passed": true
+      },
+      {
+        "name": "Temperature 0.7/qwen2.5:3b: execution coverage",
+        "passed": true
+      },
+      {
+        "name": "Temperature 0.7/qwen2.5:3b: observed token ceiling",
+        "passed": true
+      },
+      {
+        "name": "Temperature 0.7/qwen2.5:3b: comparison coverage",
+        "passed": true
+      }
+    ]
+  },
+  "semantic_quality_verified": false,
+  "server_effective_sampling_verified": false,
+  "production_configuration_changed": false,
+  "limitations": [
+    "Single repetition per case.",
+    "Fixed seed does not measure cross-seed variability.",
+    "Reference executed in an earlier session.",
+    "Successful latency excludes failed executions.",
+    "Changed outputs are not necessarily incorrect.",
+    "Identical outputs are not independently proven correct.",
+    "Missing request metrics may conceal termination failures."
+  ],
+  "combined_temperature_metrics": {
+    "0": {
+      "executions": 32,
+      "successful": 29,
+      "new_failures": 0,
+      "recovered_cases": 0,
+      "matching_outputs": 29,
+      "changed_outputs": 0,
+      "additional_calls": 8,
+      "length_limit_count": 0,
+      "success_rate_percent": 90.625
+    },
+    "0.1": {
+      "executions": 32,
+      "successful": 29,
+      "new_failures": 0,
+      "recovered_cases": 0,
+      "matching_outputs": 18,
+      "changed_outputs": 11,
+      "additional_calls": 7,
+      "length_limit_count": 0,
+      "success_rate_percent": 90.625
+    },
+    "0.3": {
+      "executions": 32,
+      "successful": 28,
+      "new_failures": 1,
+      "recovered_cases": 0,
+      "matching_outputs": 11,
+      "changed_outputs": 17,
+      "additional_calls": 5,
+      "length_limit_count": 0,
+      "success_rate_percent": 87.5
+    },
+    "0.7": {
+      "executions": 32,
+      "successful": 25,
+      "new_failures": 5,
+      "recovered_cases": 1,
+      "matching_outputs": 8,
+      "changed_outputs": 16,
+      "additional_calls": 5,
+      "length_limit_count": 0,
+      "success_rate_percent": 78.125
+    }
+  },
+  "preliminary_sampling_decision": {
+    "status": "PROVISIONAL",
+    "preferred_reference_temperature": 0,
+    "alternative_candidate_temperature": 0.1,
+    "deprioritized_temperature": 0.3,
+    "rejected_general_candidate_temperature": 0.7,
+    "experimental_output_budget": 256,
+    "production_output_budget": 768,
+    "seed": 42,
+    "temperature_0_1_latency_comparison": {
+      "qwen2.5:1.5b": {
+        "reference_latency_seconds": 3.846417,
+        "candidate_latency_seconds": 3.2788174999999997,
+        "observed_reduction_percent": 14.76
+      },
+      "qwen2.5:3b": {
+        "reference_latency_seconds": 6.463799,
+        "candidate_latency_seconds": 5.994985,
+        "observed_reduction_percent": 7.25
+      }
+    },
+    "temperature_0_1_changed_outputs": 11,
+    "temperature_0_1_semantic_review_required": true,
+    "fallback_research_candidate": {
+      "model": "qwen2.5:1.5b",
+      "case_id": "E02",
+      "temperature": 0.7,
+      "status": "PENDING_SEMANTIC_REVIEW",
+      "automatic_fallback_approved": false
+    },
+    "top_k_optimization_performed": false,
+    "top_p_optimization_performed": false,
+    "cross_seed_stability_verified": false,
+    "semantic_quality_verified": false,
+    "production_optimization_approved": false,
+    "production_configuration_changed": false
+  },
+  "sampling_decision_validation": {
+    "checks_passed": 32,
+    "checks_total": 32,
+    "status": "PASS"
+  }
+}

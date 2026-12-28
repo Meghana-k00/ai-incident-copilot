@@ -1,0 +1,305 @@
+{
+  "evaluation_type": "consolidated_lifecycle_optimization_decision",
+  "status": "PROVISIONAL",
+  "source_reports": {
+    "baseline": "evaluation/reports/inference_optimization_baseline.json",
+    "keep_alive": "evaluation/reports/keep_alive_optimization_experiment.json",
+    "idle_expiration": "evaluation/reports/keep_alive_idle_expiration.json",
+    "switching": "evaluation/reports/model_switching_experiment.json",
+    "residency": "evaluation/reports/model_residency_experiment.json"
+  },
+  "source_sha256": {
+    "baseline": "261269edf9d6e187df1d645cb0e131fae1addc80f2d6a9ec06c3a02f99345d89",
+    "keep_alive": "132aae4a6453fada9070301ee0919ebaefe1cdc96f6dd0eade7e5fbf956fd656",
+    "idle_expiration": "21f32db170bc24a5b9f54a081fd12efea0640049923d2434a8625ef17508c9d0",
+    "switching": "ecb80c8df592bd35e25c860a26430143a489014cda4ed2d5ba74d0a2a9ec5aef",
+    "residency": "9b810bfb2eb4e8d8e183925754cccdb4bebfbef6e1acf83574c4105c990f37fe"
+  },
+  "historical_lifecycle_validation_checks": 237,
+  "model_decisions": {
+    "qwen2.5:1.5b": {
+      "cold_latency_seconds": 16.611686374999408,
+      "median_warm_latency_seconds": 15.828934208000646,
+      "warm_latency_reduction_percent": 4.712057218807142,
+      "retention_latency_reduction_percent": 4.495788117143851,
+      "retention_loading_reduction_percent": 50.297628700115695,
+      "matching_candidate_outputs": 4,
+      "reference_length_terminations": 0,
+      "candidate_length_terminations": 0,
+      "experimental_decision": "RETENTION_PREFERRED_EXPERIMENTALLY"
+    },
+    "qwen2.5:3b": {
+      "cold_latency_seconds": 18.280257041000368,
+      "median_warm_latency_seconds": 16.357737290999466,
+      "warm_latency_reduction_percent": 10.516918584289737,
+      "retention_latency_reduction_percent": 8.609143278870446,
+      "retention_loading_reduction_percent": 67.99000450771298,
+      "matching_candidate_outputs": 4,
+      "reference_length_terminations": 0,
+      "candidate_length_terminations": 0,
+      "experimental_decision": "RETENTION_PREFERRED_EXPERIMENTALLY"
+    }
+  },
+  "switching_decision": {
+    "additional_model_transitions": 4,
+    "additional_loading_seconds": -2.011515043,
+    "additional_latency_seconds": 5.283735792998414,
+    "alternating_latency_change_percent": 5.295791446051101,
+    "alternating_resident_switches": 4,
+    "alternating_nonresident_switches": 1,
+    "alternating_observed_evictions": 0,
+    "heterogeneous_agent_workflow_verified": false
+  },
+  "memory_decision": {
+    "physical_memory_gib": 8.0,
+    "maximum_observed_resident_models": 3,
+    "triple_residency_observed": true,
+    "maximum_observed_allocation_gib": 3.6749999970197678,
+    "total_observed_evictions": 0,
+    "resident_revisit_requests": 3,
+    "minimum_observed_memory_free_percentage": 15,
+    "maximum_observed_swap_increase_mib": 94.25,
+    "net_swap_change_mib": 94.25,
+    "concurrent_workload_verified": false,
+    "peak_physical_memory_verified": false
+  },
+  "recommendations": {
+    "reference_keep_alive": "5m",
+    "reference_keep_alive_is_optimal": false,
+    "immediate_unload_available": true,
+    "idle_expiration_verified": true,
+    "prefer_resident_models_when_appropriate": true,
+    "avoid_unnecessary_model_reloads": true,
+    "mandatory_triple_residency": false,
+    "automatic_model_routing_approved": false,
+    "concurrent_inference_approved": false,
+    "production_optimization_approved": false
+  },
+  "validation": {
+    "checks_passed": 22,
+    "checks_total": 22,
+    "details": [
+      {
+        "name": "baseline: validation passed",
+        "passed": true
+      },
+      {
+        "name": "baseline: production unchanged",
+        "passed": true
+      },
+      {
+        "name": "keep_alive: validation passed",
+        "passed": true
+      },
+      {
+        "name": "keep_alive: production unchanged",
+        "passed": true
+      },
+      {
+        "name": "idle_expiration: validation passed",
+        "passed": true
+      },
+      {
+        "name": "idle_expiration: production unchanged",
+        "passed": true
+      },
+      {
+        "name": "switching: validation passed",
+        "passed": true
+      },
+      {
+        "name": "switching: production unchanged",
+        "passed": true
+      },
+      {
+        "name": "residency: validation passed",
+        "passed": true
+      },
+      {
+        "name": "residency: production unchanged",
+        "passed": true
+      },
+      {
+        "name": "Keep-alive source integrity",
+        "passed": true
+      },
+      {
+        "name": "Expiration source integrity",
+        "passed": true
+      },
+      {
+        "name": "Switching source integrity",
+        "passed": true
+      },
+      {
+        "name": "Residency source integrity",
+        "passed": true
+      },
+      {
+        "name": "Baseline execution coverage",
+        "passed": true
+      },
+      {
+        "name": "Keep-alive execution coverage",
+        "passed": true
+      },
+      {
+        "name": "Idle expiration verified",
+        "passed": true
+      },
+      {
+        "name": "Switching execution coverage",
+        "passed": true
+      },
+      {
+        "name": "Residency operation coverage",
+        "passed": true
+      },
+      {
+        "name": "Triple residency observed",
+        "passed": true
+      },
+      {
+        "name": "Final runtime cleanup",
+        "passed": true
+      },
+      {
+        "name": "Lifecycle validation total",
+        "passed": true
+      }
+    ],
+    "status": "PASS"
+  },
+  "production_configuration_changed": false,
+  "production_optimization_approved": false,
+  "limitations": [
+    "Limited synthetic workload coverage.",
+    "Reference and candidate runs were not randomized.",
+    "Prompt caching may influence retention benefits.",
+    "Output equality does not prove semantic quality.",
+    "Optimal production idle timeout is unverified.",
+    "Triple residency does not establish concurrency.",
+    "Memory snapshots are not peak physical usage.",
+    "System swap changes include other processes.",
+    "Actual heterogeneous agent workflow remains untested."
+  ],
+  "lifecycle_phase_closure": {
+    "phase": "147.4.6",
+    "phase_name": "Model Loading and Lifecycle Optimization",
+    "status": "COMPLETED",
+    "experimental_decision_status": "PROVISIONAL",
+    "experiments_completed": 5,
+    "verified_capabilities": {
+      "cold_warm_benchmarking": true,
+      "immediate_unloading": true,
+      "model_retention": true,
+      "residency_refresh": true,
+      "automatic_idle_expiration": true,
+      "model_switching_evaluated": true,
+      "embedding_residency_evaluated": true,
+      "triple_residency_observed": true
+    },
+    "pending_production_validation": {
+      "optimal_idle_timeout": true,
+      "concurrent_inference_capacity": true,
+      "peak_physical_memory": true,
+      "heterogeneous_agent_workflow": true,
+      "production_lifecycle_configuration": true
+    },
+    "production_optimization_approved": false,
+    "production_configuration_changed": false,
+    "next_phase": "147.4.7",
+    "next_phase_name": "Quantization and Performance Experiments"
+  },
+  "closure_validation": {
+    "checks_passed": 21,
+    "checks_total": 21,
+    "details": [
+      {
+        "name": "Consolidation validation passed",
+        "passed": true
+      },
+      {
+        "name": "Historical lifecycle validation",
+        "passed": true
+      },
+      {
+        "name": "Five source reports available",
+        "passed": true
+      },
+      {
+        "name": "baseline: source integrity",
+        "passed": true
+      },
+      {
+        "name": "keep_alive: source integrity",
+        "passed": true
+      },
+      {
+        "name": "idle_expiration: source integrity",
+        "passed": true
+      },
+      {
+        "name": "switching: source integrity",
+        "passed": true
+      },
+      {
+        "name": "residency: source integrity",
+        "passed": true
+      },
+      {
+        "name": "Both generation models evaluated",
+        "passed": true
+      },
+      {
+        "name": "Immediate unloading verified",
+        "passed": true
+      },
+      {
+        "name": "Idle expiration verified",
+        "passed": true
+      },
+      {
+        "name": "Triple residency observed",
+        "passed": true
+      },
+      {
+        "name": "Model switching comparison available",
+        "passed": true
+      },
+      {
+        "name": "Optimal timeout remains unverified",
+        "passed": true
+      },
+      {
+        "name": "Concurrency remains unapproved",
+        "passed": true
+      },
+      {
+        "name": "Peak physical memory remains unverified",
+        "passed": true
+      },
+      {
+        "name": "Automatic routing remains unapproved",
+        "passed": true
+      },
+      {
+        "name": "Heterogeneous workflow remains unverified",
+        "passed": true
+      },
+      {
+        "name": "Experimental decision remains provisional",
+        "passed": true
+      },
+      {
+        "name": "Production optimization remains unapproved",
+        "passed": true
+      },
+      {
+        "name": "Production configuration unchanged",
+        "passed": true
+      }
+    ],
+    "status": "PASS"
+  }
+}

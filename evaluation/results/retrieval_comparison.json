@@ -1,0 +1,123 @@
+[
+  {
+    "configuration": "A - Original Semantic",
+    "macro_recall_at_3": 0.5,
+    "micro_recall": 0.5,
+    "micro_precision": 1.0,
+    "micro_f1": 0.6666666666666666,
+    "mrr": 0.7,
+    "unsupported_rejection_rate": 1.0,
+    "matched_documents": 7,
+    "expected_documents": 14,
+    "retrieved_documents": 7,
+    "average_latency_ms": 25.350119599655347,
+    "failures": [
+      {
+        "id": "RET-002",
+        "type": "Missing relevant evidence",
+        "missing": [
+          "application_incidents.md"
+        ],
+        "retrieved": []
+      },
+      {
+        "id": "RET-003",
+        "type": "Missing relevant evidence",
+        "missing": [
+          "network_incidents.md"
+        ],
+        "retrieved": []
+      },
+      {
+        "id": "RET-005",
+        "type": "Missing relevant evidence",
+        "missing": [
+          "resource_incidents.md"
+        ],
+        "retrieved": []
+      },
+      {
+        "id": "RET-007",
+        "type": "Missing relevant evidence",
+        "missing": [
+          "network_incidents.md"
+        ],
+        "retrieved": [
+          "database_incidents.md"
+        ]
+      },
+      {
+        "id": "RET-008",
+        "type": "Missing relevant evidence",
+        "missing": [
+          "resource_incidents.md"
+        ],
+        "retrieved": [
+          "application_incidents.md"
+        ]
+      },
+      {
+        "id": "RET-009",
+        "type": "Missing relevant evidence",
+        "missing": [
+          "security_incidents.md"
+        ],
+        "retrieved": [
+          "authentication_incidents.md"
+        ]
+      },
+      {
+        "id": "RET-010",
+        "type": "Missing relevant evidence",
+        "missing": [
+          "resource_incidents.md"
+        ],
+        "retrieved": [
+          "database_incidents.md"
+        ]
+      }
+    ]
+  },
+  {
+    "configuration": "B - Tuned Semantic",
+    "macro_recall_at_3": 1.0,
+    "micro_recall": 1.0,
+    "micro_precision": 0.5185185185185185,
+    "micro_f1": 0.6829268292682926,
+    "mrr": 1.0,
+    "unsupported_rejection_rate": 1.0,
+    "matched_documents": 14,
+    "expected_documents": 14,
+    "retrieved_documents": 27,
+    "average_latency_ms": 36.901947333535645,
+    "failures": []
+  },
+  {
+    "configuration": "C - Hybrid Retrieval",
+    "macro_recall_at_3": 1.0,
+    "micro_recall": 1.0,
+    "micro_precision": 0.5185185185185185,
+    "micro_f1": 0.6829268292682926,
+    "mrr": 1.0,
+    "unsupported_rejection_rate": 1.0,
+    "matched_documents": 14,
+    "expected_documents": 14,
+    "retrieved_documents": 27,
+    "average_latency_ms": 35.78300839993366,
+    "failures": []
+  },
+  {
+    "configuration": "D - Advanced Retrieval",
+    "macro_recall_at_3": 1.0,
+    "micro_recall": 1.0,
+    "micro_precision": 0.7777777777777778,
+    "micro_f1": 0.8750000000000001,
+    "mrr": 0.95,
+    "unsupported_rejection_rate": 1.0,
+    "matched_documents": 14,
+    "expected_documents": 14,
+    "retrieved_documents": 18,
+    "average_latency_ms": 36.159977666587416,
+    "failures": []
+  }
+]

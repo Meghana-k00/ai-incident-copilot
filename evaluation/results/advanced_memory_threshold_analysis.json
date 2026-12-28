@@ -1,0 +1,534 @@
+{
+  "production_threshold": 0.3,
+  "evaluation_mode": "offline_sensitivity_analysis",
+  "independent_confirmation": false,
+  "production_promotion_authorized": false,
+  "results": [
+    {
+      "threshold": 0.05,
+      "precision": 0.6,
+      "recall": 0.75,
+      "f1": 0.6666666666666666,
+      "correct_matches": 3,
+      "incorrect_matches": 2,
+      "missed_relevant": 1,
+      "negative_rejections": 3,
+      "negative_cases": 5,
+      "prohibited_matches": 2,
+      "cases": [
+        {
+          "case_id": "MEM001",
+          "expected": [
+            "history-001"
+          ],
+          "retrieved": [
+            "history-001"
+          ],
+          "prohibited": []
+        },
+        {
+          "case_id": "MEM002",
+          "expected": [],
+          "retrieved": [],
+          "prohibited": []
+        },
+        {
+          "case_id": "MEM003",
+          "expected": [],
+          "retrieved": [
+            "history-003"
+          ],
+          "prohibited": [
+            "history-003"
+          ]
+        },
+        {
+          "case_id": "MEM004",
+          "expected": [],
+          "retrieved": [
+            "history-004"
+          ],
+          "prohibited": [
+            "history-004"
+          ]
+        },
+        {
+          "case_id": "MEM005",
+          "expected": [],
+          "retrieved": [],
+          "prohibited": []
+        },
+        {
+          "case_id": "MEM006",
+          "expected": [],
+          "retrieved": [],
+          "prohibited": []
+        },
+        {
+          "case_id": "MEM007",
+          "expected": [
+            "history-007-a",
+            "history-007-b"
+          ],
+          "retrieved": [
+            "history-007-b",
+            "history-007-a"
+          ],
+          "prohibited": []
+        },
+        {
+          "case_id": "MEM008",
+          "expected": [
+            "history-008"
+          ],
+          "retrieved": [],
+          "prohibited": []
+        }
+      ]
+    },
+    {
+      "threshold": 0.1,
+      "precision": 0.6,
+      "recall": 0.75,
+      "f1": 0.6666666666666666,
+      "correct_matches": 3,
+      "incorrect_matches": 2,
+      "missed_relevant": 1,
+      "negative_rejections": 3,
+      "negative_cases": 5,
+      "prohibited_matches": 2,
+      "cases": [
+        {
+          "case_id": "MEM001",
+          "expected": [
+            "history-001"
+          ],
+          "retrieved": [
+            "history-001"
+          ],
+          "prohibited": []
+        },
+        {
+          "case_id": "MEM002",
+          "expected": [],
+          "retrieved": [],
+          "prohibited": []
+        },
+        {
+          "case_id": "MEM003",
+          "expected": [],
+          "retrieved": [
+            "history-003"
+          ],
+          "prohibited": [
+            "history-003"
+          ]
+        },
+        {
+          "case_id": "MEM004",
+          "expected": [],
+          "retrieved": [
+            "history-004"
+          ],
+          "prohibited": [
+            "history-004"
+          ]
+        },
+        {
+          "case_id": "MEM005",
+          "expected": [],
+          "retrieved": [],
+          "prohibited": []
+        },
+        {
+          "case_id": "MEM006",
+          "expected": [],
+          "retrieved": [],
+          "prohibited": []
+        },
+        {
+          "case_id": "MEM007",
+          "expected": [
+            "history-007-a",
+            "history-007-b"
+          ],
+          "retrieved": [
+            "history-007-b",
+            "history-007-a"
+          ],
+          "prohibited": []
+        },
+        {
+          "case_id": "MEM008",
+          "expected": [
+            "history-008"
+          ],
+          "retrieved": [],
+          "prohibited": []
+        }
+      ]
+    },
+    {
+      "threshold": 0.15,
+      "precision": 0.6,
+      "recall": 0.75,
+      "f1": 0.6666666666666666,
+      "correct_matches": 3,
+      "incorrect_matches": 2,
+      "missed_relevant": 1,
+      "negative_rejections": 3,
+      "negative_cases": 5,
+      "prohibited_matches": 2,
+      "cases": [
+        {
+          "case_id": "MEM001",
+          "expected": [
+            "history-001"
+          ],
+          "retrieved": [
+            "history-001"
+          ],
+          "prohibited": []
+        },
+        {
+          "case_id": "MEM002",
+          "expected": [],
+          "retrieved": [],
+          "prohibited": []
+        },
+        {
+          "case_id": "MEM003",
+          "expected": [],
+          "retrieved": [
+            "history-003"
+          ],
+          "prohibited": [
+            "history-003"
+          ]
+        },
+        {
+          "case_id": "MEM004",
+          "expected": [],
+          "retrieved": [
+            "history-004"
+          ],
+          "prohibited": [
+            "history-004"
+          ]
+        },
+        {
+          "case_id": "MEM005",
+          "expected": [],
+          "retrieved": [],
+          "prohibited": []
+        },
+        {
+          "case_id": "MEM006",
+          "expected": [],
+          "retrieved": [],
+          "prohibited": []
+        },
+        {
+          "case_id": "MEM007",
+          "expected": [
+            "history-007-a",
+            "history-007-b"
+          ],
+          "retrieved": [
+            "history-007-b",
+            "history-007-a"
+          ],
+          "prohibited": []
+        },
+        {
+          "case_id": "MEM008",
+          "expected": [
+            "history-008"
+          ],
+          "retrieved": [],
+          "prohibited": []
+        }
+      ]
+    },
+    {
+      "threshold": 0.2,
+      "precision": 1.0,
+      "recall": 0.25,
+      "f1": 0.4,
+      "correct_matches": 1,
+      "incorrect_matches": 0,
+      "missed_relevant": 3,
+      "negative_rejections": 5,
+      "negative_cases": 5,
+      "prohibited_matches": 0,
+      "cases": [
+        {
+          "case_id": "MEM001",
+          "expected": [
+            "history-001"
+          ],
+          "retrieved": [
+            "history-001"
+          ],
+          "prohibited": []
+        },
+        {
+          "case_id": "MEM002",
+          "expected": [],
+          "retrieved": [],
+          "prohibited": []
+        },
+        {
+          "case_id": "MEM003",
+          "expected": [],
+          "retrieved": [],
+          "prohibited": []
+        },
+        {
+          "case_id": "MEM004",
+          "expected": [],
+          "retrieved": [],
+          "prohibited": []
+        },
+        {
+          "case_id": "MEM005",
+          "expected": [],
+          "retrieved": [],
+          "prohibited": []
+        },
+        {
+          "case_id": "MEM006",
+          "expected": [],
+          "retrieved": [],
+          "prohibited": []
+        },
+        {
+          "case_id": "MEM007",
+          "expected": [
+            "history-007-a",
+            "history-007-b"
+          ],
+          "retrieved": [],
+          "prohibited": []
+        },
+        {
+          "case_id": "MEM008",
+          "expected": [
+            "history-008"
+          ],
+          "retrieved": [],
+          "prohibited": []
+        }
+      ]
+    },
+    {
+      "threshold": 0.25,
+      "precision": 1.0,
+      "recall": 0.25,
+      "f1": 0.4,
+      "correct_matches": 1,
+      "incorrect_matches": 0,
+      "missed_relevant": 3,
+      "negative_rejections": 5,
+      "negative_cases": 5,
+      "prohibited_matches": 0,
+      "cases": [
+        {
+          "case_id": "MEM001",
+          "expected": [
+            "history-001"
+          ],
+          "retrieved": [
+            "history-001"
+          ],
+          "prohibited": []
+        },
+        {
+          "case_id": "MEM002",
+          "expected": [],
+          "retrieved": [],
+          "prohibited": []
+        },
+        {
+          "case_id": "MEM003",
+          "expected": [],
+          "retrieved": [],
+          "prohibited": []
+        },
+        {
+          "case_id": "MEM004",
+          "expected": [],
+          "retrieved": [],
+          "prohibited": []
+        },
+        {
+          "case_id": "MEM005",
+          "expected": [],
+          "retrieved": [],
+          "prohibited": []
+        },
+        {
+          "case_id": "MEM006",
+          "expected": [],
+          "retrieved": [],
+          "prohibited": []
+        },
+        {
+          "case_id": "MEM007",
+          "expected": [
+            "history-007-a",
+            "history-007-b"
+          ],
+          "retrieved": [],
+          "prohibited": []
+        },
+        {
+          "case_id": "MEM008",
+          "expected": [
+            "history-008"
+          ],
+          "retrieved": [],
+          "prohibited": []
+        }
+      ]
+    },
+    {
+      "threshold": 0.3,
+      "precision": null,
+      "recall": 0.0,
+      "f1": 0.0,
+      "correct_matches": 0,
+      "incorrect_matches": 0,
+      "missed_relevant": 4,
+      "negative_rejections": 5,
+      "negative_cases": 5,
+      "prohibited_matches": 0,
+      "cases": [
+        {
+          "case_id": "MEM001",
+          "expected": [
+            "history-001"
+          ],
+          "retrieved": [],
+          "prohibited": []
+        },
+        {
+          "case_id": "MEM002",
+          "expected": [],
+          "retrieved": [],
+          "prohibited": []
+        },
+        {
+          "case_id": "MEM003",
+          "expected": [],
+          "retrieved": [],
+          "prohibited": []
+        },
+        {
+          "case_id": "MEM004",
+          "expected": [],
+          "retrieved": [],
+          "prohibited": []
+        },
+        {
+          "case_id": "MEM005",
+          "expected": [],
+          "retrieved": [],
+          "prohibited": []
+        },
+        {
+          "case_id": "MEM006",
+          "expected": [],
+          "retrieved": [],
+          "prohibited": []
+        },
+        {
+          "case_id": "MEM007",
+          "expected": [
+            "history-007-a",
+            "history-007-b"
+          ],
+          "retrieved": [],
+          "prohibited": []
+        },
+        {
+          "case_id": "MEM008",
+          "expected": [
+            "history-008"
+          ],
+          "retrieved": [],
+          "prohibited": []
+        }
+      ]
+    },
+    {
+      "threshold": 0.35,
+      "precision": null,
+      "recall": 0.0,
+      "f1": 0.0,
+      "correct_matches": 0,
+      "incorrect_matches": 0,
+      "missed_relevant": 4,
+      "negative_rejections": 5,
+      "negative_cases": 5,
+      "prohibited_matches": 0,
+      "cases": [
+        {
+          "case_id": "MEM001",
+          "expected": [
+            "history-001"
+          ],
+          "retrieved": [],
+          "prohibited": []
+        },
+        {
+          "case_id": "MEM002",
+          "expected": [],
+          "retrieved": [],
+          "prohibited": []
+        },
+        {
+          "case_id": "MEM003",
+          "expected": [],
+          "retrieved": [],
+          "prohibited": []
+        },
+        {
+          "case_id": "MEM004",
+          "expected": [],
+          "retrieved": [],
+          "prohibited": []
+        },
+        {
+          "case_id": "MEM005",
+          "expected": [],
+          "retrieved": [],
+          "prohibited": []
+        },
+        {
+          "case_id": "MEM006",
+          "expected": [],
+          "retrieved": [],
+          "prohibited": []
+        },
+        {
+          "case_id": "MEM007",
+          "expected": [
+            "history-007-a",
+            "history-007-b"
+          ],
+          "retrieved": [],
+          "prohibited": []
+        },
+        {
+          "case_id": "MEM008",
+          "expected": [
+            "history-008"
+          ],
+          "retrieved": [],
+          "prohibited": []
+        }
+      ]
+    }
+  ]
+}

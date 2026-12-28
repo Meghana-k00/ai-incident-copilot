@@ -1,0 +1,153 @@
+{
+  "evaluation_type": "keep_alive_idle_expiration_verification",
+  "source_report": "evaluation/reports/keep_alive_optimization_experiment.json",
+  "source_sha256": "132aae4a6453fada9070301ee0919ebaefe1cdc96f6dd0eade7e5fbf956fd656",
+  "keep_alive": "10s",
+  "refresh_interval_seconds": 5,
+  "poll_interval_seconds": 0.25,
+  "preload_requests": 4,
+  "full_generation_requests": 0,
+  "results": [
+    {
+      "model": "qwen2.5:1.5b",
+      "keep_alive": "10s",
+      "refresh_interval_seconds": 5,
+      "resident_before_refresh": true,
+      "resident_beyond_original_timeout": true,
+      "automatically_unloaded": true,
+      "expiration_observed_seconds": 10.089220625000053,
+      "last_resident_observation_seconds": 9.83646733400019,
+      "initial_load_duration_ns": null,
+      "refresh_load_duration_ns": null
+    },
+    {
+      "model": "qwen2.5:3b",
+      "keep_alive": "10s",
+      "refresh_interval_seconds": 5,
+      "resident_before_refresh": true,
+      "resident_beyond_original_timeout": true,
+      "automatically_unloaded": true,
+      "expiration_observed_seconds": 10.082384708000063,
+      "last_resident_observation_seconds": 9.828661000000466,
+      "initial_load_duration_ns": null,
+      "refresh_load_duration_ns": null
+    }
+  ],
+  "validation": {
+    "checks_passed": 25,
+    "checks_total": 25,
+    "details": [
+      {
+        "name": "Initial runtime empty",
+        "passed": true
+      },
+      {
+        "name": "qwen2.5:1.5b: initially unloaded",
+        "passed": true
+      },
+      {
+        "name": "qwen2.5:1.5b: initial preload completed",
+        "passed": true
+      },
+      {
+        "name": "qwen2.5:1.5b: resident after preload",
+        "passed": true
+      },
+      {
+        "name": "qwen2.5:1.5b: resident before refresh",
+        "passed": true
+      },
+      {
+        "name": "qwen2.5:1.5b: refresh completed",
+        "passed": true
+      },
+      {
+        "name": "qwen2.5:1.5b: resident after refresh",
+        "passed": true
+      },
+      {
+        "name": "qwen2.5:1.5b: observation inside refreshed window",
+        "passed": true
+      },
+      {
+        "name": "qwen2.5:1.5b: residency extended beyond original timeout",
+        "passed": true
+      },
+      {
+        "name": "qwen2.5:1.5b: automatic unloading",
+        "passed": true
+      },
+      {
+        "name": "qwen2.5:1.5b: expiration within tolerance",
+        "passed": true
+      },
+      {
+        "name": "qwen2.5:1.5b: no generated text",
+        "passed": true
+      },
+      {
+        "name": "qwen2.5:3b: initially unloaded",
+        "passed": true
+      },
+      {
+        "name": "qwen2.5:3b: initial preload completed",
+        "passed": true
+      },
+      {
+        "name": "qwen2.5:3b: resident after preload",
+        "passed": true
+      },
+      {
+        "name": "qwen2.5:3b: resident before refresh",
+        "passed": true
+      },
+      {
+        "name": "qwen2.5:3b: refresh completed",
+        "passed": true
+      },
+      {
+        "name": "qwen2.5:3b: resident after refresh",
+        "passed": true
+      },
+      {
+        "name": "qwen2.5:3b: observation inside refreshed window",
+        "passed": true
+      },
+      {
+        "name": "qwen2.5:3b: residency extended beyond original timeout",
+        "passed": true
+      },
+      {
+        "name": "qwen2.5:3b: automatic unloading",
+        "passed": true
+      },
+      {
+        "name": "qwen2.5:3b: expiration within tolerance",
+        "passed": true
+      },
+      {
+        "name": "qwen2.5:3b: no generated text",
+        "passed": true
+      },
+      {
+        "name": "Both models evaluated",
+        "passed": true
+      },
+      {
+        "name": "Final runtime empty",
+        "passed": true
+      }
+    ],
+    "status": "PASS"
+  },
+  "idle_expiration_verified": true,
+  "optimal_idle_timeout_verified": false,
+  "production_configuration_changed": false,
+  "limitations": [
+    "Short timeout used for behavioural verification.",
+    "Expiration measured through polling.",
+    "One expiration sequence per model.",
+    "Preload requests are not full inference workloads.",
+    "Optimal production timeout remains unverified."
+  ]
+}

@@ -1,0 +1,435 @@
+{
+  "evaluation_type": "optimization_final_recommendations",
+  "phase": "147.4.9.7",
+  "status": "COMPLETED",
+  "decision_status": "PROVISIONAL",
+  "source_reports": {
+    "tradeoff": "evaluation/reports/quality_performance_tradeoff_decision.json",
+    "design": "evaluation/reports/optimization_configuration_design.json",
+    "compatibility": "evaluation/reports/optimization_configuration_compatibility.json",
+    "comparison": "evaluation/reports/optimization_configuration_comparison.json",
+    "root_cause": "evaluation/reports/optimization_candidate_b_validation.json"
+  },
+  "source_sha256": {
+    "tradeoff": "a21992f989f4ba582d0f2128f710e90ce6cc2e4de5104eb4558799370a2a2c86",
+    "design": "15a46d0e5a2029f9c91fb9e2f566ff922302c155f576a7449b3e495b7883fcae",
+    "compatibility": "b1e7979cf8f5c90af3479c6c85151d9f1d413649e7a0f0cec1016f5734139712",
+    "comparison": "d60163bbbd1ae216640f84c3026d5b9b4df9caa8a6b00846e912f1a289ab5e8d",
+    "root_cause": "c918d90dd69461ce2cf3961c174bafeba1d0a4de8b4f9975d1d6b534749a5f47"
+  },
+  "recommendations": {
+    "production_client_reference": {
+      "num_ctx": 8192,
+      "num_predict": 768,
+      "temperature": 0,
+      "seed": 42,
+      "max_retries": 1,
+      "timeout": 120,
+      "decision": "RETAIN_EXISTING_DEFAULTS"
+    },
+    "preferred_experimental_candidate": {
+      "num_ctx": 8192,
+      "num_predict": 256,
+      "temperature": 0,
+      "seed": 42,
+      "max_retries": 0,
+      "timeout": 120,
+      "maximum_output_budget_reduction_percent": 66.67,
+      "observed_execution_success_regression": false,
+      "production_approved": false
+    },
+    "rejected_configuration": {
+      "num_ctx": 4096,
+      "num_predict": 256,
+      "reason": "CONSERVATIVE_CONTEXT_ESTIMATOR_REJECTION",
+      "new_failures": 18,
+      "decision": "REJECT_UNDER_CURRENT_ESTIMATOR"
+    },
+    "weight_quantization": {
+      "preferred_efficiency_candidate": "Q4_K_M",
+      "alternative_candidate": "Q5_K_M",
+      "deprioritized_candidate": "Q8_0",
+      "production_selection_approved": false
+    },
+    "generation": {
+      "preferred_experimental_num_predict": 256,
+      "reference_temperature": 0,
+      "alternative_temperature": 0.1,
+      "seed": 42,
+      "automatic_temperature_fallback_approved": false
+    },
+    "context": {
+      "production_reference": 8192,
+      "alternative_candidate": 4096,
+      "2048_context_preferred": false
+    },
+    "kv_cache": {
+      "reference_precision": "f16",
+      "alternative_precision": "q8_0",
+      "model_specific_decisions": {
+        "qwen2.5:1.5b": {
+          "f16": "RETAIN_REFERENCE",
+          "q8_0": "RETAIN_FOR_FURTHER_EVALUATION",
+          "q4_0": "EXCLUDE_CURRENT_CANDIDATE"
+        },
+        "qwen2.5:3b": {
+          "f16": "RETAIN_REFERENCE",
+          "q8_0": "RETAIN_FOR_FURTHER_EVALUATION",
+          "q4_0": "DEFER_PENDING_QUALITY_EVIDENCE"
+        }
+      }
+    },
+    "lifecycle": {
+      "reference_keep_alive": "5m",
+      "prefer_resident_models_when_appropriate": true,
+      "mandatory_triple_residency": false,
+      "concurrent_inference_approved": false
+    },
+    "context_safety": {
+      "estimator": "UTF8_BYTE_COUNT",
+      "safety_margin": 512,
+      "preserve_existing_guard": true,
+      "model_aware_tokenization": "FUTURE_EVALUATION"
+    }
+  },
+  "configuration_decisions": {
+    "reference": "RETAIN_PRODUCTION_REFERENCE",
+    "candidate_a": "RETAIN_PROVISIONAL_EXPERIMENTAL_CANDIDATE",
+    "candidate_b": "REJECT_CURRENT_CONFIGURATION"
+  },
+  "pending_validation": {
+    "generation_semantic_review_independent_audit": true,
+    "cross_seed_stability": true,
+    "joint_parameter_configuration": true,
+    "reduced_context_runtime_compatibility": true,
+    "reduced_context_semantic_quality": true,
+    "quantized_kv_structured_agent_quality": true,
+    "quantized_kv_semantic_quality": true,
+    "heterogeneous_agent_workflow": true,
+    "concurrent_inference_capacity": true,
+    "peak_physical_memory": true,
+    "optimal_idle_timeout": true,
+    "weight_quantization_independent_semantic_audit": true,
+    "combined_optimization_configuration": true,
+    "independent_holdout_quality_evaluation": true
+  },
+  "future_improvements": [
+    "Model-aware tokenization with safety validation",
+    "Independent semantic quality audit",
+    "Independent holdout evaluation",
+    "Cross-seed stability evaluation",
+    "Quantized KV cache structured-agent evaluation",
+    "Heterogeneous model workflow validation",
+    "Concurrent inference capacity evaluation",
+    "Peak physical memory measurement",
+    "Optimal idle timeout evaluation"
+  ],
+  "validation": {
+    "checks_passed": 39,
+    "checks_total": 39,
+    "status": "PASS",
+    "details": [
+      {
+        "name": "tradeoff: valid evidence object",
+        "passed": true
+      },
+      {
+        "name": "design: valid evidence object",
+        "passed": true
+      },
+      {
+        "name": "compatibility: valid evidence object",
+        "passed": true
+      },
+      {
+        "name": "comparison: valid evidence object",
+        "passed": true
+      },
+      {
+        "name": "root_cause: valid evidence object",
+        "passed": true
+      },
+      {
+        "name": "reference: comparison source integrity",
+        "passed": true
+      },
+      {
+        "name": "candidate_a: comparison source integrity",
+        "passed": true
+      },
+      {
+        "name": "candidate_b: comparison source integrity",
+        "passed": true
+      },
+      {
+        "name": "candidate_b_validation: comparison source integrity",
+        "passed": true
+      },
+      {
+        "name": "design: comparison source integrity",
+        "passed": true
+      },
+      {
+        "name": "semantic_equivalence: comparison source integrity",
+        "passed": true
+      },
+      {
+        "name": "Trade-off phase completed",
+        "passed": true
+      },
+      {
+        "name": "Configuration design validated",
+        "passed": true
+      },
+      {
+        "name": "Configuration compatibility validated",
+        "passed": true
+      },
+      {
+        "name": "Configuration comparison validated",
+        "passed": true
+      },
+      {
+        "name": "Root cause validation completed",
+        "passed": true
+      },
+      {
+        "name": "Combined experiment completed",
+        "passed": true
+      },
+      {
+        "name": "reference: successful execution count",
+        "passed": true
+      },
+      {
+        "name": "reference: model-dependent execution coverage",
+        "passed": true
+      },
+      {
+        "name": "reference: execution success rate",
+        "passed": true
+      },
+      {
+        "name": "candidate_a: successful execution count",
+        "passed": true
+      },
+      {
+        "name": "candidate_a: model-dependent execution coverage",
+        "passed": true
+      },
+      {
+        "name": "candidate_a: execution success rate",
+        "passed": true
+      },
+      {
+        "name": "candidate_b: successful execution count",
+        "passed": true
+      },
+      {
+        "name": "candidate_b: model-dependent execution coverage",
+        "passed": true
+      },
+      {
+        "name": "candidate_b: execution success rate",
+        "passed": true
+      },
+      {
+        "name": "Production reference retained",
+        "passed": true
+      },
+      {
+        "name": "Candidate A retained provisionally",
+        "passed": true
+      },
+      {
+        "name": "Candidate B rejected",
+        "passed": true
+      },
+      {
+        "name": "Candidate B root cause confirmed",
+        "passed": true
+      },
+      {
+        "name": "All new failures explained",
+        "passed": true
+      },
+      {
+        "name": "Context safety preserved",
+        "passed": true
+      },
+      {
+        "name": "Actual context overflow not demonstrated",
+        "passed": true
+      },
+      {
+        "name": "All outstanding validation requirements preserved",
+        "passed": true
+      },
+      {
+        "name": "tradeoff: production configuration unchanged",
+        "passed": true
+      },
+      {
+        "name": "design: production configuration unchanged",
+        "passed": true
+      },
+      {
+        "name": "compatibility: production configuration unchanged",
+        "passed": true
+      },
+      {
+        "name": "comparison: production configuration unchanged",
+        "passed": true
+      },
+      {
+        "name": "root_cause: production configuration unchanged",
+        "passed": true
+      }
+    ]
+  },
+  "independent_semantic_audit_completed": false,
+  "combined_configuration_verified": false,
+  "production_optimization_approved": false,
+  "production_configuration_changed": false,
+  "new_inference_executions": 0,
+  "next_step": "147.4.9.8",
+  "next_step_name": "Phase Closure",
+  "limitations": [
+    "Production client defaults are not a complete inventory of effective runtime settings.",
+    "Historical runtime equivalence is not established.",
+    "Candidate A has limited repetitions.",
+    "Reduced output budget does not establish equivalent latency or memory savings.",
+    "Candidate B failed before inference in all 18 newly failing cases.",
+    "Semantic judgments are not independently audited.",
+    "KV cache historical evidence is reconstructed.",
+    "No production optimization is approved."
+  ],
+  "configuration_phase_closure": {
+    "phase": "147.4.9",
+    "phase_name": "Optimization Configuration and Recommendations",
+    "status": "COMPLETED",
+    "steps_completed": 8,
+    "configuration_profiles_assessed": 3,
+    "recommendation_areas": 9,
+    "production_reference_retained": true,
+    "candidate_a_retained_provisionally": true,
+    "candidate_b_rejected": true,
+    "candidate_b_root_cause_verified": true,
+    "context_safety_mechanism_preserved": true,
+    "pending_validation_requirements": 14,
+    "decision_status": "PROVISIONAL",
+    "combined_configuration_verified": false,
+    "production_optimization_approved": false,
+    "production_configuration_changed": false,
+    "additional_inference_required": false,
+    "next_phase": "147.4.10",
+    "next_phase_name": "Testing, Documentation and Git Closure"
+  },
+  "closure_validation": {
+    "checks_passed": 25,
+    "checks_total": 25,
+    "status": "PASS",
+    "details": [
+      {
+        "name": "tradeoff: source integrity",
+        "passed": true
+      },
+      {
+        "name": "design: source integrity",
+        "passed": true
+      },
+      {
+        "name": "compatibility: source integrity",
+        "passed": true
+      },
+      {
+        "name": "comparison: source integrity",
+        "passed": true
+      },
+      {
+        "name": "root_cause: source integrity",
+        "passed": true
+      },
+      {
+        "name": "Recommendation validation completed",
+        "passed": true
+      },
+      {
+        "name": "Recommendation status completed",
+        "passed": true
+      },
+      {
+        "name": "Decision remains provisional",
+        "passed": true
+      },
+      {
+        "name": "Nine recommendation areas",
+        "passed": true
+      },
+      {
+        "name": "Production context retained",
+        "passed": true
+      },
+      {
+        "name": "Production output budget retained",
+        "passed": true
+      },
+      {
+        "name": "Production retry configuration retained",
+        "passed": true
+      },
+      {
+        "name": "Candidate A configuration retained",
+        "passed": true
+      },
+      {
+        "name": "Candidate A not production approved",
+        "passed": true
+      },
+      {
+        "name": "Candidate B configuration rejected",
+        "passed": true
+      },
+      {
+        "name": "Candidate B failure cause preserved",
+        "passed": true
+      },
+      {
+        "name": "All 18 new failures accounted for",
+        "passed": true
+      },
+      {
+        "name": "Context safety mechanism preserved",
+        "passed": true
+      },
+      {
+        "name": "Context safety margin preserved",
+        "passed": true
+      },
+      {
+        "name": "Outstanding validation requirements preserved",
+        "passed": true
+      },
+      {
+        "name": "Independent semantic audit remains pending",
+        "passed": true
+      },
+      {
+        "name": "Combined configuration not verified",
+        "passed": true
+      },
+      {
+        "name": "Production optimization not approved",
+        "passed": true
+      },
+      {
+        "name": "Production configuration unchanged",
+        "passed": true
+      },
+      {
+        "name": "No additional inference required",
+        "passed": true
+      }
+    ]
+  }
+}

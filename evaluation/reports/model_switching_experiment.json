@@ -1,0 +1,1108 @@
+{
+  "evaluation_type": "controlled_model_switching_experiment",
+  "source_report": "evaluation/reports/inference_optimization_baseline.json",
+  "source_sha256": "261269edf9d6e187df1d645cb0e131fae1addc80f2d6a9ec06c3a02f99345d89",
+  "configuration": {
+    "num_ctx": 8192,
+    "num_predict": 768,
+    "temperature": 0,
+    "seed": 42,
+    "keep_alive": "5m"
+  },
+  "strategies": {
+    "grouped": [
+      "qwen2.5:3b",
+      "qwen2.5:3b",
+      "qwen2.5:3b",
+      "qwen2.5:1.5b",
+      "qwen2.5:1.5b",
+      "qwen2.5:1.5b"
+    ],
+    "alternating": [
+      "qwen2.5:3b",
+      "qwen2.5:1.5b",
+      "qwen2.5:3b",
+      "qwen2.5:1.5b",
+      "qwen2.5:3b",
+      "qwen2.5:1.5b"
+    ]
+  },
+  "total_executions": 12,
+  "summary": {
+    "grouped": {
+      "executions": 6,
+      "model_transitions": 1,
+      "resident_target_requests": 4,
+      "nonresident_target_requests": 2,
+      "resident_target_switches": 0,
+      "nonresident_target_switches": 1,
+      "total_latency_seconds": 99.77235408200067,
+      "total_loading_seconds": 3.6114180410000003,
+      "median_switch_loading_seconds": 2.050369208,
+      "observed_evictions": 0,
+      "maximum_observed_resident_models": 2,
+      "maximum_observed_allocation_gib": 3.3618457010015845,
+      "length_terminations": 0
+    },
+    "alternating": {
+      "executions": 6,
+      "model_transitions": 5,
+      "resident_target_requests": 4,
+      "nonresident_target_requests": 2,
+      "resident_target_switches": 4,
+      "nonresident_target_switches": 1,
+      "total_latency_seconds": 105.05608987499909,
+      "total_loading_seconds": 1.5999029980000001,
+      "median_switch_loading_seconds": 0.001235833,
+      "observed_evictions": 0,
+      "maximum_observed_resident_models": 2,
+      "maximum_observed_allocation_gib": 3.4482910139486194,
+      "length_terminations": 0
+    }
+  },
+  "comparison": {
+    "additional_model_transitions": 4,
+    "additional_total_loading_seconds": -2.011515043,
+    "additional_total_latency_seconds": 5.283735792998414,
+    "alternating_latency_change_percent": 5.295791446051101
+  },
+  "results": [
+    {
+      "strategy": "grouped",
+      "request_number": 1,
+      "model": "qwen2.5:3b",
+      "previous_model": null,
+      "model_switch": false,
+      "target_resident_before": false,
+      "loaded_models_before": [],
+      "loaded_models_after": [
+        "qwen2.5:3b"
+      ],
+      "runtime_models_after": [
+        {
+          "name": "qwen2.5:3b",
+          "model": "qwen2.5:3b",
+          "size": 2318747565,
+          "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+          "details": {
+            "parent_model": "",
+            "format": "gguf",
+            "family": "qwen2",
+            "families": [
+              "qwen2"
+            ],
+            "parameter_size": "3.1B",
+            "quantization_level": "Q4_K_M"
+          },
+          "expires_at": "2026-12-14T12:37:22.049722+05:30",
+          "size_vram": 2318747565,
+          "context_length": 8192,
+          "runner": "llamacpp"
+        }
+      ],
+      "evicted_models": [],
+      "wall_time_seconds": 16.518923874999928,
+      "load_duration_seconds": 1.557899791,
+      "prompt_eval_count": 105,
+      "eval_count": 371,
+      "generation_tokens_per_second": 25.728505047641423,
+      "done_reason": "stop",
+      "runtime_allocation_bytes": 2318747565,
+      "swap_before": "vm.swapusage: total = 1024.00M  used = 189.81M  free = 834.19M  (encrypted)",
+      "swap_after": "vm.swapusage: total = 1024.00M  used = 189.81M  free = 834.19M  (encrypted)",
+      "response": "### Observed Evidence\n1. **Intermittent Database Connection Timeouts**: Occasional inability to establish or maintain database connections.\n2. **Increased API Latency**: Slower response times for API calls.\n3. **High Database CPU Utilization**: CPU usage at 92%.\n4. **Connection Pool Exhaustion**: The connection pool is reaching its maximum capacity.\n\n### Possible Causes\n1. **Resource Overload**: The database server might be under heavy load, leading to timeouts and increased latency.\n2. **Connection Pool Issues**: The connection pool could be exhausted, causing intermittent connection failures.\n3. **Insufficient Resources**: Insufficient CPU, memory, or network resources could be contributing to the observed issues.\n4. **Database Configuration Issues**: Misconfigured database settings might be causing the observed behavior.\n\n### Diagnostic Checks\n1. **Resource Monitoring**: Check CPU, memory, and network usage on the database server.\n2. **Connection Pool Health**: Verify the connection pool settings and ensure it is configured correctly.\n3. **Database Performance**: Analyze database queries for inefficiencies or resource-intensive operations.\n4. **Network Connectivity**: Although no network diagnostic results are available, ensure the network is stable and not causing issues.\n5. **Database Logs**: Review database logs for any error messages or warnings that might indicate the root cause.\n\n### Evidence Gaps\n1. **No Network Diagnostic Results**: No network diagnostic data available, which could be crucial for identifying network-related issues.\n2. **No Detailed Logs**: Lack of detailed logs from the database and application might provide more insights into the root cause.\n3. **No Specific Query Analysis**: No analysis of specific database queries to identify resource-intensive operations.\n4. **No Application Logs**: No logs from the application layer to understand the impact of the database issues on API performance."
+    },
+    {
+      "strategy": "grouped",
+      "request_number": 2,
+      "model": "qwen2.5:3b",
+      "previous_model": "qwen2.5:3b",
+      "model_switch": false,
+      "target_resident_before": true,
+      "loaded_models_before": [
+        "qwen2.5:3b"
+      ],
+      "loaded_models_after": [
+        "qwen2.5:3b"
+      ],
+      "runtime_models_after": [
+        {
+          "name": "qwen2.5:3b",
+          "model": "qwen2.5:3b",
+          "size": 2318747565,
+          "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+          "details": {
+            "parent_model": "",
+            "format": "gguf",
+            "family": "qwen2",
+            "families": [
+              "qwen2"
+            ],
+            "parameter_size": "3.1B",
+            "quantization_level": "Q4_K_M"
+          },
+          "expires_at": "2026-12-14T12:37:37.073091+05:30",
+          "size_vram": 2318747565,
+          "context_length": 8192,
+          "runner": "llamacpp"
+        }
+      ],
+      "evicted_models": [],
+      "wall_time_seconds": 14.993015416999697,
+      "load_duration_seconds": 0.0010165,
+      "prompt_eval_count": 105,
+      "eval_count": 371,
+      "generation_tokens_per_second": 24.833528342351944,
+      "done_reason": "stop",
+      "runtime_allocation_bytes": 2318747565,
+      "swap_before": "vm.swapusage: total = 1024.00M  used = 189.81M  free = 834.19M  (encrypted)",
+      "swap_after": "vm.swapusage: total = 1024.00M  used = 189.81M  free = 834.19M  (encrypted)",
+      "response": "### Observed Evidence\n1. **Intermittent Database Connection Timeouts**: Occasional inability to establish or maintain database connections.\n2. **Increased API Latency**: Slower response times for API calls.\n3. **High Database CPU Utilization**: CPU usage at 92%.\n4. **Connection Pool Exhaustion**: The connection pool is reaching its maximum capacity.\n\n### Possible Causes\n1. **Resource Overload**: The database server might be under heavy load, leading to timeouts and increased latency.\n2. **Connection Pool Issues**: The connection pool could be exhausted, causing intermittent connection failures.\n3. **Insufficient Resources**: Insufficient CPU, memory, or network resources could be contributing to the observed issues.\n4. **Database Configuration Issues**: Misconfigured database settings might be causing the observed behavior.\n\n### Diagnostic Checks\n1. **Resource Monitoring**: Check CPU, memory, and network usage on the database server.\n2. **Connection Pool Health**: Verify the connection pool settings and ensure it is configured correctly.\n3. **Database Performance**: Analyze database queries for inefficiencies or resource-intensive operations.\n4. **Network Connectivity**: Although no network diagnostic results are available, ensure the network is stable and not causing issues.\n5. **Database Logs**: Review database logs for any error messages or warnings that might indicate the root cause.\n\n### Evidence Gaps\n1. **No Network Diagnostic Results**: No network diagnostic data available, which could be crucial for identifying network-related issues.\n2. **No Detailed Logs**: Lack of detailed logs from the database and application might provide more insights into the root cause.\n3. **No Specific Query Analysis**: No analysis of specific database queries to identify resource-intensive operations.\n4. **No Application Logs**: No logs from the application layer to understand the impact of the database issues on API performance."
+    },
+    {
+      "strategy": "grouped",
+      "request_number": 3,
+      "model": "qwen2.5:3b",
+      "previous_model": "qwen2.5:3b",
+      "model_switch": false,
+      "target_resident_before": true,
+      "loaded_models_before": [
+        "qwen2.5:3b"
+      ],
+      "loaded_models_after": [
+        "qwen2.5:3b"
+      ],
+      "runtime_models_after": [
+        {
+          "name": "qwen2.5:3b",
+          "model": "qwen2.5:3b",
+          "size": 2318747565,
+          "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+          "details": {
+            "parent_model": "",
+            "format": "gguf",
+            "family": "qwen2",
+            "families": [
+              "qwen2"
+            ],
+            "parameter_size": "3.1B",
+            "quantization_level": "Q4_K_M"
+          },
+          "expires_at": "2026-12-14T12:37:52.528327+05:30",
+          "size_vram": 2318747565,
+          "context_length": 8192,
+          "runner": "llamacpp"
+        }
+      ],
+      "evicted_models": [],
+      "wall_time_seconds": 15.437616666000395,
+      "load_duration_seconds": 0.000725375,
+      "prompt_eval_count": 105,
+      "eval_count": 371,
+      "generation_tokens_per_second": 24.127382172530943,
+      "done_reason": "stop",
+      "runtime_allocation_bytes": 2318747565,
+      "swap_before": "vm.swapusage: total = 1024.00M  used = 189.81M  free = 834.19M  (encrypted)",
+      "swap_after": "vm.swapusage: total = 1024.00M  used = 189.81M  free = 834.19M  (encrypted)",
+      "response": "### Observed Evidence\n1. **Intermittent Database Connection Timeouts**: Occasional inability to establish or maintain database connections.\n2. **Increased API Latency**: Slower response times for API calls.\n3. **High Database CPU Utilization**: CPU usage at 92%.\n4. **Connection Pool Exhaustion**: The connection pool is reaching its maximum capacity.\n\n### Possible Causes\n1. **Resource Overload**: The database server might be under heavy load, leading to timeouts and increased latency.\n2. **Connection Pool Issues**: The connection pool could be exhausted, causing intermittent connection failures.\n3. **Insufficient Resources**: Insufficient CPU, memory, or network resources could be contributing to the observed issues.\n4. **Database Configuration Issues**: Misconfigured database settings might be causing the observed behavior.\n\n### Diagnostic Checks\n1. **Resource Monitoring**: Check CPU, memory, and network usage on the database server.\n2. **Connection Pool Health**: Verify the connection pool settings and ensure it is configured correctly.\n3. **Database Performance**: Analyze database queries for inefficiencies or resource-intensive operations.\n4. **Network Connectivity**: Although no network diagnostic results are available, ensure the network is stable and not causing issues.\n5. **Database Logs**: Review database logs for any error messages or warnings that might indicate the root cause.\n\n### Evidence Gaps\n1. **No Network Diagnostic Results**: No network diagnostic data available, which could be crucial for identifying network-related issues.\n2. **No Detailed Logs**: Lack of detailed logs from the database and application might provide more insights into the root cause.\n3. **No Specific Query Analysis**: No analysis of specific database queries to identify resource-intensive operations.\n4. **No Application Logs**: No logs from the application layer to understand the impact of the database issues on API performance."
+    },
+    {
+      "strategy": "grouped",
+      "request_number": 4,
+      "model": "qwen2.5:1.5b",
+      "previous_model": "qwen2.5:3b",
+      "model_switch": true,
+      "target_resident_before": false,
+      "loaded_models_before": [
+        "qwen2.5:3b"
+      ],
+      "loaded_models_after": [
+        "qwen2.5:1.5b",
+        "qwen2.5:3b"
+      ],
+      "runtime_models_after": [
+        {
+          "name": "qwen2.5:1.5b",
+          "model": "qwen2.5:1.5b",
+          "size": 1291006770,
+          "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+          "details": {
+            "parent_model": "",
+            "format": "gguf",
+            "family": "qwen2",
+            "families": [
+              "qwen2"
+            ],
+            "parameter_size": "1.5B",
+            "quantization_level": "Q4_K_M"
+          },
+          "expires_at": "2026-12-14T12:38:11.046519+05:30",
+          "size_vram": 1291006770,
+          "context_length": 8192,
+          "runner": "llamacpp"
+        },
+        {
+          "name": "qwen2.5:3b",
+          "model": "qwen2.5:3b",
+          "size": 2318747565,
+          "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+          "details": {
+            "parent_model": "",
+            "format": "gguf",
+            "family": "qwen2",
+            "families": [
+              "qwen2"
+            ],
+            "parameter_size": "3.1B",
+            "quantization_level": "Q4_K_M"
+          },
+          "expires_at": "2026-12-14T12:37:52.528327+05:30",
+          "size_vram": 2318747565,
+          "context_length": 8192,
+          "runner": "llamacpp"
+        }
+      ],
+      "evicted_models": [],
+      "wall_time_seconds": 18.502942207999695,
+      "load_duration_seconds": 2.050369208,
+      "prompt_eval_count": 105,
+      "eval_count": 709,
+      "generation_tokens_per_second": 43.86139378889258,
+      "done_reason": "stop",
+      "runtime_allocation_bytes": 3609754335,
+      "swap_before": "vm.swapusage: total = 1024.00M  used = 189.81M  free = 834.19M  (encrypted)",
+      "swap_after": "vm.swapusage: total = 1024.00M  used = 533.31M  free = 490.69M  (encrypted)",
+      "response": "### Observed Evidence:\n1. **Database Connection Timeout**: The application experienced intermittent timeouts when attempting to connect to the database.\n2. **Increased API Latency**: There was a noticeable increase in the latency of API calls.\n3. **Database CPU Utilization**: The CPU utilization of the database reached 92 percent.\n4. **Connection Pool Exhaustion**: The connection pool reported exhaustion, indicating that the database was unable to fulfill the increased demand.\n5. **No Network Diagnostic Results**: There were no available network diagnostic results.\n\n### Possible Causes:\n1. **Database Configuration Issues**:\n   - **Connection Pool Settings**: The connection pool settings might be too restrictive, leading to exhaustion.\n   - **Database Load Balancing**: The database load balancer might be misconfigured, causing uneven distribution of requests.\n   - **Database Resource Allocation**: The database might be underutilized, leading to high CPU utilization.\n\n2. **Application Load Balancing**:\n   - **Load Balancer Configuration**: The load balancer might be misconfigured, leading to uneven distribution of requests.\n   - **Application Load Balancing**: The application might be misconfigured, leading to uneven distribution of requests.\n\n3. **Network Issues**:\n   - **Network Congestion**: There might be network congestion, leading to increased latency.\n   - **Network Latency**: There might be network latency issues, leading to increased latency.\n\n### Diagnostic Checks:\n1. **Database Connection Pool Settings**:\n   - **Check Connection Pool Settings**: Ensure that the connection pool settings are appropriate for the expected load.\n   - **Monitor Connection Pool Usage**: Monitor the connection pool usage to ensure it is not being exhausted.\n\n2. **Database Load Balancing**:\n   - **Check Load Balancer Configuration**: Ensure that the load balancer is configured correctly and is not causing uneven distribution of requests.\n   - **Check Application Load Balancing**: Ensure that the application is configured correctly and is not causing uneven distribution of requests.\n\n3. **Network Diagnostics**:\n   - **Check Network Traffic**: Use network monitoring tools to check for network congestion or latency issues.\n   - **Check Network Latency**: Ensure that there are no network latency issues that could be causing increased latency.\n\n### Evidence Gaps:\n1. **No Network Diagnostic Results**: There are no available network diagnostic results, which makes it difficult to determine the root cause of the network issues.\n2. **No Application Load Balancing Diagnostics**: There are no available diagnostics for the application load balancing configuration, which could be causing the issues.\n\n### Recommendations:\n1. **Database Configuration**:\n   - **Review Connection Pool Settings**: Ensure that the connection pool settings are appropriate for the expected load.\n   - **Monitor Connection Pool Usage**: Monitor the connection pool usage to ensure it is not being exhausted.\n\n2. **Application Load Balancing**:\n   - **Review Load Balancer Configuration**: Ensure that the load balancer is configured correctly and is not causing uneven distribution of requests.\n   - **Review Application Load Balancing**: Ensure that the application is configured correctly and is not causing uneven distribution of requests.\n\n3. **Network Diagnostics**:\n   - **Check Network Traffic**: Use network monitoring tools to check for network congestion or latency issues.\n   - **Check Network Latency**: Ensure that there are no network latency issues that could be causing increased latency.\n\nBy addressing these possible causes and conducting the necessary diagnostic checks, the application should be able to resolve the intermittent connection timeouts and increased API latency issues."
+    },
+    {
+      "strategy": "grouped",
+      "request_number": 5,
+      "model": "qwen2.5:1.5b",
+      "previous_model": "qwen2.5:1.5b",
+      "model_switch": false,
+      "target_resident_before": true,
+      "loaded_models_before": [
+        "qwen2.5:1.5b",
+        "qwen2.5:3b"
+      ],
+      "loaded_models_after": [
+        "qwen2.5:1.5b",
+        "qwen2.5:3b"
+      ],
+      "runtime_models_after": [
+        {
+          "name": "qwen2.5:1.5b",
+          "model": "qwen2.5:1.5b",
+          "size": 1291006770,
+          "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+          "details": {
+            "parent_model": "",
+            "format": "gguf",
+            "family": "qwen2",
+            "families": [
+              "qwen2"
+            ],
+            "parameter_size": "1.5B",
+            "quantization_level": "Q4_K_M"
+          },
+          "expires_at": "2026-12-14T12:38:28.076174+05:30",
+          "size_vram": 1291006770,
+          "context_length": 8192,
+          "runner": "llamacpp"
+        },
+        {
+          "name": "qwen2.5:3b",
+          "model": "qwen2.5:3b",
+          "size": 2318747565,
+          "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+          "details": {
+            "parent_model": "",
+            "format": "gguf",
+            "family": "qwen2",
+            "families": [
+              "qwen2"
+            ],
+            "parameter_size": "3.1B",
+            "quantization_level": "Q4_K_M"
+          },
+          "expires_at": "2026-12-14T12:37:52.528327+05:30",
+          "size_vram": 2318747565,
+          "context_length": 8192,
+          "runner": "llamacpp"
+        }
+      ],
+      "evicted_models": [],
+      "wall_time_seconds": 17.007242291000694,
+      "load_duration_seconds": 0.000681959,
+      "prompt_eval_count": 105,
+      "eval_count": 709,
+      "generation_tokens_per_second": 41.819020021696346,
+      "done_reason": "stop",
+      "runtime_allocation_bytes": 3609754335,
+      "swap_before": "vm.swapusage: total = 1024.00M  used = 533.31M  free = 490.69M  (encrypted)",
+      "swap_after": "vm.swapusage: total = 1024.00M  used = 618.25M  free = 405.75M  (encrypted)",
+      "response": "### Observed Evidence:\n1. **Database Connection Timeout**: The application experienced intermittent timeouts when attempting to connect to the database.\n2. **Increased API Latency**: There was a noticeable increase in the latency of API calls.\n3. **Database CPU Utilization**: The CPU utilization of the database reached 92 percent.\n4. **Connection Pool Exhaustion**: The connection pool reported exhaustion, indicating that the database was unable to fulfill the increased demand.\n5. **No Network Diagnostic Results**: There were no available network diagnostic results.\n\n### Possible Causes:\n1. **Database Configuration Issues**:\n   - **Connection Pool Settings**: The connection pool settings might be too restrictive, leading to exhaustion.\n   - **Database Load Balancing**: The database load balancer might be misconfigured, causing uneven distribution of requests.\n   - **Database Resource Allocation**: The database might be underutilized, leading to high CPU utilization.\n\n2. **Application Load Balancing**:\n   - **Load Balancer Configuration**: The load balancer might be misconfigured, leading to uneven distribution of requests.\n   - **Application Load Balancing**: The application might be misconfigured, leading to uneven distribution of requests.\n\n3. **Network Issues**:\n   - **Network Congestion**: There might be network congestion, leading to increased latency.\n   - **Network Latency**: There might be network latency issues, leading to increased latency.\n\n### Diagnostic Checks:\n1. **Database Connection Pool Settings**:\n   - **Check Connection Pool Settings**: Ensure that the connection pool settings are appropriate for the expected load.\n   - **Monitor Connection Pool Usage**: Monitor the connection pool usage to ensure it is not being exhausted.\n\n2. **Database Load Balancing**:\n   - **Check Load Balancer Configuration**: Ensure that the load balancer is configured correctly and is not causing uneven distribution of requests.\n   - **Check Application Load Balancing**: Ensure that the application is configured correctly and is not causing uneven distribution of requests.\n\n3. **Network Diagnostics**:\n   - **Check Network Traffic**: Use network monitoring tools to check for network congestion or latency issues.\n   - **Check Network Latency**: Ensure that there are no network latency issues that could be causing increased latency.\n\n### Evidence Gaps:\n1. **No Network Diagnostic Results**: There are no available network diagnostic results, which makes it difficult to determine the root cause of the network issues.\n2. **No Application Load Balancing Diagnostics**: There are no available diagnostics for the application load balancing configuration, which could be causing the issues.\n\n### Recommendations:\n1. **Database Configuration**:\n   - **Review Connection Pool Settings**: Ensure that the connection pool settings are appropriate for the expected load.\n   - **Monitor Connection Pool Usage**: Monitor the connection pool usage to ensure it is not being exhausted.\n\n2. **Application Load Balancing**:\n   - **Review Load Balancer Configuration**: Ensure that the load balancer is configured correctly and is not causing uneven distribution of requests.\n   - **Review Application Load Balancing**: Ensure that the application is configured correctly and is not causing uneven distribution of requests.\n\n3. **Network Diagnostics**:\n   - **Check Network Traffic**: Use network monitoring tools to check for network congestion or latency issues.\n   - **Check Network Latency**: Ensure that there are no network latency issues that could be causing increased latency.\n\nBy addressing these possible causes and conducting the necessary diagnostic checks, the application should be able to resolve the intermittent connection timeouts and increased API latency issues."
+    },
+    {
+      "strategy": "grouped",
+      "request_number": 6,
+      "model": "qwen2.5:1.5b",
+      "previous_model": "qwen2.5:1.5b",
+      "model_switch": false,
+      "target_resident_before": true,
+      "loaded_models_before": [
+        "qwen2.5:1.5b",
+        "qwen2.5:3b"
+      ],
+      "loaded_models_after": [
+        "qwen2.5:1.5b",
+        "qwen2.5:3b"
+      ],
+      "runtime_models_after": [
+        {
+          "name": "qwen2.5:1.5b",
+          "model": "qwen2.5:1.5b",
+          "size": 1291006770,
+          "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+          "details": {
+            "parent_model": "",
+            "format": "gguf",
+            "family": "qwen2",
+            "families": [
+              "qwen2"
+            ],
+            "parameter_size": "1.5B",
+            "quantization_level": "Q4_K_M"
+          },
+          "expires_at": "2026-12-14T12:38:45.411621+05:30",
+          "size_vram": 1291006770,
+          "context_length": 8192,
+          "runner": "llamacpp"
+        },
+        {
+          "name": "qwen2.5:3b",
+          "model": "qwen2.5:3b",
+          "size": 2318747565,
+          "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+          "details": {
+            "parent_model": "",
+            "format": "gguf",
+            "family": "qwen2",
+            "families": [
+              "qwen2"
+            ],
+            "parameter_size": "3.1B",
+            "quantization_level": "Q4_K_M"
+          },
+          "expires_at": "2026-12-14T12:37:52.528327+05:30",
+          "size_vram": 2318747565,
+          "context_length": 8192,
+          "runner": "llamacpp"
+        }
+      ],
+      "evicted_models": [],
+      "wall_time_seconds": 17.312613625000267,
+      "load_duration_seconds": 0.000725208,
+      "prompt_eval_count": 105,
+      "eval_count": 709,
+      "generation_tokens_per_second": 41.04477417529962,
+      "done_reason": "stop",
+      "runtime_allocation_bytes": 3609754335,
+      "swap_before": "vm.swapusage: total = 1024.00M  used = 618.25M  free = 405.75M  (encrypted)",
+      "swap_after": "vm.swapusage: total = 1024.00M  used = 618.25M  free = 405.75M  (encrypted)",
+      "response": "### Observed Evidence:\n1. **Database Connection Timeout**: The application experienced intermittent timeouts when attempting to connect to the database.\n2. **Increased API Latency**: There was a noticeable increase in the latency of API calls.\n3. **Database CPU Utilization**: The CPU utilization of the database reached 92 percent.\n4. **Connection Pool Exhaustion**: The connection pool reported exhaustion, indicating that the database was unable to fulfill the increased demand.\n5. **No Network Diagnostic Results**: There were no available network diagnostic results.\n\n### Possible Causes:\n1. **Database Configuration Issues**:\n   - **Connection Pool Settings**: The connection pool settings might be too restrictive, leading to exhaustion.\n   - **Database Load Balancing**: The database load balancer might be misconfigured, causing uneven distribution of requests.\n   - **Database Resource Allocation**: The database might be underutilized, leading to high CPU utilization.\n\n2. **Application Load Balancing**:\n   - **Load Balancer Configuration**: The load balancer might be misconfigured, leading to uneven distribution of requests.\n   - **Application Load Balancing**: The application might be misconfigured, leading to uneven distribution of requests.\n\n3. **Network Issues**:\n   - **Network Congestion**: There might be network congestion, leading to increased latency.\n   - **Network Latency**: There might be network latency issues, leading to increased latency.\n\n### Diagnostic Checks:\n1. **Database Connection Pool Settings**:\n   - **Check Connection Pool Settings**: Ensure that the connection pool settings are appropriate for the expected load.\n   - **Monitor Connection Pool Usage**: Monitor the connection pool usage to ensure it is not being exhausted.\n\n2. **Database Load Balancing**:\n   - **Check Load Balancer Configuration**: Ensure that the load balancer is configured correctly and is not causing uneven distribution of requests.\n   - **Check Application Load Balancing**: Ensure that the application is configured correctly and is not causing uneven distribution of requests.\n\n3. **Network Diagnostics**:\n   - **Check Network Traffic**: Use network monitoring tools to check for network congestion or latency issues.\n   - **Check Network Latency**: Ensure that there are no network latency issues that could be causing increased latency.\n\n### Evidence Gaps:\n1. **No Network Diagnostic Results**: There are no available network diagnostic results, which makes it difficult to determine the root cause of the network issues.\n2. **No Application Load Balancing Diagnostics**: There are no available diagnostics for the application load balancing configuration, which could be causing the issues.\n\n### Recommendations:\n1. **Database Configuration**:\n   - **Review Connection Pool Settings**: Ensure that the connection pool settings are appropriate for the expected load.\n   - **Monitor Connection Pool Usage**: Monitor the connection pool usage to ensure it is not being exhausted.\n\n2. **Application Load Balancing**:\n   - **Review Load Balancer Configuration**: Ensure that the load balancer is configured correctly and is not causing uneven distribution of requests.\n   - **Review Application Load Balancing**: Ensure that the application is configured correctly and is not causing uneven distribution of requests.\n\n3. **Network Diagnostics**:\n   - **Check Network Traffic**: Use network monitoring tools to check for network congestion or latency issues.\n   - **Check Network Latency**: Ensure that there are no network latency issues that could be causing increased latency.\n\nBy addressing these possible causes and conducting the necessary diagnostic checks, the application should be able to resolve the intermittent connection timeouts and increased API latency issues."
+    },
+    {
+      "strategy": "alternating",
+      "request_number": 1,
+      "model": "qwen2.5:3b",
+      "previous_model": null,
+      "model_switch": false,
+      "target_resident_before": false,
+      "loaded_models_before": [],
+      "loaded_models_after": [
+        "qwen2.5:3b"
+      ],
+      "runtime_models_after": [
+        {
+          "name": "qwen2.5:3b",
+          "model": "qwen2.5:3b",
+          "size": 2411567513,
+          "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+          "details": {
+            "parent_model": "",
+            "format": "gguf",
+            "family": "qwen2",
+            "families": [
+              "qwen2"
+            ],
+            "parameter_size": "3.1B",
+            "quantization_level": "Q4_K_M"
+          },
+          "expires_at": "2026-12-14T12:39:03.116151+05:30",
+          "size_vram": 2411567513,
+          "context_length": 8192,
+          "runner": "llamacpp"
+        }
+      ],
+      "evicted_models": [],
+      "wall_time_seconds": 17.654058832999908,
+      "load_duration_seconds": 0.806348625,
+      "prompt_eval_count": 105,
+      "eval_count": 371,
+      "generation_tokens_per_second": 22.902506929397312,
+      "done_reason": "stop",
+      "runtime_allocation_bytes": 2411567513,
+      "swap_before": "vm.swapusage: total = 1024.00M  used = 618.25M  free = 405.75M  (encrypted)",
+      "swap_after": "vm.swapusage: total = 1024.00M  used = 618.25M  free = 405.75M  (encrypted)",
+      "response": "### Observed Evidence\n1. **Intermittent Database Connection Timeouts**: Occasional inability to establish or maintain database connections.\n2. **Increased API Latency**: Slower response times for API calls.\n3. **High Database CPU Utilization**: CPU usage at 92%.\n4. **Connection Pool Exhaustion**: The connection pool is reaching its maximum capacity.\n\n### Possible Causes\n1. **Resource Overload**: The database server might be under heavy load, leading to timeouts and increased latency.\n2. **Connection Pool Issues**: The connection pool could be exhausted, causing intermittent connection failures.\n3. **Insufficient Resources**: Insufficient CPU, memory, or network resources could be contributing to the observed issues.\n4. **Database Configuration Issues**: Misconfigured database settings might be causing the observed behavior.\n\n### Diagnostic Checks\n1. **Resource Monitoring**: Check CPU, memory, and network usage on the database server.\n2. **Connection Pool Health**: Verify the connection pool settings and ensure it is configured correctly.\n3. **Database Performance**: Analyze database queries for inefficiencies or resource-intensive operations.\n4. **Network Connectivity**: Although no network diagnostic results are available, ensure the network is stable and not causing issues.\n5. **Database Logs**: Review database logs for any error messages or warnings that might indicate the root cause.\n\n### Evidence Gaps\n1. **No Network Diagnostic Results**: No network diagnostic data available, which could be crucial for identifying network-related issues.\n2. **No Detailed Logs**: Lack of detailed logs from the database and application might provide more insights into the root cause.\n3. **No Specific Query Analysis**: No analysis of specific database queries to identify resource-intensive operations.\n4. **No Application Logs**: No logs from the application layer to understand the impact of the database issues on API performance."
+    },
+    {
+      "strategy": "alternating",
+      "request_number": 2,
+      "model": "qwen2.5:1.5b",
+      "previous_model": "qwen2.5:3b",
+      "model_switch": true,
+      "target_resident_before": false,
+      "loaded_models_before": [
+        "qwen2.5:3b"
+      ],
+      "loaded_models_after": [
+        "qwen2.5:1.5b",
+        "qwen2.5:3b"
+      ],
+      "runtime_models_after": [
+        {
+          "name": "qwen2.5:1.5b",
+          "model": "qwen2.5:1.5b",
+          "size": 1291006770,
+          "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+          "details": {
+            "parent_model": "",
+            "format": "gguf",
+            "family": "qwen2",
+            "families": [
+              "qwen2"
+            ],
+            "parameter_size": "1.5B",
+            "quantization_level": "Q4_K_M"
+          },
+          "expires_at": "2026-12-14T12:39:21.643148+05:30",
+          "size_vram": 1291006770,
+          "context_length": 8192,
+          "runner": "llamacpp"
+        },
+        {
+          "name": "qwen2.5:3b",
+          "model": "qwen2.5:3b",
+          "size": 2411567513,
+          "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+          "details": {
+            "parent_model": "",
+            "format": "gguf",
+            "family": "qwen2",
+            "families": [
+              "qwen2"
+            ],
+            "parameter_size": "3.1B",
+            "quantization_level": "Q4_K_M"
+          },
+          "expires_at": "2026-12-14T12:39:03.116151+05:30",
+          "size_vram": 2411567513,
+          "context_length": 8192,
+          "runner": "llamacpp"
+        }
+      ],
+      "evicted_models": [],
+      "wall_time_seconds": 18.509039167000083,
+      "load_duration_seconds": 0.789344416,
+      "prompt_eval_count": 105,
+      "eval_count": 709,
+      "generation_tokens_per_second": 40.72026276458192,
+      "done_reason": "stop",
+      "runtime_allocation_bytes": 3702574283,
+      "swap_before": "vm.swapusage: total = 1024.00M  used = 618.25M  free = 405.75M  (encrypted)",
+      "swap_after": "vm.swapusage: total = 1024.00M  used = 634.69M  free = 389.31M  (encrypted)",
+      "response": "### Observed Evidence:\n1. **Database Connection Timeout**: The application experienced intermittent timeouts when attempting to connect to the database.\n2. **Increased API Latency**: There was a noticeable increase in the latency of API calls.\n3. **Database CPU Utilization**: The CPU utilization of the database reached 92 percent.\n4. **Connection Pool Exhaustion**: The connection pool reported exhaustion, indicating that the database was unable to fulfill the increased demand.\n5. **No Network Diagnostic Results**: There were no available network diagnostic results.\n\n### Possible Causes:\n1. **Database Configuration Issues**:\n   - **Connection Pool Settings**: The connection pool settings might be too restrictive, leading to exhaustion.\n   - **Database Load Balancing**: The database load balancer might be misconfigured, causing uneven distribution of requests.\n   - **Database Resource Allocation**: The database might be underutilized, leading to high CPU utilization.\n\n2. **Application Load Balancing**:\n   - **Load Balancer Configuration**: The load balancer might be misconfigured, leading to uneven distribution of requests.\n   - **Application Load Balancing**: The application might be misconfigured, leading to uneven distribution of requests.\n\n3. **Network Issues**:\n   - **Network Congestion**: There might be network congestion, leading to increased latency.\n   - **Network Latency**: There might be network latency issues, leading to increased latency.\n\n### Diagnostic Checks:\n1. **Database Connection Pool Settings**:\n   - **Check Connection Pool Settings**: Ensure that the connection pool settings are appropriate for the expected load.\n   - **Monitor Connection Pool Usage**: Monitor the connection pool usage to ensure it is not being exhausted.\n\n2. **Database Load Balancing**:\n   - **Check Load Balancer Configuration**: Ensure that the load balancer is configured correctly and is not causing uneven distribution of requests.\n   - **Check Application Load Balancing**: Ensure that the application is configured correctly and is not causing uneven distribution of requests.\n\n3. **Network Diagnostics**:\n   - **Check Network Traffic**: Use network monitoring tools to check for network congestion or latency issues.\n   - **Check Network Latency**: Ensure that there are no network latency issues that could be causing increased latency.\n\n### Evidence Gaps:\n1. **No Network Diagnostic Results**: There are no available network diagnostic results, which makes it difficult to determine the root cause of the network issues.\n2. **No Application Load Balancing Diagnostics**: There are no available diagnostics for the application load balancing configuration, which could be causing the issues.\n\n### Recommendations:\n1. **Database Configuration**:\n   - **Review Connection Pool Settings**: Ensure that the connection pool settings are appropriate for the expected load.\n   - **Monitor Connection Pool Usage**: Monitor the connection pool usage to ensure it is not being exhausted.\n\n2. **Application Load Balancing**:\n   - **Review Load Balancer Configuration**: Ensure that the load balancer is configured correctly and is not causing uneven distribution of requests.\n   - **Review Application Load Balancing**: Ensure that the application is configured correctly and is not causing uneven distribution of requests.\n\n3. **Network Diagnostics**:\n   - **Check Network Traffic**: Use network monitoring tools to check for network congestion or latency issues.\n   - **Check Network Latency**: Ensure that there are no network latency issues that could be causing increased latency.\n\nBy addressing these possible causes and conducting the necessary diagnostic checks, the application should be able to resolve the intermittent connection timeouts and increased API latency issues."
+    },
+    {
+      "strategy": "alternating",
+      "request_number": 3,
+      "model": "qwen2.5:3b",
+      "previous_model": "qwen2.5:1.5b",
+      "model_switch": true,
+      "target_resident_before": true,
+      "loaded_models_before": [
+        "qwen2.5:1.5b",
+        "qwen2.5:3b"
+      ],
+      "loaded_models_after": [
+        "qwen2.5:3b",
+        "qwen2.5:1.5b"
+      ],
+      "runtime_models_after": [
+        {
+          "name": "qwen2.5:3b",
+          "model": "qwen2.5:3b",
+          "size": 2411567513,
+          "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+          "details": {
+            "parent_model": "",
+            "format": "gguf",
+            "family": "qwen2",
+            "families": [
+              "qwen2"
+            ],
+            "parameter_size": "3.1B",
+            "quantization_level": "Q4_K_M"
+          },
+          "expires_at": "2026-12-14T12:39:38.341007+05:30",
+          "size_vram": 2411567513,
+          "context_length": 8192,
+          "runner": "llamacpp"
+        },
+        {
+          "name": "qwen2.5:1.5b",
+          "model": "qwen2.5:1.5b",
+          "size": 1291006770,
+          "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+          "details": {
+            "parent_model": "",
+            "format": "gguf",
+            "family": "qwen2",
+            "families": [
+              "qwen2"
+            ],
+            "parameter_size": "1.5B",
+            "quantization_level": "Q4_K_M"
+          },
+          "expires_at": "2026-12-14T12:39:21.643148+05:30",
+          "size_vram": 1291006770,
+          "context_length": 8192,
+          "runner": "llamacpp"
+        }
+      ],
+      "evicted_models": [],
+      "wall_time_seconds": 16.676291917000526,
+      "load_duration_seconds": 0.000678958,
+      "prompt_eval_count": 105,
+      "eval_count": 371,
+      "generation_tokens_per_second": 22.345092794773635,
+      "done_reason": "stop",
+      "runtime_allocation_bytes": 3702574283,
+      "swap_before": "vm.swapusage: total = 1024.00M  used = 634.69M  free = 389.31M  (encrypted)",
+      "swap_after": "vm.swapusage: total = 1024.00M  used = 636.19M  free = 387.81M  (encrypted)",
+      "response": "### Observed Evidence\n1. **Intermittent Database Connection Timeouts**: Occasional inability to establish or maintain database connections.\n2. **Increased API Latency**: Slower response times for API calls.\n3. **High Database CPU Utilization**: CPU usage at 92%.\n4. **Connection Pool Exhaustion**: The connection pool is reaching its maximum capacity.\n\n### Possible Causes\n1. **Resource Overload**: The database server might be under heavy load, leading to timeouts and increased latency.\n2. **Connection Pool Issues**: The connection pool could be exhausted, causing intermittent connection failures.\n3. **Insufficient Resources**: Insufficient CPU, memory, or network resources could be contributing to the observed issues.\n4. **Database Configuration Issues**: Misconfigured database settings might be causing the observed behavior.\n\n### Diagnostic Checks\n1. **Resource Monitoring**: Check CPU, memory, and network usage on the database server.\n2. **Connection Pool Health**: Verify the connection pool settings and ensure it is configured correctly.\n3. **Database Performance**: Analyze database queries for inefficiencies or resource-intensive operations.\n4. **Network Connectivity**: Although no network diagnostic results are available, ensure the network is stable and not causing issues.\n5. **Database Logs**: Review database logs for any error messages or warnings that might indicate the root cause.\n\n### Evidence Gaps\n1. **No Network Diagnostic Results**: No network diagnostic data available, which could be crucial for identifying network-related issues.\n2. **No Detailed Logs**: Lack of detailed logs from the database and application might provide more insights into the root cause.\n3. **No Specific Query Analysis**: No analysis of specific database queries to identify resource-intensive operations.\n4. **No Application Logs**: No logs from the application layer to understand the impact of the database issues on API performance."
+    },
+    {
+      "strategy": "alternating",
+      "request_number": 4,
+      "model": "qwen2.5:1.5b",
+      "previous_model": "qwen2.5:3b",
+      "model_switch": true,
+      "target_resident_before": true,
+      "loaded_models_before": [
+        "qwen2.5:3b",
+        "qwen2.5:1.5b"
+      ],
+      "loaded_models_after": [
+        "qwen2.5:1.5b",
+        "qwen2.5:3b"
+      ],
+      "runtime_models_after": [
+        {
+          "name": "qwen2.5:1.5b",
+          "model": "qwen2.5:1.5b",
+          "size": 1291006770,
+          "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+          "details": {
+            "parent_model": "",
+            "format": "gguf",
+            "family": "qwen2",
+            "families": [
+              "qwen2"
+            ],
+            "parameter_size": "1.5B",
+            "quantization_level": "Q4_K_M"
+          },
+          "expires_at": "2026-12-14T12:39:55.987183+05:30",
+          "size_vram": 1291006770,
+          "context_length": 8192,
+          "runner": "llamacpp"
+        },
+        {
+          "name": "qwen2.5:3b",
+          "model": "qwen2.5:3b",
+          "size": 2411567513,
+          "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+          "details": {
+            "parent_model": "",
+            "format": "gguf",
+            "family": "qwen2",
+            "families": [
+              "qwen2"
+            ],
+            "parameter_size": "3.1B",
+            "quantization_level": "Q4_K_M"
+          },
+          "expires_at": "2026-12-14T12:39:38.341007+05:30",
+          "size_vram": 2411567513,
+          "context_length": 8192,
+          "runner": "llamacpp"
+        }
+      ],
+      "evicted_models": [],
+      "wall_time_seconds": 17.625244082999416,
+      "load_duration_seconds": 0.001372,
+      "prompt_eval_count": 105,
+      "eval_count": 709,
+      "generation_tokens_per_second": 40.362616838816926,
+      "done_reason": "stop",
+      "runtime_allocation_bytes": 3702574283,
+      "swap_before": "vm.swapusage: total = 1024.00M  used = 636.19M  free = 387.81M  (encrypted)",
+      "swap_after": "vm.swapusage: total = 1024.00M  used = 636.19M  free = 387.81M  (encrypted)",
+      "response": "### Observed Evidence:\n1. **Database Connection Timeout**: The application experienced intermittent timeouts when attempting to connect to the database.\n2. **Increased API Latency**: There was a noticeable increase in the latency of API calls.\n3. **Database CPU Utilization**: The CPU utilization of the database reached 92 percent.\n4. **Connection Pool Exhaustion**: The connection pool reported exhaustion, indicating that the database was unable to fulfill the increased demand.\n5. **No Network Diagnostic Results**: There were no available network diagnostic results.\n\n### Possible Causes:\n1. **Database Configuration Issues**:\n   - **Connection Pool Settings**: The connection pool settings might be too restrictive, leading to exhaustion.\n   - **Database Load Balancing**: The database load balancer might be misconfigured, causing uneven distribution of requests.\n   - **Database Resource Allocation**: The database might be underutilized, leading to high CPU utilization.\n\n2. **Application Load Balancing**:\n   - **Load Balancer Configuration**: The load balancer might be misconfigured, leading to uneven distribution of requests.\n   - **Application Load Balancing**: The application might be misconfigured, leading to uneven distribution of requests.\n\n3. **Network Issues**:\n   - **Network Congestion**: There might be network congestion, leading to increased latency.\n   - **Network Latency**: There might be network latency issues, leading to increased latency.\n\n### Diagnostic Checks:\n1. **Database Connection Pool Settings**:\n   - **Check Connection Pool Settings**: Ensure that the connection pool settings are appropriate for the expected load.\n   - **Monitor Connection Pool Usage**: Monitor the connection pool usage to ensure it is not being exhausted.\n\n2. **Database Load Balancing**:\n   - **Check Load Balancer Configuration**: Ensure that the load balancer is configured correctly and is not causing uneven distribution of requests.\n   - **Check Application Load Balancing**: Ensure that the application is configured correctly and is not causing uneven distribution of requests.\n\n3. **Network Diagnostics**:\n   - **Check Network Traffic**: Use network monitoring tools to check for network congestion or latency issues.\n   - **Check Network Latency**: Ensure that there are no network latency issues that could be causing increased latency.\n\n### Evidence Gaps:\n1. **No Network Diagnostic Results**: There are no available network diagnostic results, which makes it difficult to determine the root cause of the network issues.\n2. **No Application Load Balancing Diagnostics**: There are no available diagnostics for the application load balancing configuration, which could be causing the issues.\n\n### Recommendations:\n1. **Database Configuration**:\n   - **Review Connection Pool Settings**: Ensure that the connection pool settings are appropriate for the expected load.\n   - **Monitor Connection Pool Usage**: Monitor the connection pool usage to ensure it is not being exhausted.\n\n2. **Application Load Balancing**:\n   - **Review Load Balancer Configuration**: Ensure that the load balancer is configured correctly and is not causing uneven distribution of requests.\n   - **Review Application Load Balancing**: Ensure that the application is configured correctly and is not causing uneven distribution of requests.\n\n3. **Network Diagnostics**:\n   - **Check Network Traffic**: Use network monitoring tools to check for network congestion or latency issues.\n   - **Check Network Latency**: Ensure that there are no network latency issues that could be causing increased latency.\n\nBy addressing these possible causes and conducting the necessary diagnostic checks, the application should be able to resolve the intermittent connection timeouts and increased API latency issues."
+    },
+    {
+      "strategy": "alternating",
+      "request_number": 5,
+      "model": "qwen2.5:3b",
+      "previous_model": "qwen2.5:1.5b",
+      "model_switch": true,
+      "target_resident_before": true,
+      "loaded_models_before": [
+        "qwen2.5:1.5b",
+        "qwen2.5:3b"
+      ],
+      "loaded_models_after": [
+        "qwen2.5:3b",
+        "qwen2.5:1.5b"
+      ],
+      "runtime_models_after": [
+        {
+          "name": "qwen2.5:3b",
+          "model": "qwen2.5:3b",
+          "size": 2411567513,
+          "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+          "details": {
+            "parent_model": "",
+            "format": "gguf",
+            "family": "qwen2",
+            "families": [
+              "qwen2"
+            ],
+            "parameter_size": "3.1B",
+            "quantization_level": "Q4_K_M"
+          },
+          "expires_at": "2026-12-14T12:40:12.971711+05:30",
+          "size_vram": 2411567513,
+          "context_length": 8192,
+          "runner": "llamacpp"
+        },
+        {
+          "name": "qwen2.5:1.5b",
+          "model": "qwen2.5:1.5b",
+          "size": 1291006770,
+          "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+          "details": {
+            "parent_model": "",
+            "format": "gguf",
+            "family": "qwen2",
+            "families": [
+              "qwen2"
+            ],
+            "parameter_size": "1.5B",
+            "quantization_level": "Q4_K_M"
+          },
+          "expires_at": "2026-12-14T12:39:55.987183+05:30",
+          "size_vram": 1291006770,
+          "context_length": 8192,
+          "runner": "llamacpp"
+        }
+      ],
+      "evicted_models": [],
+      "wall_time_seconds": 16.960185582999657,
+      "load_duration_seconds": 0.001235833,
+      "prompt_eval_count": 105,
+      "eval_count": 371,
+      "generation_tokens_per_second": 21.974783136729116,
+      "done_reason": "stop",
+      "runtime_allocation_bytes": 3702574283,
+      "swap_before": "vm.swapusage: total = 1024.00M  used = 636.19M  free = 387.81M  (encrypted)",
+      "swap_after": "vm.swapusage: total = 1024.00M  used = 628.19M  free = 395.81M  (encrypted)",
+      "response": "### Observed Evidence\n1. **Intermittent Database Connection Timeouts**: Occasional inability to establish or maintain database connections.\n2. **Increased API Latency**: Slower response times for API calls.\n3. **High Database CPU Utilization**: CPU usage at 92%.\n4. **Connection Pool Exhaustion**: The connection pool is reaching its maximum capacity.\n\n### Possible Causes\n1. **Resource Overload**: The database server might be under heavy load, leading to timeouts and increased latency.\n2. **Connection Pool Issues**: The connection pool could be exhausted, causing intermittent connection failures.\n3. **Insufficient Resources**: Insufficient CPU, memory, or network resources could be contributing to the observed issues.\n4. **Database Configuration Issues**: Misconfigured database settings might be causing the observed behavior.\n\n### Diagnostic Checks\n1. **Resource Monitoring**: Check CPU, memory, and network usage on the database server.\n2. **Connection Pool Health**: Verify the connection pool settings and ensure it is configured correctly.\n3. **Database Performance**: Analyze database queries for inefficiencies or resource-intensive operations.\n4. **Network Connectivity**: Although no network diagnostic results are available, ensure the network is stable and not causing issues.\n5. **Database Logs**: Review database logs for any error messages or warnings that might indicate the root cause.\n\n### Evidence Gaps\n1. **No Network Diagnostic Results**: No network diagnostic data available, which could be crucial for identifying network-related issues.\n2. **No Detailed Logs**: Lack of detailed logs from the database and application might provide more insights into the root cause.\n3. **No Specific Query Analysis**: No analysis of specific database queries to identify resource-intensive operations.\n4. **No Application Logs**: No logs from the application layer to understand the impact of the database issues on API performance."
+    },
+    {
+      "strategy": "alternating",
+      "request_number": 6,
+      "model": "qwen2.5:1.5b",
+      "previous_model": "qwen2.5:3b",
+      "model_switch": true,
+      "target_resident_before": true,
+      "loaded_models_before": [
+        "qwen2.5:3b",
+        "qwen2.5:1.5b"
+      ],
+      "loaded_models_after": [
+        "qwen2.5:1.5b",
+        "qwen2.5:3b"
+      ],
+      "runtime_models_after": [
+        {
+          "name": "qwen2.5:1.5b",
+          "model": "qwen2.5:1.5b",
+          "size": 1291006770,
+          "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+          "details": {
+            "parent_model": "",
+            "format": "gguf",
+            "family": "qwen2",
+            "families": [
+              "qwen2"
+            ],
+            "parameter_size": "1.5B",
+            "quantization_level": "Q4_K_M"
+          },
+          "expires_at": "2026-12-14T12:40:30.624828+05:30",
+          "size_vram": 1291006770,
+          "context_length": 8192,
+          "runner": "llamacpp"
+        },
+        {
+          "name": "qwen2.5:3b",
+          "model": "qwen2.5:3b",
+          "size": 2411567513,
+          "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+          "details": {
+            "parent_model": "",
+            "format": "gguf",
+            "family": "qwen2",
+            "families": [
+              "qwen2"
+            ],
+            "parameter_size": "3.1B",
+            "quantization_level": "Q4_K_M"
+          },
+          "expires_at": "2026-12-14T12:40:12.971711+05:30",
+          "size_vram": 2411567513,
+          "context_length": 8192,
+          "runner": "llamacpp"
+        }
+      ],
+      "evicted_models": [],
+      "wall_time_seconds": 17.6312702919995,
+      "load_duration_seconds": 0.000923166,
+      "prompt_eval_count": 105,
+      "eval_count": 709,
+      "generation_tokens_per_second": 40.33526857286936,
+      "done_reason": "stop",
+      "runtime_allocation_bytes": 3702574283,
+      "swap_before": "vm.swapusage: total = 1024.00M  used = 628.19M  free = 395.81M  (encrypted)",
+      "swap_after": "vm.swapusage: total = 1024.00M  used = 628.19M  free = 395.81M  (encrypted)",
+      "response": "### Observed Evidence:\n1. **Database Connection Timeout**: The application experienced intermittent timeouts when attempting to connect to the database.\n2. **Increased API Latency**: There was a noticeable increase in the latency of API calls.\n3. **Database CPU Utilization**: The CPU utilization of the database reached 92 percent.\n4. **Connection Pool Exhaustion**: The connection pool reported exhaustion, indicating that the database was unable to fulfill the increased demand.\n5. **No Network Diagnostic Results**: There were no available network diagnostic results.\n\n### Possible Causes:\n1. **Database Configuration Issues**:\n   - **Connection Pool Settings**: The connection pool settings might be too restrictive, leading to exhaustion.\n   - **Database Load Balancing**: The database load balancer might be misconfigured, causing uneven distribution of requests.\n   - **Database Resource Allocation**: The database might be underutilized, leading to high CPU utilization.\n\n2. **Application Load Balancing**:\n   - **Load Balancer Configuration**: The load balancer might be misconfigured, leading to uneven distribution of requests.\n   - **Application Load Balancing**: The application might be misconfigured, leading to uneven distribution of requests.\n\n3. **Network Issues**:\n   - **Network Congestion**: There might be network congestion, leading to increased latency.\n   - **Network Latency**: There might be network latency issues, leading to increased latency.\n\n### Diagnostic Checks:\n1. **Database Connection Pool Settings**:\n   - **Check Connection Pool Settings**: Ensure that the connection pool settings are appropriate for the expected load.\n   - **Monitor Connection Pool Usage**: Monitor the connection pool usage to ensure it is not being exhausted.\n\n2. **Database Load Balancing**:\n   - **Check Load Balancer Configuration**: Ensure that the load balancer is configured correctly and is not causing uneven distribution of requests.\n   - **Check Application Load Balancing**: Ensure that the application is configured correctly and is not causing uneven distribution of requests.\n\n3. **Network Diagnostics**:\n   - **Check Network Traffic**: Use network monitoring tools to check for network congestion or latency issues.\n   - **Check Network Latency**: Ensure that there are no network latency issues that could be causing increased latency.\n\n### Evidence Gaps:\n1. **No Network Diagnostic Results**: There are no available network diagnostic results, which makes it difficult to determine the root cause of the network issues.\n2. **No Application Load Balancing Diagnostics**: There are no available diagnostics for the application load balancing configuration, which could be causing the issues.\n\n### Recommendations:\n1. **Database Configuration**:\n   - **Review Connection Pool Settings**: Ensure that the connection pool settings are appropriate for the expected load.\n   - **Monitor Connection Pool Usage**: Monitor the connection pool usage to ensure it is not being exhausted.\n\n2. **Application Load Balancing**:\n   - **Review Load Balancer Configuration**: Ensure that the load balancer is configured correctly and is not causing uneven distribution of requests.\n   - **Review Application Load Balancing**: Ensure that the application is configured correctly and is not causing uneven distribution of requests.\n\n3. **Network Diagnostics**:\n   - **Check Network Traffic**: Use network monitoring tools to check for network congestion or latency issues.\n   - **Check Network Latency**: Ensure that there are no network latency issues that could be causing increased latency.\n\nBy addressing these possible causes and conducting the necessary diagnostic checks, the application should be able to resolve the intermittent connection timeouts and increased API latency issues."
+    }
+  ],
+  "production_configuration_changed": false,
+  "limitations": [
+    "One execution sequence per strategy.",
+    "Grouped strategy executed first.",
+    "Operating system caches were not cleared.",
+    "Prompt caching may affect latency.",
+    "Model residency is observed through API snapshots.",
+    "Allocation is not peak physical memory.",
+    "Embedding model residency was not tested.",
+    "Actual heterogeneous agent workflow not tested."
+  ],
+  "comparative_performance_analysis": {
+    "grouped": {
+      "executions": 6,
+      "model_transitions": 1,
+      "resident_target_switches": 0,
+      "nonresident_target_switches": 1,
+      "median_resident_switch_load_seconds": null,
+      "median_nonresident_switch_load_seconds": 2.050369208,
+      "total_latency_seconds": 99.77235408200067,
+      "total_loading_seconds": 3.6114180410000003,
+      "observed_evictions": 0,
+      "dual_residency_observations": 3,
+      "maximum_observed_allocation_gib": 3.3618457010015845,
+      "termination_reasons": {
+        "stop": 6
+      }
+    },
+    "alternating": {
+      "executions": 6,
+      "model_transitions": 5,
+      "resident_target_switches": 4,
+      "nonresident_target_switches": 1,
+      "median_resident_switch_load_seconds": 0.0010794995,
+      "median_nonresident_switch_load_seconds": 0.789344416,
+      "total_latency_seconds": 105.05608987499909,
+      "total_loading_seconds": 1.5999029980000001,
+      "observed_evictions": 0,
+      "dual_residency_observations": 5,
+      "maximum_observed_allocation_gib": 3.4482910139486194,
+      "termination_reasons": {
+        "stop": 6
+      }
+    }
+  },
+  "validated_comparison": {
+    "additional_model_transitions": 4,
+    "additional_loading_seconds": -2.011515043,
+    "additional_latency_seconds": 5.283735792998414,
+    "alternating_latency_change_percent": 5.295791446051101
+  },
+  "output_comparison": {
+    "qwen2.5:1.5b": {
+      "matching_outputs": 3,
+      "changed_outputs": 0
+    },
+    "qwen2.5:3b": {
+      "matching_outputs": 3,
+      "changed_outputs": 0
+    }
+  },
+  "comparative_validation": {
+    "checks_passed": 58,
+    "checks_total": 58,
+    "details": [
+      {
+        "name": "Source report integrity",
+        "passed": true
+      },
+      {
+        "name": "Source validation passed",
+        "passed": true
+      },
+      {
+        "name": "Total executions",
+        "passed": true
+      },
+      {
+        "name": "Reported execution count",
+        "passed": true
+      },
+      {
+        "name": "Expected strategies",
+        "passed": true
+      },
+      {
+        "name": "Generation configuration unchanged",
+        "passed": true
+      },
+      {
+        "name": "Keep-alive configuration",
+        "passed": true
+      },
+      {
+        "name": "Production configuration unchanged",
+        "passed": true
+      },
+      {
+        "name": "grouped: execution count",
+        "passed": true
+      },
+      {
+        "name": "grouped: request order",
+        "passed": true
+      },
+      {
+        "name": "grouped: expected model sequence",
+        "passed": true
+      },
+      {
+        "name": "grouped: balanced model coverage",
+        "passed": true
+      },
+      {
+        "name": "grouped: initially empty runtime",
+        "passed": true
+      },
+      {
+        "name": "grouped: previous model consistency",
+        "passed": true
+      },
+      {
+        "name": "grouped: transition flags",
+        "passed": true
+      },
+      {
+        "name": "grouped: target residency consistency",
+        "passed": true
+      },
+      {
+        "name": "grouped: target loaded after request",
+        "passed": true
+      },
+      {
+        "name": "grouped: expected resident models",
+        "passed": true
+      },
+      {
+        "name": "grouped: eviction consistency",
+        "passed": true
+      },
+      {
+        "name": "grouped: valid latency",
+        "passed": true
+      },
+      {
+        "name": "grouped: valid loading duration",
+        "passed": true
+      },
+      {
+        "name": "grouped: valid generated token counts",
+        "passed": true
+      },
+      {
+        "name": "grouped: valid generation throughput",
+        "passed": true
+      },
+      {
+        "name": "grouped: runtime context verified",
+        "passed": true
+      },
+      {
+        "name": "grouped: allocation consistency",
+        "passed": true
+      },
+      {
+        "name": "grouped: termination metadata",
+        "passed": true
+      },
+      {
+        "name": "grouped: nonempty responses",
+        "passed": true
+      },
+      {
+        "name": "grouped: swap snapshots available",
+        "passed": true
+      },
+      {
+        "name": "grouped: latency summary consistent",
+        "passed": true
+      },
+      {
+        "name": "grouped: loading summary consistent",
+        "passed": true
+      },
+      {
+        "name": "grouped: transition summary consistent",
+        "passed": true
+      },
+      {
+        "name": "alternating: execution count",
+        "passed": true
+      },
+      {
+        "name": "alternating: request order",
+        "passed": true
+      },
+      {
+        "name": "alternating: expected model sequence",
+        "passed": true
+      },
+      {
+        "name": "alternating: balanced model coverage",
+        "passed": true
+      },
+      {
+        "name": "alternating: initially empty runtime",
+        "passed": true
+      },
+      {
+        "name": "alternating: previous model consistency",
+        "passed": true
+      },
+      {
+        "name": "alternating: transition flags",
+        "passed": true
+      },
+      {
+        "name": "alternating: target residency consistency",
+        "passed": true
+      },
+      {
+        "name": "alternating: target loaded after request",
+        "passed": true
+      },
+      {
+        "name": "alternating: expected resident models",
+        "passed": true
+      },
+      {
+        "name": "alternating: eviction consistency",
+        "passed": true
+      },
+      {
+        "name": "alternating: valid latency",
+        "passed": true
+      },
+      {
+        "name": "alternating: valid loading duration",
+        "passed": true
+      },
+      {
+        "name": "alternating: valid generated token counts",
+        "passed": true
+      },
+      {
+        "name": "alternating: valid generation throughput",
+        "passed": true
+      },
+      {
+        "name": "alternating: runtime context verified",
+        "passed": true
+      },
+      {
+        "name": "alternating: allocation consistency",
+        "passed": true
+      },
+      {
+        "name": "alternating: termination metadata",
+        "passed": true
+      },
+      {
+        "name": "alternating: nonempty responses",
+        "passed": true
+      },
+      {
+        "name": "alternating: swap snapshots available",
+        "passed": true
+      },
+      {
+        "name": "alternating: latency summary consistent",
+        "passed": true
+      },
+      {
+        "name": "alternating: loading summary consistent",
+        "passed": true
+      },
+      {
+        "name": "alternating: transition summary consistent",
+        "passed": true
+      },
+      {
+        "name": "Additional model transitions",
+        "passed": true
+      },
+      {
+        "name": "Comparative loading summary consistent",
+        "passed": true
+      },
+      {
+        "name": "Comparative latency summary consistent",
+        "passed": true
+      },
+      {
+        "name": "Comparative percentage consistent",
+        "passed": true
+      }
+    ],
+    "status": "PASS"
+  },
+  "embedding_residency_verified": false,
+  "heterogeneous_agent_workflow_verified": false,
+  "production_optimization_approved": false
+}

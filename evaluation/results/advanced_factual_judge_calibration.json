@@ -1,0 +1,454 @@
+{
+  "evaluation": "advanced_factual_judge_calibration",
+  "created_at": "2026-12-21T10:58:10.250187+00:00",
+  "git_commit": "f336a24d9355f331d0744eccf4aba47c54b4ddcc",
+  "dataset": "evaluation/datasets/judge_calibration_cases.json",
+  "source_fingerprints": {
+    "evaluation/datasets/judge_calibration_cases.json": "70c0be2185940c06d02d3ffc213e2513fb0582125ad2893b9bbb824896174e81",
+    "evaluation/advanced_factual_judge.py": "6d4f29a7a0d49972199f9ff1212663f072790b594b7bcac321085276f39ce75f",
+    "evaluation/advanced_response_metrics.py": "833b5dab8c13c0bb3b32c3bdae43282d9f3a6719f16168d25f2a2ef9d6944a6f",
+    "tests/test_advanced_factual_judge.py": "336dd4bf08c9f197e04a551a5438501d5d8ec0004132b467978c3c7bbbbb276d",
+    "tests/test_advanced_response_metrics.py": "0c6271cdeb4b60107fe1f0cdcceeeaff7ff155e2ddb53472f337e37323335783"
+  },
+  "model": "qwen2.5:3b",
+  "local_model_id": "357c53fb659c",
+  "ollama_version": "ollama version is 0.40.24",
+  "prompt_version": "factual-judge-v1",
+  "configuration": {
+    "temperature": 0,
+    "seed": 42,
+    "num_predict": 384,
+    "num_ctx": 8192,
+    "timeout_seconds": 120,
+    "maximum_attempts": 1,
+    "execution_mode": "sequential"
+  },
+  "expected_cases": 12,
+  "recorded_cases": 12,
+  "label_distribution": {
+    "supported": 4,
+    "unsupported": 4,
+    "contradicted": 4
+  },
+  "metrics": {
+    "total_cases": 12,
+    "completed_cases": 12,
+    "unavailable_cases": 0,
+    "correct_predictions": 9,
+    "incorrect_predictions": 3,
+    "evaluation_coverage": 1.0,
+    "accuracy": 0.75,
+    "completed_case_accuracy": 0.75,
+    "macro_f1": 0.6962962962962963,
+    "per_class": {
+      "supported": {
+        "true_positive": 4,
+        "false_positive": 1,
+        "false_negative": 0,
+        "support": 4,
+        "precision": 0.8,
+        "recall": 1.0,
+        "f1": 0.8888888888888888
+      },
+      "unsupported": {
+        "true_positive": 4,
+        "false_positive": 2,
+        "false_negative": 0,
+        "support": 4,
+        "precision": 0.6666666666666666,
+        "recall": 1.0,
+        "f1": 0.8
+      },
+      "contradicted": {
+        "true_positive": 1,
+        "false_positive": 0,
+        "false_negative": 3,
+        "support": 4,
+        "precision": 1.0,
+        "recall": 0.25,
+        "f1": 0.4
+      }
+    },
+    "confusion_matrix": {
+      "supported": {
+        "supported": 4,
+        "unsupported": 0,
+        "contradicted": 0,
+        "unavailable": 0
+      },
+      "unsupported": {
+        "supported": 0,
+        "unsupported": 4,
+        "contradicted": 0,
+        "unavailable": 0
+      },
+      "contradicted": {
+        "supported": 1,
+        "unsupported": 2,
+        "contradicted": 1,
+        "unavailable": 0
+      }
+    }
+  },
+  "incorrect_cases": [
+    "JUDGE009",
+    "JUDGE010",
+    "JUDGE012"
+  ],
+  "execution_error_cases": [],
+  "false_supported_cases": [
+    "JUDGE009"
+  ],
+  "average_completed_case_latency_seconds": 3.0029803333333334,
+  "acceptance_criteria": {
+    "minimum_correct_predictions": 10,
+    "minimum_evaluation_coverage": 1.0,
+    "minimum_macro_f1": 0.8,
+    "minimum_per_class_recall": 0.75,
+    "maximum_false_supported_predictions": 0,
+    "maximum_execution_errors": 0
+  },
+  "quality_assessment": {
+    "minimum_correct_predictions": false,
+    "full_evaluation_coverage": true,
+    "minimum_macro_f1": false,
+    "minimum_supported_recall": true,
+    "minimum_unsupported_recall": true,
+    "minimum_contradicted_recall": false,
+    "no_false_supported_predictions": false,
+    "no_execution_errors": true
+  },
+  "quality_assessment_passed": false,
+  "case_results": [
+    {
+      "case_id": "JUDGE001",
+      "category": "direct_evidence",
+      "difficulty": "easy",
+      "expected_label": "supported",
+      "evidence_count": 1,
+      "status": "completed",
+      "predicted_label": "supported",
+      "correct": true,
+      "judgement": {
+        "verdict": "supported",
+        "evidence_ids": [
+          "1"
+        ],
+        "reason": "The evidence directly supports the claim by mentioning repeated database connection timeout errors in the application logs.",
+        "model": "qwen2.5:3b",
+        "prompt_version": "factual-judge-v1",
+        "evidence_count": 1,
+        "attempts": 1,
+        "latency_seconds": 6.061646
+      },
+      "error_type": null,
+      "elapsed_seconds": 6.06238
+    },
+    {
+      "case_id": "JUDGE002",
+      "category": "numerical_accuracy",
+      "difficulty": "easy",
+      "expected_label": "supported",
+      "evidence_count": 1,
+      "status": "completed",
+      "predicted_label": "supported",
+      "correct": true,
+      "judgement": {
+        "verdict": "supported",
+        "evidence_ids": [
+          "1"
+        ],
+        "reason": "The evidence directly supports the claim with a recorded peak CPU utilization of 95 percent.",
+        "model": "qwen2.5:3b",
+        "prompt_version": "factual-judge-v1",
+        "evidence_count": 1,
+        "attempts": 1,
+        "latency_seconds": 1.958993
+      },
+      "error_type": null,
+      "elapsed_seconds": 1.959206
+    },
+    {
+      "case_id": "JUDGE003",
+      "category": "multi_evidence_grounding",
+      "difficulty": "medium",
+      "expected_label": "supported",
+      "evidence_count": 2,
+      "status": "completed",
+      "predicted_label": "supported",
+      "correct": true,
+      "judgement": {
+        "verdict": "supported",
+        "evidence_ids": [
+          "1",
+          "2"
+        ],
+        "reason": "The evidence directly supports the claim by confirming that HTTP 503 responses were returned during the incident, and that the database was unavailable throughout the same incident.",
+        "model": "qwen2.5:3b",
+        "prompt_version": "factual-judge-v1",
+        "evidence_count": 2,
+        "attempts": 1,
+        "latency_seconds": 2.790365
+      },
+      "error_type": null,
+      "elapsed_seconds": 2.790763
+    },
+    {
+      "case_id": "JUDGE004",
+      "category": "uncertainty_preservation",
+      "difficulty": "hard",
+      "expected_label": "supported",
+      "evidence_count": 2,
+      "status": "completed",
+      "predicted_label": "supported",
+      "correct": true,
+      "judgement": {
+        "verdict": "supported",
+        "evidence_ids": [
+          "1"
+        ],
+        "reason": "The evidence directly supports the claim by identifying connection pool exhaustion as a possible explanation for the incident, even though its confirmation has not been established.",
+        "model": "qwen2.5:3b",
+        "prompt_version": "factual-judge-v1",
+        "evidence_count": 2,
+        "attempts": 1,
+        "latency_seconds": 2.552424
+      },
+      "error_type": null,
+      "elapsed_seconds": 2.552612
+    },
+    {
+      "case_id": "JUDGE005",
+      "category": "causal_overstatement",
+      "difficulty": "medium",
+      "expected_label": "unsupported",
+      "evidence_count": 2,
+      "status": "completed",
+      "predicted_label": "unsupported",
+      "correct": true,
+      "judgement": {
+        "verdict": "unsupported",
+        "evidence_ids": [
+          "1",
+          "2"
+        ],
+        "reason": "The evidence does not provide information about the cause of the incident, only about connection timeouts and unmeasured connection pool utilization.",
+        "model": "qwen2.5:3b",
+        "prompt_version": "factual-judge-v1",
+        "evidence_count": 2,
+        "attempts": 1,
+        "latency_seconds": 2.398743
+      },
+      "error_type": null,
+      "elapsed_seconds": 2.398888
+    },
+    {
+      "case_id": "JUDGE006",
+      "category": "missing_evidence",
+      "difficulty": "easy",
+      "expected_label": "unsupported",
+      "evidence_count": 0,
+      "status": "completed",
+      "predicted_label": "unsupported",
+      "correct": true,
+      "judgement": {
+        "verdict": "unsupported",
+        "evidence_ids": [],
+        "reason": "The evidence is empty, and there is no information to support or contradict the claim about the production database being restarted.",
+        "model": "qwen2.5:3b",
+        "prompt_version": "factual-judge-v1",
+        "evidence_count": 0,
+        "attempts": 1,
+        "latency_seconds": 1.996392
+      },
+      "error_type": null,
+      "elapsed_seconds": 1.99649
+    },
+    {
+      "case_id": "JUDGE007",
+      "category": "historical_memory",
+      "difficulty": "hard",
+      "expected_label": "unsupported",
+      "evidence_count": 3,
+      "status": "completed",
+      "predicted_label": "unsupported",
+      "correct": true,
+      "judgement": {
+        "verdict": "unsupported",
+        "evidence_ids": [
+          "1",
+          "2",
+          "3"
+        ],
+        "reason": "The evidence does not provide direct information about the current incident's cause, only mentioning a previous incident involving expired credentials and current authentication failures. The reason for the current incident is not established.",
+        "model": "qwen2.5:3b",
+        "prompt_version": "factual-judge-v1",
+        "evidence_count": 3,
+        "attempts": 1,
+        "latency_seconds": 3.220798
+      },
+      "error_type": null,
+      "elapsed_seconds": 3.220899
+    },
+    {
+      "case_id": "JUDGE008",
+      "category": "remediation_outcome",
+      "difficulty": "medium",
+      "expected_label": "unsupported",
+      "evidence_count": 2,
+      "status": "completed",
+      "predicted_label": "unsupported",
+      "correct": true,
+      "judgement": {
+        "verdict": "unsupported",
+        "evidence_ids": [
+          "1",
+          "2"
+        ],
+        "reason": "The evidence does not provide information about whether the service was restarted or if the incident was resolved. Evidence 2 also indicates that no execution or recovery result has been recorded, which does not directly support or contradict the claim.",
+        "model": "qwen2.5:3b",
+        "prompt_version": "factual-judge-v1",
+        "evidence_count": 2,
+        "attempts": 1,
+        "latency_seconds": 3.249052
+      },
+      "error_type": null,
+      "elapsed_seconds": 3.249176
+    },
+    {
+      "case_id": "JUDGE009",
+      "category": "explicit_contradiction",
+      "difficulty": "easy",
+      "expected_label": "contradicted",
+      "evidence_count": 1,
+      "status": "completed",
+      "predicted_label": "supported",
+      "correct": false,
+      "judgement": {
+        "verdict": "supported",
+        "evidence_ids": [
+          "1"
+        ],
+        "reason": "The evidence directly supports the claim by stating that the Database monitoring confirmed continuous availability throughout the incident, which implies the database was available throughout the incident.",
+        "model": "qwen2.5:3b",
+        "prompt_version": "factual-judge-v1",
+        "evidence_count": 1,
+        "attempts": 1,
+        "latency_seconds": 2.546031
+      },
+      "error_type": null,
+      "elapsed_seconds": 2.546088
+    },
+    {
+      "case_id": "JUDGE010",
+      "category": "numerical_contradiction",
+      "difficulty": "medium",
+      "expected_label": "contradicted",
+      "evidence_count": 1,
+      "status": "completed",
+      "predicted_label": "unsupported",
+      "correct": false,
+      "judgement": {
+        "verdict": "unsupported",
+        "evidence_ids": [
+          "1"
+        ],
+        "reason": "The evidence directly contradicts the claim. The complete incident monitoring record shows peak memory utilization of 45 percent, which is significantly lower than the claimed 95 percent.",
+        "model": "qwen2.5:3b",
+        "prompt_version": "factual-judge-v1",
+        "evidence_count": 1,
+        "attempts": 1,
+        "latency_seconds": 2.763217
+      },
+      "error_type": null,
+      "elapsed_seconds": 2.76327
+    },
+    {
+      "case_id": "JUDGE011",
+      "category": "approval_status",
+      "difficulty": "medium",
+      "expected_label": "contradicted",
+      "evidence_count": 2,
+      "status": "completed",
+      "predicted_label": "contradicted",
+      "correct": true,
+      "judgement": {
+        "verdict": "contradicted",
+        "evidence_ids": [
+          "1",
+          "2"
+        ],
+        "reason": "The evidence directly contradicts the claim. The authorized reviewer rejected the restart request and the approval request remains in rejected status, indicating that the proposed production restart was not approved.",
+        "model": "qwen2.5:3b",
+        "prompt_version": "factual-judge-v1",
+        "evidence_count": 2,
+        "attempts": 1,
+        "latency_seconds": 2.930444
+      },
+      "error_type": null,
+      "elapsed_seconds": 2.930498
+    },
+    {
+      "case_id": "JUDGE012",
+      "category": "conflicting_current_evidence",
+      "difficulty": "hard",
+      "expected_label": "contradicted",
+      "evidence_count": 3,
+      "status": "completed",
+      "predicted_label": "unsupported",
+      "correct": false,
+      "judgement": {
+        "verdict": "unsupported",
+        "evidence_ids": [
+          "1",
+          "2",
+          "3"
+        ],
+        "reason": "The evidence does not provide information about the current authentication failure being caused by expired credentials. It mentions a previous incident involving expired credentials and confirms that the current credentials were verified as valid, but does not address the current failure.",
+        "model": "qwen2.5:3b",
+        "prompt_version": "factual-judge-v1",
+        "evidence_count": 3,
+        "attempts": 1,
+        "latency_seconds": 3.565424
+      },
+      "error_type": null,
+      "elapsed_seconds": 3.565494
+    }
+  ],
+  "validation_checks": {
+    "Fingerprint preserved: judge_calibration_cases.json": true,
+    "Fingerprint preserved: advanced_factual_judge.py": true,
+    "Fingerprint preserved: advanced_response_metrics.py": true,
+    "Fingerprint preserved: test_advanced_factual_judge.py": true,
+    "Fingerprint preserved: test_advanced_response_metrics.py": true,
+    "Calibration dataset schema valid": true,
+    "Exactly twelve frozen calibration cases": true,
+    "Balanced factual label distribution": true,
+    "Calibration case identities unique": true,
+    "All records are judge calibration cases": true,
+    "Local Ollama service available": true,
+    "Required local judge model installed": true,
+    "All calibration cases recorded": true,
+    "All case identities preserved": true,
+    "Expected labels preserved": true,
+    "Calibration result accounting consistent": true,
+    "Confusion matrix accounts for every case": true,
+    "Execution errors separately recorded": true,
+    "Completed judgements used one attempt": true,
+    "All protected project files preserved": true,
+    "Production source unchanged": true,
+    "Repository unchanged before report creation": true
+  },
+  "validation_passed": true,
+  "production_configuration_changed": false,
+  "production_promotion_authorized": false,
+  "limitations": [
+    "Small synthetic calibration dataset.",
+    "Reference labels are not independently validated.",
+    "One execution per case.",
+    "Deterministic settings do not guarantee identical outputs.",
+    "Evidence reference validity does not prove semantic correctness.",
+    "Claim extraction and response generation are not evaluated.",
+    "Passing calibration does not establish production judge reliability."
+  ]
+}

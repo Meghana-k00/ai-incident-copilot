@@ -1,0 +1,189 @@
+{
+  "evaluation_type": "model_lifecycle_quality_assessment",
+  "source_report": "evaluation/reports/lifecycle_optimization_decision.json",
+  "source_report_sha256": "6a0f7d105ff59f77e2b3a2161fb47681186fa56bcd434b0e6ecf7a1ddabb78f6",
+  "source_reports": {
+    "baseline": "evaluation/reports/inference_optimization_baseline.json",
+    "keep_alive": "evaluation/reports/keep_alive_optimization_experiment.json",
+    "idle_expiration": "evaluation/reports/keep_alive_idle_expiration.json",
+    "switching": "evaluation/reports/model_switching_experiment.json",
+    "residency": "evaluation/reports/model_residency_experiment.json"
+  },
+  "source_sha256": {
+    "baseline": "261269edf9d6e187df1d645cb0e131fae1addc80f2d6a9ec06c3a02f99345d89",
+    "keep_alive": "132aae4a6453fada9070301ee0919ebaefe1cdc96f6dd0eade7e5fbf956fd656",
+    "idle_expiration": "21f32db170bc24a5b9f54a081fd12efea0640049923d2434a8625ef17508c9d0",
+    "switching": "ecb80c8df592bd35e25c860a26430143a489014cda4ed2d5ba74d0a2a9ec5aef",
+    "residency": "9b810bfb2eb4e8d8e183925754cccdb4bebfbef6e1acf83574c4105c990f37fe"
+  },
+  "models": {
+    "qwen2.5:1.5b": {
+      "identical_cold_warm_outputs": true,
+      "retention_matching_outputs": 4,
+      "retention_changed_outputs": 0,
+      "switching_matching_outputs": 3,
+      "switching_changed_outputs": 0,
+      "reference_length_terminations": 0,
+      "candidate_length_terminations": 0,
+      "experimental_decision": "RETENTION_PREFERRED_EXPERIMENTALLY",
+      "structured_agent_quality_verified": false,
+      "semantic_quality_verified": false
+    },
+    "qwen2.5:3b": {
+      "identical_cold_warm_outputs": true,
+      "retention_matching_outputs": 4,
+      "retention_changed_outputs": 0,
+      "switching_matching_outputs": 3,
+      "switching_changed_outputs": 0,
+      "reference_length_terminations": 0,
+      "candidate_length_terminations": 0,
+      "experimental_decision": "RETENTION_PREFERRED_EXPERIMENTALLY",
+      "structured_agent_quality_verified": false,
+      "semantic_quality_verified": false
+    }
+  },
+  "experiments_assessed": 5,
+  "recommendations": {
+    "retain_reference_keep_alive": "5m",
+    "prefer_resident_models_when_appropriate": true,
+    "avoid_unnecessary_model_reloads": true,
+    "optimal_idle_timeout_verified": false,
+    "mandatory_triple_residency": false,
+    "automatic_model_routing_approved": false,
+    "concurrent_inference_approved": false
+  },
+  "pending_validation": {
+    "heterogeneous_agent_workflow": true,
+    "structured_agent_quality": true,
+    "concurrent_inference_capacity": true,
+    "peak_physical_memory": true,
+    "optimal_idle_timeout": true
+  },
+  "validation": {
+    "checks_passed": 27,
+    "checks_total": 27,
+    "status": "PASS",
+    "details": [
+      {
+        "name": "Lifecycle phase completed",
+        "passed": true
+      },
+      {
+        "name": "Five lifecycle experiments available",
+        "passed": true
+      },
+      {
+        "name": "Production configuration unchanged",
+        "passed": true
+      },
+      {
+        "name": "Production optimization not approved",
+        "passed": true
+      },
+      {
+        "name": "baseline: report available",
+        "passed": true
+      },
+      {
+        "name": "baseline: report integrity",
+        "passed": true
+      },
+      {
+        "name": "keep_alive: report available",
+        "passed": true
+      },
+      {
+        "name": "keep_alive: report integrity",
+        "passed": true
+      },
+      {
+        "name": "idle_expiration: report available",
+        "passed": true
+      },
+      {
+        "name": "idle_expiration: report integrity",
+        "passed": true
+      },
+      {
+        "name": "switching: report available",
+        "passed": true
+      },
+      {
+        "name": "switching: report integrity",
+        "passed": true
+      },
+      {
+        "name": "residency: report available",
+        "passed": true
+      },
+      {
+        "name": "residency: report integrity",
+        "passed": true
+      },
+      {
+        "name": "qwen2.5:1.5b: retention comparison coverage",
+        "passed": true
+      },
+      {
+        "name": "qwen2.5:1.5b: retention matches consistent",
+        "passed": true
+      },
+      {
+        "name": "qwen2.5:1.5b: switching comparison coverage",
+        "passed": true
+      },
+      {
+        "name": "qwen2.5:1.5b: immediate unloading verified",
+        "passed": true
+      },
+      {
+        "name": "qwen2.5:3b: retention comparison coverage",
+        "passed": true
+      },
+      {
+        "name": "qwen2.5:3b: retention matches consistent",
+        "passed": true
+      },
+      {
+        "name": "qwen2.5:3b: switching comparison coverage",
+        "passed": true
+      },
+      {
+        "name": "qwen2.5:3b: immediate unloading verified",
+        "passed": true
+      },
+      {
+        "name": "Two models assessed",
+        "passed": true
+      },
+      {
+        "name": "Heterogeneous workflow remains unverified",
+        "passed": true
+      },
+      {
+        "name": "Concurrent workload remains unverified",
+        "passed": true
+      },
+      {
+        "name": "Idle expiration verified",
+        "passed": true
+      },
+      {
+        "name": "Optimal retention timeout not established",
+        "passed": true
+      }
+    ]
+  },
+  "new_inference_executions": 0,
+  "structured_agent_quality_verified": false,
+  "semantic_quality_verified": false,
+  "production_optimization_approved": false,
+  "production_configuration_changed": false,
+  "limitations": [
+    "Historical experiments used controlled workloads.",
+    "Output equivalence is not independent semantic validation.",
+    "Model residency does not prove concurrent capacity.",
+    "Heterogeneous agent workflows remain unverified.",
+    "Optimal keep-alive duration has not been established."
+  ]
+}

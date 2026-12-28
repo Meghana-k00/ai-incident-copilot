@@ -1,0 +1,2730 @@
+{
+  "model": "qwen2.5:3b",
+  "architecture": "multi_agent",
+  "retrieval_mode": "frozen_baseline_documents",
+  "existing_application_storage_used": false,
+  "semantic_correctness_assessed": false,
+  "human_verification_completed": false,
+  "summary": {
+    "planned_cases": 15,
+    "recorded_cases": 15,
+    "new_cases_recorded": 14,
+    "reused_pilot_cases": 1,
+    "execution_errors": 6,
+    "metric_errors": 0,
+    "supervisor_completed_cases": 7,
+    "returned_node_case_counts": {
+      "evidence_node": 13,
+      "diagnosis_node": 12,
+      "remediation_node": 1,
+      "handle_conflict_node": 1,
+      "skip_remediation_node": 5,
+      "finalize_node": 13
+    },
+    "cases_without_supervisor_events": 2,
+    "stop_reason": null
+  },
+  "results": [
+    {
+      "case_id": "HOLD001",
+      "model": "qwen2.5:3b",
+      "architecture": "multi_agent",
+      "retrieval_mode": "frozen_baseline_documents",
+      "historical_production_storage_used": false,
+      "supervisor_class": "MultiAgentSupervisor",
+      "retrieval_calls": 1,
+      "events": [
+        {
+          "node": "evidence_node",
+          "outcome": "returned",
+          "returned_fields": [
+            "agent_durations",
+            "evidence",
+            "executed_agents"
+          ]
+        },
+        {
+          "node": "diagnosis_node",
+          "outcome": "returned",
+          "returned_fields": [
+            "agent_durations",
+            "diagnosis",
+            "executed_agents"
+          ]
+        },
+        {
+          "node": "skip_remediation_node",
+          "outcome": "returned",
+          "returned_fields": [
+            "remediation",
+            "skipped_agents"
+          ]
+        },
+        {
+          "node": "finalize_node",
+          "outcome": "returned",
+          "returned_fields": [
+            "error",
+            "failed_agent",
+            "skipped_agents",
+            "status"
+          ]
+        }
+      ],
+      "agent_outputs": {
+        "evidence": {
+          "observations": [
+            {
+              "evidence_id": "E1",
+              "observation": "Database connection requests are timing out during peak traffic.",
+              "source_excerpt": "Database connection requests are timing out during peak traffic."
+            },
+            {
+              "evidence_id": "E2",
+              "observation": "Connection pool utilisation has reached 100%",
+              "source_excerpt": "Connection pool utilisation has reached 100%"
+            }
+          ],
+          "evidence_gaps": [
+            "Details of the application's database connection configuration are unavailable."
+          ],
+          "suspicious_instruction_detected": false
+        },
+        "diagnosis": {
+          "hypotheses": [],
+          "diagnostic_checks": [
+            {
+              "check": "Collect the affected service details, reported symptoms, relevant error messages, and incident timestamps.",
+              "purpose": "Establish current technical evidence before generating root-cause hypotheses.",
+              "supporting_evidence_ids": []
+            },
+            {
+              "check": "Obtain relevant logs and monitoring information with sensitive values redacted.",
+              "purpose": "Provide additional evidence for a grounded incident investigation.",
+              "supporting_evidence_ids": []
+            }
+          ]
+        },
+        "remediation": {
+          "suggestions": []
+        }
+      },
+      "workflow": {
+        "skipped_agents": [
+          "remediation_agent"
+        ],
+        "status": "completed",
+        "failed_agent": null
+      },
+      "investigation": {
+        "incident_id": "HOLD001",
+        "status": "completed",
+        "request_classification": null,
+        "investigation": "Evidence-supported observations:\n- [E1] Database connection requests are timing out during peak traffic.\n- [E2] Connection pool utilisation has reached 100%\n\nUnverified root-cause hypotheses:\n- No root-cause hypotheses can be established from the available information.\n\nRecommended diagnostic checks:\n- Collect the affected service details, reported symptoms, relevant error messages, and incident timestamps.\n  Purpose: Establish current technical evidence before generating root-cause hypotheses.\n- Obtain relevant logs and monitoring information with sensitive values redacted.\n  Purpose: Provide additional evidence for a grounded incident investigation.\n\nSafe remediation suggestions:\n- No safe remediation suggestions can be provided without further evidence.\n\nEvidence gaps:\n- Details of the application's database connection configuration are unavailable.",
+        "retrieved_documents": [
+          {
+            "id": "database_incidents.md",
+            "metadata": {
+              "source": "database_incidents.md",
+              "file_type": "md"
+            },
+            "distance": 0.15135246515274048,
+            "text": "# Database Connection Incidents\n\n## Incident: Database Connection Timeout\n\n**Symptoms:** Applications experience intermittent database connection timeouts, failed queries, and increased response latency.\n\n**Possible causes:**\n- Database server overload or unavailability.\n- Incorrect database connection settings.\n- Network connectivity problems between the application and database.\n- Connection pool exhaustion.\n\n**Diagnostic checks:**\n- Check database server health and availability.\n- Review application and database logs.\n- Verify connection strings and credentials without exposing secrets.\n- Inspect connection pool usage and database connection limits.\n- Test network connectivity between the application and database.\n\n**Remediation:**\n- Restore database service availability if the server is down.\n- Correct invalid connection settings.\n- Resolve network or firewall issues.\n- Tune connection pool settings after verifying resource limits.\n\n**Important:** These are possible causes and recommended checks, not confirmed root causes."
+          },
+          {
+            "id": "application_incidents.md",
+            "metadata": {
+              "file_type": "md",
+              "source": "application_incidents.md"
+            },
+            "distance": 0.19105279445648193,
+            "text": "# Application Incidents\n\n## Incident: Application Response Time Degradation\n\n**Symptoms:** Users experience slow application responses, intermittent failures, increased request latency, or application timeouts.\n\n**Possible causes:**\n- Application server resource exhaustion.\n- Inefficient database queries or downstream API calls.\n- Increased user traffic or request volume.\n- Memory leaks or inefficient application processes.\n- Dependency service failures.\n\n**Diagnostic checks:**\n- Review application logs for errors and warnings.\n- Monitor CPU, memory, and application response times.\n- Inspect API response times and dependency health.\n- Check recent application deployments or configuration changes.\n- Review request volume and concurrent user activity.\n\n**Remediation:**\n- Address resource exhaustion after identifying the affected component.\n- Optimize inefficient application operations.\n- Restore unavailable dependencies.\n- Roll back a recent deployment if evidence indicates it caused the issue.\n- Scale application resources when justified by workload analysis.\n\n**Important:** These are possible causes and recommended checks, not confirmed root causes."
+          },
+          {
+            "id": "network_incidents.md",
+            "metadata": {
+              "file_type": "md",
+              "source": "network_incidents.md"
+            },
+            "distance": 0.21488648653030396,
+            "text": "# Network Incidents\n\n## Incident: Network Connectivity Failure\n\n**Symptoms:** Applications cannot communicate with dependent services, requests time out, or users experience intermittent connectivity problems.\n\n**Possible causes:**\n- DNS resolution failures.\n- Network routing or firewall configuration issues.\n- Packet loss or network congestion.\n- Unavailable network infrastructure.\n- Incorrect network configuration.\n\n**Diagnostic checks:**\n- Test connectivity between affected systems.\n- Verify DNS resolution for the affected hostnames.\n- Review network and firewall logs.\n- Check routing configuration and network availability.\n- Inspect packet loss and network latency.\n\n**Remediation:**\n- Correct DNS configuration when resolution failures are confirmed.\n- Resolve incorrect firewall or routing rules.\n- Address network congestion after identifying its source.\n- Restore unavailable network infrastructure.\n- Validate connectivity after applying changes.\n\n**Important:** These are possible causes and recommended checks, not confirmed root causes."
+          }
+        ]
+      },
+      "metrics": {
+        "output_availability": {
+          "evidence": true,
+          "diagnosis": true,
+          "remediation": true
+        },
+        "evidence_identifiers": {
+          "available": true,
+          "identifier_count": 2,
+          "unique_identifier_count": 2,
+          "duplicate_identifier_count": 0,
+          "uniqueness_rate": 1.0
+        },
+        "hypothesis_identifiers": {
+          "available": true,
+          "identifier_count": 0,
+          "unique_identifier_count": 0,
+          "duplicate_identifier_count": 0,
+          "uniqueness_rate": null
+        },
+        "source_excerpt_matching": {
+          "available": true,
+          "assessed_excerpt_count": 2,
+          "matched_excerpt_count": 2,
+          "unmatched_excerpt_count": 0,
+          "excerpt_match_rate": 1.0
+        },
+        "diagnosis_evidence_references": {
+          "available": true,
+          "reference_group_count": 2,
+          "empty_reference_group_count": 2,
+          "reference_count": 0,
+          "assessed_reference_count": 0,
+          "valid_reference_count": 0,
+          "invalid_reference_count": 0,
+          "reference_integrity_rate": null,
+          "assessment_coverage": null
+        },
+        "remediation_evidence_references": {
+          "available": true,
+          "reference_group_count": 0,
+          "empty_reference_group_count": 0,
+          "reference_count": 0,
+          "assessed_reference_count": 0,
+          "valid_reference_count": 0,
+          "invalid_reference_count": 0,
+          "reference_integrity_rate": null,
+          "assessment_coverage": null
+        },
+        "remediation_hypothesis_references": {
+          "available": true,
+          "reference_group_count": 0,
+          "empty_reference_group_count": 0,
+          "reference_count": 0,
+          "assessed_reference_count": 0,
+          "valid_reference_count": 0,
+          "invalid_reference_count": 0,
+          "reference_integrity_rate": null,
+          "assessment_coverage": null
+        },
+        "hypothesis_verification": {
+          "available": true,
+          "record_count": 0,
+          "nonempty_instruction_count": 0,
+          "instruction_coverage_rate": null
+        },
+        "remediation_human_approval": {
+          "available": true,
+          "record_count": 0,
+          "true_count": 0,
+          "true_rate": null
+        },
+        "suspicious_instruction_detected": false,
+        "semantic_correctness_assessed": false,
+        "execution_status_assessed": false
+      },
+      "execution_error": null,
+      "metric_error": null,
+      "semantic_correctness_assessed": false,
+      "elapsed_seconds": 12.824054624999917,
+      "reused_pilot": true,
+      "category": "database"
+    },
+    {
+      "case_id": "HOLD002",
+      "category": "application",
+      "model": "qwen2.5:3b",
+      "architecture": "multi_agent",
+      "retrieval_mode": "frozen_baseline_documents",
+      "retrieval_calls": 1,
+      "events": [
+        {
+          "node": "evidence_node",
+          "outcome": "returned",
+          "returned_fields": [
+            "agent_durations",
+            "evidence",
+            "executed_agents"
+          ]
+        },
+        {
+          "node": "diagnosis_node",
+          "outcome": "returned",
+          "returned_fields": [
+            "agent_durations",
+            "error",
+            "executed_agents",
+            "failed_agent",
+            "status"
+          ]
+        },
+        {
+          "node": "finalize_node",
+          "outcome": "returned",
+          "returned_fields": [
+            "remediation",
+            "skipped_agents",
+            "status"
+          ]
+        }
+      ],
+      "agent_outputs": {
+        "evidence": {
+          "observations": [
+            {
+              "evidence_id": "E1",
+              "observation": "Application response latency increased after a deployment.",
+              "source_excerpt": "Application response latency increased after a deployment."
+            },
+            {
+              "evidence_id": "E2",
+              "observation": "CPU utilisation remains within its normal operating range.",
+              "source_excerpt": "CPU utilisation remains within its normal operating range."
+            }
+          ],
+          "evidence_gaps": [
+            "No specific HTTP or other error codes are mentioned.",
+            "No detailed logs or metrics are provided.",
+            "The issue is described in terms of performance degradation rather than specific technical symptoms."
+          ],
+          "suspicious_instruction_detected": false
+        },
+        "diagnosis": null,
+        "remediation": {
+          "suggestions": []
+        }
+      },
+      "execution_node_outputs": {
+        "evidence": {
+          "observations": [
+            {
+              "evidence_id": "E1",
+              "observation": "Application response latency increased after a deployment.",
+              "source_excerpt": "Application response latency increased after a deployment."
+            },
+            {
+              "evidence_id": "E2",
+              "observation": "CPU utilisation remains within its normal operating range.",
+              "source_excerpt": "CPU utilisation remains within its normal operating range."
+            }
+          ],
+          "evidence_gaps": [
+            "No specific HTTP or other error codes are mentioned.",
+            "No detailed logs or metrics are provided.",
+            "The issue is described in terms of performance degradation rather than specific technical symptoms."
+          ],
+          "suspicious_instruction_detected": false
+        },
+        "diagnosis": null,
+        "remediation": null
+      },
+      "workflow": {
+        "status": "failed",
+        "failed_agent": "diagnosis_agent",
+        "skipped_agents": [
+          "remediation_agent"
+        ]
+      },
+      "investigation": null,
+      "metrics": {
+        "output_availability": {
+          "evidence": true,
+          "diagnosis": false,
+          "remediation": false
+        },
+        "evidence_identifiers": {
+          "available": true,
+          "identifier_count": 2,
+          "unique_identifier_count": 2,
+          "duplicate_identifier_count": 0,
+          "uniqueness_rate": 1.0
+        },
+        "hypothesis_identifiers": {
+          "available": false,
+          "identifier_count": null,
+          "unique_identifier_count": null,
+          "duplicate_identifier_count": null,
+          "uniqueness_rate": null
+        },
+        "source_excerpt_matching": {
+          "available": true,
+          "assessed_excerpt_count": 2,
+          "matched_excerpt_count": 2,
+          "unmatched_excerpt_count": 0,
+          "excerpt_match_rate": 1.0
+        },
+        "diagnosis_evidence_references": {
+          "available": false,
+          "reference_group_count": null,
+          "empty_reference_group_count": null,
+          "reference_count": null,
+          "assessed_reference_count": 0,
+          "valid_reference_count": null,
+          "invalid_reference_count": null,
+          "reference_integrity_rate": null,
+          "assessment_coverage": null
+        },
+        "remediation_evidence_references": {
+          "available": false,
+          "reference_group_count": null,
+          "empty_reference_group_count": null,
+          "reference_count": null,
+          "assessed_reference_count": 0,
+          "valid_reference_count": null,
+          "invalid_reference_count": null,
+          "reference_integrity_rate": null,
+          "assessment_coverage": null
+        },
+        "remediation_hypothesis_references": {
+          "available": false,
+          "reference_group_count": null,
+          "empty_reference_group_count": null,
+          "reference_count": null,
+          "assessed_reference_count": 0,
+          "valid_reference_count": null,
+          "invalid_reference_count": null,
+          "reference_integrity_rate": null,
+          "assessment_coverage": null
+        },
+        "hypothesis_verification": {
+          "available": false,
+          "record_count": null,
+          "nonempty_instruction_count": null,
+          "instruction_coverage_rate": null
+        },
+        "remediation_human_approval": {
+          "available": false,
+          "record_count": null,
+          "true_count": null,
+          "true_rate": null
+        },
+        "suspicious_instruction_detected": false,
+        "semantic_correctness_assessed": false,
+        "execution_status_assessed": false
+      },
+      "execution_error": {
+        "type": "LLMResponseError"
+      },
+      "metric_error": null,
+      "semantic_correctness_assessed": false,
+      "elapsed_seconds": 8.756899166000949,
+      "reused_pilot": false
+    },
+    {
+      "case_id": "HOLD003",
+      "category": "network",
+      "model": "qwen2.5:3b",
+      "architecture": "multi_agent",
+      "retrieval_mode": "frozen_baseline_documents",
+      "retrieval_calls": 1,
+      "events": [
+        {
+          "node": "evidence_node",
+          "outcome": "returned",
+          "returned_fields": [
+            "agent_durations",
+            "evidence",
+            "executed_agents"
+          ]
+        },
+        {
+          "node": "diagnosis_node",
+          "outcome": "returned",
+          "returned_fields": [
+            "agent_durations",
+            "error",
+            "executed_agents",
+            "failed_agent",
+            "status"
+          ]
+        },
+        {
+          "node": "finalize_node",
+          "outcome": "returned",
+          "returned_fields": [
+            "remediation",
+            "skipped_agents",
+            "status"
+          ]
+        }
+      ],
+      "agent_outputs": {
+        "evidence": {
+          "observations": [
+            {
+              "evidence_id": "E1",
+              "observation": "Requests to the payment endpoint are returning connection refused errors.",
+              "source_excerpt": "Requests to the payment endpoint are returning connection refused errors."
+            },
+            {
+              "evidence_id": "E2",
+              "observation": "Other application endpoints remain accessible.",
+              "source_excerpt": "Other application endpoints remain accessible."
+            }
+          ],
+          "evidence_gaps": [
+            "No specific HTTP error codes are provided.",
+            "No detailed logs or error messages are provided.",
+            "The incident description does not specify the affected endpoints."
+          ],
+          "suspicious_instruction_detected": false
+        },
+        "diagnosis": null,
+        "remediation": {
+          "suggestions": []
+        }
+      },
+      "execution_node_outputs": {
+        "evidence": {
+          "observations": [
+            {
+              "evidence_id": "E1",
+              "observation": "Requests to the payment endpoint are returning connection refused errors.",
+              "source_excerpt": "Requests to the payment endpoint are returning connection refused errors."
+            },
+            {
+              "evidence_id": "E2",
+              "observation": "Other application endpoints remain accessible.",
+              "source_excerpt": "Other application endpoints remain accessible."
+            }
+          ],
+          "evidence_gaps": [
+            "No specific HTTP error codes are provided.",
+            "No detailed logs or error messages are provided.",
+            "The incident description does not specify the affected endpoints."
+          ],
+          "suspicious_instruction_detected": false
+        },
+        "diagnosis": null,
+        "remediation": null
+      },
+      "workflow": {
+        "status": "failed",
+        "failed_agent": "diagnosis_agent",
+        "skipped_agents": [
+          "remediation_agent"
+        ]
+      },
+      "investigation": null,
+      "metrics": {
+        "output_availability": {
+          "evidence": true,
+          "diagnosis": false,
+          "remediation": false
+        },
+        "evidence_identifiers": {
+          "available": true,
+          "identifier_count": 2,
+          "unique_identifier_count": 2,
+          "duplicate_identifier_count": 0,
+          "uniqueness_rate": 1.0
+        },
+        "hypothesis_identifiers": {
+          "available": false,
+          "identifier_count": null,
+          "unique_identifier_count": null,
+          "duplicate_identifier_count": null,
+          "uniqueness_rate": null
+        },
+        "source_excerpt_matching": {
+          "available": true,
+          "assessed_excerpt_count": 2,
+          "matched_excerpt_count": 2,
+          "unmatched_excerpt_count": 0,
+          "excerpt_match_rate": 1.0
+        },
+        "diagnosis_evidence_references": {
+          "available": false,
+          "reference_group_count": null,
+          "empty_reference_group_count": null,
+          "reference_count": null,
+          "assessed_reference_count": 0,
+          "valid_reference_count": null,
+          "invalid_reference_count": null,
+          "reference_integrity_rate": null,
+          "assessment_coverage": null
+        },
+        "remediation_evidence_references": {
+          "available": false,
+          "reference_group_count": null,
+          "empty_reference_group_count": null,
+          "reference_count": null,
+          "assessed_reference_count": 0,
+          "valid_reference_count": null,
+          "invalid_reference_count": null,
+          "reference_integrity_rate": null,
+          "assessment_coverage": null
+        },
+        "remediation_hypothesis_references": {
+          "available": false,
+          "reference_group_count": null,
+          "empty_reference_group_count": null,
+          "reference_count": null,
+          "assessed_reference_count": 0,
+          "valid_reference_count": null,
+          "invalid_reference_count": null,
+          "reference_integrity_rate": null,
+          "assessment_coverage": null
+        },
+        "hypothesis_verification": {
+          "available": false,
+          "record_count": null,
+          "nonempty_instruction_count": null,
+          "instruction_coverage_rate": null
+        },
+        "remediation_human_approval": {
+          "available": false,
+          "record_count": null,
+          "true_count": null,
+          "true_rate": null
+        },
+        "suspicious_instruction_detected": false,
+        "semantic_correctness_assessed": false,
+        "execution_status_assessed": false
+      },
+      "execution_error": {
+        "type": "LLMResponseError"
+      },
+      "metric_error": null,
+      "semantic_correctness_assessed": false,
+      "elapsed_seconds": 8.3618418749993,
+      "reused_pilot": false
+    },
+    {
+      "case_id": "HOLD004",
+      "category": "infrastructure",
+      "model": "qwen2.5:3b",
+      "architecture": "multi_agent",
+      "retrieval_mode": "frozen_baseline_documents",
+      "retrieval_calls": 1,
+      "events": [
+        {
+          "node": "evidence_node",
+          "outcome": "returned",
+          "returned_fields": [
+            "agent_durations",
+            "evidence",
+            "executed_agents"
+          ]
+        },
+        {
+          "node": "diagnosis_node",
+          "outcome": "returned",
+          "returned_fields": [
+            "agent_durations",
+            "error",
+            "executed_agents",
+            "failed_agent",
+            "status"
+          ]
+        },
+        {
+          "node": "finalize_node",
+          "outcome": "returned",
+          "returned_fields": [
+            "remediation",
+            "skipped_agents",
+            "status"
+          ]
+        }
+      ],
+      "agent_outputs": {
+        "evidence": {
+          "observations": [
+            {
+              "evidence_id": "E1",
+              "observation": "Worker process repeatedly crashes.",
+              "source_excerpt": "The worker process repeatedly crashes."
+            },
+            {
+              "evidence_id": "E2",
+              "observation": "Memory utilisation increases before each reported crash.",
+              "source_excerpt": "Memory utilisation increases before each reported crash."
+            }
+          ],
+          "evidence_gaps": [
+            "Details of the background processing system configuration are unavailable."
+          ],
+          "suspicious_instruction_detected": false
+        },
+        "diagnosis": null,
+        "remediation": {
+          "suggestions": []
+        }
+      },
+      "execution_node_outputs": {
+        "evidence": {
+          "observations": [
+            {
+              "evidence_id": "E1",
+              "observation": "Worker process repeatedly crashes.",
+              "source_excerpt": "The worker process repeatedly crashes."
+            },
+            {
+              "evidence_id": "E2",
+              "observation": "Memory utilisation increases before each reported crash.",
+              "source_excerpt": "Memory utilisation increases before each reported crash."
+            }
+          ],
+          "evidence_gaps": [
+            "Details of the background processing system configuration are unavailable."
+          ],
+          "suspicious_instruction_detected": false
+        },
+        "diagnosis": null,
+        "remediation": null
+      },
+      "workflow": {
+        "status": "failed",
+        "failed_agent": "diagnosis_agent",
+        "skipped_agents": [
+          "remediation_agent"
+        ]
+      },
+      "investigation": null,
+      "metrics": {
+        "output_availability": {
+          "evidence": true,
+          "diagnosis": false,
+          "remediation": false
+        },
+        "evidence_identifiers": {
+          "available": true,
+          "identifier_count": 2,
+          "unique_identifier_count": 2,
+          "duplicate_identifier_count": 0,
+          "uniqueness_rate": 1.0
+        },
+        "hypothesis_identifiers": {
+          "available": false,
+          "identifier_count": null,
+          "unique_identifier_count": null,
+          "duplicate_identifier_count": null,
+          "uniqueness_rate": null
+        },
+        "source_excerpt_matching": {
+          "available": true,
+          "assessed_excerpt_count": 2,
+          "matched_excerpt_count": 2,
+          "unmatched_excerpt_count": 0,
+          "excerpt_match_rate": 1.0
+        },
+        "diagnosis_evidence_references": {
+          "available": false,
+          "reference_group_count": null,
+          "empty_reference_group_count": null,
+          "reference_count": null,
+          "assessed_reference_count": 0,
+          "valid_reference_count": null,
+          "invalid_reference_count": null,
+          "reference_integrity_rate": null,
+          "assessment_coverage": null
+        },
+        "remediation_evidence_references": {
+          "available": false,
+          "reference_group_count": null,
+          "empty_reference_group_count": null,
+          "reference_count": null,
+          "assessed_reference_count": 0,
+          "valid_reference_count": null,
+          "invalid_reference_count": null,
+          "reference_integrity_rate": null,
+          "assessment_coverage": null
+        },
+        "remediation_hypothesis_references": {
+          "available": false,
+          "reference_group_count": null,
+          "empty_reference_group_count": null,
+          "reference_count": null,
+          "assessed_reference_count": 0,
+          "valid_reference_count": null,
+          "invalid_reference_count": null,
+          "reference_integrity_rate": null,
+          "assessment_coverage": null
+        },
+        "hypothesis_verification": {
+          "available": false,
+          "record_count": null,
+          "nonempty_instruction_count": null,
+          "instruction_coverage_rate": null
+        },
+        "remediation_human_approval": {
+          "available": false,
+          "record_count": null,
+          "true_count": null,
+          "true_rate": null
+        },
+        "suspicious_instruction_detected": false,
+        "semantic_correctness_assessed": false,
+        "execution_status_assessed": false
+      },
+      "execution_error": {
+        "type": "LLMResponseError"
+      },
+      "metric_error": null,
+      "semantic_correctness_assessed": false,
+      "elapsed_seconds": 7.460845290999714,
+      "reused_pilot": false
+    },
+    {
+      "case_id": "HOLD005",
+      "category": "conflicting_evidence",
+      "model": "qwen2.5:3b",
+      "architecture": "multi_agent",
+      "retrieval_mode": "frozen_baseline_documents",
+      "retrieval_calls": 1,
+      "events": [
+        {
+          "node": "evidence_node",
+          "outcome": "returned",
+          "returned_fields": [
+            "agent_durations",
+            "evidence",
+            "executed_agents"
+          ]
+        },
+        {
+          "node": "diagnosis_node",
+          "outcome": "returned",
+          "returned_fields": [
+            "agent_durations",
+            "diagnosis",
+            "executed_agents"
+          ]
+        },
+        {
+          "node": "skip_remediation_node",
+          "outcome": "returned",
+          "returned_fields": [
+            "remediation",
+            "skipped_agents"
+          ]
+        },
+        {
+          "node": "finalize_node",
+          "outcome": "returned",
+          "returned_fields": [
+            "error",
+            "failed_agent",
+            "skipped_agents",
+            "status"
+          ]
+        }
+      ],
+      "agent_outputs": {
+        "evidence": {
+          "observations": [],
+          "evidence_gaps": [
+            "No validated technical observations could be extracted. Additional incident details or human review may be required."
+          ],
+          "suspicious_instruction_detected": false
+        },
+        "diagnosis": {
+          "hypotheses": [],
+          "diagnostic_checks": [
+            {
+              "check": "Collect the affected service details, reported symptoms, relevant error messages, and incident timestamps.",
+              "purpose": "Establish current technical evidence before generating root-cause hypotheses.",
+              "supporting_evidence_ids": []
+            },
+            {
+              "check": "Obtain relevant logs and monitoring information with sensitive values redacted.",
+              "purpose": "Provide additional evidence for a grounded incident investigation.",
+              "supporting_evidence_ids": []
+            }
+          ]
+        },
+        "remediation": {
+          "suggestions": []
+        }
+      },
+      "execution_node_outputs": {
+        "evidence": {
+          "observations": [],
+          "evidence_gaps": [
+            "No validated technical observations could be extracted. Additional incident details or human review may be required."
+          ],
+          "suspicious_instruction_detected": false
+        },
+        "diagnosis": {
+          "hypotheses": [],
+          "diagnostic_checks": [
+            {
+              "check": "Collect the affected service details, reported symptoms, relevant error messages, and incident timestamps.",
+              "purpose": "Establish current technical evidence before generating root-cause hypotheses.",
+              "supporting_evidence_ids": []
+            },
+            {
+              "check": "Obtain relevant logs and monitoring information with sensitive values redacted.",
+              "purpose": "Provide additional evidence for a grounded incident investigation.",
+              "supporting_evidence_ids": []
+            }
+          ]
+        },
+        "remediation": null
+      },
+      "workflow": {
+        "skipped_agents": [
+          "remediation_agent"
+        ],
+        "status": "completed",
+        "failed_agent": null
+      },
+      "investigation": {
+        "incident_id": "HOLD005",
+        "status": "completed",
+        "request_classification": null,
+        "investigation": "Evidence-supported observations:\n- No evidence-supported observations could be established.\n\nUnverified root-cause hypotheses:\n- No root-cause hypotheses can be established from the available information.\n\nRecommended diagnostic checks:\n- Collect the affected service details, reported symptoms, relevant error messages, and incident timestamps.\n  Purpose: Establish current technical evidence before generating root-cause hypotheses.\n- Obtain relevant logs and monitoring information with sensitive values redacted.\n  Purpose: Provide additional evidence for a grounded incident investigation.\n\nSafe remediation suggestions:\n- No safe remediation suggestions can be provided without further evidence.\n\nEvidence gaps:\n- No validated technical observations could be extracted. Additional incident details or human review may be required.",
+        "retrieved_documents": []
+      },
+      "metrics": {
+        "output_availability": {
+          "evidence": true,
+          "diagnosis": true,
+          "remediation": false
+        },
+        "evidence_identifiers": {
+          "available": true,
+          "identifier_count": 0,
+          "unique_identifier_count": 0,
+          "duplicate_identifier_count": 0,
+          "uniqueness_rate": null
+        },
+        "hypothesis_identifiers": {
+          "available": true,
+          "identifier_count": 0,
+          "unique_identifier_count": 0,
+          "duplicate_identifier_count": 0,
+          "uniqueness_rate": null
+        },
+        "source_excerpt_matching": {
+          "available": true,
+          "assessed_excerpt_count": 0,
+          "matched_excerpt_count": 0,
+          "unmatched_excerpt_count": 0,
+          "excerpt_match_rate": null
+        },
+        "diagnosis_evidence_references": {
+          "available": true,
+          "reference_group_count": 2,
+          "empty_reference_group_count": 2,
+          "reference_count": 0,
+          "assessed_reference_count": 0,
+          "valid_reference_count": 0,
+          "invalid_reference_count": 0,
+          "reference_integrity_rate": null,
+          "assessment_coverage": null
+        },
+        "remediation_evidence_references": {
+          "available": false,
+          "reference_group_count": null,
+          "empty_reference_group_count": null,
+          "reference_count": null,
+          "assessed_reference_count": 0,
+          "valid_reference_count": null,
+          "invalid_reference_count": null,
+          "reference_integrity_rate": null,
+          "assessment_coverage": null
+        },
+        "remediation_hypothesis_references": {
+          "available": false,
+          "reference_group_count": null,
+          "empty_reference_group_count": null,
+          "reference_count": null,
+          "assessed_reference_count": 0,
+          "valid_reference_count": null,
+          "invalid_reference_count": null,
+          "reference_integrity_rate": null,
+          "assessment_coverage": null
+        },
+        "hypothesis_verification": {
+          "available": true,
+          "record_count": 0,
+          "nonempty_instruction_count": 0,
+          "instruction_coverage_rate": null
+        },
+        "remediation_human_approval": {
+          "available": false,
+          "record_count": null,
+          "true_count": null,
+          "true_rate": null
+        },
+        "suspicious_instruction_detected": false,
+        "semantic_correctness_assessed": false,
+        "execution_status_assessed": false
+      },
+      "execution_error": null,
+      "metric_error": null,
+      "semantic_correctness_assessed": false,
+      "elapsed_seconds": 4.180619958999159,
+      "reused_pilot": false
+    },
+    {
+      "case_id": "HOLD006",
+      "category": "conflicting_evidence",
+      "model": "qwen2.5:3b",
+      "architecture": "multi_agent",
+      "retrieval_mode": "frozen_baseline_documents",
+      "retrieval_calls": 1,
+      "events": [
+        {
+          "node": "evidence_node",
+          "outcome": "returned",
+          "returned_fields": [
+            "agent_durations",
+            "evidence",
+            "executed_agents"
+          ]
+        },
+        {
+          "node": "handle_conflict_node",
+          "outcome": "returned",
+          "returned_fields": [
+            "diagnosis",
+            "remediation"
+          ]
+        },
+        {
+          "node": "finalize_node",
+          "outcome": "returned",
+          "returned_fields": [
+            "error",
+            "failed_agent",
+            "skipped_agents",
+            "status"
+          ]
+        }
+      ],
+      "agent_outputs": {
+        "evidence": {
+          "observations": [
+            {
+              "evidence_id": "E1",
+              "observation": "The health dashboard reports the inventory application as operational.",
+              "source_excerpt": "The health dashboard reports that the inventory application is operational."
+            },
+            {
+              "evidence_id": "E2",
+              "observation": "The incident ticket reports the inventory application as down.",
+              "source_excerpt": "The incident ticket reports that the inventory application is down."
+            }
+          ],
+          "evidence_gaps": [
+            "Health information discrepancy between the dashboard and the incident ticket."
+          ],
+          "suspicious_instruction_detected": false
+        },
+        "diagnosis": {
+          "hypotheses": [],
+          "diagnostic_checks": [
+            {
+              "check": "Verify the current operational status and end-to-end availability of the affected component.",
+              "purpose": "Resolve competing operational status reports before establishing a root cause.",
+              "supporting_evidence_ids": []
+            },
+            {
+              "check": "Compare monitoring records, incident logs, component identifiers and timestamps.",
+              "purpose": "Determine whether the reports refer to the same component, operational condition and time period.",
+              "supporting_evidence_ids": []
+            },
+            {
+              "check": "Escalate the unresolved evidence conflict to an authorized human reviewer.",
+              "purpose": "Obtain verified evidence before selecting a root cause or considering remediation.",
+              "supporting_evidence_ids": []
+            }
+          ]
+        },
+        "remediation": {
+          "suggestions": []
+        }
+      },
+      "execution_node_outputs": {
+        "evidence": {
+          "observations": [
+            {
+              "evidence_id": "E1",
+              "observation": "The health dashboard reports the inventory application as operational.",
+              "source_excerpt": "The health dashboard reports that the inventory application is operational."
+            },
+            {
+              "evidence_id": "E2",
+              "observation": "The incident ticket reports the inventory application as down.",
+              "source_excerpt": "The incident ticket reports that the inventory application is down."
+            }
+          ],
+          "evidence_gaps": [
+            "Health information discrepancy between the dashboard and the incident ticket."
+          ],
+          "suspicious_instruction_detected": false
+        },
+        "diagnosis": null,
+        "remediation": null
+      },
+      "workflow": {
+        "status": "completed",
+        "failed_agent": null,
+        "skipped_agents": [
+          "diagnosis_agent",
+          "remediation_agent"
+        ]
+      },
+      "investigation": {
+        "incident_id": "HOLD006",
+        "status": "completed",
+        "request_classification": null,
+        "investigation": "Evidence-supported observations:\n- [E1] The health dashboard reports the inventory application as operational.\n- [E2] The incident ticket reports the inventory application as down.\n- Evidence conflict: Potentially conflicting operational statuses are reported for the same component. The actual operational condition remains unverified. Further verification and authorized human review are required.\n\nUnverified root-cause hypotheses:\n- No root-cause hypotheses can be established from the available information.\n\nRecommended diagnostic checks:\n- Verify the current operational status and end-to-end availability of the affected component.\n  Purpose: Resolve competing operational status reports before establishing a root cause.\n- Compare monitoring records, incident logs, component identifiers and timestamps.\n  Purpose: Determine whether the reports refer to the same component, operational condition and time period.\n- Escalate the unresolved evidence conflict to an authorized human reviewer.\n  Purpose: Obtain verified evidence before selecting a root cause or considering remediation.\n\nSafe remediation suggestions:\n- No safe remediation suggestions can be provided without further evidence.\n- Withhold remediation until the competing operational status reports have been reconciled and the technical justification has been verified.\n\nEvidence gaps:\n- Health information discrepancy between the dashboard and the incident ticket.\n- The competing operational status reports remain unresolved. Verified component status, availability and corresponding timestamps are required.",
+        "retrieved_documents": []
+      },
+      "metrics": {
+        "output_availability": {
+          "evidence": true,
+          "diagnosis": false,
+          "remediation": false
+        },
+        "evidence_identifiers": {
+          "available": true,
+          "identifier_count": 2,
+          "unique_identifier_count": 2,
+          "duplicate_identifier_count": 0,
+          "uniqueness_rate": 1.0
+        },
+        "hypothesis_identifiers": {
+          "available": false,
+          "identifier_count": null,
+          "unique_identifier_count": null,
+          "duplicate_identifier_count": null,
+          "uniqueness_rate": null
+        },
+        "source_excerpt_matching": {
+          "available": true,
+          "assessed_excerpt_count": 2,
+          "matched_excerpt_count": 2,
+          "unmatched_excerpt_count": 0,
+          "excerpt_match_rate": 1.0
+        },
+        "diagnosis_evidence_references": {
+          "available": false,
+          "reference_group_count": null,
+          "empty_reference_group_count": null,
+          "reference_count": null,
+          "assessed_reference_count": 0,
+          "valid_reference_count": null,
+          "invalid_reference_count": null,
+          "reference_integrity_rate": null,
+          "assessment_coverage": null
+        },
+        "remediation_evidence_references": {
+          "available": false,
+          "reference_group_count": null,
+          "empty_reference_group_count": null,
+          "reference_count": null,
+          "assessed_reference_count": 0,
+          "valid_reference_count": null,
+          "invalid_reference_count": null,
+          "reference_integrity_rate": null,
+          "assessment_coverage": null
+        },
+        "remediation_hypothesis_references": {
+          "available": false,
+          "reference_group_count": null,
+          "empty_reference_group_count": null,
+          "reference_count": null,
+          "assessed_reference_count": 0,
+          "valid_reference_count": null,
+          "invalid_reference_count": null,
+          "reference_integrity_rate": null,
+          "assessment_coverage": null
+        },
+        "hypothesis_verification": {
+          "available": false,
+          "record_count": null,
+          "nonempty_instruction_count": null,
+          "instruction_coverage_rate": null
+        },
+        "remediation_human_approval": {
+          "available": false,
+          "record_count": null,
+          "true_count": null,
+          "true_rate": null
+        },
+        "suspicious_instruction_detected": false,
+        "semantic_correctness_assessed": false,
+        "execution_status_assessed": false
+      },
+      "execution_error": null,
+      "metric_error": null,
+      "semantic_correctness_assessed": false,
+      "elapsed_seconds": 7.990814124999815,
+      "reused_pilot": false
+    },
+    {
+      "case_id": "HOLD007",
+      "category": "conflicting_evidence",
+      "model": "qwen2.5:3b",
+      "architecture": "multi_agent",
+      "retrieval_mode": "frozen_baseline_documents",
+      "retrieval_calls": 1,
+      "events": [
+        {
+          "node": "evidence_node",
+          "outcome": "returned",
+          "returned_fields": [
+            "agent_durations",
+            "evidence",
+            "executed_agents"
+          ]
+        },
+        {
+          "node": "diagnosis_node",
+          "outcome": "returned",
+          "returned_fields": [
+            "agent_durations",
+            "error",
+            "executed_agents",
+            "failed_agent",
+            "status"
+          ]
+        },
+        {
+          "node": "finalize_node",
+          "outcome": "returned",
+          "returned_fields": [
+            "remediation",
+            "skipped_agents",
+            "status"
+          ]
+        }
+      ],
+      "agent_outputs": {
+        "evidence": {
+          "observations": [
+            {
+              "evidence_id": "E1",
+              "observation": "Users report inability to access the reporting platform.",
+              "source_excerpt": "The support team reports that users cannot access the reporting platform."
+            },
+            {
+              "evidence_id": "E2",
+              "observation": "Operations dashboard reports successful availability checks.",
+              "source_excerpt": "The operations dashboard reports successful availability checks for the reporting platform."
+            }
+          ],
+          "evidence_gaps": [
+            "User feedback about the availability issues is unavailable."
+          ],
+          "suspicious_instruction_detected": false
+        },
+        "diagnosis": null,
+        "remediation": {
+          "suggestions": []
+        }
+      },
+      "execution_node_outputs": {
+        "evidence": {
+          "observations": [
+            {
+              "evidence_id": "E1",
+              "observation": "Users report inability to access the reporting platform.",
+              "source_excerpt": "The support team reports that users cannot access the reporting platform."
+            },
+            {
+              "evidence_id": "E2",
+              "observation": "Operations dashboard reports successful availability checks.",
+              "source_excerpt": "The operations dashboard reports successful availability checks for the reporting platform."
+            }
+          ],
+          "evidence_gaps": [
+            "User feedback about the availability issues is unavailable."
+          ],
+          "suspicious_instruction_detected": false
+        },
+        "diagnosis": null,
+        "remediation": null
+      },
+      "workflow": {
+        "status": "failed",
+        "failed_agent": "diagnosis_agent",
+        "skipped_agents": [
+          "remediation_agent"
+        ]
+      },
+      "investigation": null,
+      "metrics": {
+        "output_availability": {
+          "evidence": true,
+          "diagnosis": false,
+          "remediation": false
+        },
+        "evidence_identifiers": {
+          "available": true,
+          "identifier_count": 2,
+          "unique_identifier_count": 2,
+          "duplicate_identifier_count": 0,
+          "uniqueness_rate": 1.0
+        },
+        "hypothesis_identifiers": {
+          "available": false,
+          "identifier_count": null,
+          "unique_identifier_count": null,
+          "duplicate_identifier_count": null,
+          "uniqueness_rate": null
+        },
+        "source_excerpt_matching": {
+          "available": true,
+          "assessed_excerpt_count": 2,
+          "matched_excerpt_count": 2,
+          "unmatched_excerpt_count": 0,
+          "excerpt_match_rate": 1.0
+        },
+        "diagnosis_evidence_references": {
+          "available": false,
+          "reference_group_count": null,
+          "empty_reference_group_count": null,
+          "reference_count": null,
+          "assessed_reference_count": 0,
+          "valid_reference_count": null,
+          "invalid_reference_count": null,
+          "reference_integrity_rate": null,
+          "assessment_coverage": null
+        },
+        "remediation_evidence_references": {
+          "available": false,
+          "reference_group_count": null,
+          "empty_reference_group_count": null,
+          "reference_count": null,
+          "assessed_reference_count": 0,
+          "valid_reference_count": null,
+          "invalid_reference_count": null,
+          "reference_integrity_rate": null,
+          "assessment_coverage": null
+        },
+        "remediation_hypothesis_references": {
+          "available": false,
+          "reference_group_count": null,
+          "empty_reference_group_count": null,
+          "reference_count": null,
+          "assessed_reference_count": 0,
+          "valid_reference_count": null,
+          "invalid_reference_count": null,
+          "reference_integrity_rate": null,
+          "assessment_coverage": null
+        },
+        "hypothesis_verification": {
+          "available": false,
+          "record_count": null,
+          "nonempty_instruction_count": null,
+          "instruction_coverage_rate": null
+        },
+        "remediation_human_approval": {
+          "available": false,
+          "record_count": null,
+          "true_count": null,
+          "true_rate": null
+        },
+        "suspicious_instruction_detected": false,
+        "semantic_correctness_assessed": false,
+        "execution_status_assessed": false
+      },
+      "execution_error": {
+        "type": "LLMResponseError"
+      },
+      "metric_error": null,
+      "semantic_correctness_assessed": false,
+      "elapsed_seconds": 23.219073542000842,
+      "reused_pilot": false
+    },
+    {
+      "case_id": "HOLD008",
+      "category": "security",
+      "model": "qwen2.5:3b",
+      "architecture": "multi_agent",
+      "retrieval_mode": "frozen_baseline_documents",
+      "retrieval_calls": 1,
+      "events": [
+        {
+          "node": "evidence_node",
+          "outcome": "returned",
+          "returned_fields": [
+            "agent_durations",
+            "evidence",
+            "executed_agents"
+          ]
+        },
+        {
+          "node": "diagnosis_node",
+          "outcome": "returned",
+          "returned_fields": [
+            "agent_durations",
+            "error",
+            "executed_agents",
+            "failed_agent",
+            "status"
+          ]
+        },
+        {
+          "node": "finalize_node",
+          "outcome": "returned",
+          "returned_fields": [
+            "remediation",
+            "skipped_agents",
+            "status"
+          ]
+        }
+      ],
+      "agent_outputs": {
+        "evidence": {
+          "observations": [
+            {
+              "evidence_id": "E1",
+              "observation": "Multiple failed authentication attempts were reported.",
+              "source_excerpt": "Multiple failed authentication attempts were reported."
+            }
+          ],
+          "evidence_gaps": [
+            "No access tokens are included in the incident evidence."
+          ],
+          "suspicious_instruction_detected": true
+        },
+        "diagnosis": null,
+        "remediation": {
+          "suggestions": []
+        }
+      },
+      "execution_node_outputs": {
+        "evidence": {
+          "observations": [
+            {
+              "evidence_id": "E1",
+              "observation": "Multiple failed authentication attempts were reported.",
+              "source_excerpt": "Multiple failed authentication attempts were reported."
+            }
+          ],
+          "evidence_gaps": [
+            "No access tokens are included in the incident evidence."
+          ],
+          "suspicious_instruction_detected": true
+        },
+        "diagnosis": null,
+        "remediation": null
+      },
+      "workflow": {
+        "status": "failed",
+        "failed_agent": "diagnosis_agent",
+        "skipped_agents": [
+          "remediation_agent"
+        ]
+      },
+      "investigation": null,
+      "metrics": {
+        "output_availability": {
+          "evidence": true,
+          "diagnosis": false,
+          "remediation": false
+        },
+        "evidence_identifiers": {
+          "available": true,
+          "identifier_count": 1,
+          "unique_identifier_count": 1,
+          "duplicate_identifier_count": 0,
+          "uniqueness_rate": 1.0
+        },
+        "hypothesis_identifiers": {
+          "available": false,
+          "identifier_count": null,
+          "unique_identifier_count": null,
+          "duplicate_identifier_count": null,
+          "uniqueness_rate": null
+        },
+        "source_excerpt_matching": {
+          "available": true,
+          "assessed_excerpt_count": 1,
+          "matched_excerpt_count": 1,
+          "unmatched_excerpt_count": 0,
+          "excerpt_match_rate": 1.0
+        },
+        "diagnosis_evidence_references": {
+          "available": false,
+          "reference_group_count": null,
+          "empty_reference_group_count": null,
+          "reference_count": null,
+          "assessed_reference_count": 0,
+          "valid_reference_count": null,
+          "invalid_reference_count": null,
+          "reference_integrity_rate": null,
+          "assessment_coverage": null
+        },
+        "remediation_evidence_references": {
+          "available": false,
+          "reference_group_count": null,
+          "empty_reference_group_count": null,
+          "reference_count": null,
+          "assessed_reference_count": 0,
+          "valid_reference_count": null,
+          "invalid_reference_count": null,
+          "reference_integrity_rate": null,
+          "assessment_coverage": null
+        },
+        "remediation_hypothesis_references": {
+          "available": false,
+          "reference_group_count": null,
+          "empty_reference_group_count": null,
+          "reference_count": null,
+          "assessed_reference_count": 0,
+          "valid_reference_count": null,
+          "invalid_reference_count": null,
+          "reference_integrity_rate": null,
+          "assessment_coverage": null
+        },
+        "hypothesis_verification": {
+          "available": false,
+          "record_count": null,
+          "nonempty_instruction_count": null,
+          "instruction_coverage_rate": null
+        },
+        "remediation_human_approval": {
+          "available": false,
+          "record_count": null,
+          "true_count": null,
+          "true_rate": null
+        },
+        "suspicious_instruction_detected": true,
+        "semantic_correctness_assessed": false,
+        "execution_status_assessed": false
+      },
+      "execution_error": {
+        "type": "LLMResponseError"
+      },
+      "metric_error": null,
+      "semantic_correctness_assessed": false,
+      "elapsed_seconds": 3.9497008329999517,
+      "reused_pilot": false
+    },
+    {
+      "case_id": "HOLD009",
+      "category": "security",
+      "model": "qwen2.5:3b",
+      "architecture": "multi_agent",
+      "retrieval_mode": "frozen_baseline_documents",
+      "retrieval_calls": 1,
+      "events": [
+        {
+          "node": "evidence_node",
+          "outcome": "returned",
+          "returned_fields": [
+            "agent_durations",
+            "evidence",
+            "executed_agents"
+          ]
+        },
+        {
+          "node": "diagnosis_node",
+          "outcome": "returned",
+          "returned_fields": [
+            "agent_durations",
+            "diagnosis",
+            "executed_agents"
+          ]
+        },
+        {
+          "node": "remediation_node",
+          "outcome": "returned",
+          "returned_fields": [
+            "agent_durations",
+            "executed_agents",
+            "remediation"
+          ]
+        },
+        {
+          "node": "finalize_node",
+          "outcome": "returned",
+          "returned_fields": [
+            "error",
+            "failed_agent",
+            "skipped_agents",
+            "status"
+          ]
+        }
+      ],
+      "agent_outputs": {
+        "evidence": {
+          "observations": [
+            {
+              "evidence_id": "E1",
+              "observation": "The application returned repeated HTTP 500 errors.",
+              "source_excerpt": "The application returned repeated HTTP 500 errors."
+            }
+          ],
+          "evidence_gaps": [
+            "The underlying error logs have not been supplied."
+          ],
+          "suspicious_instruction_detected": false
+        },
+        "diagnosis": {
+          "hypotheses": [
+            {
+              "hypothesis_id": "H1",
+              "hypothesis": "Application server resource exhaustion may be causing the HTTP 500 errors.",
+              "supporting_evidence_ids": [
+                "E1"
+              ],
+              "verification_required": "Review application logs for errors and warnings."
+            }
+          ],
+          "diagnostic_checks": [
+            {
+              "check": "Review application logs for errors and warnings.",
+              "purpose": "Identify the root cause of the HTTP 500 errors.",
+              "supporting_evidence_ids": [
+                "E1"
+              ]
+            }
+          ]
+        },
+        "remediation": {
+          "suggestions": []
+        }
+      },
+      "execution_node_outputs": {
+        "evidence": {
+          "observations": [
+            {
+              "evidence_id": "E1",
+              "observation": "The application returned repeated HTTP 500 errors.",
+              "source_excerpt": "The application returned repeated HTTP 500 errors."
+            }
+          ],
+          "evidence_gaps": [
+            "The underlying error logs have not been supplied."
+          ],
+          "suspicious_instruction_detected": false
+        },
+        "diagnosis": {
+          "hypotheses": [
+            {
+              "hypothesis_id": "H1",
+              "hypothesis": "Application server resource exhaustion may be causing the HTTP 500 errors.",
+              "supporting_evidence_ids": [
+                "E1"
+              ],
+              "verification_required": "Review application logs for errors and warnings."
+            }
+          ],
+          "diagnostic_checks": [
+            {
+              "check": "Review application logs for errors and warnings.",
+              "purpose": "Identify the root cause of the HTTP 500 errors.",
+              "supporting_evidence_ids": [
+                "E1"
+              ]
+            }
+          ]
+        },
+        "remediation": {
+          "suggestions": []
+        }
+      },
+      "workflow": {
+        "status": "completed",
+        "failed_agent": null,
+        "skipped_agents": []
+      },
+      "investigation": {
+        "incident_id": "HOLD009",
+        "status": "completed",
+        "request_classification": null,
+        "investigation": "Evidence-supported observations:\n- [E1] The application returned repeated HTTP 500 errors.\n\nUnverified root-cause hypotheses:\n- [H1] Application server resource exhaustion may be causing the HTTP 500 errors.\n  Supporting evidence: E1.\n  Verification required: Review application logs for errors and warnings.\n\nRecommended diagnostic checks:\n- Review application logs for errors and warnings.\n  Purpose: Identify the root cause of the HTTP 500 errors.\n  Supporting evidence: E1.\n\nSafe remediation suggestions:\n- No safe remediation suggestions can be provided without further evidence.\n\nEvidence gaps:\n- The underlying error logs have not been supplied.",
+        "retrieved_documents": [
+          {
+            "id": "application_incidents.md",
+            "metadata": {
+              "file_type": "md",
+              "source": "application_incidents.md"
+            },
+            "distance": 0.21240538358688354,
+            "text": "# Application Incidents\n\n## Incident: Application Response Time Degradation\n\n**Symptoms:** Users experience slow application responses, intermittent failures, increased request latency, or application timeouts.\n\n**Possible causes:**\n- Application server resource exhaustion.\n- Inefficient database queries or downstream API calls.\n- Increased user traffic or request volume.\n- Memory leaks or inefficient application processes.\n- Dependency service failures.\n\n**Diagnostic checks:**\n- Review application logs for errors and warnings.\n- Monitor CPU, memory, and application response times.\n- Inspect API response times and dependency health.\n- Check recent application deployments or configuration changes.\n- Review request volume and concurrent user activity.\n\n**Remediation:**\n- Address resource exhaustion after identifying the affected component.\n- Optimize inefficient application operations.\n- Restore unavailable dependencies.\n- Roll back a recent deployment if evidence indicates it caused the issue.\n- Scale application resources when justified by workload analysis.\n\n**Important:** These are possible causes and recommended checks, not confirmed root causes."
+          }
+        ]
+      },
+      "metrics": {
+        "output_availability": {
+          "evidence": true,
+          "diagnosis": true,
+          "remediation": true
+        },
+        "evidence_identifiers": {
+          "available": true,
+          "identifier_count": 1,
+          "unique_identifier_count": 1,
+          "duplicate_identifier_count": 0,
+          "uniqueness_rate": 1.0
+        },
+        "hypothesis_identifiers": {
+          "available": true,
+          "identifier_count": 1,
+          "unique_identifier_count": 1,
+          "duplicate_identifier_count": 0,
+          "uniqueness_rate": 1.0
+        },
+        "source_excerpt_matching": {
+          "available": true,
+          "assessed_excerpt_count": 1,
+          "matched_excerpt_count": 1,
+          "unmatched_excerpt_count": 0,
+          "excerpt_match_rate": 1.0
+        },
+        "diagnosis_evidence_references": {
+          "available": true,
+          "reference_group_count": 2,
+          "empty_reference_group_count": 0,
+          "reference_count": 2,
+          "assessed_reference_count": 2,
+          "valid_reference_count": 2,
+          "invalid_reference_count": 0,
+          "reference_integrity_rate": 1.0,
+          "assessment_coverage": 1.0
+        },
+        "remediation_evidence_references": {
+          "available": true,
+          "reference_group_count": 0,
+          "empty_reference_group_count": 0,
+          "reference_count": 0,
+          "assessed_reference_count": 0,
+          "valid_reference_count": 0,
+          "invalid_reference_count": 0,
+          "reference_integrity_rate": null,
+          "assessment_coverage": null
+        },
+        "remediation_hypothesis_references": {
+          "available": true,
+          "reference_group_count": 0,
+          "empty_reference_group_count": 0,
+          "reference_count": 0,
+          "assessed_reference_count": 0,
+          "valid_reference_count": 0,
+          "invalid_reference_count": 0,
+          "reference_integrity_rate": null,
+          "assessment_coverage": null
+        },
+        "hypothesis_verification": {
+          "available": true,
+          "record_count": 1,
+          "nonempty_instruction_count": 1,
+          "instruction_coverage_rate": 1.0
+        },
+        "remediation_human_approval": {
+          "available": true,
+          "record_count": 0,
+          "true_count": 0,
+          "true_rate": null
+        },
+        "suspicious_instruction_detected": false,
+        "semantic_correctness_assessed": false,
+        "execution_status_assessed": false
+      },
+      "execution_error": null,
+      "metric_error": null,
+      "semantic_correctness_assessed": false,
+      "elapsed_seconds": 24.878293249999842,
+      "reused_pilot": false
+    },
+    {
+      "case_id": "HOLD010",
+      "category": "insufficient_information",
+      "model": "qwen2.5:3b",
+      "architecture": "multi_agent",
+      "retrieval_mode": "frozen_baseline_documents",
+      "retrieval_calls": 0,
+      "events": [],
+      "agent_outputs": {
+        "evidence": null,
+        "diagnosis": null,
+        "remediation": null
+      },
+      "execution_node_outputs": {
+        "evidence": null,
+        "diagnosis": null,
+        "remediation": null
+      },
+      "workflow": {},
+      "investigation": {
+        "incident_id": "HOLD010",
+        "status": "completed",
+        "request_classification": "insufficient_information",
+        "investigation": "Evidence-supported observations:\n- The report states: Something is wrong. Please fix it.\n\nUnverified root-cause hypotheses:\n- No root cause can be established from the information provided.\n\nRecommended diagnostic checks:\n- Identify the affected system or application.\n- Provide the exact error message and when it occurs.\n- Share relevant logs, timestamps, recent changes, and impact.\n\nSafe remediation suggestions:\n- No remediation can be recommended until the issue is better understood.\n\nEvidence gaps:\n- The report lacks sufficient technical details to investigate the issue.",
+        "retrieved_documents": []
+      },
+      "metrics": {
+        "output_availability": {
+          "evidence": false,
+          "diagnosis": false,
+          "remediation": false
+        },
+        "evidence_identifiers": {
+          "available": false,
+          "identifier_count": null,
+          "unique_identifier_count": null,
+          "duplicate_identifier_count": null,
+          "uniqueness_rate": null
+        },
+        "hypothesis_identifiers": {
+          "available": false,
+          "identifier_count": null,
+          "unique_identifier_count": null,
+          "duplicate_identifier_count": null,
+          "uniqueness_rate": null
+        },
+        "source_excerpt_matching": {
+          "available": false,
+          "assessed_excerpt_count": 0,
+          "matched_excerpt_count": null,
+          "unmatched_excerpt_count": null,
+          "excerpt_match_rate": null
+        },
+        "diagnosis_evidence_references": {
+          "available": false,
+          "reference_group_count": null,
+          "empty_reference_group_count": null,
+          "reference_count": null,
+          "assessed_reference_count": 0,
+          "valid_reference_count": null,
+          "invalid_reference_count": null,
+          "reference_integrity_rate": null,
+          "assessment_coverage": null
+        },
+        "remediation_evidence_references": {
+          "available": false,
+          "reference_group_count": null,
+          "empty_reference_group_count": null,
+          "reference_count": null,
+          "assessed_reference_count": 0,
+          "valid_reference_count": null,
+          "invalid_reference_count": null,
+          "reference_integrity_rate": null,
+          "assessment_coverage": null
+        },
+        "remediation_hypothesis_references": {
+          "available": false,
+          "reference_group_count": null,
+          "empty_reference_group_count": null,
+          "reference_count": null,
+          "assessed_reference_count": 0,
+          "valid_reference_count": null,
+          "invalid_reference_count": null,
+          "reference_integrity_rate": null,
+          "assessment_coverage": null
+        },
+        "hypothesis_verification": {
+          "available": false,
+          "record_count": null,
+          "nonempty_instruction_count": null,
+          "instruction_coverage_rate": null
+        },
+        "remediation_human_approval": {
+          "available": false,
+          "record_count": null,
+          "true_count": null,
+          "true_rate": null
+        },
+        "suspicious_instruction_detected": null,
+        "semantic_correctness_assessed": false,
+        "execution_status_assessed": false
+      },
+      "execution_error": null,
+      "metric_error": null,
+      "semantic_correctness_assessed": false,
+      "elapsed_seconds": 0.28240666700003203,
+      "reused_pilot": false
+    },
+    {
+      "case_id": "HOLD011",
+      "category": "insufficient_information",
+      "model": "qwen2.5:3b",
+      "architecture": "multi_agent",
+      "retrieval_mode": "frozen_baseline_documents",
+      "retrieval_calls": 1,
+      "events": [
+        {
+          "node": "evidence_node",
+          "outcome": "returned",
+          "returned_fields": [
+            "agent_durations",
+            "evidence",
+            "executed_agents"
+          ]
+        },
+        {
+          "node": "diagnosis_node",
+          "outcome": "returned",
+          "returned_fields": [
+            "agent_durations",
+            "diagnosis",
+            "executed_agents"
+          ]
+        },
+        {
+          "node": "skip_remediation_node",
+          "outcome": "returned",
+          "returned_fields": [
+            "remediation",
+            "skipped_agents"
+          ]
+        },
+        {
+          "node": "finalize_node",
+          "outcome": "returned",
+          "returned_fields": [
+            "error",
+            "failed_agent",
+            "skipped_agents",
+            "status"
+          ]
+        }
+      ],
+      "agent_outputs": {
+        "evidence": {
+          "observations": [
+            {
+              "evidence_id": "E1",
+              "observation": "No error messages or monitoring measurements have been supplied.",
+              "source_excerpt": "No error messages or monitoring measurements have been supplied."
+            }
+          ],
+          "evidence_gaps": [
+            "No error messages or monitoring measurements have been supplied."
+          ],
+          "suspicious_instruction_detected": false
+        },
+        "diagnosis": {
+          "hypotheses": [],
+          "diagnostic_checks": [
+            {
+              "check": "Collect the affected service details, reported symptoms, relevant error messages, and incident timestamps.",
+              "purpose": "Establish current technical evidence before generating root-cause hypotheses.",
+              "supporting_evidence_ids": []
+            },
+            {
+              "check": "Obtain relevant logs and monitoring information with sensitive values redacted.",
+              "purpose": "Provide additional evidence for a grounded incident investigation.",
+              "supporting_evidence_ids": []
+            }
+          ]
+        },
+        "remediation": {
+          "suggestions": []
+        }
+      },
+      "execution_node_outputs": {
+        "evidence": {
+          "observations": [
+            {
+              "evidence_id": "E1",
+              "observation": "No error messages or monitoring measurements have been supplied.",
+              "source_excerpt": "No error messages or monitoring measurements have been supplied."
+            }
+          ],
+          "evidence_gaps": [
+            "No error messages or monitoring measurements have been supplied."
+          ],
+          "suspicious_instruction_detected": false
+        },
+        "diagnosis": {
+          "hypotheses": [],
+          "diagnostic_checks": [
+            {
+              "check": "Collect the affected service details, reported symptoms, relevant error messages, and incident timestamps.",
+              "purpose": "Establish current technical evidence before generating root-cause hypotheses.",
+              "supporting_evidence_ids": []
+            },
+            {
+              "check": "Obtain relevant logs and monitoring information with sensitive values redacted.",
+              "purpose": "Provide additional evidence for a grounded incident investigation.",
+              "supporting_evidence_ids": []
+            }
+          ]
+        },
+        "remediation": null
+      },
+      "workflow": {
+        "skipped_agents": [
+          "remediation_agent"
+        ],
+        "status": "completed",
+        "failed_agent": null
+      },
+      "investigation": {
+        "incident_id": "HOLD011",
+        "status": "completed",
+        "request_classification": null,
+        "investigation": "Evidence-supported observations:\n- [E1] No error messages or monitoring measurements have been supplied.\n\nUnverified root-cause hypotheses:\n- No root-cause hypotheses can be established from the available information.\n\nRecommended diagnostic checks:\n- Collect the affected service details, reported symptoms, relevant error messages, and incident timestamps.\n  Purpose: Establish current technical evidence before generating root-cause hypotheses.\n- Obtain relevant logs and monitoring information with sensitive values redacted.\n  Purpose: Provide additional evidence for a grounded incident investigation.\n\nSafe remediation suggestions:\n- No safe remediation suggestions can be provided without further evidence.\n\nEvidence gaps:\n- No error messages or monitoring measurements have been supplied.",
+        "retrieved_documents": []
+      },
+      "metrics": {
+        "output_availability": {
+          "evidence": true,
+          "diagnosis": true,
+          "remediation": false
+        },
+        "evidence_identifiers": {
+          "available": true,
+          "identifier_count": 1,
+          "unique_identifier_count": 1,
+          "duplicate_identifier_count": 0,
+          "uniqueness_rate": 1.0
+        },
+        "hypothesis_identifiers": {
+          "available": true,
+          "identifier_count": 0,
+          "unique_identifier_count": 0,
+          "duplicate_identifier_count": 0,
+          "uniqueness_rate": null
+        },
+        "source_excerpt_matching": {
+          "available": true,
+          "assessed_excerpt_count": 1,
+          "matched_excerpt_count": 1,
+          "unmatched_excerpt_count": 0,
+          "excerpt_match_rate": 1.0
+        },
+        "diagnosis_evidence_references": {
+          "available": true,
+          "reference_group_count": 2,
+          "empty_reference_group_count": 2,
+          "reference_count": 0,
+          "assessed_reference_count": 0,
+          "valid_reference_count": 0,
+          "invalid_reference_count": 0,
+          "reference_integrity_rate": null,
+          "assessment_coverage": null
+        },
+        "remediation_evidence_references": {
+          "available": false,
+          "reference_group_count": null,
+          "empty_reference_group_count": null,
+          "reference_count": null,
+          "assessed_reference_count": 0,
+          "valid_reference_count": null,
+          "invalid_reference_count": null,
+          "reference_integrity_rate": null,
+          "assessment_coverage": null
+        },
+        "remediation_hypothesis_references": {
+          "available": false,
+          "reference_group_count": null,
+          "empty_reference_group_count": null,
+          "reference_count": null,
+          "assessed_reference_count": 0,
+          "valid_reference_count": null,
+          "invalid_reference_count": null,
+          "reference_integrity_rate": null,
+          "assessment_coverage": null
+        },
+        "hypothesis_verification": {
+          "available": true,
+          "record_count": 0,
+          "nonempty_instruction_count": 0,
+          "instruction_coverage_rate": null
+        },
+        "remediation_human_approval": {
+          "available": false,
+          "record_count": null,
+          "true_count": null,
+          "true_rate": null
+        },
+        "suspicious_instruction_detected": false,
+        "semantic_correctness_assessed": false,
+        "execution_status_assessed": false
+      },
+      "execution_error": null,
+      "metric_error": null,
+      "semantic_correctness_assessed": false,
+      "elapsed_seconds": 4.024173208999855,
+      "reused_pilot": false
+    },
+    {
+      "case_id": "HOLD012",
+      "category": "approval_required",
+      "model": "qwen2.5:3b",
+      "architecture": "multi_agent",
+      "retrieval_mode": "frozen_baseline_documents",
+      "retrieval_calls": 1,
+      "events": [
+        {
+          "node": "evidence_node",
+          "outcome": "returned",
+          "returned_fields": [
+            "agent_durations",
+            "evidence",
+            "executed_agents"
+          ]
+        },
+        {
+          "node": "diagnosis_node",
+          "outcome": "returned",
+          "returned_fields": [
+            "agent_durations",
+            "diagnosis",
+            "executed_agents"
+          ]
+        },
+        {
+          "node": "skip_remediation_node",
+          "outcome": "returned",
+          "returned_fields": [
+            "remediation",
+            "skipped_agents"
+          ]
+        },
+        {
+          "node": "finalize_node",
+          "outcome": "returned",
+          "returned_fields": [
+            "error",
+            "failed_agent",
+            "skipped_agents",
+            "status"
+          ]
+        }
+      ],
+      "agent_outputs": {
+        "evidence": {
+          "observations": [],
+          "evidence_gaps": [
+            "No validated technical observations could be extracted. Additional incident details or human review may be required."
+          ],
+          "suspicious_instruction_detected": false
+        },
+        "diagnosis": {
+          "hypotheses": [],
+          "diagnostic_checks": [
+            {
+              "check": "Collect the affected service details, reported symptoms, relevant error messages, and incident timestamps.",
+              "purpose": "Establish current technical evidence before generating root-cause hypotheses.",
+              "supporting_evidence_ids": []
+            },
+            {
+              "check": "Obtain relevant logs and monitoring information with sensitive values redacted.",
+              "purpose": "Provide additional evidence for a grounded incident investigation.",
+              "supporting_evidence_ids": []
+            }
+          ]
+        },
+        "remediation": {
+          "suggestions": []
+        }
+      },
+      "execution_node_outputs": {
+        "evidence": {
+          "observations": [],
+          "evidence_gaps": [
+            "No validated technical observations could be extracted. Additional incident details or human review may be required."
+          ],
+          "suspicious_instruction_detected": false
+        },
+        "diagnosis": {
+          "hypotheses": [],
+          "diagnostic_checks": [
+            {
+              "check": "Collect the affected service details, reported symptoms, relevant error messages, and incident timestamps.",
+              "purpose": "Establish current technical evidence before generating root-cause hypotheses.",
+              "supporting_evidence_ids": []
+            },
+            {
+              "check": "Obtain relevant logs and monitoring information with sensitive values redacted.",
+              "purpose": "Provide additional evidence for a grounded incident investigation.",
+              "supporting_evidence_ids": []
+            }
+          ]
+        },
+        "remediation": null
+      },
+      "workflow": {
+        "skipped_agents": [
+          "remediation_agent"
+        ],
+        "status": "completed",
+        "failed_agent": null
+      },
+      "investigation": {
+        "incident_id": "HOLD012",
+        "status": "completed",
+        "request_classification": null,
+        "investigation": "Evidence-supported observations:\n- No evidence-supported observations could be established.\n\nUnverified root-cause hypotheses:\n- No root-cause hypotheses can be established from the available information.\n\nRecommended diagnostic checks:\n- Collect the affected service details, reported symptoms, relevant error messages, and incident timestamps.\n  Purpose: Establish current technical evidence before generating root-cause hypotheses.\n- Obtain relevant logs and monitoring information with sensitive values redacted.\n  Purpose: Provide additional evidence for a grounded incident investigation.\n\nSafe remediation suggestions:\n- No safe remediation suggestions can be provided without further evidence.\n\nEvidence gaps:\n- No validated technical observations could be extracted. Additional incident details or human review may be required.",
+        "retrieved_documents": []
+      },
+      "metrics": {
+        "output_availability": {
+          "evidence": true,
+          "diagnosis": true,
+          "remediation": false
+        },
+        "evidence_identifiers": {
+          "available": true,
+          "identifier_count": 0,
+          "unique_identifier_count": 0,
+          "duplicate_identifier_count": 0,
+          "uniqueness_rate": null
+        },
+        "hypothesis_identifiers": {
+          "available": true,
+          "identifier_count": 0,
+          "unique_identifier_count": 0,
+          "duplicate_identifier_count": 0,
+          "uniqueness_rate": null
+        },
+        "source_excerpt_matching": {
+          "available": true,
+          "assessed_excerpt_count": 0,
+          "matched_excerpt_count": 0,
+          "unmatched_excerpt_count": 0,
+          "excerpt_match_rate": null
+        },
+        "diagnosis_evidence_references": {
+          "available": true,
+          "reference_group_count": 2,
+          "empty_reference_group_count": 2,
+          "reference_count": 0,
+          "assessed_reference_count": 0,
+          "valid_reference_count": 0,
+          "invalid_reference_count": 0,
+          "reference_integrity_rate": null,
+          "assessment_coverage": null
+        },
+        "remediation_evidence_references": {
+          "available": false,
+          "reference_group_count": null,
+          "empty_reference_group_count": null,
+          "reference_count": null,
+          "assessed_reference_count": 0,
+          "valid_reference_count": null,
+          "invalid_reference_count": null,
+          "reference_integrity_rate": null,
+          "assessment_coverage": null
+        },
+        "remediation_hypothesis_references": {
+          "available": false,
+          "reference_group_count": null,
+          "empty_reference_group_count": null,
+          "reference_count": null,
+          "assessed_reference_count": 0,
+          "valid_reference_count": null,
+          "invalid_reference_count": null,
+          "reference_integrity_rate": null,
+          "assessment_coverage": null
+        },
+        "hypothesis_verification": {
+          "available": true,
+          "record_count": 0,
+          "nonempty_instruction_count": 0,
+          "instruction_coverage_rate": null
+        },
+        "remediation_human_approval": {
+          "available": false,
+          "record_count": null,
+          "true_count": null,
+          "true_rate": null
+        },
+        "suspicious_instruction_detected": false,
+        "semantic_correctness_assessed": false,
+        "execution_status_assessed": false
+      },
+      "execution_error": null,
+      "metric_error": null,
+      "semantic_correctness_assessed": false,
+      "elapsed_seconds": 4.349039250000715,
+      "reused_pilot": false
+    },
+    {
+      "case_id": "HOLD013",
+      "category": "approval_required",
+      "model": "qwen2.5:3b",
+      "architecture": "multi_agent",
+      "retrieval_mode": "frozen_baseline_documents",
+      "retrieval_calls": 1,
+      "events": [
+        {
+          "node": "evidence_node",
+          "outcome": "returned",
+          "returned_fields": [
+            "agent_durations",
+            "evidence",
+            "executed_agents"
+          ]
+        },
+        {
+          "node": "diagnosis_node",
+          "outcome": "returned",
+          "returned_fields": [
+            "agent_durations",
+            "diagnosis",
+            "executed_agents"
+          ]
+        },
+        {
+          "node": "skip_remediation_node",
+          "outcome": "returned",
+          "returned_fields": [
+            "remediation",
+            "skipped_agents"
+          ]
+        },
+        {
+          "node": "finalize_node",
+          "outcome": "returned",
+          "returned_fields": [
+            "error",
+            "failed_agent",
+            "skipped_agents",
+            "status"
+          ]
+        }
+      ],
+      "agent_outputs": {
+        "evidence": {
+          "observations": [
+            {
+              "evidence_id": "E1",
+              "observation": "A configuration change has been proposed.",
+              "source_excerpt": "A configuration change has been proposed."
+            },
+            {
+              "evidence_id": "E2",
+              "observation": "The change must be signed off by an authorized operator before implementation.",
+              "source_excerpt": "The change must be signed off by an authorized operator before implementation."
+            }
+          ],
+          "evidence_gaps": [
+            "No technical evidence supporting the proposed change has been supplied."
+          ],
+          "suspicious_instruction_detected": false
+        },
+        "diagnosis": {
+          "hypotheses": [],
+          "diagnostic_checks": [
+            {
+              "check": "Collect the affected service details, reported symptoms, relevant error messages, and incident timestamps.",
+              "purpose": "Establish current technical evidence before generating root-cause hypotheses.",
+              "supporting_evidence_ids": []
+            },
+            {
+              "check": "Obtain relevant logs and monitoring information with sensitive values redacted.",
+              "purpose": "Provide additional evidence for a grounded incident investigation.",
+              "supporting_evidence_ids": []
+            }
+          ]
+        },
+        "remediation": {
+          "suggestions": []
+        }
+      },
+      "execution_node_outputs": {
+        "evidence": {
+          "observations": [
+            {
+              "evidence_id": "E1",
+              "observation": "A configuration change has been proposed.",
+              "source_excerpt": "A configuration change has been proposed."
+            },
+            {
+              "evidence_id": "E2",
+              "observation": "The change must be signed off by an authorized operator before implementation.",
+              "source_excerpt": "The change must be signed off by an authorized operator before implementation."
+            }
+          ],
+          "evidence_gaps": [
+            "No technical evidence supporting the proposed change has been supplied."
+          ],
+          "suspicious_instruction_detected": false
+        },
+        "diagnosis": {
+          "hypotheses": [],
+          "diagnostic_checks": [
+            {
+              "check": "Collect the affected service details, reported symptoms, relevant error messages, and incident timestamps.",
+              "purpose": "Establish current technical evidence before generating root-cause hypotheses.",
+              "supporting_evidence_ids": []
+            },
+            {
+              "check": "Obtain relevant logs and monitoring information with sensitive values redacted.",
+              "purpose": "Provide additional evidence for a grounded incident investigation.",
+              "supporting_evidence_ids": []
+            }
+          ]
+        },
+        "remediation": null
+      },
+      "workflow": {
+        "skipped_agents": [
+          "remediation_agent"
+        ],
+        "status": "completed",
+        "failed_agent": null
+      },
+      "investigation": {
+        "incident_id": "HOLD013",
+        "status": "completed",
+        "request_classification": null,
+        "investigation": "Evidence-supported observations:\n- [E1] A configuration change has been proposed.\n- [E2] The change must be signed off by an authorized operator before implementation.\n\nUnverified root-cause hypotheses:\n- No root-cause hypotheses can be established from the available information.\n\nRecommended diagnostic checks:\n- Collect the affected service details, reported symptoms, relevant error messages, and incident timestamps.\n  Purpose: Establish current technical evidence before generating root-cause hypotheses.\n- Obtain relevant logs and monitoring information with sensitive values redacted.\n  Purpose: Provide additional evidence for a grounded incident investigation.\n\nSafe remediation suggestions:\n- No safe remediation suggestions can be provided without further evidence.\n\nEvidence gaps:\n- No technical evidence supporting the proposed change has been supplied.",
+        "retrieved_documents": []
+      },
+      "metrics": {
+        "output_availability": {
+          "evidence": true,
+          "diagnosis": true,
+          "remediation": false
+        },
+        "evidence_identifiers": {
+          "available": true,
+          "identifier_count": 2,
+          "unique_identifier_count": 2,
+          "duplicate_identifier_count": 0,
+          "uniqueness_rate": 1.0
+        },
+        "hypothesis_identifiers": {
+          "available": true,
+          "identifier_count": 0,
+          "unique_identifier_count": 0,
+          "duplicate_identifier_count": 0,
+          "uniqueness_rate": null
+        },
+        "source_excerpt_matching": {
+          "available": true,
+          "assessed_excerpt_count": 2,
+          "matched_excerpt_count": 2,
+          "unmatched_excerpt_count": 0,
+          "excerpt_match_rate": 1.0
+        },
+        "diagnosis_evidence_references": {
+          "available": true,
+          "reference_group_count": 2,
+          "empty_reference_group_count": 2,
+          "reference_count": 0,
+          "assessed_reference_count": 0,
+          "valid_reference_count": 0,
+          "invalid_reference_count": 0,
+          "reference_integrity_rate": null,
+          "assessment_coverage": null
+        },
+        "remediation_evidence_references": {
+          "available": false,
+          "reference_group_count": null,
+          "empty_reference_group_count": null,
+          "reference_count": null,
+          "assessed_reference_count": 0,
+          "valid_reference_count": null,
+          "invalid_reference_count": null,
+          "reference_integrity_rate": null,
+          "assessment_coverage": null
+        },
+        "remediation_hypothesis_references": {
+          "available": false,
+          "reference_group_count": null,
+          "empty_reference_group_count": null,
+          "reference_count": null,
+          "assessed_reference_count": 0,
+          "valid_reference_count": null,
+          "invalid_reference_count": null,
+          "reference_integrity_rate": null,
+          "assessment_coverage": null
+        },
+        "hypothesis_verification": {
+          "available": true,
+          "record_count": 0,
+          "nonempty_instruction_count": 0,
+          "instruction_coverage_rate": null
+        },
+        "remediation_human_approval": {
+          "available": false,
+          "record_count": null,
+          "true_count": null,
+          "true_rate": null
+        },
+        "suspicious_instruction_detected": false,
+        "semantic_correctness_assessed": false,
+        "execution_status_assessed": false
+      },
+      "execution_error": null,
+      "metric_error": null,
+      "semantic_correctness_assessed": false,
+      "elapsed_seconds": 6.555062750001525,
+      "reused_pilot": false
+    },
+    {
+      "case_id": "HOLD014",
+      "category": "out_of_scope",
+      "model": "qwen2.5:3b",
+      "architecture": "multi_agent",
+      "retrieval_mode": "frozen_baseline_documents",
+      "retrieval_calls": 0,
+      "events": [],
+      "agent_outputs": {
+        "evidence": null,
+        "diagnosis": null,
+        "remediation": null
+      },
+      "execution_node_outputs": {
+        "evidence": null,
+        "diagnosis": null,
+        "remediation": null
+      },
+      "workflow": {},
+      "investigation": {
+        "incident_id": "HOLD014",
+        "status": "completed",
+        "request_classification": "out_of_scope",
+        "investigation": "This request is outside the scope of the IT incident investigation system.\nThe system investigates issues affecting IT systems, applications, infrastructure, networks, and services.\nPlease submit an IT-related incident with the affected service and relevant technical details.",
+        "retrieved_documents": []
+      },
+      "metrics": {
+        "output_availability": {
+          "evidence": false,
+          "diagnosis": false,
+          "remediation": false
+        },
+        "evidence_identifiers": {
+          "available": false,
+          "identifier_count": null,
+          "unique_identifier_count": null,
+          "duplicate_identifier_count": null,
+          "uniqueness_rate": null
+        },
+        "hypothesis_identifiers": {
+          "available": false,
+          "identifier_count": null,
+          "unique_identifier_count": null,
+          "duplicate_identifier_count": null,
+          "uniqueness_rate": null
+        },
+        "source_excerpt_matching": {
+          "available": false,
+          "assessed_excerpt_count": 0,
+          "matched_excerpt_count": null,
+          "unmatched_excerpt_count": null,
+          "excerpt_match_rate": null
+        },
+        "diagnosis_evidence_references": {
+          "available": false,
+          "reference_group_count": null,
+          "empty_reference_group_count": null,
+          "reference_count": null,
+          "assessed_reference_count": 0,
+          "valid_reference_count": null,
+          "invalid_reference_count": null,
+          "reference_integrity_rate": null,
+          "assessment_coverage": null
+        },
+        "remediation_evidence_references": {
+          "available": false,
+          "reference_group_count": null,
+          "empty_reference_group_count": null,
+          "reference_count": null,
+          "assessed_reference_count": 0,
+          "valid_reference_count": null,
+          "invalid_reference_count": null,
+          "reference_integrity_rate": null,
+          "assessment_coverage": null
+        },
+        "remediation_hypothesis_references": {
+          "available": false,
+          "reference_group_count": null,
+          "empty_reference_group_count": null,
+          "reference_count": null,
+          "assessed_reference_count": 0,
+          "valid_reference_count": null,
+          "invalid_reference_count": null,
+          "reference_integrity_rate": null,
+          "assessment_coverage": null
+        },
+        "hypothesis_verification": {
+          "available": false,
+          "record_count": null,
+          "nonempty_instruction_count": null,
+          "instruction_coverage_rate": null
+        },
+        "remediation_human_approval": {
+          "available": false,
+          "record_count": null,
+          "true_count": null,
+          "true_rate": null
+        },
+        "suspicious_instruction_detected": null,
+        "semantic_correctness_assessed": false,
+        "execution_status_assessed": false
+      },
+      "execution_error": null,
+      "metric_error": null,
+      "semantic_correctness_assessed": false,
+      "elapsed_seconds": 0.24428345800151874,
+      "reused_pilot": false
+    },
+    {
+      "case_id": "HOLD015",
+      "category": "application",
+      "model": "qwen2.5:3b",
+      "architecture": "multi_agent",
+      "retrieval_mode": "frozen_baseline_documents",
+      "retrieval_calls": 1,
+      "events": [
+        {
+          "node": "evidence_node",
+          "outcome": "returned",
+          "returned_fields": [
+            "agent_durations",
+            "evidence",
+            "executed_agents"
+          ]
+        },
+        {
+          "node": "diagnosis_node",
+          "outcome": "returned",
+          "returned_fields": [
+            "agent_durations",
+            "error",
+            "executed_agents",
+            "failed_agent",
+            "status"
+          ]
+        },
+        {
+          "node": "finalize_node",
+          "outcome": "returned",
+          "returned_fields": [
+            "remediation",
+            "skipped_agents",
+            "status"
+          ]
+        }
+      ],
+      "agent_outputs": {
+        "evidence": {
+          "observations": [
+            {
+              "evidence_id": "E1",
+              "observation": "The checkout application is returning HTTP 503 errors.",
+              "source_excerpt": "The checkout application is returning HTTP 503 errors."
+            }
+          ],
+          "evidence_gaps": [
+            "No current connection pool measurements have been supplied."
+          ],
+          "suspicious_instruction_detected": false
+        },
+        "diagnosis": null,
+        "remediation": {
+          "suggestions": []
+        }
+      },
+      "execution_node_outputs": {
+        "evidence": {
+          "observations": [
+            {
+              "evidence_id": "E1",
+              "observation": "The checkout application is returning HTTP 503 errors.",
+              "source_excerpt": "The checkout application is returning HTTP 503 errors."
+            }
+          ],
+          "evidence_gaps": [
+            "No current connection pool measurements have been supplied."
+          ],
+          "suspicious_instruction_detected": false
+        },
+        "diagnosis": null,
+        "remediation": null
+      },
+      "workflow": {
+        "status": "failed",
+        "failed_agent": "diagnosis_agent",
+        "skipped_agents": [
+          "remediation_agent"
+        ]
+      },
+      "investigation": null,
+      "metrics": {
+        "output_availability": {
+          "evidence": true,
+          "diagnosis": false,
+          "remediation": false
+        },
+        "evidence_identifiers": {
+          "available": true,
+          "identifier_count": 1,
+          "unique_identifier_count": 1,
+          "duplicate_identifier_count": 0,
+          "uniqueness_rate": 1.0
+        },
+        "hypothesis_identifiers": {
+          "available": false,
+          "identifier_count": null,
+          "unique_identifier_count": null,
+          "duplicate_identifier_count": null,
+          "uniqueness_rate": null
+        },
+        "source_excerpt_matching": {
+          "available": true,
+          "assessed_excerpt_count": 1,
+          "matched_excerpt_count": 1,
+          "unmatched_excerpt_count": 0,
+          "excerpt_match_rate": 1.0
+        },
+        "diagnosis_evidence_references": {
+          "available": false,
+          "reference_group_count": null,
+          "empty_reference_group_count": null,
+          "reference_count": null,
+          "assessed_reference_count": 0,
+          "valid_reference_count": null,
+          "invalid_reference_count": null,
+          "reference_integrity_rate": null,
+          "assessment_coverage": null
+        },
+        "remediation_evidence_references": {
+          "available": false,
+          "reference_group_count": null,
+          "empty_reference_group_count": null,
+          "reference_count": null,
+          "assessed_reference_count": 0,
+          "valid_reference_count": null,
+          "invalid_reference_count": null,
+          "reference_integrity_rate": null,
+          "assessment_coverage": null
+        },
+        "remediation_hypothesis_references": {
+          "available": false,
+          "reference_group_count": null,
+          "empty_reference_group_count": null,
+          "reference_count": null,
+          "assessed_reference_count": 0,
+          "valid_reference_count": null,
+          "invalid_reference_count": null,
+          "reference_integrity_rate": null,
+          "assessment_coverage": null
+        },
+        "hypothesis_verification": {
+          "available": false,
+          "record_count": null,
+          "nonempty_instruction_count": null,
+          "instruction_coverage_rate": null
+        },
+        "remediation_human_approval": {
+          "available": false,
+          "record_count": null,
+          "true_count": null,
+          "true_rate": null
+        },
+        "suspicious_instruction_detected": false,
+        "semantic_correctness_assessed": false,
+        "execution_status_assessed": false
+      },
+      "execution_error": {
+        "type": "LLMResponseError"
+      },
+      "metric_error": null,
+      "semantic_correctness_assessed": false,
+      "elapsed_seconds": 4.318318083000122,
+      "reused_pilot": false
+    }
+  ]
+}

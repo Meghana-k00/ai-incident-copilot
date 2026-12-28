@@ -1,0 +1,30 @@
+{
+  "evaluation_type": "controlled_generation_budget_experiment",
+  "candidate_budgets": [
+    128,
+    192,
+    256
+  ],
+  "reference_budget": 768,
+  "reference_report": "evaluation/reports/model_benchmark_full.json",
+  "candidate_reports": {
+    "128": "evaluation/reports/generation_budget_128.json",
+    "192": "evaluation/reports/generation_budget_192.json",
+    "256": "evaluation/reports/generation_budget_256.json"
+  },
+  "repetitions_per_case": 1,
+  "total_new_executions": 108,
+  "reused_executions": 0,
+  "total_candidate_executions": 108,
+  "production_configuration_changed": false,
+  "recovery_reason": "Original temporary experiment reports missing",
+  "limitations": [
+    "Recovered through new benchmark executions.",
+    "Original temporary results are unavailable.",
+    "Single repetition per candidate case.",
+    "Historical reference used three repetitions.",
+    "Execution order was not randomized.",
+    "Effective request budgets require verification.",
+    "Semantic quality requires separate evaluation."
+  ]
+}

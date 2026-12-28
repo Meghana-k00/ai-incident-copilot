@@ -1,0 +1,8 @@
+# Optional filesystem hardening override.
+# Use with compose.yaml and compose.storage.yaml.
+# Compatible with compose.secrets.yaml.
+services:
+  api:
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,nodev,size=64m,mode=1777

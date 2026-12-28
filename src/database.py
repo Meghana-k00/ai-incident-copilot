@@ -13,19 +13,52 @@ DATA_DIR.mkdir(parents=True, exist_ok=True)
 
 DATABASE_PATH = DATA_DIR / "incidents.db"
 
+
 @contextmanager
 def get_connection():
+    """Provide a standard read-write database connection."""
+
     connection = sqlite3.connect(str(DATABASE_PATH))
     connection.row_factory = sqlite3.Row
 
     try:
         yield connection
         connection.commit()
+
     except Exception:
         connection.rollback()
         raise
+
     finally:
         connection.close()
+
+
+@contextmanager
+def get_read_only_connection():
+    """Provide a read-only connection to an existing database."""
+
+    database_uri = (
+        Path(DATABASE_PATH).resolve().as_uri()
+        + "?mode=ro"
+    )
+
+    connection = sqlite3.connect(
+        database_uri,
+        uri=True,
+    )
+
+    try:
+        connection.row_factory = sqlite3.Row
+
+        connection.execute(
+            "PRAGMA query_only = ON"
+        )
+
+        yield connection
+
+    finally:
+        connection.close()
+
 
 def init_db():
     with get_connection() as connection:
@@ -77,27 +110,36 @@ def init_db():
             """
         )
 
-
-        # Durable decision claim; existing approval status CHECK stays unchanged.
+        # Durable decision claim.
         connection.execute(
             """
             CREATE TABLE IF NOT EXISTS approval_decision_claims (
                 approval_id INTEGER PRIMARY KEY,
                 decision TEXT NOT NULL CHECK (
-                    decision IN ('approved', 'rejected', 'changes_requested')
+                    decision IN (
+                        'approved',
+                        'rejected',
+                        'changes_requested'
+                    )
                 ),
                 reviewer_id TEXT NOT NULL,
                 decision_note TEXT NOT NULL DEFAULT '',
                 state TEXT NOT NULL DEFAULT 'claimed' CHECK (
-                    state IN ('claimed', 'workflow_resumed', 'completed')
+                    state IN (
+                        'claimed',
+                        'workflow_resumed',
+                        'completed'
+                    )
                 ),
                 created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
                 updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
-                FOREIGN KEY (approval_id) REFERENCES approval_requests(id)
+                FOREIGN KEY (approval_id)
+                    REFERENCES approval_requests(id)
             )
             """
         )
-                # Add resume-lease columns to existing databases safely.
+
+        # Add resume-lease columns to existing databases safely.
         existing_columns = {
             row["name"]
             for row in connection.execute(
@@ -121,6 +163,186 @@ def init_db():
                 """
             )
 
+        # -----------------------------------------------
+        # Persistent episodic memory
+        # -----------------------------------------------
+
+        connection.execute(
+            """
+            CREATE TABLE IF NOT EXISTS incident_memories (
+                memory_id INTEGER PRIMARY KEY AUTOINCREMENT,
+
+                incident_id INTEGER NOT NULL
+                    CHECK (incident_id > 0),
+
+                service_name TEXT NOT NULL
+                    CHECK (
+                        length(trim(service_name))
+                        BETWEEN 1 AND 200
+                    ),
+
+                symptom_summary TEXT NOT NULL
+                    CHECK (
+                        length(trim(symptom_summary))
+                        BETWEEN 1 AND 2000
+                    ),
+
+                verified_root_cause TEXT NOT NULL
+                    CHECK (
+                        length(trim(verified_root_cause))
+                        BETWEEN 1 AND 2000
+                    ),
+
+                verified_resolution TEXT NOT NULL
+                    CHECK (
+                        length(trim(verified_resolution))
+                        BETWEEN 1 AND 3000
+                    ),
+
+                verification_evidence TEXT NOT NULL
+                    CHECK (
+                        length(trim(verification_evidence))
+                        BETWEEN 1 AND 3000
+                    ),
+
+                verified_by TEXT NOT NULL
+                    CHECK (
+                        length(trim(verified_by))
+                        BETWEEN 1 AND 200
+                    ),
+
+                verified_at TEXT NOT NULL,
+                created_at TEXT NOT NULL,
+                expires_at TEXT NOT NULL,
+
+                status TEXT NOT NULL DEFAULT 'active'
+                    CHECK (
+                        status IN (
+                            'active',
+                            'revoked',
+                            'expired'
+                        )
+                    ),
+
+                FOREIGN KEY (incident_id)
+                    REFERENCES incidents(id)
+                    ON DELETE CASCADE
+            )
+            """
+        )
+
+        # Prevent multiple active memories for one incident.
+        connection.execute(
+            """
+            CREATE UNIQUE INDEX IF NOT EXISTS
+                idx_incident_memories_active_incident
+            ON incident_memories (incident_id)
+            WHERE status = 'active'
+            """
+        )
+
+        # Support service-specific memory retrieval.
+        connection.execute(
+            """
+            CREATE INDEX IF NOT EXISTS
+                idx_incident_memories_service_status
+            ON incident_memories (
+                service_name,
+                status,
+                expires_at
+            )
+            """
+        )
+
+        # Support source incident lookup and deletion.
+        connection.execute(
+            """
+            CREATE INDEX IF NOT EXISTS
+                idx_incident_memories_incident
+            ON incident_memories (incident_id)
+            """
+        )
+
+        # Reject memory insertion for nonexistent incidents.
+        connection.execute(
+            """
+            CREATE TRIGGER IF NOT EXISTS
+                trg_incident_memory_validate_insert
+            BEFORE INSERT ON incident_memories
+            FOR EACH ROW
+            WHEN NOT EXISTS (
+                SELECT 1
+                FROM incidents
+                WHERE id = NEW.incident_id
+            )
+            BEGIN
+                SELECT RAISE(
+                    ABORT,
+                    'Memory source incident does not exist'
+                );
+            END
+            """
+        )
+
+        # Prevent reassignment to a nonexistent incident.
+        connection.execute(
+            """
+            CREATE TRIGGER IF NOT EXISTS
+                trg_incident_memory_validate_update
+            BEFORE UPDATE OF incident_id
+            ON incident_memories
+            FOR EACH ROW
+            WHEN NOT EXISTS (
+                SELECT 1
+                FROM incidents
+                WHERE id = NEW.incident_id
+            )
+            BEGIN
+                SELECT RAISE(
+                    ABORT,
+                    'Memory source incident does not exist'
+                );
+            END
+            """
+        )
+
+        # Delete associated memories when an incident is deleted.
+        connection.execute(
+            """
+            CREATE TRIGGER IF NOT EXISTS
+                trg_incident_memory_delete
+            AFTER DELETE ON incidents
+            FOR EACH ROW
+            BEGIN
+                DELETE FROM incident_memories
+                WHERE incident_id = OLD.id;
+            END
+            """
+        )
+
+        # Prevent source identity changes from orphaning memories.
+        connection.execute(
+            """
+            CREATE TRIGGER IF NOT EXISTS
+                trg_incident_memory_protect_source_id
+            BEFORE UPDATE OF id ON incidents
+            FOR EACH ROW
+            WHEN NEW.id != OLD.id
+                AND EXISTS (
+                    SELECT 1
+                    FROM incident_memories
+                    WHERE incident_id = OLD.id
+                )
+            BEGIN
+                SELECT RAISE(
+                    ABORT,
+                    'Cannot change incident ID with existing memories'
+                );
+            END
+            """
+        )
+
+
 def create_incident(title, description, severity, service_name):
     with get_connection() as connection:
         cursor = connection.execute(
@@ -140,6 +362,8 @@ def create_incident(title, description, severity, service_name):
         return dict(row)
 
 
+
+
 def get_all_incidents():
     with get_connection() as connection:
         rows = connection.execute(
@@ -148,8 +372,39 @@ def get_all_incidents():
 
         return [dict(row) for row in rows]
 
+
+def get_incidents_page(limit: int = 20, offset: int = 0):
+    """Retrieve a bounded page of incident records."""
+
+    if type(limit) is not int or not 1 <= limit <= 100:
+        raise ValueError(
+            "Limit must be an integer between 1 and 100"
+        )
+
+    if type(offset) is not int or not 0 <= offset <= 1_000_000:
+        raise ValueError(
+            "Offset must be an integer between 0 and 1000000"
+        )
+
+    with get_read_only_connection() as connection:
+        rows = connection.execute(
+            """
+            SELECT id, title, description, severity,
+                   service_name, status
+            FROM incidents
+            ORDER BY id
+            LIMIT ? OFFSET ?
+            """,
+            (limit, offset),
+        ).fetchall()
+
+        return [dict(row) for row in rows]
+
+
 def get_incident_by_id(incident_id):
-    with get_connection() as connection:
+    """Retrieve an incident using a read-only connection."""
+
+    with get_read_only_connection() as connection:
         row = connection.execute(
             "SELECT * FROM incidents WHERE id = ?",
             (incident_id,),
@@ -569,4 +824,16 @@ def list_pending_approvals() -> list[dict]:
             """
         ).fetchall()
 
+        return [dict(row) for row in rows]
+
+
+
+def list_pending_approvals_page(limit: int=20, offset: int=0) -> list[dict]:
+    """Return approval requests waiting for a decision."""
+    if type(limit) is not int or not 1 <= limit <= 100:
+        raise ValueError('Limit must be an integer between 1 and 100')
+    if type(offset) is not int or not 0 <= offset <= 1000000:
+        raise ValueError('Offset must be an integer between 0 and 1000000')
+    with get_connection() as connection:
+        rows = connection.execute("\n            SELECT * FROM approval_requests\n            WHERE status = 'pending'\n            ORDER BY created_at, id\n            LIMIT ? OFFSET ?\n            ", (limit, offset)).fetchall()
         return [dict(row) for row in rows]

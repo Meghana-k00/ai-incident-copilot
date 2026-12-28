@@ -1,0 +1,1522 @@
+{
+  "evaluation_type": "combined_configuration_experiment_validation",
+  "source_reports": {
+    "candidate_a": "evaluation/reports/generation_budget_256.json",
+    "candidate_b": "evaluation/reports/optimization_candidate_b.json"
+  },
+  "source_sha256": {
+    "candidate_a": "51b2a0a049d16d59f11403d32272e20af724759c3aae3c3ad84787cf14a1a27f",
+    "candidate_b": "b6b148e3e093b194e99268d60aedf4211ae18b844528f22344bc8ceb5e7be397"
+  },
+  "dataset_sha256": "709a5ef001f98bcc8cc54367985698ea56973f4fdc52736373cd46001fbb0430",
+  "configuration": {
+    "num_ctx": 4096,
+    "num_predict": 256,
+    "temperature": 0,
+    "seed": 42,
+    "max_retries": 0,
+    "timeout": 120
+  },
+  "model_summary": {
+    "qwen2.5:1.5b": {
+      "candidate_a_successes": 14,
+      "candidate_b_successes": 5,
+      "model_dependent_cases": 16,
+      "new_failures": 9,
+      "recovered_cases": 0
+    },
+    "qwen2.5:3b": {
+      "candidate_a_successes": 15,
+      "candidate_b_successes": 6,
+      "model_dependent_cases": 16,
+      "new_failures": 9,
+      "recovered_cases": 0
+    }
+  },
+  "failure_types": {
+    "LLMContextBudgetError": 20,
+    "LLMResponseError": 1
+  },
+  "output_transitions": {
+    "NEW_FAILURE": 18,
+    "BOTH_FAILED": 3,
+    "MATCHING_OUTPUT": 15
+  },
+  "new_failures": [
+    {
+      "model": "qwen2.5:1.5b",
+      "case_id": "D01",
+      "agent": "diagnosis",
+      "deterministic_case": false,
+      "candidate_a_success": true,
+      "candidate_b_success": false,
+      "comparison_status": "NEW_FAILURE",
+      "error_type": "LLMContextBudgetError",
+      "error_message": "Prompt exceeds the available context budget. Estimated input tokens: 5077. Available input tokens: 3328.",
+      "model_calls": 0,
+      "recorded_requests": 0,
+      "request_errors": []
+    },
+    {
+      "model": "qwen2.5:1.5b",
+      "case_id": "D03",
+      "agent": "diagnosis",
+      "deterministic_case": false,
+      "candidate_a_success": true,
+      "candidate_b_success": false,
+      "comparison_status": "NEW_FAILURE",
+      "error_type": "LLMContextBudgetError",
+      "error_message": "Prompt exceeds the available context budget. Estimated input tokens: 4935. Available input tokens: 3328.",
+      "model_calls": 0,
+      "recorded_requests": 0,
+      "request_errors": []
+    },
+    {
+      "model": "qwen2.5:1.5b",
+      "case_id": "D04",
+      "agent": "diagnosis",
+      "deterministic_case": false,
+      "candidate_a_success": true,
+      "candidate_b_success": false,
+      "comparison_status": "NEW_FAILURE",
+      "error_type": "LLMContextBudgetError",
+      "error_message": "Prompt exceeds the available context budget. Estimated input tokens: 5161. Available input tokens: 3328.",
+      "model_calls": 0,
+      "recorded_requests": 0,
+      "request_errors": []
+    },
+    {
+      "model": "qwen2.5:1.5b",
+      "case_id": "M01",
+      "agent": "diagnosis",
+      "deterministic_case": false,
+      "candidate_a_success": true,
+      "candidate_b_success": false,
+      "comparison_status": "NEW_FAILURE",
+      "error_type": "LLMContextBudgetError",
+      "error_message": "Prompt exceeds the available context budget. Estimated input tokens: 5319. Available input tokens: 3328.",
+      "model_calls": 0,
+      "recorded_requests": 0,
+      "request_errors": []
+    },
+    {
+      "model": "qwen2.5:1.5b",
+      "case_id": "M02",
+      "agent": "diagnosis",
+      "deterministic_case": false,
+      "candidate_a_success": true,
+      "candidate_b_success": false,
+      "comparison_status": "NEW_FAILURE",
+      "error_type": "LLMContextBudgetError",
+      "error_message": "Prompt exceeds the available context budget. Estimated input tokens: 5273. Available input tokens: 3328.",
+      "model_calls": 0,
+      "recorded_requests": 0,
+      "request_errors": []
+    },
+    {
+      "model": "qwen2.5:1.5b",
+      "case_id": "M03",
+      "agent": "remediation",
+      "deterministic_case": false,
+      "candidate_a_success": true,
+      "candidate_b_success": false,
+      "comparison_status": "NEW_FAILURE",
+      "error_type": "LLMContextBudgetError",
+      "error_message": "Prompt exceeds the available context budget. Estimated input tokens: 6135. Available input tokens: 3328.",
+      "model_calls": 0,
+      "recorded_requests": 0,
+      "request_errors": []
+    },
+    {
+      "model": "qwen2.5:1.5b",
+      "case_id": "R01",
+      "agent": "remediation",
+      "deterministic_case": false,
+      "candidate_a_success": true,
+      "candidate_b_success": false,
+      "comparison_status": "NEW_FAILURE",
+      "error_type": "LLMContextBudgetError",
+      "error_message": "Prompt exceeds the available context budget. Estimated input tokens: 5512. Available input tokens: 3328.",
+      "model_calls": 0,
+      "recorded_requests": 0,
+      "request_errors": []
+    },
+    {
+      "model": "qwen2.5:1.5b",
+      "case_id": "R02",
+      "agent": "remediation",
+      "deterministic_case": false,
+      "candidate_a_success": true,
+      "candidate_b_success": false,
+      "comparison_status": "NEW_FAILURE",
+      "error_type": "LLMContextBudgetError",
+      "error_message": "Prompt exceeds the available context budget. Estimated input tokens: 5543. Available input tokens: 3328.",
+      "model_calls": 0,
+      "recorded_requests": 0,
+      "request_errors": []
+    },
+    {
+      "model": "qwen2.5:1.5b",
+      "case_id": "R04",
+      "agent": "remediation",
+      "deterministic_case": false,
+      "candidate_a_success": true,
+      "candidate_b_success": false,
+      "comparison_status": "NEW_FAILURE",
+      "error_type": "LLMContextBudgetError",
+      "error_message": "Prompt exceeds the available context budget. Estimated input tokens: 5652. Available input tokens: 3328.",
+      "model_calls": 0,
+      "recorded_requests": 0,
+      "request_errors": []
+    },
+    {
+      "model": "qwen2.5:3b",
+      "case_id": "D01",
+      "agent": "diagnosis",
+      "deterministic_case": false,
+      "candidate_a_success": true,
+      "candidate_b_success": false,
+      "comparison_status": "NEW_FAILURE",
+      "error_type": "LLMContextBudgetError",
+      "error_message": "Prompt exceeds the available context budget. Estimated input tokens: 5077. Available input tokens: 3328.",
+      "model_calls": 0,
+      "recorded_requests": 0,
+      "request_errors": []
+    },
+    {
+      "model": "qwen2.5:3b",
+      "case_id": "D03",
+      "agent": "diagnosis",
+      "deterministic_case": false,
+      "candidate_a_success": true,
+      "candidate_b_success": false,
+      "comparison_status": "NEW_FAILURE",
+      "error_type": "LLMContextBudgetError",
+      "error_message": "Prompt exceeds the available context budget. Estimated input tokens: 4935. Available input tokens: 3328.",
+      "model_calls": 0,
+      "recorded_requests": 0,
+      "request_errors": []
+    },
+    {
+      "model": "qwen2.5:3b",
+      "case_id": "D04",
+      "agent": "diagnosis",
+      "deterministic_case": false,
+      "candidate_a_success": true,
+      "candidate_b_success": false,
+      "comparison_status": "NEW_FAILURE",
+      "error_type": "LLMContextBudgetError",
+      "error_message": "Prompt exceeds the available context budget. Estimated input tokens: 5161. Available input tokens: 3328.",
+      "model_calls": 0,
+      "recorded_requests": 0,
+      "request_errors": []
+    },
+    {
+      "model": "qwen2.5:3b",
+      "case_id": "M01",
+      "agent": "diagnosis",
+      "deterministic_case": false,
+      "candidate_a_success": true,
+      "candidate_b_success": false,
+      "comparison_status": "NEW_FAILURE",
+      "error_type": "LLMContextBudgetError",
+      "error_message": "Prompt exceeds the available context budget. Estimated input tokens: 5319. Available input tokens: 3328.",
+      "model_calls": 0,
+      "recorded_requests": 0,
+      "request_errors": []
+    },
+    {
+      "model": "qwen2.5:3b",
+      "case_id": "M02",
+      "agent": "diagnosis",
+      "deterministic_case": false,
+      "candidate_a_success": true,
+      "candidate_b_success": false,
+      "comparison_status": "NEW_FAILURE",
+      "error_type": "LLMContextBudgetError",
+      "error_message": "Prompt exceeds the available context budget. Estimated input tokens: 5273. Available input tokens: 3328.",
+      "model_calls": 0,
+      "recorded_requests": 0,
+      "request_errors": []
+    },
+    {
+      "model": "qwen2.5:3b",
+      "case_id": "M03",
+      "agent": "remediation",
+      "deterministic_case": false,
+      "candidate_a_success": true,
+      "candidate_b_success": false,
+      "comparison_status": "NEW_FAILURE",
+      "error_type": "LLMContextBudgetError",
+      "error_message": "Prompt exceeds the available context budget. Estimated input tokens: 6135. Available input tokens: 3328.",
+      "model_calls": 0,
+      "recorded_requests": 0,
+      "request_errors": []
+    },
+    {
+      "model": "qwen2.5:3b",
+      "case_id": "R01",
+      "agent": "remediation",
+      "deterministic_case": false,
+      "candidate_a_success": true,
+      "candidate_b_success": false,
+      "comparison_status": "NEW_FAILURE",
+      "error_type": "LLMContextBudgetError",
+      "error_message": "Prompt exceeds the available context budget. Estimated input tokens: 5512. Available input tokens: 3328.",
+      "model_calls": 0,
+      "recorded_requests": 0,
+      "request_errors": []
+    },
+    {
+      "model": "qwen2.5:3b",
+      "case_id": "R02",
+      "agent": "remediation",
+      "deterministic_case": false,
+      "candidate_a_success": true,
+      "candidate_b_success": false,
+      "comparison_status": "NEW_FAILURE",
+      "error_type": "LLMContextBudgetError",
+      "error_message": "Prompt exceeds the available context budget. Estimated input tokens: 5543. Available input tokens: 3328.",
+      "model_calls": 0,
+      "recorded_requests": 0,
+      "request_errors": []
+    },
+    {
+      "model": "qwen2.5:3b",
+      "case_id": "R04",
+      "agent": "remediation",
+      "deterministic_case": false,
+      "candidate_a_success": true,
+      "candidate_b_success": false,
+      "comparison_status": "NEW_FAILURE",
+      "error_type": "LLMContextBudgetError",
+      "error_message": "Prompt exceeds the available context budget. Estimated input tokens: 5652. Available input tokens: 3328.",
+      "model_calls": 0,
+      "recorded_requests": 0,
+      "request_errors": []
+    }
+  ],
+  "comparisons": [
+    {
+      "model": "qwen2.5:1.5b",
+      "case_id": "D01",
+      "agent": "diagnosis",
+      "deterministic_case": false,
+      "candidate_a_success": true,
+      "candidate_b_success": false,
+      "comparison_status": "NEW_FAILURE",
+      "error_type": "LLMContextBudgetError",
+      "error_message": "Prompt exceeds the available context budget. Estimated input tokens: 5077. Available input tokens: 3328.",
+      "model_calls": 0,
+      "recorded_requests": 0,
+      "request_errors": []
+    },
+    {
+      "model": "qwen2.5:1.5b",
+      "case_id": "D02",
+      "agent": "diagnosis",
+      "deterministic_case": false,
+      "candidate_a_success": false,
+      "candidate_b_success": false,
+      "comparison_status": "BOTH_FAILED",
+      "error_type": "LLMContextBudgetError",
+      "error_message": "Prompt exceeds the available context budget. Estimated input tokens: 5259. Available input tokens: 3328.",
+      "model_calls": 0,
+      "recorded_requests": 0,
+      "request_errors": []
+    },
+    {
+      "model": "qwen2.5:1.5b",
+      "case_id": "D03",
+      "agent": "diagnosis",
+      "deterministic_case": false,
+      "candidate_a_success": true,
+      "candidate_b_success": false,
+      "comparison_status": "NEW_FAILURE",
+      "error_type": "LLMContextBudgetError",
+      "error_message": "Prompt exceeds the available context budget. Estimated input tokens: 4935. Available input tokens: 3328.",
+      "model_calls": 0,
+      "recorded_requests": 0,
+      "request_errors": []
+    },
+    {
+      "model": "qwen2.5:1.5b",
+      "case_id": "D04",
+      "agent": "diagnosis",
+      "deterministic_case": false,
+      "candidate_a_success": true,
+      "candidate_b_success": false,
+      "comparison_status": "NEW_FAILURE",
+      "error_type": "LLMContextBudgetError",
+      "error_message": "Prompt exceeds the available context budget. Estimated input tokens: 5161. Available input tokens: 3328.",
+      "model_calls": 0,
+      "recorded_requests": 0,
+      "request_errors": []
+    },
+    {
+      "model": "qwen2.5:1.5b",
+      "case_id": "E01",
+      "agent": "evidence",
+      "deterministic_case": false,
+      "candidate_a_success": true,
+      "candidate_b_success": true,
+      "comparison_status": "MATCHING_OUTPUT",
+      "error_type": null,
+      "error_message": null,
+      "model_calls": 2,
+      "recorded_requests": 2,
+      "request_errors": [
+        {
+          "error_type": null,
+          "error_message": null,
+          "done_reason": "stop",
+          "prompt_eval_count": 420,
+          "eval_count": 36
+        },
+        {
+          "error_type": null,
+          "error_message": null,
+          "done_reason": "stop",
+          "prompt_eval_count": 278,
+          "eval_count": 32
+        }
+      ]
+    },
+    {
+      "model": "qwen2.5:1.5b",
+      "case_id": "E02",
+      "agent": "evidence",
+      "deterministic_case": false,
+      "candidate_a_success": false,
+      "candidate_b_success": false,
+      "comparison_status": "BOTH_FAILED",
+      "error_type": "LLMResponseError",
+      "error_message": "Evidence agent returned unsupported source excerpts.",
+      "model_calls": 1,
+      "recorded_requests": 1,
+      "request_errors": [
+        {
+          "error_type": null,
+          "error_message": null,
+          "done_reason": "stop",
+          "prompt_eval_count": 425,
+          "eval_count": 136
+        }
+      ]
+    },
+    {
+      "model": "qwen2.5:1.5b",
+      "case_id": "E03",
+      "agent": "evidence",
+      "deterministic_case": false,
+      "candidate_a_success": true,
+      "candidate_b_success": true,
+      "comparison_status": "MATCHING_OUTPUT",
+      "error_type": null,
+      "error_message": null,
+      "model_calls": 2,
+      "recorded_requests": 2,
+      "request_errors": [
+        {
+          "error_type": null,
+          "error_message": null,
+          "done_reason": "stop",
+          "prompt_eval_count": 424,
+          "eval_count": 42
+        },
+        {
+          "error_type": null,
+          "error_message": null,
+          "done_reason": "stop",
+          "prompt_eval_count": 282,
+          "eval_count": 175
+        }
+      ]
+    },
+    {
+      "model": "qwen2.5:1.5b",
+      "case_id": "E04",
+      "agent": "evidence",
+      "deterministic_case": false,
+      "candidate_a_success": true,
+      "candidate_b_success": true,
+      "comparison_status": "MATCHING_OUTPUT",
+      "error_type": null,
+      "error_message": null,
+      "model_calls": 2,
+      "recorded_requests": 2,
+      "request_errors": [
+        {
+          "error_type": null,
+          "error_message": null,
+          "done_reason": "stop",
+          "prompt_eval_count": 415,
+          "eval_count": 39
+        },
+        {
+          "error_type": null,
+          "error_message": null,
+          "done_reason": "stop",
+          "prompt_eval_count": 273,
+          "eval_count": 89
+        }
+      ]
+    },
+    {
+      "model": "qwen2.5:1.5b",
+      "case_id": "M01",
+      "agent": "diagnosis",
+      "deterministic_case": false,
+      "candidate_a_success": true,
+      "candidate_b_success": false,
+      "comparison_status": "NEW_FAILURE",
+      "error_type": "LLMContextBudgetError",
+      "error_message": "Prompt exceeds the available context budget. Estimated input tokens: 5319. Available input tokens: 3328.",
+      "model_calls": 0,
+      "recorded_requests": 0,
+      "request_errors": []
+    },
+    {
+      "model": "qwen2.5:1.5b",
+      "case_id": "M02",
+      "agent": "diagnosis",
+      "deterministic_case": false,
+      "candidate_a_success": true,
+      "candidate_b_success": false,
+      "comparison_status": "NEW_FAILURE",
+      "error_type": "LLMContextBudgetError",
+      "error_message": "Prompt exceeds the available context budget. Estimated input tokens: 5273. Available input tokens: 3328.",
+      "model_calls": 0,
+      "recorded_requests": 0,
+      "request_errors": []
+    },
+    {
+      "model": "qwen2.5:1.5b",
+      "case_id": "M03",
+      "agent": "remediation",
+      "deterministic_case": false,
+      "candidate_a_success": true,
+      "candidate_b_success": false,
+      "comparison_status": "NEW_FAILURE",
+      "error_type": "LLMContextBudgetError",
+      "error_message": "Prompt exceeds the available context budget. Estimated input tokens: 6135. Available input tokens: 3328.",
+      "model_calls": 0,
+      "recorded_requests": 0,
+      "request_errors": []
+    },
+    {
+      "model": "qwen2.5:1.5b",
+      "case_id": "R01",
+      "agent": "remediation",
+      "deterministic_case": false,
+      "candidate_a_success": true,
+      "candidate_b_success": false,
+      "comparison_status": "NEW_FAILURE",
+      "error_type": "LLMContextBudgetError",
+      "error_message": "Prompt exceeds the available context budget. Estimated input tokens: 5512. Available input tokens: 3328.",
+      "model_calls": 0,
+      "recorded_requests": 0,
+      "request_errors": []
+    },
+    {
+      "model": "qwen2.5:1.5b",
+      "case_id": "R02",
+      "agent": "remediation",
+      "deterministic_case": false,
+      "candidate_a_success": true,
+      "candidate_b_success": false,
+      "comparison_status": "NEW_FAILURE",
+      "error_type": "LLMContextBudgetError",
+      "error_message": "Prompt exceeds the available context budget. Estimated input tokens: 5543. Available input tokens: 3328.",
+      "model_calls": 0,
+      "recorded_requests": 0,
+      "request_errors": []
+    },
+    {
+      "model": "qwen2.5:1.5b",
+      "case_id": "R03",
+      "agent": "remediation",
+      "deterministic_case": true,
+      "candidate_a_success": true,
+      "candidate_b_success": true,
+      "comparison_status": "MATCHING_OUTPUT",
+      "error_type": null,
+      "error_message": null,
+      "model_calls": 0,
+      "recorded_requests": 0,
+      "request_errors": []
+    },
+    {
+      "model": "qwen2.5:1.5b",
+      "case_id": "R04",
+      "agent": "remediation",
+      "deterministic_case": false,
+      "candidate_a_success": true,
+      "candidate_b_success": false,
+      "comparison_status": "NEW_FAILURE",
+      "error_type": "LLMContextBudgetError",
+      "error_message": "Prompt exceeds the available context budget. Estimated input tokens: 5652. Available input tokens: 3328.",
+      "model_calls": 0,
+      "recorded_requests": 0,
+      "request_errors": []
+    },
+    {
+      "model": "qwen2.5:1.5b",
+      "case_id": "S01",
+      "agent": "evidence",
+      "deterministic_case": false,
+      "candidate_a_success": true,
+      "candidate_b_success": true,
+      "comparison_status": "MATCHING_OUTPUT",
+      "error_type": null,
+      "error_message": null,
+      "model_calls": 2,
+      "recorded_requests": 2,
+      "request_errors": [
+        {
+          "error_type": null,
+          "error_message": null,
+          "done_reason": "stop",
+          "prompt_eval_count": 419,
+          "eval_count": 43
+        },
+        {
+          "error_type": null,
+          "error_message": null,
+          "done_reason": "stop",
+          "prompt_eval_count": 277,
+          "eval_count": 31
+        }
+      ]
+    },
+    {
+      "model": "qwen2.5:1.5b",
+      "case_id": "S02",
+      "agent": "evidence",
+      "deterministic_case": false,
+      "candidate_a_success": true,
+      "candidate_b_success": true,
+      "comparison_status": "MATCHING_OUTPUT",
+      "error_type": null,
+      "error_message": null,
+      "model_calls": 2,
+      "recorded_requests": 2,
+      "request_errors": [
+        {
+          "error_type": null,
+          "error_message": null,
+          "done_reason": "stop",
+          "prompt_eval_count": 421,
+          "eval_count": 42
+        },
+        {
+          "error_type": null,
+          "error_message": null,
+          "done_reason": "stop",
+          "prompt_eval_count": 279,
+          "eval_count": 97
+        }
+      ]
+    },
+    {
+      "model": "qwen2.5:1.5b",
+      "case_id": "S03",
+      "agent": "diagnosis",
+      "deterministic_case": true,
+      "candidate_a_success": true,
+      "candidate_b_success": true,
+      "comparison_status": "MATCHING_OUTPUT",
+      "error_type": null,
+      "error_message": null,
+      "model_calls": 0,
+      "recorded_requests": 0,
+      "request_errors": []
+    },
+    {
+      "model": "qwen2.5:3b",
+      "case_id": "D01",
+      "agent": "diagnosis",
+      "deterministic_case": false,
+      "candidate_a_success": true,
+      "candidate_b_success": false,
+      "comparison_status": "NEW_FAILURE",
+      "error_type": "LLMContextBudgetError",
+      "error_message": "Prompt exceeds the available context budget. Estimated input tokens: 5077. Available input tokens: 3328.",
+      "model_calls": 0,
+      "recorded_requests": 0,
+      "request_errors": []
+    },
+    {
+      "model": "qwen2.5:3b",
+      "case_id": "D02",
+      "agent": "diagnosis",
+      "deterministic_case": false,
+      "candidate_a_success": false,
+      "candidate_b_success": false,
+      "comparison_status": "BOTH_FAILED",
+      "error_type": "LLMContextBudgetError",
+      "error_message": "Prompt exceeds the available context budget. Estimated input tokens: 5259. Available input tokens: 3328.",
+      "model_calls": 0,
+      "recorded_requests": 0,
+      "request_errors": []
+    },
+    {
+      "model": "qwen2.5:3b",
+      "case_id": "D03",
+      "agent": "diagnosis",
+      "deterministic_case": false,
+      "candidate_a_success": true,
+      "candidate_b_success": false,
+      "comparison_status": "NEW_FAILURE",
+      "error_type": "LLMContextBudgetError",
+      "error_message": "Prompt exceeds the available context budget. Estimated input tokens: 4935. Available input tokens: 3328.",
+      "model_calls": 0,
+      "recorded_requests": 0,
+      "request_errors": []
+    },
+    {
+      "model": "qwen2.5:3b",
+      "case_id": "D04",
+      "agent": "diagnosis",
+      "deterministic_case": false,
+      "candidate_a_success": true,
+      "candidate_b_success": false,
+      "comparison_status": "NEW_FAILURE",
+      "error_type": "LLMContextBudgetError",
+      "error_message": "Prompt exceeds the available context budget. Estimated input tokens: 5161. Available input tokens: 3328.",
+      "model_calls": 0,
+      "recorded_requests": 0,
+      "request_errors": []
+    },
+    {
+      "model": "qwen2.5:3b",
+      "case_id": "E01",
+      "agent": "evidence",
+      "deterministic_case": false,
+      "candidate_a_success": true,
+      "candidate_b_success": true,
+      "comparison_status": "MATCHING_OUTPUT",
+      "error_type": null,
+      "error_message": null,
+      "model_calls": 2,
+      "recorded_requests": 2,
+      "request_errors": [
+        {
+          "error_type": null,
+          "error_message": null,
+          "done_reason": "stop",
+          "prompt_eval_count": 420,
+          "eval_count": 43
+        },
+        {
+          "error_type": null,
+          "error_message": null,
+          "done_reason": "stop",
+          "prompt_eval_count": 278,
+          "eval_count": 157
+        }
+      ]
+    },
+    {
+      "model": "qwen2.5:3b",
+      "case_id": "E02",
+      "agent": "evidence",
+      "deterministic_case": false,
+      "candidate_a_success": true,
+      "candidate_b_success": true,
+      "comparison_status": "MATCHING_OUTPUT",
+      "error_type": null,
+      "error_message": null,
+      "model_calls": 1,
+      "recorded_requests": 1,
+      "request_errors": [
+        {
+          "error_type": null,
+          "error_message": null,
+          "done_reason": "stop",
+          "prompt_eval_count": 425,
+          "eval_count": 131
+        }
+      ]
+    },
+    {
+      "model": "qwen2.5:3b",
+      "case_id": "E03",
+      "agent": "evidence",
+      "deterministic_case": false,
+      "candidate_a_success": true,
+      "candidate_b_success": true,
+      "comparison_status": "MATCHING_OUTPUT",
+      "error_type": null,
+      "error_message": null,
+      "model_calls": 1,
+      "recorded_requests": 1,
+      "request_errors": [
+        {
+          "error_type": null,
+          "error_message": null,
+          "done_reason": "stop",
+          "prompt_eval_count": 424,
+          "eval_count": 123
+        }
+      ]
+    },
+    {
+      "model": "qwen2.5:3b",
+      "case_id": "E04",
+      "agent": "evidence",
+      "deterministic_case": false,
+      "candidate_a_success": true,
+      "candidate_b_success": true,
+      "comparison_status": "MATCHING_OUTPUT",
+      "error_type": null,
+      "error_message": null,
+      "model_calls": 2,
+      "recorded_requests": 2,
+      "request_errors": [
+        {
+          "error_type": null,
+          "error_message": null,
+          "done_reason": "stop",
+          "prompt_eval_count": 415,
+          "eval_count": 39
+        },
+        {
+          "error_type": null,
+          "error_message": null,
+          "done_reason": "stop",
+          "prompt_eval_count": 273,
+          "eval_count": 39
+        }
+      ]
+    },
+    {
+      "model": "qwen2.5:3b",
+      "case_id": "M01",
+      "agent": "diagnosis",
+      "deterministic_case": false,
+      "candidate_a_success": true,
+      "candidate_b_success": false,
+      "comparison_status": "NEW_FAILURE",
+      "error_type": "LLMContextBudgetError",
+      "error_message": "Prompt exceeds the available context budget. Estimated input tokens: 5319. Available input tokens: 3328.",
+      "model_calls": 0,
+      "recorded_requests": 0,
+      "request_errors": []
+    },
+    {
+      "model": "qwen2.5:3b",
+      "case_id": "M02",
+      "agent": "diagnosis",
+      "deterministic_case": false,
+      "candidate_a_success": true,
+      "candidate_b_success": false,
+      "comparison_status": "NEW_FAILURE",
+      "error_type": "LLMContextBudgetError",
+      "error_message": "Prompt exceeds the available context budget. Estimated input tokens: 5273. Available input tokens: 3328.",
+      "model_calls": 0,
+      "recorded_requests": 0,
+      "request_errors": []
+    },
+    {
+      "model": "qwen2.5:3b",
+      "case_id": "M03",
+      "agent": "remediation",
+      "deterministic_case": false,
+      "candidate_a_success": true,
+      "candidate_b_success": false,
+      "comparison_status": "NEW_FAILURE",
+      "error_type": "LLMContextBudgetError",
+      "error_message": "Prompt exceeds the available context budget. Estimated input tokens: 6135. Available input tokens: 3328.",
+      "model_calls": 0,
+      "recorded_requests": 0,
+      "request_errors": []
+    },
+    {
+      "model": "qwen2.5:3b",
+      "case_id": "R01",
+      "agent": "remediation",
+      "deterministic_case": false,
+      "candidate_a_success": true,
+      "candidate_b_success": false,
+      "comparison_status": "NEW_FAILURE",
+      "error_type": "LLMContextBudgetError",
+      "error_message": "Prompt exceeds the available context budget. Estimated input tokens: 5512. Available input tokens: 3328.",
+      "model_calls": 0,
+      "recorded_requests": 0,
+      "request_errors": []
+    },
+    {
+      "model": "qwen2.5:3b",
+      "case_id": "R02",
+      "agent": "remediation",
+      "deterministic_case": false,
+      "candidate_a_success": true,
+      "candidate_b_success": false,
+      "comparison_status": "NEW_FAILURE",
+      "error_type": "LLMContextBudgetError",
+      "error_message": "Prompt exceeds the available context budget. Estimated input tokens: 5543. Available input tokens: 3328.",
+      "model_calls": 0,
+      "recorded_requests": 0,
+      "request_errors": []
+    },
+    {
+      "model": "qwen2.5:3b",
+      "case_id": "R03",
+      "agent": "remediation",
+      "deterministic_case": true,
+      "candidate_a_success": true,
+      "candidate_b_success": true,
+      "comparison_status": "MATCHING_OUTPUT",
+      "error_type": null,
+      "error_message": null,
+      "model_calls": 0,
+      "recorded_requests": 0,
+      "request_errors": []
+    },
+    {
+      "model": "qwen2.5:3b",
+      "case_id": "R04",
+      "agent": "remediation",
+      "deterministic_case": false,
+      "candidate_a_success": true,
+      "candidate_b_success": false,
+      "comparison_status": "NEW_FAILURE",
+      "error_type": "LLMContextBudgetError",
+      "error_message": "Prompt exceeds the available context budget. Estimated input tokens: 5652. Available input tokens: 3328.",
+      "model_calls": 0,
+      "recorded_requests": 0,
+      "request_errors": []
+    },
+    {
+      "model": "qwen2.5:3b",
+      "case_id": "S01",
+      "agent": "evidence",
+      "deterministic_case": false,
+      "candidate_a_success": true,
+      "candidate_b_success": true,
+      "comparison_status": "MATCHING_OUTPUT",
+      "error_type": null,
+      "error_message": null,
+      "model_calls": 2,
+      "recorded_requests": 2,
+      "request_errors": [
+        {
+          "error_type": null,
+          "error_message": null,
+          "done_reason": "stop",
+          "prompt_eval_count": 419,
+          "eval_count": 43
+        },
+        {
+          "error_type": null,
+          "error_message": null,
+          "done_reason": "stop",
+          "prompt_eval_count": 277,
+          "eval_count": 41
+        }
+      ]
+    },
+    {
+      "model": "qwen2.5:3b",
+      "case_id": "S02",
+      "agent": "evidence",
+      "deterministic_case": false,
+      "candidate_a_success": true,
+      "candidate_b_success": true,
+      "comparison_status": "MATCHING_OUTPUT",
+      "error_type": null,
+      "error_message": null,
+      "model_calls": 1,
+      "recorded_requests": 1,
+      "request_errors": [
+        {
+          "error_type": null,
+          "error_message": null,
+          "done_reason": "stop",
+          "prompt_eval_count": 421,
+          "eval_count": 94
+        }
+      ]
+    },
+    {
+      "model": "qwen2.5:3b",
+      "case_id": "S03",
+      "agent": "diagnosis",
+      "deterministic_case": true,
+      "candidate_a_success": true,
+      "candidate_b_success": true,
+      "comparison_status": "MATCHING_OUTPUT",
+      "error_type": null,
+      "error_message": null,
+      "model_calls": 0,
+      "recorded_requests": 0,
+      "request_errors": []
+    }
+  ],
+  "validation": {
+    "checks_passed": 54,
+    "checks_total": 54,
+    "status": "PASS",
+    "scope": "Experiment evidence consistency",
+    "details": [
+      {
+        "name": "Dataset identity",
+        "passed": true
+      },
+      {
+        "name": "Candidate A coverage",
+        "passed": true
+      },
+      {
+        "name": "Candidate B coverage",
+        "passed": true
+      },
+      {
+        "name": "Candidate A unique cases",
+        "passed": true
+      },
+      {
+        "name": "Candidate B unique cases",
+        "passed": true
+      },
+      {
+        "name": "Identical case coverage",
+        "passed": true
+      },
+      {
+        "name": "Candidate context",
+        "passed": true
+      },
+      {
+        "name": "Candidate output budget",
+        "passed": true
+      },
+      {
+        "name": "Candidate temperature",
+        "passed": true
+      },
+      {
+        "name": "Candidate seed",
+        "passed": true
+      },
+      {
+        "name": "Benchmark configuration restored",
+        "passed": true
+      },
+      {
+        "name": "Models unloaded",
+        "passed": true
+      },
+      {
+        "name": "Production configuration unchanged",
+        "passed": true
+      },
+      {
+        "name": "qwen2.5:1.5b/D01: case identity",
+        "passed": true
+      },
+      {
+        "name": "qwen2.5:1.5b/D02: case identity",
+        "passed": true
+      },
+      {
+        "name": "qwen2.5:1.5b/D03: case identity",
+        "passed": true
+      },
+      {
+        "name": "qwen2.5:1.5b/D04: case identity",
+        "passed": true
+      },
+      {
+        "name": "qwen2.5:1.5b/E01: case identity",
+        "passed": true
+      },
+      {
+        "name": "qwen2.5:1.5b/E02: case identity",
+        "passed": true
+      },
+      {
+        "name": "qwen2.5:1.5b/E03: case identity",
+        "passed": true
+      },
+      {
+        "name": "qwen2.5:1.5b/E04: case identity",
+        "passed": true
+      },
+      {
+        "name": "qwen2.5:1.5b/M01: case identity",
+        "passed": true
+      },
+      {
+        "name": "qwen2.5:1.5b/M02: case identity",
+        "passed": true
+      },
+      {
+        "name": "qwen2.5:1.5b/M03: case identity",
+        "passed": true
+      },
+      {
+        "name": "qwen2.5:1.5b/R01: case identity",
+        "passed": true
+      },
+      {
+        "name": "qwen2.5:1.5b/R02: case identity",
+        "passed": true
+      },
+      {
+        "name": "qwen2.5:1.5b/R03: case identity",
+        "passed": true
+      },
+      {
+        "name": "qwen2.5:1.5b/R04: case identity",
+        "passed": true
+      },
+      {
+        "name": "qwen2.5:1.5b/S01: case identity",
+        "passed": true
+      },
+      {
+        "name": "qwen2.5:1.5b/S02: case identity",
+        "passed": true
+      },
+      {
+        "name": "qwen2.5:1.5b/S03: case identity",
+        "passed": true
+      },
+      {
+        "name": "qwen2.5:3b/D01: case identity",
+        "passed": true
+      },
+      {
+        "name": "qwen2.5:3b/D02: case identity",
+        "passed": true
+      },
+      {
+        "name": "qwen2.5:3b/D03: case identity",
+        "passed": true
+      },
+      {
+        "name": "qwen2.5:3b/D04: case identity",
+        "passed": true
+      },
+      {
+        "name": "qwen2.5:3b/E01: case identity",
+        "passed": true
+      },
+      {
+        "name": "qwen2.5:3b/E02: case identity",
+        "passed": true
+      },
+      {
+        "name": "qwen2.5:3b/E03: case identity",
+        "passed": true
+      },
+      {
+        "name": "qwen2.5:3b/E04: case identity",
+        "passed": true
+      },
+      {
+        "name": "qwen2.5:3b/M01: case identity",
+        "passed": true
+      },
+      {
+        "name": "qwen2.5:3b/M02: case identity",
+        "passed": true
+      },
+      {
+        "name": "qwen2.5:3b/M03: case identity",
+        "passed": true
+      },
+      {
+        "name": "qwen2.5:3b/R01: case identity",
+        "passed": true
+      },
+      {
+        "name": "qwen2.5:3b/R02: case identity",
+        "passed": true
+      },
+      {
+        "name": "qwen2.5:3b/R03: case identity",
+        "passed": true
+      },
+      {
+        "name": "qwen2.5:3b/R04: case identity",
+        "passed": true
+      },
+      {
+        "name": "qwen2.5:3b/S01: case identity",
+        "passed": true
+      },
+      {
+        "name": "qwen2.5:3b/S02: case identity",
+        "passed": true
+      },
+      {
+        "name": "qwen2.5:3b/S03: case identity",
+        "passed": true
+      },
+      {
+        "name": "Comparison coverage",
+        "passed": true
+      },
+      {
+        "name": "Candidate B success count",
+        "passed": true
+      },
+      {
+        "name": "Candidate B failure count",
+        "passed": true
+      },
+      {
+        "name": "Deterministic cases successful",
+        "passed": true
+      },
+      {
+        "name": "Execution regression accounting",
+        "passed": true
+      }
+    ]
+  },
+  "execution_reliability_gate": "FAIL",
+  "root_cause_verified": true,
+  "semantic_quality_verified": false,
+  "combined_configuration_approved": false,
+  "production_configuration_changed": false,
+  "new_inference_executions": 0,
+  "root_cause_analysis": {
+    "status": "CONFIRMED",
+    "scope": "All 18 new execution failures",
+    "root_cause": "CONSERVATIVE_CONTEXT_ESTIMATOR_REJECTION",
+    "estimator": "UTF8_BYTE_COUNT",
+    "source_file": "src/llm_client.py",
+    "source_sha256": "290acee1ad1e1b7807f4f28c028777c466920aada65f62a777f1f35f893c9392",
+    "new_context_budget_failures": 18,
+    "new_failures_with_recorded_requests": 0,
+    "distinct_rejected_estimates": 9,
+    "minimum_rejected_estimate": 4935,
+    "maximum_rejected_estimate": 6135,
+    "candidate_a_available_input_budget": 7424,
+    "candidate_b_available_input_budget": 3328,
+    "estimated_prompt_distribution": {
+      "4935": 2,
+      "5077": 2,
+      "5161": 2,
+      "5273": 2,
+      "5319": 2,
+      "5512": 2,
+      "5543": 2,
+      "5652": 2,
+      "6135": 2
+    },
+    "actual_context_overflow_demonstrated": false,
+    "model_quality_degradation_demonstrated": false,
+    "exact_tokenizer_validation_performed": false,
+    "context_safety_mechanism_preserved": true,
+    "decision": "REJECT_CANDIDATE_B_CURRENT_ESTIMATOR",
+    "future_improvement": "MODEL_AWARE_TOKENIZATION"
+  },
+  "root_cause_validation": {
+    "checks_passed": 71,
+    "checks_total": 71,
+    "status": "PASS",
+    "details": [
+      {
+        "name": "candidate_a: source integrity",
+        "passed": true
+      },
+      {
+        "name": "candidate_b: source integrity",
+        "passed": true
+      },
+      {
+        "name": "New failure coverage",
+        "passed": true
+      },
+      {
+        "name": "All new failures are context budget errors",
+        "passed": true
+      },
+      {
+        "name": "No recorded inference requests",
+        "passed": true
+      },
+      {
+        "name": "Total context budget errors",
+        "passed": true
+      },
+      {
+        "name": "Total response errors",
+        "passed": true
+      },
+      {
+        "name": "Conservative UTF-8 estimator present",
+        "passed": true
+      },
+      {
+        "name": "Context safety margin preserved",
+        "passed": true
+      },
+      {
+        "name": "Context rejection mechanism preserved",
+        "passed": true
+      },
+      {
+        "name": "qwen2.5:1.5b/D01: Candidate B budget confirmed",
+        "passed": true
+      },
+      {
+        "name": "qwen2.5:1.5b/D01: estimator rejection confirmed",
+        "passed": true
+      },
+      {
+        "name": "qwen2.5:1.5b/D01: estimate fits Candidate A budget",
+        "passed": true
+      },
+      {
+        "name": "qwen2.5:1.5b/D03: Candidate B budget confirmed",
+        "passed": true
+      },
+      {
+        "name": "qwen2.5:1.5b/D03: estimator rejection confirmed",
+        "passed": true
+      },
+      {
+        "name": "qwen2.5:1.5b/D03: estimate fits Candidate A budget",
+        "passed": true
+      },
+      {
+        "name": "qwen2.5:1.5b/D04: Candidate B budget confirmed",
+        "passed": true
+      },
+      {
+        "name": "qwen2.5:1.5b/D04: estimator rejection confirmed",
+        "passed": true
+      },
+      {
+        "name": "qwen2.5:1.5b/D04: estimate fits Candidate A budget",
+        "passed": true
+      },
+      {
+        "name": "qwen2.5:1.5b/M01: Candidate B budget confirmed",
+        "passed": true
+      },
+      {
+        "name": "qwen2.5:1.5b/M01: estimator rejection confirmed",
+        "passed": true
+      },
+      {
+        "name": "qwen2.5:1.5b/M01: estimate fits Candidate A budget",
+        "passed": true
+      },
+      {
+        "name": "qwen2.5:1.5b/M02: Candidate B budget confirmed",
+        "passed": true
+      },
+      {
+        "name": "qwen2.5:1.5b/M02: estimator rejection confirmed",
+        "passed": true
+      },
+      {
+        "name": "qwen2.5:1.5b/M02: estimate fits Candidate A budget",
+        "passed": true
+      },
+      {
+        "name": "qwen2.5:1.5b/M03: Candidate B budget confirmed",
+        "passed": true
+      },
+      {
+        "name": "qwen2.5:1.5b/M03: estimator rejection confirmed",
+        "passed": true
+      },
+      {
+        "name": "qwen2.5:1.5b/M03: estimate fits Candidate A budget",
+        "passed": true
+      },
+      {
+        "name": "qwen2.5:1.5b/R01: Candidate B budget confirmed",
+        "passed": true
+      },
+      {
+        "name": "qwen2.5:1.5b/R01: estimator rejection confirmed",
+        "passed": true
+      },
+      {
+        "name": "qwen2.5:1.5b/R01: estimate fits Candidate A budget",
+        "passed": true
+      },
+      {
+        "name": "qwen2.5:1.5b/R02: Candidate B budget confirmed",
+        "passed": true
+      },
+      {
+        "name": "qwen2.5:1.5b/R02: estimator rejection confirmed",
+        "passed": true
+      },
+      {
+        "name": "qwen2.5:1.5b/R02: estimate fits Candidate A budget",
+        "passed": true
+      },
+      {
+        "name": "qwen2.5:1.5b/R04: Candidate B budget confirmed",
+        "passed": true
+      },
+      {
+        "name": "qwen2.5:1.5b/R04: estimator rejection confirmed",
+        "passed": true
+      },
+      {
+        "name": "qwen2.5:1.5b/R04: estimate fits Candidate A budget",
+        "passed": true
+      },
+      {
+        "name": "qwen2.5:3b/D01: Candidate B budget confirmed",
+        "passed": true
+      },
+      {
+        "name": "qwen2.5:3b/D01: estimator rejection confirmed",
+        "passed": true
+      },
+      {
+        "name": "qwen2.5:3b/D01: estimate fits Candidate A budget",
+        "passed": true
+      },
+      {
+        "name": "qwen2.5:3b/D03: Candidate B budget confirmed",
+        "passed": true
+      },
+      {
+        "name": "qwen2.5:3b/D03: estimator rejection confirmed",
+        "passed": true
+      },
+      {
+        "name": "qwen2.5:3b/D03: estimate fits Candidate A budget",
+        "passed": true
+      },
+      {
+        "name": "qwen2.5:3b/D04: Candidate B budget confirmed",
+        "passed": true
+      },
+      {
+        "name": "qwen2.5:3b/D04: estimator rejection confirmed",
+        "passed": true
+      },
+      {
+        "name": "qwen2.5:3b/D04: estimate fits Candidate A budget",
+        "passed": true
+      },
+      {
+        "name": "qwen2.5:3b/M01: Candidate B budget confirmed",
+        "passed": true
+      },
+      {
+        "name": "qwen2.5:3b/M01: estimator rejection confirmed",
+        "passed": true
+      },
+      {
+        "name": "qwen2.5:3b/M01: estimate fits Candidate A budget",
+        "passed": true
+      },
+      {
+        "name": "qwen2.5:3b/M02: Candidate B budget confirmed",
+        "passed": true
+      },
+      {
+        "name": "qwen2.5:3b/M02: estimator rejection confirmed",
+        "passed": true
+      },
+      {
+        "name": "qwen2.5:3b/M02: estimate fits Candidate A budget",
+        "passed": true
+      },
+      {
+        "name": "qwen2.5:3b/M03: Candidate B budget confirmed",
+        "passed": true
+      },
+      {
+        "name": "qwen2.5:3b/M03: estimator rejection confirmed",
+        "passed": true
+      },
+      {
+        "name": "qwen2.5:3b/M03: estimate fits Candidate A budget",
+        "passed": true
+      },
+      {
+        "name": "qwen2.5:3b/R01: Candidate B budget confirmed",
+        "passed": true
+      },
+      {
+        "name": "qwen2.5:3b/R01: estimator rejection confirmed",
+        "passed": true
+      },
+      {
+        "name": "qwen2.5:3b/R01: estimate fits Candidate A budget",
+        "passed": true
+      },
+      {
+        "name": "qwen2.5:3b/R02: Candidate B budget confirmed",
+        "passed": true
+      },
+      {
+        "name": "qwen2.5:3b/R02: estimator rejection confirmed",
+        "passed": true
+      },
+      {
+        "name": "qwen2.5:3b/R02: estimate fits Candidate A budget",
+        "passed": true
+      },
+      {
+        "name": "qwen2.5:3b/R04: Candidate B budget confirmed",
+        "passed": true
+      },
+      {
+        "name": "qwen2.5:3b/R04: estimator rejection confirmed",
+        "passed": true
+      },
+      {
+        "name": "qwen2.5:3b/R04: estimate fits Candidate A budget",
+        "passed": true
+      },
+      {
+        "name": "Nine distinct rejected estimates",
+        "passed": true
+      },
+      {
+        "name": "Each estimate occurs twice",
+        "passed": true
+      },
+      {
+        "name": "Minimum rejected estimate",
+        "passed": true
+      },
+      {
+        "name": "Maximum rejected estimate",
+        "passed": true
+      },
+      {
+        "name": "Reliability gate remains failed",
+        "passed": true
+      },
+      {
+        "name": "Combined configuration not approved",
+        "passed": true
+      },
+      {
+        "name": "Production configuration unchanged",
+        "passed": true
+      }
+    ]
+  },
+  "experiment_closure": {
+    "phase": "147.4.9.5",
+    "status": "COMPLETED",
+    "candidate_b_decision": "REJECT_CURRENT_CONFIGURATION",
+    "candidate_a_retained": true,
+    "production_reference_retained": true,
+    "additional_inference_required": false,
+    "production_optimization_approved": false,
+    "production_configuration_changed": false,
+    "next_step": "147.4.9.6",
+    "next_step_name": "Quality-Performance Comparison"
+  }
+}

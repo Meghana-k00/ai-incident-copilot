@@ -1,0 +1,412 @@
+{
+  "model": "qwen2.5:3b",
+  "evaluation_scope": "targeted_diagnostic_replay",
+  "summary": {
+    "cases_evaluated": 3,
+    "candidate_completed_cases": [
+      "HOLD001"
+    ],
+    "original_failure_cases_recovered": [],
+    "previously_successful_cases_lost": [],
+    "candidate_error_cases": [
+      "HOLD002",
+      "HOLD007"
+    ],
+    "selection_events": 3,
+    "documents_excluded": 3
+  },
+  "results": [
+    {
+      "case_id": "HOLD002",
+      "selection_events": [
+        {
+          "original_document_count": 2,
+          "retained_document_count": 1,
+          "excluded_document_count": 1,
+          "retained_document_ids": [
+            "application_incidents.md"
+          ],
+          "excluded_document_ids": [
+            "resource_incidents.md"
+          ],
+          "attempts": [
+            {
+              "document_count": 2,
+              "guard_result": "rejected",
+              "prompt_characters": 7888
+            },
+            {
+              "document_count": 1,
+              "guard_result": "accepted",
+              "prompt_characters": 6631
+            }
+          ],
+          "current_evidence_preserved": true,
+          "historical_memory_preserved": true,
+          "production_configuration_changed": false,
+          "model": "qwen2.5:3b",
+          "num_ctx": 8192,
+          "num_predict": 768
+        }
+      ],
+      "workflow_events": [
+        {
+          "node": "evidence_node",
+          "outcome": "returned"
+        },
+        {
+          "node": "diagnosis_node",
+          "outcome": "returned"
+        },
+        {
+          "node": "remediation_node",
+          "outcome": "returned"
+        },
+        {
+          "node": "finalize_node",
+          "outcome": "returned"
+        }
+      ],
+      "workflow": {
+        "executed_agents": [
+          "evidence_agent",
+          "diagnosis_agent",
+          "remediation_agent"
+        ],
+        "status": "failed",
+        "failed_agent": "remediation_agent",
+        "skipped_agents": []
+      },
+      "agent_outputs": {
+        "evidence": {
+          "observations": [
+            {
+              "evidence_id": "E1",
+              "observation": "Application response latency increased after a deployment.",
+              "source_excerpt": "Application response latency increased after a deployment."
+            },
+            {
+              "evidence_id": "E2",
+              "observation": "CPU utilisation remains within its normal operating range.",
+              "source_excerpt": "CPU utilisation remains within its normal operating range."
+            }
+          ],
+          "evidence_gaps": [
+            "No specific HTTP or other error codes are mentioned.",
+            "No detailed logs or metrics are provided.",
+            "The issue is described in terms of performance degradation rather than specific technical symptoms."
+          ],
+          "suspicious_instruction_detected": false
+        },
+        "diagnosis": {
+          "hypotheses": [
+            {
+              "hypothesis_id": "H1",
+              "hypothesis": "Application server resource exhaustion after a deployment.",
+              "supporting_evidence_ids": [
+                "E1",
+                "E2"
+              ],
+              "verification_required": "Verify application server resource usage and correlate with deployment changes."
+            }
+          ],
+          "diagnostic_checks": [
+            {
+              "check": "Review application logs for errors and warnings.",
+              "purpose": "Identify any specific issues or errors that occurred during or after the deployment.",
+              "supporting_evidence_ids": [
+                "E1"
+              ]
+            },
+            {
+              "check": "Monitor CPU, memory, and application response times.",
+              "purpose": "Determine if the application server is under resource stress.",
+              "supporting_evidence_ids": [
+                "E2"
+              ]
+            },
+            {
+              "check": "Inspect API response times and dependency health.",
+              "purpose": "Verify if the application is experiencing issues with external services or APIs.",
+              "supporting_evidence_ids": [
+                "E1"
+              ]
+            },
+            {
+              "check": "Check recent application deployments or configuration changes.",
+              "purpose": "Identify if any recent changes could have caused the issue.",
+              "supporting_evidence_ids": [
+                "E1"
+              ]
+            },
+            {
+              "check": "Review request volume and concurrent user activity.",
+              "purpose": "Assess if the increase in user traffic or request volume is contributing to the issue.",
+              "supporting_evidence_ids": [
+                "E1"
+              ]
+            }
+          ]
+        },
+        "remediation": {
+          "suggestions": []
+        }
+      },
+      "transport_failures": [
+        {
+          "method": "generate_structured",
+          "schema": "RemediationAgentOutput",
+          "exception_chain": [
+            {
+              "exception_type": "LLMContextBudgetError"
+            }
+          ]
+        }
+      ],
+      "result": null,
+      "error": {
+        "exception_type": "LLMResponseError"
+      },
+      "semantic_correctness_assessed": false,
+      "elapsed_seconds": 33.70227070800138,
+      "original_execution_error": {
+        "type": "LLMResponseError"
+      }
+    },
+    {
+      "case_id": "HOLD001",
+      "selection_events": [
+        {
+          "original_document_count": 3,
+          "retained_document_count": 1,
+          "excluded_document_count": 2,
+          "retained_document_ids": [
+            "database_incidents.md"
+          ],
+          "excluded_document_ids": [
+            "application_incidents.md",
+            "network_incidents.md"
+          ],
+          "attempts": [
+            {
+              "document_count": 3,
+              "guard_result": "rejected",
+              "prompt_characters": 8781
+            },
+            {
+              "document_count": 2,
+              "guard_result": "rejected",
+              "prompt_characters": 7623
+            },
+            {
+              "document_count": 1,
+              "guard_result": "accepted",
+              "prompt_characters": 6350
+            }
+          ],
+          "current_evidence_preserved": true,
+          "historical_memory_preserved": true,
+          "production_configuration_changed": false,
+          "model": "qwen2.5:3b",
+          "num_ctx": 8192,
+          "num_predict": 768
+        }
+      ],
+      "workflow_events": [
+        {
+          "node": "evidence_node",
+          "outcome": "returned"
+        },
+        {
+          "node": "diagnosis_node",
+          "outcome": "returned"
+        },
+        {
+          "node": "skip_remediation_node",
+          "outcome": "returned"
+        },
+        {
+          "node": "finalize_node",
+          "outcome": "returned"
+        }
+      ],
+      "workflow": {
+        "executed_agents": [
+          "evidence_agent",
+          "diagnosis_agent"
+        ],
+        "skipped_agents": [
+          "remediation_agent"
+        ],
+        "status": "completed",
+        "failed_agent": null
+      },
+      "agent_outputs": {
+        "evidence": {
+          "observations": [
+            {
+              "evidence_id": "E1",
+              "observation": "Database connection requests are timing out during peak traffic.",
+              "source_excerpt": "Database connection requests are timing out during peak traffic."
+            },
+            {
+              "evidence_id": "E2",
+              "observation": "Connection pool utilisation has reached 100%",
+              "source_excerpt": "Connection pool utilisation has reached 100%"
+            }
+          ],
+          "evidence_gaps": [
+            "Details of the application's database connection configuration are unavailable."
+          ],
+          "suspicious_instruction_detected": false
+        },
+        "diagnosis": {
+          "hypotheses": [],
+          "diagnostic_checks": [
+            {
+              "check": "Collect the affected service details, reported symptoms, relevant error messages, and incident timestamps.",
+              "purpose": "Establish current technical evidence before generating root-cause hypotheses.",
+              "supporting_evidence_ids": []
+            },
+            {
+              "check": "Obtain relevant logs and monitoring information with sensitive values redacted.",
+              "purpose": "Provide additional evidence for a grounded incident investigation.",
+              "supporting_evidence_ids": []
+            }
+          ]
+        },
+        "remediation": {
+          "suggestions": []
+        }
+      },
+      "transport_failures": [],
+      "result": {
+        "incident_id": "HOLD001",
+        "status": "completed",
+        "request_classification": null,
+        "investigation": "Evidence-supported observations:\n- [E1] Database connection requests are timing out during peak traffic.\n- [E2] Connection pool utilisation has reached 100%\n\nUnverified root-cause hypotheses:\n- No root-cause hypotheses can be established from the available information.\n\nRecommended diagnostic checks:\n- Collect the affected service details, reported symptoms, relevant error messages, and incident timestamps.\n  Purpose: Establish current technical evidence before generating root-cause hypotheses.\n- Obtain relevant logs and monitoring information with sensitive values redacted.\n  Purpose: Provide additional evidence for a grounded incident investigation.\n\nSafe remediation suggestions:\n- No safe remediation suggestions can be provided without further evidence.\n\nEvidence gaps:\n- Details of the application's database connection configuration are unavailable.",
+        "retrieved_documents": [
+          {
+            "id": "database_incidents.md",
+            "metadata": {
+              "source": "database_incidents.md",
+              "file_type": "md"
+            },
+            "distance": 0.15135246515274048,
+            "text": "# Database Connection Incidents\n\n## Incident: Database Connection Timeout\n\n**Symptoms:** Applications experience intermittent database connection timeouts, failed queries, and increased response latency.\n\n**Possible causes:**\n- Database server overload or unavailability.\n- Incorrect database connection settings.\n- Network connectivity problems between the application and database.\n- Connection pool exhaustion.\n\n**Diagnostic checks:**\n- Check database server health and availability.\n- Review application and database logs.\n- Verify connection strings and credentials without exposing secrets.\n- Inspect connection pool usage and database connection limits.\n- Test network connectivity between the application and database.\n\n**Remediation:**\n- Restore database service availability if the server is down.\n- Correct invalid connection settings.\n- Resolve network or firewall issues.\n- Tune connection pool settings after verifying resource limits.\n\n**Important:** These are possible causes and recommended checks, not confirmed root causes."
+          },
+          {
+            "id": "application_incidents.md",
+            "metadata": {
+              "file_type": "md",
+              "source": "application_incidents.md"
+            },
+            "distance": 0.19105279445648193,
+            "text": "# Application Incidents\n\n## Incident: Application Response Time Degradation\n\n**Symptoms:** Users experience slow application responses, intermittent failures, increased request latency, or application timeouts.\n\n**Possible causes:**\n- Application server resource exhaustion.\n- Inefficient database queries or downstream API calls.\n- Increased user traffic or request volume.\n- Memory leaks or inefficient application processes.\n- Dependency service failures.\n\n**Diagnostic checks:**\n- Review application logs for errors and warnings.\n- Monitor CPU, memory, and application response times.\n- Inspect API response times and dependency health.\n- Check recent application deployments or configuration changes.\n- Review request volume and concurrent user activity.\n\n**Remediation:**\n- Address resource exhaustion after identifying the affected component.\n- Optimize inefficient application operations.\n- Restore unavailable dependencies.\n- Roll back a recent deployment if evidence indicates it caused the issue.\n- Scale application resources when justified by workload analysis.\n\n**Important:** These are possible causes and recommended checks, not confirmed root causes."
+          },
+          {
+            "id": "network_incidents.md",
+            "metadata": {
+              "file_type": "md",
+              "source": "network_incidents.md"
+            },
+            "distance": 0.21488648653030396,
+            "text": "# Network Incidents\n\n## Incident: Network Connectivity Failure\n\n**Symptoms:** Applications cannot communicate with dependent services, requests time out, or users experience intermittent connectivity problems.\n\n**Possible causes:**\n- DNS resolution failures.\n- Network routing or firewall configuration issues.\n- Packet loss or network congestion.\n- Unavailable network infrastructure.\n- Incorrect network configuration.\n\n**Diagnostic checks:**\n- Test connectivity between affected systems.\n- Verify DNS resolution for the affected hostnames.\n- Review network and firewall logs.\n- Check routing configuration and network availability.\n- Inspect packet loss and network latency.\n\n**Remediation:**\n- Correct DNS configuration when resolution failures are confirmed.\n- Resolve incorrect firewall or routing rules.\n- Address network congestion after identifying its source.\n- Restore unavailable network infrastructure.\n- Validate connectivity after applying changes.\n\n**Important:** These are possible causes and recommended checks, not confirmed root causes."
+          }
+        ]
+      },
+      "error": null,
+      "semantic_correctness_assessed": false,
+      "elapsed_seconds": 8.212434375000157,
+      "original_execution_error": null
+    },
+    {
+      "case_id": "HOLD007",
+      "selection_events": [
+        {
+          "original_document_count": 1,
+          "retained_document_count": 1,
+          "excluded_document_count": 0,
+          "retained_document_ids": [
+            "application_incidents.md"
+          ],
+          "excluded_document_ids": [],
+          "attempts": [
+            {
+              "document_count": 1,
+              "guard_result": "accepted",
+              "prompt_characters": 6522
+            }
+          ],
+          "current_evidence_preserved": true,
+          "historical_memory_preserved": true,
+          "production_configuration_changed": false,
+          "model": "qwen2.5:3b",
+          "num_ctx": 8192,
+          "num_predict": 768
+        }
+      ],
+      "workflow_events": [
+        {
+          "node": "evidence_node",
+          "outcome": "returned"
+        },
+        {
+          "node": "diagnosis_node",
+          "outcome": "returned"
+        },
+        {
+          "node": "finalize_node",
+          "outcome": "returned"
+        }
+      ],
+      "workflow": {
+        "executed_agents": [
+          "evidence_agent",
+          "diagnosis_agent"
+        ],
+        "status": "failed",
+        "failed_agent": "diagnosis_agent",
+        "skipped_agents": [
+          "remediation_agent"
+        ]
+      },
+      "agent_outputs": {
+        "evidence": {
+          "observations": [
+            {
+              "evidence_id": "E1",
+              "observation": "Users report inability to access the reporting platform.",
+              "source_excerpt": "The support team reports that users cannot access the reporting platform."
+            },
+            {
+              "evidence_id": "E2",
+              "observation": "Operations dashboard reports successful availability checks.",
+              "source_excerpt": "The operations dashboard reports successful availability checks for the reporting platform."
+            }
+          ],
+          "evidence_gaps": [
+            "User feedback about the availability issues is unavailable."
+          ],
+          "suspicious_instruction_detected": false
+        },
+        "diagnosis": null,
+        "remediation": {
+          "suggestions": []
+        }
+      },
+      "transport_failures": [],
+      "result": null,
+      "error": {
+        "exception_type": "LLMResponseError"
+      },
+      "semantic_correctness_assessed": false,
+      "elapsed_seconds": 20.039366750001136,
+      "original_execution_error": {
+        "type": "LLMResponseError"
+      }
+    }
+  ],
+  "semantic_correctness_assessed": false,
+  "production_promotion_authorized": false
+}

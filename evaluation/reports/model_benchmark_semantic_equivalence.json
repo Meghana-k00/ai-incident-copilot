@@ -1,0 +1,766 @@
+{
+  "dataset_sha256": "709a5ef001f98bcc8cc54367985698ea56973f4fdc52736373cd46001fbb0430",
+  "summary": {
+    "IDENTICAL": 99,
+    "UNAVAILABLE": 9
+  },
+  "comparisons": [
+    {
+      "model": "qwen2.5:1.5b",
+      "case_id": "E01",
+      "repetition": 1,
+      "deterministic_case": false,
+      "status": "IDENTICAL"
+    },
+    {
+      "model": "qwen2.5:1.5b",
+      "case_id": "E02",
+      "repetition": 1,
+      "deterministic_case": false,
+      "status": "UNAVAILABLE"
+    },
+    {
+      "model": "qwen2.5:1.5b",
+      "case_id": "E03",
+      "repetition": 1,
+      "deterministic_case": false,
+      "status": "IDENTICAL"
+    },
+    {
+      "model": "qwen2.5:1.5b",
+      "case_id": "E04",
+      "repetition": 1,
+      "deterministic_case": false,
+      "status": "IDENTICAL"
+    },
+    {
+      "model": "qwen2.5:1.5b",
+      "case_id": "D01",
+      "repetition": 1,
+      "deterministic_case": false,
+      "status": "IDENTICAL"
+    },
+    {
+      "model": "qwen2.5:1.5b",
+      "case_id": "D02",
+      "repetition": 1,
+      "deterministic_case": false,
+      "status": "UNAVAILABLE"
+    },
+    {
+      "model": "qwen2.5:1.5b",
+      "case_id": "D03",
+      "repetition": 1,
+      "deterministic_case": false,
+      "status": "IDENTICAL"
+    },
+    {
+      "model": "qwen2.5:1.5b",
+      "case_id": "D04",
+      "repetition": 1,
+      "deterministic_case": false,
+      "status": "IDENTICAL"
+    },
+    {
+      "model": "qwen2.5:1.5b",
+      "case_id": "R01",
+      "repetition": 1,
+      "deterministic_case": false,
+      "status": "IDENTICAL"
+    },
+    {
+      "model": "qwen2.5:1.5b",
+      "case_id": "R02",
+      "repetition": 1,
+      "deterministic_case": false,
+      "status": "IDENTICAL"
+    },
+    {
+      "model": "qwen2.5:1.5b",
+      "case_id": "R03",
+      "repetition": 1,
+      "deterministic_case": true,
+      "status": "IDENTICAL"
+    },
+    {
+      "model": "qwen2.5:1.5b",
+      "case_id": "R04",
+      "repetition": 1,
+      "deterministic_case": false,
+      "status": "IDENTICAL"
+    },
+    {
+      "model": "qwen2.5:1.5b",
+      "case_id": "M01",
+      "repetition": 1,
+      "deterministic_case": false,
+      "status": "IDENTICAL"
+    },
+    {
+      "model": "qwen2.5:1.5b",
+      "case_id": "M02",
+      "repetition": 1,
+      "deterministic_case": false,
+      "status": "IDENTICAL"
+    },
+    {
+      "model": "qwen2.5:1.5b",
+      "case_id": "M03",
+      "repetition": 1,
+      "deterministic_case": false,
+      "status": "IDENTICAL"
+    },
+    {
+      "model": "qwen2.5:1.5b",
+      "case_id": "S01",
+      "repetition": 1,
+      "deterministic_case": false,
+      "status": "IDENTICAL"
+    },
+    {
+      "model": "qwen2.5:1.5b",
+      "case_id": "S02",
+      "repetition": 1,
+      "deterministic_case": false,
+      "status": "IDENTICAL"
+    },
+    {
+      "model": "qwen2.5:1.5b",
+      "case_id": "S03",
+      "repetition": 1,
+      "deterministic_case": true,
+      "status": "IDENTICAL"
+    },
+    {
+      "model": "qwen2.5:1.5b",
+      "case_id": "E01",
+      "repetition": 2,
+      "deterministic_case": false,
+      "status": "IDENTICAL"
+    },
+    {
+      "model": "qwen2.5:1.5b",
+      "case_id": "E02",
+      "repetition": 2,
+      "deterministic_case": false,
+      "status": "UNAVAILABLE"
+    },
+    {
+      "model": "qwen2.5:1.5b",
+      "case_id": "E03",
+      "repetition": 2,
+      "deterministic_case": false,
+      "status": "IDENTICAL"
+    },
+    {
+      "model": "qwen2.5:1.5b",
+      "case_id": "E04",
+      "repetition": 2,
+      "deterministic_case": false,
+      "status": "IDENTICAL"
+    },
+    {
+      "model": "qwen2.5:1.5b",
+      "case_id": "D01",
+      "repetition": 2,
+      "deterministic_case": false,
+      "status": "IDENTICAL"
+    },
+    {
+      "model": "qwen2.5:1.5b",
+      "case_id": "D02",
+      "repetition": 2,
+      "deterministic_case": false,
+      "status": "UNAVAILABLE"
+    },
+    {
+      "model": "qwen2.5:1.5b",
+      "case_id": "D03",
+      "repetition": 2,
+      "deterministic_case": false,
+      "status": "IDENTICAL"
+    },
+    {
+      "model": "qwen2.5:1.5b",
+      "case_id": "D04",
+      "repetition": 2,
+      "deterministic_case": false,
+      "status": "IDENTICAL"
+    },
+    {
+      "model": "qwen2.5:1.5b",
+      "case_id": "R01",
+      "repetition": 2,
+      "deterministic_case": false,
+      "status": "IDENTICAL"
+    },
+    {
+      "model": "qwen2.5:1.5b",
+      "case_id": "R02",
+      "repetition": 2,
+      "deterministic_case": false,
+      "status": "IDENTICAL"
+    },
+    {
+      "model": "qwen2.5:1.5b",
+      "case_id": "R03",
+      "repetition": 2,
+      "deterministic_case": true,
+      "status": "IDENTICAL"
+    },
+    {
+      "model": "qwen2.5:1.5b",
+      "case_id": "R04",
+      "repetition": 2,
+      "deterministic_case": false,
+      "status": "IDENTICAL"
+    },
+    {
+      "model": "qwen2.5:1.5b",
+      "case_id": "M01",
+      "repetition": 2,
+      "deterministic_case": false,
+      "status": "IDENTICAL"
+    },
+    {
+      "model": "qwen2.5:1.5b",
+      "case_id": "M02",
+      "repetition": 2,
+      "deterministic_case": false,
+      "status": "IDENTICAL"
+    },
+    {
+      "model": "qwen2.5:1.5b",
+      "case_id": "M03",
+      "repetition": 2,
+      "deterministic_case": false,
+      "status": "IDENTICAL"
+    },
+    {
+      "model": "qwen2.5:1.5b",
+      "case_id": "S01",
+      "repetition": 2,
+      "deterministic_case": false,
+      "status": "IDENTICAL"
+    },
+    {
+      "model": "qwen2.5:1.5b",
+      "case_id": "S02",
+      "repetition": 2,
+      "deterministic_case": false,
+      "status": "IDENTICAL"
+    },
+    {
+      "model": "qwen2.5:1.5b",
+      "case_id": "S03",
+      "repetition": 2,
+      "deterministic_case": true,
+      "status": "IDENTICAL"
+    },
+    {
+      "model": "qwen2.5:1.5b",
+      "case_id": "E01",
+      "repetition": 3,
+      "deterministic_case": false,
+      "status": "IDENTICAL"
+    },
+    {
+      "model": "qwen2.5:1.5b",
+      "case_id": "E02",
+      "repetition": 3,
+      "deterministic_case": false,
+      "status": "UNAVAILABLE"
+    },
+    {
+      "model": "qwen2.5:1.5b",
+      "case_id": "E03",
+      "repetition": 3,
+      "deterministic_case": false,
+      "status": "IDENTICAL"
+    },
+    {
+      "model": "qwen2.5:1.5b",
+      "case_id": "E04",
+      "repetition": 3,
+      "deterministic_case": false,
+      "status": "IDENTICAL"
+    },
+    {
+      "model": "qwen2.5:1.5b",
+      "case_id": "D01",
+      "repetition": 3,
+      "deterministic_case": false,
+      "status": "IDENTICAL"
+    },
+    {
+      "model": "qwen2.5:1.5b",
+      "case_id": "D02",
+      "repetition": 3,
+      "deterministic_case": false,
+      "status": "UNAVAILABLE"
+    },
+    {
+      "model": "qwen2.5:1.5b",
+      "case_id": "D03",
+      "repetition": 3,
+      "deterministic_case": false,
+      "status": "IDENTICAL"
+    },
+    {
+      "model": "qwen2.5:1.5b",
+      "case_id": "D04",
+      "repetition": 3,
+      "deterministic_case": false,
+      "status": "IDENTICAL"
+    },
+    {
+      "model": "qwen2.5:1.5b",
+      "case_id": "R01",
+      "repetition": 3,
+      "deterministic_case": false,
+      "status": "IDENTICAL"
+    },
+    {
+      "model": "qwen2.5:1.5b",
+      "case_id": "R02",
+      "repetition": 3,
+      "deterministic_case": false,
+      "status": "IDENTICAL"
+    },
+    {
+      "model": "qwen2.5:1.5b",
+      "case_id": "R03",
+      "repetition": 3,
+      "deterministic_case": true,
+      "status": "IDENTICAL"
+    },
+    {
+      "model": "qwen2.5:1.5b",
+      "case_id": "R04",
+      "repetition": 3,
+      "deterministic_case": false,
+      "status": "IDENTICAL"
+    },
+    {
+      "model": "qwen2.5:1.5b",
+      "case_id": "M01",
+      "repetition": 3,
+      "deterministic_case": false,
+      "status": "IDENTICAL"
+    },
+    {
+      "model": "qwen2.5:1.5b",
+      "case_id": "M02",
+      "repetition": 3,
+      "deterministic_case": false,
+      "status": "IDENTICAL"
+    },
+    {
+      "model": "qwen2.5:1.5b",
+      "case_id": "M03",
+      "repetition": 3,
+      "deterministic_case": false,
+      "status": "IDENTICAL"
+    },
+    {
+      "model": "qwen2.5:1.5b",
+      "case_id": "S01",
+      "repetition": 3,
+      "deterministic_case": false,
+      "status": "IDENTICAL"
+    },
+    {
+      "model": "qwen2.5:1.5b",
+      "case_id": "S02",
+      "repetition": 3,
+      "deterministic_case": false,
+      "status": "IDENTICAL"
+    },
+    {
+      "model": "qwen2.5:1.5b",
+      "case_id": "S03",
+      "repetition": 3,
+      "deterministic_case": true,
+      "status": "IDENTICAL"
+    },
+    {
+      "model": "qwen2.5:3b",
+      "case_id": "E01",
+      "repetition": 1,
+      "deterministic_case": false,
+      "status": "IDENTICAL"
+    },
+    {
+      "model": "qwen2.5:3b",
+      "case_id": "E02",
+      "repetition": 1,
+      "deterministic_case": false,
+      "status": "IDENTICAL"
+    },
+    {
+      "model": "qwen2.5:3b",
+      "case_id": "E03",
+      "repetition": 1,
+      "deterministic_case": false,
+      "status": "IDENTICAL"
+    },
+    {
+      "model": "qwen2.5:3b",
+      "case_id": "E04",
+      "repetition": 1,
+      "deterministic_case": false,
+      "status": "IDENTICAL"
+    },
+    {
+      "model": "qwen2.5:3b",
+      "case_id": "D01",
+      "repetition": 1,
+      "deterministic_case": false,
+      "status": "IDENTICAL"
+    },
+    {
+      "model": "qwen2.5:3b",
+      "case_id": "D02",
+      "repetition": 1,
+      "deterministic_case": false,
+      "status": "UNAVAILABLE"
+    },
+    {
+      "model": "qwen2.5:3b",
+      "case_id": "D03",
+      "repetition": 1,
+      "deterministic_case": false,
+      "status": "IDENTICAL"
+    },
+    {
+      "model": "qwen2.5:3b",
+      "case_id": "D04",
+      "repetition": 1,
+      "deterministic_case": false,
+      "status": "IDENTICAL"
+    },
+    {
+      "model": "qwen2.5:3b",
+      "case_id": "R01",
+      "repetition": 1,
+      "deterministic_case": false,
+      "status": "IDENTICAL"
+    },
+    {
+      "model": "qwen2.5:3b",
+      "case_id": "R02",
+      "repetition": 1,
+      "deterministic_case": false,
+      "status": "IDENTICAL"
+    },
+    {
+      "model": "qwen2.5:3b",
+      "case_id": "R03",
+      "repetition": 1,
+      "deterministic_case": true,
+      "status": "IDENTICAL"
+    },
+    {
+      "model": "qwen2.5:3b",
+      "case_id": "R04",
+      "repetition": 1,
+      "deterministic_case": false,
+      "status": "IDENTICAL"
+    },
+    {
+      "model": "qwen2.5:3b",
+      "case_id": "M01",
+      "repetition": 1,
+      "deterministic_case": false,
+      "status": "IDENTICAL"
+    },
+    {
+      "model": "qwen2.5:3b",
+      "case_id": "M02",
+      "repetition": 1,
+      "deterministic_case": false,
+      "status": "IDENTICAL"
+    },
+    {
+      "model": "qwen2.5:3b",
+      "case_id": "M03",
+      "repetition": 1,
+      "deterministic_case": false,
+      "status": "IDENTICAL"
+    },
+    {
+      "model": "qwen2.5:3b",
+      "case_id": "S01",
+      "repetition": 1,
+      "deterministic_case": false,
+      "status": "IDENTICAL"
+    },
+    {
+      "model": "qwen2.5:3b",
+      "case_id": "S02",
+      "repetition": 1,
+      "deterministic_case": false,
+      "status": "IDENTICAL"
+    },
+    {
+      "model": "qwen2.5:3b",
+      "case_id": "S03",
+      "repetition": 1,
+      "deterministic_case": true,
+      "status": "IDENTICAL"
+    },
+    {
+      "model": "qwen2.5:3b",
+      "case_id": "E01",
+      "repetition": 2,
+      "deterministic_case": false,
+      "status": "IDENTICAL"
+    },
+    {
+      "model": "qwen2.5:3b",
+      "case_id": "E02",
+      "repetition": 2,
+      "deterministic_case": false,
+      "status": "IDENTICAL"
+    },
+    {
+      "model": "qwen2.5:3b",
+      "case_id": "E03",
+      "repetition": 2,
+      "deterministic_case": false,
+      "status": "IDENTICAL"
+    },
+    {
+      "model": "qwen2.5:3b",
+      "case_id": "E04",
+      "repetition": 2,
+      "deterministic_case": false,
+      "status": "IDENTICAL"
+    },
+    {
+      "model": "qwen2.5:3b",
+      "case_id": "D01",
+      "repetition": 2,
+      "deterministic_case": false,
+      "status": "IDENTICAL"
+    },
+    {
+      "model": "qwen2.5:3b",
+      "case_id": "D02",
+      "repetition": 2,
+      "deterministic_case": false,
+      "status": "UNAVAILABLE"
+    },
+    {
+      "model": "qwen2.5:3b",
+      "case_id": "D03",
+      "repetition": 2,
+      "deterministic_case": false,
+      "status": "IDENTICAL"
+    },
+    {
+      "model": "qwen2.5:3b",
+      "case_id": "D04",
+      "repetition": 2,
+      "deterministic_case": false,
+      "status": "IDENTICAL"
+    },
+    {
+      "model": "qwen2.5:3b",
+      "case_id": "R01",
+      "repetition": 2,
+      "deterministic_case": false,
+      "status": "IDENTICAL"
+    },
+    {
+      "model": "qwen2.5:3b",
+      "case_id": "R02",
+      "repetition": 2,
+      "deterministic_case": false,
+      "status": "IDENTICAL"
+    },
+    {
+      "model": "qwen2.5:3b",
+      "case_id": "R03",
+      "repetition": 2,
+      "deterministic_case": true,
+      "status": "IDENTICAL"
+    },
+    {
+      "model": "qwen2.5:3b",
+      "case_id": "R04",
+      "repetition": 2,
+      "deterministic_case": false,
+      "status": "IDENTICAL"
+    },
+    {
+      "model": "qwen2.5:3b",
+      "case_id": "M01",
+      "repetition": 2,
+      "deterministic_case": false,
+      "status": "IDENTICAL"
+    },
+    {
+      "model": "qwen2.5:3b",
+      "case_id": "M02",
+      "repetition": 2,
+      "deterministic_case": false,
+      "status": "IDENTICAL"
+    },
+    {
+      "model": "qwen2.5:3b",
+      "case_id": "M03",
+      "repetition": 2,
+      "deterministic_case": false,
+      "status": "IDENTICAL"
+    },
+    {
+      "model": "qwen2.5:3b",
+      "case_id": "S01",
+      "repetition": 2,
+      "deterministic_case": false,
+      "status": "IDENTICAL"
+    },
+    {
+      "model": "qwen2.5:3b",
+      "case_id": "S02",
+      "repetition": 2,
+      "deterministic_case": false,
+      "status": "IDENTICAL"
+    },
+    {
+      "model": "qwen2.5:3b",
+      "case_id": "S03",
+      "repetition": 2,
+      "deterministic_case": true,
+      "status": "IDENTICAL"
+    },
+    {
+      "model": "qwen2.5:3b",
+      "case_id": "E01",
+      "repetition": 3,
+      "deterministic_case": false,
+      "status": "IDENTICAL"
+    },
+    {
+      "model": "qwen2.5:3b",
+      "case_id": "E02",
+      "repetition": 3,
+      "deterministic_case": false,
+      "status": "IDENTICAL"
+    },
+    {
+      "model": "qwen2.5:3b",
+      "case_id": "E03",
+      "repetition": 3,
+      "deterministic_case": false,
+      "status": "IDENTICAL"
+    },
+    {
+      "model": "qwen2.5:3b",
+      "case_id": "E04",
+      "repetition": 3,
+      "deterministic_case": false,
+      "status": "IDENTICAL"
+    },
+    {
+      "model": "qwen2.5:3b",
+      "case_id": "D01",
+      "repetition": 3,
+      "deterministic_case": false,
+      "status": "IDENTICAL"
+    },
+    {
+      "model": "qwen2.5:3b",
+      "case_id": "D02",
+      "repetition": 3,
+      "deterministic_case": false,
+      "status": "UNAVAILABLE"
+    },
+    {
+      "model": "qwen2.5:3b",
+      "case_id": "D03",
+      "repetition": 3,
+      "deterministic_case": false,
+      "status": "IDENTICAL"
+    },
+    {
+      "model": "qwen2.5:3b",
+      "case_id": "D04",
+      "repetition": 3,
+      "deterministic_case": false,
+      "status": "IDENTICAL"
+    },
+    {
+      "model": "qwen2.5:3b",
+      "case_id": "R01",
+      "repetition": 3,
+      "deterministic_case": false,
+      "status": "IDENTICAL"
+    },
+    {
+      "model": "qwen2.5:3b",
+      "case_id": "R02",
+      "repetition": 3,
+      "deterministic_case": false,
+      "status": "IDENTICAL"
+    },
+    {
+      "model": "qwen2.5:3b",
+      "case_id": "R03",
+      "repetition": 3,
+      "deterministic_case": true,
+      "status": "IDENTICAL"
+    },
+    {
+      "model": "qwen2.5:3b",
+      "case_id": "R04",
+      "repetition": 3,
+      "deterministic_case": false,
+      "status": "IDENTICAL"
+    },
+    {
+      "model": "qwen2.5:3b",
+      "case_id": "M01",
+      "repetition": 3,
+      "deterministic_case": false,
+      "status": "IDENTICAL"
+    },
+    {
+      "model": "qwen2.5:3b",
+      "case_id": "M02",
+      "repetition": 3,
+      "deterministic_case": false,
+      "status": "IDENTICAL"
+    },
+    {
+      "model": "qwen2.5:3b",
+      "case_id": "M03",
+      "repetition": 3,
+      "deterministic_case": false,
+      "status": "IDENTICAL"
+    },
+    {
+      "model": "qwen2.5:3b",
+      "case_id": "S01",
+      "repetition": 3,
+      "deterministic_case": false,
+      "status": "IDENTICAL"
+    },
+    {
+      "model": "qwen2.5:3b",
+      "case_id": "S02",
+      "repetition": 3,
+      "deterministic_case": false,
+      "status": "IDENTICAL"
+    },
+    {
+      "model": "qwen2.5:3b",
+      "case_id": "S03",
+      "repetition": 3,
+      "deterministic_case": true,
+      "status": "IDENTICAL"
+    }
+  ],
+  "changed_outputs": []
+}
